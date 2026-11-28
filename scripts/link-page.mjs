@@ -22,8 +22,7 @@ const arrow = '<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentCo
 export function renderLinkPage({ name, role, links }) {
   if (!name || !Array.isArray(links) || !links.length) throw new Error('links.json needs a name and at least one link');
   for (const link of links) if (!link.label || !/^https:\/\//.test(link.url || '')) throw new Error(`links.json: a link needs a label and an https url (${JSON.stringify(link)})`);
-  // "노사무엘 (N4ML)": the person's name large, his producer name as the wordmark under it
-  const m = /^(.*?)\s*\((.+)\)\s*$/.exec(name), person = m ? m[1] : name, studio = m ? m[2] : '';
+  // the card as TALETONE MUSIC's: the company's lockup, then the person ("노사무엘 (N4ML)") and his title
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -43,9 +42,8 @@ export function renderLinkPage({ name, role, links }) {
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;background:var(--bg);color:var(--ink);font-family:NanumSquareRound,Manjari,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .w{position:relative;width:100%;max-width:420px;padding:calc(56px + env(safe-area-inset-top,0px)) 20px calc(48px + env(safe-area-inset-bottom,0px));text-align:center}
-.mark{display:block;width:64px;height:auto;margin:0 auto 32px}
+.brand{display:block;width:216px;max-width:70%;height:auto;margin:0 auto 28px}
 h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em}
-.studio{display:block;margin:10px 0 0;font-family:Manjari,sans-serif;font-weight:700;font-size:13px;letter-spacing:.16em;margin-right:-.16em;color:var(--ink)}
 .role{margin:8px 0 36px;font-family:Manjari,sans-serif;font-size:14px;color:var(--muted);letter-spacing:.01em}
 nav{display:flex;flex-direction:column;gap:12px}
 a{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;text-align:left;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s,border-color .2s}
@@ -60,20 +58,17 @@ a.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 a.primary .i,a.primary .go{color:var(--bg)}
 a.primary:active{background:#e5e6e8}
 @media (hover:hover) and (pointer:fine){a.primary:hover{background:#fafafa;border-color:#fafafa}}
-footer{margin-top:40px;font-family:Manjari,sans-serif;font-weight:700;font-size:11px;letter-spacing:.16em;color:#6b7080}
 @media (prefers-reduced-motion:reduce){a,a .go{transition:none}}
 </style>
 </head>
 <body>
 <main class="w">
-<img class="mark" src="/assets/logo/logo-holo-on-dark.svg" alt="TALETONE" width="64" height="70">
-<h1>${esc(person)}</h1>
-${studio ? `<span class="studio">${esc(studio)}</span>` : ''}
+<img class="brand" src="/assets/logo/lockup-line-paper.svg" alt="TALETONE MUSIC" width="216" height="25">
+<h1>${esc(name)}</h1>
 <p class="role">${esc(role || '')}</p>
 <nav aria-label="${esc(name)}">
 ${links.map((link) => `<a href="${esc(link.url)}"${link.primary ? ' class="primary"' : ''}>${icon(link.icon)}<span>${esc(link.label)}</span>${arrow}</a>`).join('\n')}
 </nav>
-<footer>TALETONE MUSIC</footer>
 </main>
 </body>
 </html>
