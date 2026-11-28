@@ -44,13 +44,13 @@ const bubble = (id, html, extra = '') => `<div class="jy-say${extra}" id="${id}"
 
 const grain = `<svg class="jy-grain" aria-hidden="true" focusable="false"><filter id="jy-grainf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch" result="a"/><feColorMatrix in="a" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.19  0.32 0 0 0 -0.13" result="A"/><feTurbulence type="fractalNoise" baseFrequency="0.035 0.22" numOctaves="2" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.19  0.18 0 0 0 -0.08" result="B"/><feMerge><feMergeNode in="B"/><feMergeNode in="A"/></feMerge></filter><rect width="100%" height="100%" filter="url(#jy-grainf)"/></svg>`;
 
-export function renderJourney({ lang, route, seoPage, site, worksData, assets, base, head = '' }) {
+export function renderJourney({ lang, route, seoPage, site, worksData, assets, head = '' }) {
   const c = journeyCopy(site, lang.key);
   const works = journeyWorks(worksData, lang.key);
   const extras = journeyExtras(site, worksData, lang.key);
   const wm = merge(site.worksMeta || {}, lang.key);
   const html = lang.html;
-  const prefix = `${base}${lang.prefix}`; // e.g. /preview or /preview/en
+  const prefix = lang.prefix; // '' (Korean), '/en' or '/ja'
   const href = (p) => `${prefix}${p}`;
   const member = merge((site.members || [])[0] || {}, lang.key);
   // as TALETONE MUSIC's person: the real name with the producer name, "노사무엘 (N4ML)", then the title
@@ -78,7 +78,7 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, b
     return `<li${/^\s/.test(line) ? ' class="jy-cr-sub"' : ''}><b>${esc(work)}</b>${roles ? `<span>${esc(roles)}</span>` : ''}</li>`;
   }).join('');
   const langLinks = [['kr', '', 'KR', '한국어'], ['en', '/en', 'EN', 'English'], ['jp', '/ja', 'JP', '日本語']]
-    .map(([key, p, short, name]) => `<a href="${base}${p}${route}" hreflang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}" lang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
+    .map(([key, p, short, name]) => `<a href="${p}${route}" hreflang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}" lang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="${html}">

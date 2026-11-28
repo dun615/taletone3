@@ -56,9 +56,6 @@ test("legacy URLs redirect directly and preserve queries and fragments", async (
     "",
     "en/",
     "ja/",
-    "preview/",
-    "preview/en/",
-    "preview/ja/",
   ]) {
     const pairs = [
       ["members/", "about/"],
@@ -68,8 +65,7 @@ test("legacy URLs redirect directly and preserve queries and fragments", async (
     ];
     for (const [oldPath, newPath] of pairs) {
       const html = await read(prefix + oldPath + "index.html");
-      // (the preview became the site: its old aliases lead to the live chapter)
-      const target = "/" + prefix.replace(/^preview\/?/, "") + newPath;
+      const target = "/" + prefix + newPath;
       assert.ok(html.includes('content="0; url=' + target + '"'));
       assert.ok(html.includes('href="https://taletone.net' + target + '"'));
       let destination = "";

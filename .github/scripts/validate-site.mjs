@@ -63,11 +63,6 @@ for (const lang of languages) assert(await exists(`assets/journey/data-${lang.ke
 
 // ---- the old addresses lead to the live chapters ----
 for (const lang of languages) {
-  for (const route of routes) {
-    const file = `preview/${lang.prefix}${route}index.html`;
-    const html = (await exists(file)) ? await text(file) : '';
-    assert(html.includes('noindex') && html.includes(`url=/${lang.prefix}${route}"`), `${file}: must redirect to /${lang.prefix}${route}`);
-  }
   for (const [from, to] of [['members/', 'about/'], ['story-types/', 'approach/'], ['projects/', 'approach/'], ['works/', 'discography/']]) {
     const html = (await exists(`${lang.prefix}${from}index.html`)) ? await text(`${lang.prefix}${from}index.html`) : '';
     assert(html.includes(`url=/${lang.prefix}${to}"`), `${lang.prefix}${from}: must redirect to /${lang.prefix}${to}`);

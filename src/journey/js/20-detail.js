@@ -8,12 +8,9 @@ function roleLine(roles, byline) { const who = (COPY.bylines || {})[byline] || '
 // the detail and on the Sound Engineering shelf
 const MAKING = ['produce', 'compose', 'arrange', 'lyrics'];
 const makingLine = (roles, byline) => roleLine((roles || []).filter((r) => MAKING.includes(r)), byline);
-// ---- videos: a YouTube card or stage turns into the player in place (or opens YouTube where embedding is not allowed) ----
-// (a preview that cannot frame YouTube, such as the claude.ai artifact, sets window.TT_NO_EMBED: videos open in a tab)
-const EMBED = !window.TT_NO_EMBED;
+// ---- videos: a YouTube card or stage turns into the player in place ----
 const ytWatch = (id) => `https://www.youtube.com/watch?v=${id}`;
 function embed(box, id, title) {
-  if (!EMBED) { const l = document.createElement('a'); l.href = ytWatch(id); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); l.remove(); return; }
   pause(); quietOthers(null);
   const f = document.createElement('iframe');
   f.className = 'jy-embed'; f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = title || 'YouTube';
@@ -95,7 +92,7 @@ function openStory(slug, from) {
     a.href = ytWatch(c.yt); a.target = '_blank'; a.rel = 'noopener'; a.className = 'jy-cov';
     img.src = `https://i.ytimg.com/vi/${c.yt}/mqdefault.jpg`; img.alt = ''; img.loading = 'lazy'; thumb(img, a);
     name.textContent = c.artist; a.append(img, name);
-    a.addEventListener('click', (e) => { if (!EMBED) return; e.preventDefault(); const st = $('#jy-s-video'); st.hidden = false; st.textContent = ''; embed(st, c.yt, `${w.title} · ${c.artist}`); });
+    a.addEventListener('click', (e) => { e.preventDefault(); const st = $('#jy-s-video'); st.hidden = false; st.textContent = ''; embed(st, c.yt, `${w.title} · ${c.artist}`); });
     li.appendChild(a); cov.appendChild(li);
   });
   $('#jy-s-covers').hidden = !cov.children.length;
