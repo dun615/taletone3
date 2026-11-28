@@ -44,15 +44,17 @@ const bubble = (id, html, extra = '') => `<div class="jy-say${extra}" id="${id}"
 
 const grain = `<svg class="jy-grain" aria-hidden="true" focusable="false"><filter id="jy-grainf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" stitchTiles="stitch" result="a"/><feColorMatrix in="a" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.19  0.32 0 0 0 -0.13" result="A"/><feTurbulence type="fractalNoise" baseFrequency="0.035 0.22" numOctaves="2" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.11  0 0 0 0 0.19  0.18 0 0 0 -0.08" result="B"/><feMerge><feMergeNode in="B"/><feMergeNode in="A"/></feMerge></filter><rect width="100%" height="100%" filter="url(#jy-grainf)"/></svg>`;
 
-export function renderJourney({ lang, route, seoPage, site, worksData, assets, base, head = '' }) {
+export function renderJourney({ lang, route, seoPage, site, worksData, assets, head = '' }) {
   const c = journeyCopy(site, lang.key);
   const works = journeyWorks(worksData, lang.key);
   const extras = journeyExtras(site, worksData, lang.key);
   const wm = merge(site.worksMeta || {}, lang.key);
   const html = lang.html;
-  const prefix = `${base}${lang.prefix}`; // e.g. /preview or /preview/en
+  const prefix = lang.prefix; // '' (Korean), '/en' or '/ja'
   const href = (p) => `${prefix}${p}`;
   const member = merge((site.members || [])[0] || {}, lang.key);
+  // as TALETONE MUSIC's person: the real name with the producer name, "노사무엘 (N4ML)", then the title
+  const shownName = member.realName ? `${member.realName} (${member.name})` : member.name;
   // (a chapter's heading is the page's h1 on that chapter's own address, an h2 elsewhere; the inquiry's h1 is its own
   // words on screen, contactTitle)
   const hx = (path, id, text) => { const h = route === path ? 'h1' : 'h2'; return `<${h} class="jy-chl" id="${id}">${esc(text)}</${h}>`; };
@@ -76,7 +78,7 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, b
     return `<li${/^\s/.test(line) ? ' class="jy-cr-sub"' : ''}><b>${esc(work)}</b>${roles ? `<span>${esc(roles)}</span>` : ''}</li>`;
   }).join('');
   const langLinks = [['kr', '', 'KR', '한국어'], ['en', '/en', 'EN', 'English'], ['jp', '/ja', 'JP', '日本語']]
-    .map(([key, p, short, name]) => `<a href="${base}${p}${route}" hreflang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}" lang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
+    .map(([key, p, short, name]) => `<a href="${p}${route}" hreflang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}" lang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="${html}">
@@ -132,7 +134,7 @@ ${grain}
   ${hx('/about/', 'jy-h-tale', c.rail.tale)}
   <div class="jy-chat jy-voice" aria-live="polite">
     ${bubble('jy-hello', lines(c.intro.hello))}
-    <div class="jy-say" id="jy-pcard">${avatar()}<div class="jy-bub jy-pcard"><span class="jy-tx"><span class="jy-pc-head">${avatar(52)}<span><b>${esc(member.name)}</b><small>${esc(member.role)}${member.realName ? ` · ${esc(member.realName)}` : ''}</small></span></span><span class="jy-pc-tag">${esc(member.tagline || '')}</span><button type="button" class="jy-btn jy-btn-ink jy-pc-btn" data-profile="">${esc(c.profileOpen)}</button></span></div></div>
+    <div class="jy-say" id="jy-pcard">${avatar()}<div class="jy-bub jy-pcard"><span class="jy-tx"><span class="jy-pc-head">${avatar(52)}<span><b>${esc(shownName)}</b><small>${esc(member.role)}</small></span></span><span class="jy-pc-tag">${esc(member.tagline || '')}</span><button type="button" class="jy-btn jy-btn-ink jy-pc-btn" data-profile="">${esc(c.profileOpen)}</button></span></div></div>
     ${bubble('jy-types', `<b>${esc(c.intro.typesLabel)}</b><small>${c.intro.types.map(esc).join('<br>')}</small>`)}
     ${logos.length ? bubble('jy-clients', `<b>${esc(c.clients)}</b><span class="jy-logo-row">${logos.map((l) => `<img src="/${esc(l.src)}" alt="${esc(l.alt)}" width="${l.width}" height="${l.height}" loading="lazy">`).join('')}</span>`) : ''}
   </div>
@@ -248,7 +250,7 @@ ${works.map((w, i) => `      <li class="jy-sw${w.pinned ? ' pin' : ''}" data-i="
 <section class="jy-profile" id="about" aria-labelledby="jy-p-name" tabindex="-1">
   <div class="jy-sheet">
     <button class="jy-x" type="button" id="jy-p-close" aria-label="${esc(c.close)}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
-    <header class="jy-p-head">${avatar(72)}<div><h2 id="jy-p-name">${esc(member.name)}</h2><p class="jy-p-role">${esc(member.role)}${member.realName ? ` · ${esc(member.realName)}` : ''}</p></div></header>
+    <header class="jy-p-head">${avatar(72)}<div><h2 id="jy-p-name">${esc(shownName)}</h2><p class="jy-p-role">${esc(member.role)}</p></div></header>
     ${member.tagline ? `<p class="jy-p-tag">${esc(member.tagline)}</p>` : ''}
     <h3>${esc(c.featured)}</h3><ul class="jy-p-list">${(member.featuredCredits || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${esc(c.people)}</h3><ul class="jy-people">${partners.map((p) => `<li><img src="/${esc(p.image)}" alt="" loading="lazy"><span><b>${esc(p.name)}</b><span>${esc(p.role)}</span></span></li>`).join('')}</ul>

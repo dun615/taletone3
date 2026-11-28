@@ -16,7 +16,7 @@ function cardEl(it, g) {
     const pl = document.createElement('span'); pl.className = 'jy-wc-play'; pl.setAttribute('aria-hidden', 'true');
     const fb = document.createElement('span'); fb.className = 'jy-wc-fb'; fb.textContent = it.title;
     a.append(img, fb, pl); box.appendChild(a);
-    a.addEventListener('click', (e) => { if (!EMBED) return; e.preventDefault(); embed(box, it.yt, `${it.title} · ${it.artist}`); });
+    a.addEventListener('click', (e) => { e.preventDefault(); embed(box, it.yt, `${it.title} · ${it.artist}`); });
   } else {
     box.classList.add('jy-wc-au');
     const tag = document.createElement('span'); tag.className = 'jy-wc-tag'; tag.textContent = it.roles;

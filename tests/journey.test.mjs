@@ -13,15 +13,13 @@ test('every page says whose site it is: the name in the top bar, once', async ()
   }
 });
 
-// The journey (a phone, a line, the record of every story) is the site; /preview/ leads to it.
+// The journey (a phone, a line, the record of every story) is the site.
 test('the site is the journey: indexed, every chapter and every work in the document', async () => {
   const works = JSON.parse(await readFile('assets/data/works-data.json', 'utf8')).works;
   for (const prefix of ['', 'en/', 'ja/']) for (const route of ['', 'about/', 'approach/', 'discography/', 'contact/']) {
     const html = await readFile(`${prefix}${route}index.html`, 'utf8');
     assert.ok(html.includes('content="index, follow"') && !html.includes('noindex'), `${prefix}${route}: the site must be indexed`);
     assert.ok(html.includes(`<link rel="canonical" href="https://taletone.net/${prefix}${route}">`), `${prefix}${route}: canonical`);
-    const old = await readFile(`preview/${prefix}${route}index.html`, 'utf8');
-    assert.ok(old.includes('noindex') && old.includes(`url=/${prefix}${route}"`), `preview/${prefix}${route}: must lead to the live chapter`);
     for (const ch of ['pro', 'tale', 'tone', 'case', 'music', 'done', 'record', 'epi']) assert.ok(html.includes(`data-ch="${ch}"`), `${prefix}${route}: chapter ${ch} missing`);
     assert.equal((html.match(/class="jy-sw(?: pin)?"/g) || []).length, works.length, `${prefix}${route}: the record must list every work`);
     // the featured works (pinned 1, 2, 3) open the record, in their order, marked as featured

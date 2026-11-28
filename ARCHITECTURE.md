@@ -23,7 +23,7 @@ In the browser a page is its HTML (every chapter, every work, readable without s
 `journey.js`. A tiny script in the head sets `jy-stage-mode` (and `jy-narrow` on phones and upright screens)
 before the first paint; `journey.js` then plays the chapters on a fixed canvas as the visitor scrolls.
 
-Generated files (the route pages, `assets/journey/`, `sitemap.xml`, `preview/`, `link/`) are not in Git. The deploy
+Generated files (the route pages, `assets/journey/`, `sitemap.xml`, the redirect pages, `link/`) are not in Git. The deploy
 builds them; locally, `npm run build`.
 
 ## Where things are
@@ -32,7 +32,7 @@ builds them; locally, `npm run build`.
 |---|---|
 | `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, audio, video. |
 | `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`. |
-| `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name, analytics. |
+| `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
 | `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
 | `scripts/journey-data.mjs` | Data → what the page shows, per language. |
@@ -47,7 +47,7 @@ builds them; locally, `npm run build`.
 | `src/journey/css/` | The page's styles, in parts (below). |
 | `assets/works/` | Covers (`*-1024.webp`, small `*-w320.webp`) and sounds (`*.mp3`). |
 | `assets/phone/phone-back.webp` | The back of the phone, TALETONE's face: the character designer's drawing, cut to its outline (984 × 1747 at full size: a 100px corner, a 10px `#3c4968` frame), shown as it is. The page's phone (its front, its sides, the phones on the canvas) takes the same outline (`--tt-phone-*` in `00-base.css`). |
-| `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`; `logo-holo-on-dark` for a dark ground) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one, in the top bar alone), `-ink` on Paper and `-paper` on Ink. The name is never set in type. In a conversation (the avatars, the chat room) the mark is ink on a circle of the CD light, the profile picture's form. |
+| `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one, in the top bar alone), `-ink` on Paper and `-paper` on Ink. The name is never set in type. In a conversation (the avatars, the chat room) the mark is ink on a circle of the CD light, the profile picture's form. |
 | `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c: subsets, `LICENSES.txt`), app icons, link previews, the lock screen's film. |
 | `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules). |
 | `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens, the whole story scrolled, a record played, the inquiry; load budgets. |

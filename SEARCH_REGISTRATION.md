@@ -7,7 +7,7 @@
 
 ## 페이지 구성이나 문구가 크게 바뀌었을 때
 1. Google Search Console(기존 taletone.net 속성): 사이트맵 https://taletone.net/sitemap.xml 을 제출하거나 확인하고, 아래 다섯 주소의 URL 검사에서 색인 생성을 요청합니다.
-2. 네이버 서치어드바이저(기존 소유 확인 사이트): 같은 사이트맵을 제출하고, 아래 주소의 웹 페이지 수집을 요청합니다. 예전에 제출한 RSS가 남아 있으면 삭제합니다(RSS는 종료했습니다).
+2. 네이버 서치어드바이저(기존 소유 확인 사이트): 같은 사이트맵을 제출하고, 아래 주소의 웹 페이지 수집을 요청합니다.
 3. Bing Webmaster Tools: 같은 사이트맵을 제출합니다.
 4. Google 리치 결과 테스트로 홈의 구조화 데이터(Organization, WebSite)를 확인합니다.
 
@@ -26,7 +26,7 @@
 | Discography | https://taletone.net/discography/ |
 | Contact | https://taletone.net/contact/ |
 
-영어는 /en/, 일본어는 /ja/ 접두사를 씁니다. 사이트맵에는 다섯 챕터의 세 언어 주소만 들어갑니다(총 15개). 각 주소에는 빌드한 커밋의 날짜가 `lastmod`로 들어갑니다. 각 챕터 페이지의 h1은 그 챕터 이름이고, 디스코그래피는 작품 목록(ItemList), 소개는 인물(Person)을 구조화 데이터로 가집니다.
+영어는 /en/, 일본어는 /ja/ 접두사를 씁니다. 사이트맵에는 다섯 챕터의 세 언어 주소만 들어갑니다(총 15개). 각 주소에는 빌드한 커밋의 날짜가 `lastmod`로 들어갑니다. 각 챕터 페이지의 h1은 그 챕터 이름이고, 모든 페이지는 회사(Organization)와 대표(Person)를, 디스코그래피는 작품 목록(ItemList)을 구조화 데이터로 가집니다.
 
 ## 종료하거나 옮긴 주소
 - /members/ → /about/, /story-types/와 /projects/ → /approach/, /works/ → /discography/, /preview/… → 같은 챕터: canonical과 즉시 이동(meta refresh와 JavaScript)으로 옮깁니다. GitHub Pages는 서버 301을 설정할 수 없으므로 301이라고 표기하지 않습니다.
