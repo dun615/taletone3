@@ -1678,7 +1678,7 @@
         "notifyTitle": "Invitation",
         "enterAction": "Enter",
         "bylines": {
-          "founder": "Worked by N4ML",
+          "founder": "Work by N4ML",
           "company": "N4ML (TALETONE MUSIC)"
         }
       },
@@ -1813,7 +1813,7 @@
         "notifyTitle": "招待状",
         "enterAction": "入る",
         "bylines": {
-          "founder": "Worked by N4ML",
+          "founder": "Work by N4ML",
           "company": "N4ML (TALETONE MUSIC)"
         }
       }
@@ -1855,7 +1855,7 @@
     "notifyTitle": "초대장",
     "enterAction": "접속",
     "bylines": {
-      "founder": "Worked by N4ML",
+      "founder": "Work by N4ML",
       "company": "N4ML (TALETONE MUSIC)"
     }
   },
