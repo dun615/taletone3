@@ -5,8 +5,8 @@
 :lang(ko) .jy-lead .jy-tagline{font-weight:800;letter-spacing:-.03em}
 .jy-service{margin:0;font-size:16px;color:var(--tt-ink-muted)}
 /* (the phone is the one thing to do on the first screen; listening and the inquiry are quiet links under it) */
-.jy-cta{display:flex;flex-wrap:wrap;gap:6px 20px;margin:4px 0 0}
-.jy-cta-link{font-size:14px;font-weight:700;color:var(--tt-ink-muted);text-decoration:underline;text-decoration-color:var(--tt-canvas-shade);text-underline-offset:5px;transition:color .2s}
+.jy-cta{display:flex;flex-wrap:wrap;gap:0 20px;margin:-6px 0 0}
+.jy-cta-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--tt-ink-muted);text-decoration:underline;text-decoration-color:var(--tt-canvas-shade);text-underline-offset:5px;transition:color .2s}
 .jy-cta-link:hover,.jy-cta-link:focus-visible{color:var(--tt-ink)}
 /* the first screen: the phone rings (a buzz, a little hop) until it is tapped, the only thing that moves there; the
    hint asks for the tap */
@@ -23,13 +23,14 @@
 @media (prefers-reduced-motion:reduce){.jy-stage-mode.jy-ringing .jy-phone{animation:none}}
 /* under a chapter's words: shall we go on? and the way on, as a button (49-stage-ways-on) */
 .jy-goon{display:none}
-.jy-stage-mode .jy-goon{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;position:absolute;left:0;top:0;z-index:31;opacity:0;pointer-events:none;transition:opacity .35s var(--tt-ease-out)}
+.jy-stage-mode .jy-goon{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;position:absolute;left:0;top:0;z-index:31;margin:-8px -8px -8px -18px;padding:8px 8px 8px 18px;border-radius:31px;background:rgba(254,254,254,.94);opacity:0;pointer-events:none;transition:opacity .35s var(--tt-ease-out)} /* (on its own paper: the line passing behind never crosses the question) */
 .jy-stage-mode .jy-goon.on{opacity:1;pointer-events:auto}
 .jy-goon p{margin:0;font-size:16px;font-weight:700;color:var(--tt-ink)}
 .jy-goon button{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 22px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-goon button:active{transform:scale(.97)}
 .jy-goon button:focus-visible{outline:2px solid var(--tt-ink);outline-offset:3px}
 .jy-goon.jy-nudge button{animation:jy-nudge .6s var(--tt-spring)}
+.jy-ink .jy-goon{background:rgba(20,28,48,.9)}
 .jy-ink .jy-goon p{color:var(--tt-on-ink)}
 .jy-ink .jy-goon button{background:var(--tt-on-ink);color:var(--tt-ink)}
 .jy-ink .jy-goon button:focus-visible{outline-color:var(--tt-on-ink)}
@@ -46,7 +47,7 @@
    steps aside while it shows) */
 .jy-stage-mode .jy-skipscene{left:auto;right:max(20px,env(safe-area-inset-right,0px))}
 .jy-narrow.jy-stage-mode .jy-skipscene{left:50%;right:auto}
-.jy-skipscene kbd{font:inherit;font-size:11px;font-weight:400;padding:1px 6px;border-radius:999px;outline:1px solid currentColor;opacity:.6}
+.jy-skipscene kbd{font:inherit;font-size:12px;font-weight:400;padding:1px 6px;border-radius:999px;outline:1px solid currentColor;opacity:.6}
 .jy-narrow .jy-skipscene kbd{display:none}
 .jy-skipping .jy-towork:not(.jy-skipscene){opacity:0;pointer-events:none}
 /* the lock screen's enter, asked for again when someone tries to scroll past it */
@@ -79,7 +80,7 @@
 @media (prefers-reduced-motion:reduce){.jy-np.is-playing .jy-npd{animation:none}}
 .jy-npt{min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .jy-npt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;letter-spacing:var(--tt-track-small)}
-.jy-npt span{display:block;font-size:11px;color:var(--tt-on-ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;letter-spacing:var(--tt-track-small)}
+.jy-npt span{display:block;font-size:12px;color:var(--tt-on-ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;letter-spacing:var(--tt-track-small)}
 .jy-np:not(.is-playing) .jy-eq i{animation-play-state:paused;transform:scaleY(.3)}
 .jy-np :focus-visible{outline-color:var(--tt-focus-on-ink)}
 

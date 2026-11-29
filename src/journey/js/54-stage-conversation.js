@@ -19,7 +19,7 @@ ANCHORS.sort((a, b) => a.z - b.z);
 const groupOf = (z) => (z < PEN.tone[0] ? 0 : z < PEN.case[0] ? 1 : z < PEN.music[0] ? 2 : 3);
 // how much larger than their own size the words are shown (less where the reading spot is small)
 // (on a phone the words wrap as on a 390px phone, 00-base's layout width, and are scaled to the phone's width)
-const wordScale = () => (PHONE ? PZ : 1.15);
+const wordScale = () => (PHONE ? PZ : 1.15 * PZ);
 const roomEl = $('#jy-room'), roomT = $('#jy-room-t'), roomS = $('#jy-room-s'), ROOMS = ['tale', 'tone', 'case'];
 let roomOf = -1;
 function roomBox() {
@@ -27,7 +27,7 @@ function roomBox() {
   if (NARROW && W >= 700) { const w = Math.min(760, W - 64); return { x: (W - w) / 2, w, top: H * 0.3, bottom: H - 72, head: 64, foot: 6 }; }
   // a phone: the lower part, so the world stays in view above it, leaving the bottom edge to the way to the works
   if (NARROW) return { x: 8, w: W - 16, top: H * 0.32, bottom: H - 60, head: 58, foot: 4 };
-  const w = Math.min(620, W * 0.42); return { x: Math.min(W * 0.54, W - w - 32), w, top: H * 0.1, bottom: H * 0.9, head: 66, foot: 6 };
+  const w = Math.min(620 * PZ, W * 0.42); return { x: Math.min(W * 0.54, W - w - 32), w, top: H * 0.1, bottom: H * 0.9, head: 66 * PZ, foot: 6 };
 }
 // (a style is written only when it changes: twelve messages, several values each, every frame, would otherwise make the
 // browser look at them all again each frame)
@@ -44,7 +44,7 @@ function placeAnchors(u) {
     // and lets them scroll)
     // (the question and its button, at their own size, come after them and must fit too)
     const h1 = ids.reduce((t, i) => t + ANCHORS[i].h, 0) + gap * (ids.length - 1), fitH = NARROW && W < 700 ? Infinity : (avail - gap - goOnHeight() - 8) / h1;
-    const sc = clamp(Math.min(wordScale(), (RB.w - 36) / Math.max(...ids.map((i) => ANCHORS[i].w)), fitH), 0.8, 1.5);
+    const sc = clamp(Math.min(wordScale(), (RB.w - 36) / Math.max(...ids.map((i) => ANCHORS[i].w)), fitH), 0.8, 1.5 * Math.max(1, PZ));
     // (the question and the button come after the words, as part of them)
     const hs = ids.reduce((t, i) => t + ANCHORS[i].h * sc, 0) + gap * ids.length + goOnHeight(), over = Math.max(0, hs - avail), k = STORY[g];
     readLen[k] = clamp(READ0 + 0.03 + over / Math.max(1, perU), READ0 + 0.03, READ_MAX);
@@ -72,18 +72,6 @@ function placeAnchors(u) {
   roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${RB.w}px`; roomEl.style.height = `${end + 14 - top}px`;
 }
 function polyline(pts, n) { ctx.beginPath(); let started = false; for (let i = 0; i < n; i++) { const q = pts[i]; if (!q) { started = false; continue; } if (started) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); started = true; } } }
-// where along the whole page the line has come, written beside its tip on the left (the messages are on the right)
-function drawCoord(u, rgb, A0) {
-  const P = penZ < ZS ? pathAt : penZ < S0 ? seaPath : spacePath, tip = V(P(penZ)), A = 0.5 * A0; if (!tip || A < 0.05) return; // (quiet: a reference, not a sight)
-  const x = tip[0] - 16, y = tip[1], pct = `${Math.round((clamp(u / TOTAL)) * 100)}%`;
-  // (in the line's own colour, edged in its opposite so it reads on every world: the land, the blue sea, the night)
-  const lum = rgb.split(',').reduce((t, v, i) => t + Number(v) * [0.3, 0.59, 0.11][i], 0), halo = lum < 140 ? '254,254,254' : '20,28,48';
-  ctx.font = '700 11px Manjari, NanumSquareRound, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = `rgba(${rgb},${(0.85 * A).toFixed(3)})`; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(tip[0] - 6, y); ctx.lineTo(x + 3, y); ctx.stroke();
-  ctx.strokeStyle = `rgba(${halo},${(0.7 * A).toFixed(3)})`; ctx.lineWidth = 3.5; ctx.strokeText(pct, x, y + 0.5);
-  ctx.fillStyle = `rgba(${rgb},${A.toFixed(3)})`; ctx.fillText(pct, x, y + 0.5);
-}
 function drawTip(rgb, A, P = pathAt, hook = false) {
   const tip = V(P(penZ)); if (!tip || penZ <= PEN.tale[0] + 0.05) return;
   ctx.fillStyle = `rgba(${rgb},${A})`;

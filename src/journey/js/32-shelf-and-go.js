@@ -54,7 +54,7 @@ function openShelf(key, from) {
   const was = !shelf.hidden;
   if (was) $$('#jy-shelf .jy-embed').forEach(unEmbed);
   shelfG = g; shelfShown = 12; shelfRoles.clear(); if (!was) shelfReturn = from || document.activeElement;
-  $('#jy-shelf-k').textContent = COPY.tabs[key]; $('#jy-shelf-h').textContent = g.label; $('#jy-shelf-n').textContent = g.note;
+  $('#jy-shelf-h').textContent = COPY.tabs[key]; $('#jy-shelf-n').textContent = g.note;
   renderShelf(); shelf.hidden = false; shelf.scrollTop = 0; requestAnimationFrame(() => shelf.classList.add('open'));
   $$('.jy-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
   if (!was) stage.hold(true);

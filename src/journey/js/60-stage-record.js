@@ -36,7 +36,7 @@ if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; }).observe
 function buildCurrent() {
   // (a tablet held upright gets a record as big as its width allows, above its card)
   const TAB = NARROW && W >= 700;
-  let Rf = TAB ? Math.min(W * 0.4, H * 0.26) : NARROW ? Math.min(W * 0.34, H * 0.2) : Math.min(W * (W < 1360 ? 0.22 : 0.26), H * 0.37), size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.14, 92, 128);
+  let Rf = TAB ? Math.min(W * 0.4, H * 0.26) : NARROW ? Math.min(W * 0.34, H * 0.2) : Math.min(W * (W < 1360 ? 0.22 : 0.26), H * 0.37), size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.14, 92, 128 * PZ);
   const cy0 = TAB ? H * 0.34 : NARROW ? H * 0.31 : H * 0.5;
   cardTop = null;
   // (on a phone the swirl fills the room between the tabs and the work's card, the same on every phone: its radius

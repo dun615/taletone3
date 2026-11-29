@@ -100,7 +100,7 @@ function jsonLd(page, lang) {
       '@type': 'ListItem', position: i + 1,
       item: Object.fromEntries(Object.entries({
         '@type': w.kind === 'album' ? 'MusicAlbum' : 'MusicRecording', name: w.title, url: `${urlFor(lang, page.path)}?work=${w.slug}`,
-        byArtist: w.artist ? { '@type': 'MusicGroup', name: w.artist } : null, datePublished: /^\d{4}\.\d{2}\.\d{2}$/.test(w.date) ? w.date.replace(/\./g, '-') : null,
+        byArtist: w.artist ? { '@type': 'MusicGroup', name: w.artist } : null, datePublished: /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : null,
         image: w.image ? abs(w.image) : null, producer: w.byline === 'founder' ? { '@id': `${rootUrl}#producer` } : [{ '@id': `${rootUrl}#producer` }, { '@id': `${rootUrl}#organization` }],
       }).filter(([, v]) => v)),
     })) });

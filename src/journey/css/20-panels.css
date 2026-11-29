@@ -2,11 +2,13 @@
 .jy-profile{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:72px 16px 96px}
 .jy-sheet{position:relative}
 .jy-profile .jy-x{display:none}
+.jy-profile:focus,.jy-box:focus{outline:none} /* (the sheet and the dialog hold the focus when opened by their address) */
 .jy-p-head{display:flex;align-items:center;gap:18px}
-.jy-p-head h2{margin:0;font-family:var(--tt-display);font-size:28px;letter-spacing:var(--tt-track-label);line-height:1.2}
+.jy-p-head h2{margin:0;font-family:var(--tt-display);font-size:28px;letter-spacing:var(--tt-track-title);line-height:1.2} /* (a name with Korean in it: not the wide spacing of Latin capitals) */
+.jy-narrow .jy-p-head h2{font-size:24px}
 .jy-p-role{margin:4px 0 0;color:var(--tt-ink-muted);font-size:14px}
 .jy-p-tag{margin:22px 0 0;font-weight:100;font-size:28px;line-height:1.45;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-head)}
-.jy-profile h3{margin:36px 0 12px;font-family:var(--tt-display);font-size:11px;font-weight:700;letter-spacing:var(--tt-track-label);text-transform:uppercase;color:var(--tt-ink-muted)}
+.jy-profile h3{margin:36px 0 12px;font-family:var(--tt-display);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-label);text-transform:uppercase;color:var(--tt-ink-muted)}
 :lang(ko) .jy-profile h3,:lang(ja) .jy-profile h3{font-family:var(--tt-sans);font-size:13px;letter-spacing:var(--tt-track-small)}
 .jy-p-list{margin:0;padding-left:18px}
 .jy-people{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}
@@ -17,7 +19,8 @@
 .jy-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
 .jy-logos img{height:24px;width:auto;filter:grayscale(1) brightness(.2)}
 .jy-p-edu{margin:0;font-size:15px}
-.jy-p-sns{margin:24px 0 0}
+.jy-p-sns{margin:14px 0 0}
+.jy-p-sns a{display:inline-flex;align-items:center;gap:4px;min-height:44px}
 .jy-p-all{margin-top:28px;border-top:1px solid var(--tt-canvas-shade);padding-top:8px}
 .jy-p-all summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 .jy-p-credits{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
@@ -55,7 +58,7 @@
 .jy-vchip{min-width:44px;height:32px;padding:0 12px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font:700 12px/1 var(--tt-display);letter-spacing:var(--tt-track-label);cursor:pointer}
 .jy-vchip[aria-pressed="true"]{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink)}
 .jy-s-crh{margin:18px 0 6px;font-size:13px;font-weight:700;letter-spacing:var(--tt-track-small)}
-.jy-s-crl{max-height:220px;overflow:auto;padding-right:6px;font-size:13px;line-height:1.7;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
+.jy-s-crl{max-height:220px;overflow:auto;padding:0 6px 26px 0;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent);font-size:13px;line-height:1.7;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-s-crl p{margin:0 0 10px;display:flex;flex-direction:column}.jy-s-crl strong{color:var(--tt-ink)}
 .jy-s-covers ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .jy-cov{display:grid;gap:6px;text-decoration:none;color:inherit;font-size:12px;letter-spacing:var(--tt-track-small)}
@@ -65,7 +68,6 @@
 .jy-info{padding:52px 44px 32px;display:flex;flex-direction:column;min-width:0;overflow:auto}
 .jy-info h3{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:var(--tt-track-title)}
 .jy-s-meta{margin:10px 0 0;font-size:14px;color:var(--tt-ink-muted);line-height:1.6}
-.jy-s-desc{margin:24px 0 0;font-size:16px;line-height:1.8;max-width:34ch}
 .jy-s-roles{margin:12px 0 0;font-size:13px;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-s-tracks{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:2px}
 .jy-s-tracks button{width:100%;display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer;font-size:14px}
@@ -76,7 +78,7 @@
 .jy-s-cr summary{min-height:36px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 .jy-s-cr p{margin:6px 0 0;white-space:pre-line;color:var(--tt-ink-muted);line-height:1.7}
 .jy-s-yt{margin:10px 0 0;font-size:14px}
-.jy-s-yt a{text-underline-offset:3px}
+.jy-s-yt a{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-underline-offset:3px}
 .jy-player{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:18px}
 .jy-play{flex:none;width:58px;height:58px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-prog{flex:1;min-width:0;height:12px}
@@ -95,7 +97,7 @@
 
 /* what a visitor does next from a work's page or the profile: copy its link, go to the inquiry */
 .jy-acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.jy-acts .jy-btn{height:40px;padding:0 16px;font-size:14px;text-decoration:none}
+.jy-acts .jy-btn{height:44px;padding:0 16px;font-size:14px;text-decoration:none}
 .jy-share.done{border-color:var(--tt-ink)}
 /* an outgoing link's arrow, drawn (no arrow characters in the words) */
 .jy-out{display:inline-block;vertical-align:.05em;margin-left:2px}

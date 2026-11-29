@@ -10,7 +10,8 @@ function openProfile(from) {
   profile.setAttribute('role', 'dialog'); profile.setAttribute('aria-modal', 'true');
   [$('.jy-top'), $('#journey'), $('.jy-skip')].forEach((el) => { el.inert = true; });
   untrapProfile = trap(profile, closeProfile);
-  $('#jy-p-close').focus();
+  // (opened by its address, nothing was pressed: the sheet takes the focus, so no ring is drawn on the close button)
+  (from ? $('#jy-p-close') : profile).focus({ preventScroll: true });
 }
 function closeProfile() {
   if (!profile.classList.contains('open')) return;

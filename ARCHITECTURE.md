@@ -31,7 +31,7 @@ builds them; locally, `npm run build`.
 | Path | What it is |
 |---|---|
 | `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, audio, video. |
-| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`. |
+| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (the role names of Korean credits in English and Japanese; `creditsIn` in `scripts/journey-data.mjs`). |
 | `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
 | `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
@@ -96,7 +96,7 @@ world. In the music chapter the pen follows the scroll again (`penAt`, `uOfPen`)
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, header),
 `10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage`,
 `40-stage-pieces` (first screen, the phone, player, case), `50-stage-narrow` (phones and upright screens),
-`60-record-tabs` (shelf, history, detail credits), `70-chat-room`, `80-tablet` (an upright tablet, shown to a room).
+`60-record-tabs` (shelf, history, detail credits), `70-chat-room`, `80-tablet` (an upright tablet, shown to a room), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
 
 The design system (TALETONE's, its source the design system artifact) in short: the face is the phone (its back is
 the designer's drawing); Paper is the ground, ink the words; Ink for the moment of going in, the dark worlds and the
