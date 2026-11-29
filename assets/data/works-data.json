@@ -7,7 +7,6 @@
       "date": "2026.07.11",
       "byline": "company",
       "type": "DOLONGCHA 2nd Single",
-      "description": "한여름 햇살 아래, 버블처럼 톡톡 터지는 달콤한 설렘을 시원한 한 잔에 담아낸 이야기",
       "credits": "Creative Directed by DOLONGCHA\nMusic Produced by N4ML (TALETONE)\nInvested by DOLONGCHA\nProject Management by Kimbeaver\n\nSong by DOLONGCHA\nComposed by N4ML (TALETONE)\nLyrics by N4ML (TALETONE)\nArranged by N4ML (TALETONE)\n\nBass Guitar by Jaeha Yoon (TALETONE)\nAcoustic Guitar by JJ Kim\nSynthesizers by N4ML (TALETONE)\nDrum Programming by N4ML (TALETONE)\n\nVocal Recorded by Moonsoo Park (U-il SoundWorks)\nMixed by Moonsoo Park (U-il SoundWorks)\nMastered by Junyong Lee (U-il SoundWorks)",
       "image": "assets/works/images/bubblesweet-work-1024.webp",
       "thumb": "assets/works/images/bubblesweet-work-1024-w320.webp",
@@ -24,13 +23,11 @@
       "translations": {
         "en": {
           "artist": "DOLONGCHA",
-          "type": "DOLONGCHA 2nd Single",
-          "description": "A story that captures the sweet excitement of bubbles popping beneath the midsummer sun in one refreshingly cool drink."
+          "type": "DOLONGCHA 2nd Single"
         },
         "jp": {
           "artist": "DOLONGCHA",
-          "type": "DOLONGCHA 2nd Single",
-          "description": "真夏の陽射しの下、泡のように弾ける甘いときめきを、ひんやりとした一杯に閉じ込めた物語。"
+          "type": "DOLONGCHA 2nd Single"
         }
       },
       "roles": [
@@ -50,7 +47,6 @@
       "date": "2026.06.11",
       "byline": "company",
       "type": "STELLIVE 'Universe' 2nd Single",
-      "description": "서로 다른 색을 가진 네 소녀가 하나의 밴드가 되어, 자신들만의 이야기를 써 내려가는 이야기",
       "credits": "[Music Credits]\nLyrics by REQ\nComposed by N4ML (TALETONE), Dear my heroes\nArranged by N4ML (TALETONE)\n\nPiano Played by Minsu Choi, N4ML (TALETONE)\nBass Played by Jaeha Yoon (TALETONE)\nGuitar Played by Mingyu Jeong\nGuitar Arranged by Yeonu, N4ML (TALETONE)\nDrum Programmed by N4ML (TALETONE), Lee ShibaInu (Yubin Lee) \n\nChorus by Shirayuki Hina, Neneko Mashiro, Akane Lize, Arahashi Tabi, Park Ha-hee, Heruuna\nVocal Guided by Seine (TALETONE)\nVocal Directed by REQ\nVocal Edited by TEAM EDIT, Accelers Studio, N4ML (TALETONE)\nMixed by Jun @Accelers Studio\nMastered by \n\n[Credits]\nSTELLIVE - Universe\nShirayuki Hina / Neneko Mashiro / Akane Lize / Arahashi Tabi\n\nIllustrated by bmtol\nSD Animation by PWINY\nMusic Video Directed by TEMACA\nAlbum Cover Designed by TEMACA\n\nProduced by Accelers & STELLIVE\nExecutive Planner Pread (Accelers)\n\nProject Management LOA (STELLIVE)\nProject Management Myori (STELLIVE)\nProject Management Chaeyeong Lee (Accelers)\n\n(Music) Music Supervisor REQ (STELLIVE)\n(Visual) Creative Director TheCold (STELLIVE)\n(IP) Executive Producer 강지 (STELLIVE)",
       "image": "assets/works/images/asset-mq5x4pqt-a1nz-.png-dbd67de3c381.webp",
       "thumb": "assets/works/images/asset-mq5x4pqt-a1nz-.png-dbd67de3c381-w320.webp",
@@ -67,13 +63,11 @@
       "translations": {
         "en": {
           "artist": "STELLIVE Universe",
-          "type": "STELLIVE 'Universe' 2nd Single",
-          "description": "A story of four girls, each with her own color, coming together as a band to write a story of their own."
+          "type": "STELLIVE 'Universe' 2nd Single"
         },
         "jp": {
           "artist": "STELLIVE Universe",
-          "type": "STELLIVE『Universe』2nd Single",
-          "description": "それぞれ異なる色を持つ4人の少女が一つのバンドとなり、自分たちだけの物語を紡いでいく物語。"
+          "type": "STELLIVE『Universe』2nd Single"
         }
       },
       "roles": [
@@ -95,7 +89,6 @@
       "date": "2025.07.06",
       "byline": "company",
       "type": "게임 '젠레스 존 제로' HoYoFair 앨범 'Random Play Anniversary'",
-      "description": "여름 바캉스를 가게 된 '교활한 토끼굴'의 이야기",
       "credits": "Illustration Assistant - Surps, eruN, Meow, 개혀\n\nMusic Composed by N4ML (TALETONE)\nMusic Arranged by N4ML (TALETONE)\nLyrics by Ruafka (TALETONE)\n\nVocal Played by Seine (TALETONE)\nPiano Played by N4ML (TALETONE)\nBass Guitar Played by Jaeha Yoon (TALETONE)\nElectric Guitar Played by BlueArpeggio\nAcoustic Guitar Played by JJ Kim\nHarmonica Played by Yongseong Cho\n\nVocal Chorus Designed by Ruafka (TALETONE)\nVocal Coached by N4ML (TALETONE)\n\nAudio Mixed by Moonsoo Park (U-il SoundWorks)\nAudio Mastered by Junyong Lee (U-il SoundWorks)\n\nPV, Illustration - SSS",
       "image": "assets/works/images/asset-mq65f4gg-5crh-.png-30105540541b.webp",
       "thumb": "assets/works/images/asset-mq65f4gg-5crh-.png-30105540541b-w320.webp",
@@ -112,13 +105,11 @@
       "translations": {
         "en": {
           "artist": "Zenless Zone Zero",
-          "type": "Zenless Zone Zero HoYoFair Album 'Random Play Anniversary'",
-          "description": "The story of the Cunning Hares setting off on a summer vacation."
+          "type": "Zenless Zone Zero HoYoFair Album 'Random Play Anniversary'"
         },
         "jp": {
           "artist": "ゼンレスゾーンゼロ",
-          "type": "ゼンレスゾーンゼロ HoYoFair Album『Random Play Anniversary』",
-          "description": "夏のバカンスへ出かけた「邪兎屋」の物語。"
+          "type": "ゼンレスゾーンゼロ HoYoFair Album『Random Play Anniversary』"
         }
       },
       "roles": [
@@ -137,7 +128,6 @@
       "date": "2026.03.08",
       "byline": "company",
       "type": "Arune 1st Single",
-      "description": "슬픔과 그리움을 지나 다시 사랑을 시작하게 되는 두 사람의 이야기",
       "credits": "Composed by N4ML (TALETONE)\nLyrics by RuafKa\nArranged by N4ML (TALETONE)\n\nVocal by 사나에 \nElectric Guitar by Yeonu\nBass by N4ML (TALETONE)\nKeyboard by N4ML (TALETONE)\nStrings by N4ML (TALETONE)\nDrum Designed by N4ML (TALETONE)\n\nVocal Guided by Seine\nVocal Edited by N4ML (TALETONE)\nVocal Directed by Dear my heroes, N4ML (TALETONE)\n\nVocal Recorded by 박문수 (U-il SoundWorks)\nMixed by 박문수 (U-il SoundWorks)\nMastered by 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq5xd492-t0gz-Love_Novel_Album_Art.png-a3648b06dc27.webp",
       "thumb": "assets/works/images/asset-mq5xd492-t0gz-Love_Novel_Album_Art.png-a3648b06dc27-w320.webp",
@@ -154,13 +144,11 @@
       "translations": {
         "en": {
           "artist": "Arune",
-          "type": "Arune 1st Single",
-          "description": "A story of two people who move through sorrow and longing, then begin to love again."
+          "type": "Arune 1st Single"
         },
         "jp": {
           "artist": "Arune",
-          "type": "Arune 1st Single",
-          "description": "悲しみと恋しさを越え、もう一度愛を始める二人の物語。"
+          "type": "Arune 1st Single"
         }
       },
       "roles": [
@@ -179,7 +167,6 @@
       "date": "2025.12.23",
       "byline": "company",
       "type": "V-llage 쿠로가미 사샤 1st Single",
-      "description": "'그때의 나'를 끝내기 위해 러시안 룰렛을 시작한 한 소녀의 이야기",
       "credits": "기획 : V-llage\n투자 : V-llage\n음악 총괄 프로듀서 : N4ML (TALETONE)\n\n노래 : 쿠로가미 사샤\n작곡 : N4ML (TALETONE)\n작사 : RuafKa\n편곡 : N4ML (TALETONE)\n\n건반 연주 : N4ML (TALETONE)\n드럼 프로그래밍 : N4ML (TALETONE)\n베이스 프로그래밍 : N4ML (TALETONE)\n\n보컬 편집 : N4ML (TALETONE)\n보컬 디렉팅 : N4ML (TALETONE), RuafKa\n녹음 : 노상준 @JAKOB STUDIO\n믹싱 : 박문수 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq62pguq-2ouk-fallen-leaves.jpg-6d2765c6ab78.webp",
       "thumb": "assets/works/images/asset-mq62pguq-2ouk-fallen-leaves.jpg-6d2765c6ab78-w320.webp",
@@ -196,13 +183,11 @@
       "translations": {
         "en": {
           "artist": "Kurogami Sasha",
-          "type": "V-llage Kurogami Sasha 1st Single",
-          "description": "The story of a girl who begins a game of Russian roulette to put an end to 'the person she was then.'"
+          "type": "V-llage Kurogami Sasha 1st Single"
         },
         "jp": {
           "artist": "Kurogami Sasha",
-          "type": "V-llage Kurogami Sasha 1st Single",
-          "description": "「あの頃の自分」を終わらせるため、ロシアンルーレットを始めた一人の少女の物語。"
+          "type": "V-llage Kurogami Sasha 1st Single"
         }
       },
       "roles": [
@@ -221,7 +206,6 @@
       "date": "2025.12.25",
       "byline": "company",
       "type": "TOVE Single",
-      "description": "",
       "credits": "작사 : TOVE\n작곡 : TOVE\n편곡 : TOVE, N4ML\n\n스트링 : N4ML\n피아노 : N4ML\n미디 프로그래밍 : TOVE, N4ML\n코러스 : TOVE\n\n믹싱·마스터링 : TOVE",
       "image": "assets/works/images/daisy-in-eternity-art-1024.webp",
       "thumb": "assets/works/images/daisy-in-eternity-art-1024-w320.webp",
@@ -237,13 +221,11 @@
       "translations": {
         "en": {
           "artist": "TOVE",
-          "type": "TOVE Single",
-          "description": ""
+          "type": "TOVE Single"
         },
         "jp": {
           "artist": "TOVE",
-          "type": "TOVE Single",
-          "description": ""
+          "type": "TOVE Single"
         }
       },
       "roles": [
@@ -259,7 +241,6 @@
       "date": "2025.09.10",
       "byline": "company",
       "type": "애니메이션 '강치 아일랜드' 1st OP (Prod by 장준호)",
-      "description": "강치 아일랜드에서 꿈과 우정을 키워가는 친구들의 이야기",
       "credits": "Vocals: SEION\nComposed by: SEION, Jang Junho\nLyrics by: SEION\nArranged by: N4ML\nVocal Tune / Mixing / Mastering by: N4ML",
       "image": "assets/works/images/asset-mq637x6b-suft-20752505.jpg-42f728166a48.webp",
       "thumb": "assets/works/images/asset-mq637x6b-suft-20752505.jpg-42f728166a48-w320.webp",
@@ -276,13 +257,11 @@
       "translations": {
         "en": {
           "artist": "SEION",
-          "type": "Animation '강치 아일랜드' 1st OP (Produced by Jang Junho)",
-          "description": "A story of friends growing their dreams and friendships on 강치 아일랜드."
+          "type": "Animation '강치 아일랜드' 1st OP (Produced by Jang Junho)"
         },
         "jp": {
           "artist": "SEION",
-          "type": "アニメーション『강치 아일랜드』1st OP（Produced by Jang Junho）",
-          "description": "강치 아일랜드で夢と友情を育んでいく仲間たちの物語。"
+          "type": "アニメーション『강치 아일랜드』1st OP（Produced by Jang Junho）"
         }
       },
       "roles": [
@@ -301,7 +280,6 @@
       "date": "2025.08.30",
       "byline": "company",
       "type": "해봄 3rd Single",
-      "description": "좋아한다고 말하고 싶은 마음이 도파민처럼 터져버린 '해봄'의 이야기",
       "credits": "Composed by N4ML (TALETONE)\nLyrics by 유상희\nArranged by N4ML (TALETONE)\n\nGuitar by BlueArpeggio\nBass by 윤재하\nPiano by N4ML (TALETONE)\nSynth by N4ML (TALETONE)\nDrum Designed by N4ML (TALETONE)\n\nRecorded by 스튜디오엠랩\nDirected by 유상희, N4ML (TALETONE)\nEdited by N4ML (TALETONE)\nTuned by N4ML (TALETONE)\nMixed by 신용식@스테이튠드\nMastered by 장태인@seoul archive studio\n\nExecutive Producer - 패러블엔터테인먼트\nManagement Director - 함정훈\nArtist Management - 한유선\nArtist Production - 송윤석\nVisual Contents - 한유선, 이진우\n\nProduction of PARABLE ENTERTAINMENT Inc.\n\nAll Rights Reserved by PARABLE ENTERTAINMENT Inc.",
       "image": "assets/works/images/asset-mq63g0w1-cb8m-.jpg-f0e9424567ae.webp",
       "thumb": "assets/works/images/asset-mq63g0w1-cb8m-.jpg-f0e9424567ae-w320.webp",
@@ -318,13 +296,11 @@
       "translations": {
         "en": {
           "artist": "HAEBOM",
-          "type": "HAEBOM 3rd Single",
-          "description": "HAEBOM's story, where the desire to say 'I like you' bursts like a rush of dopamine."
+          "type": "HAEBOM 3rd Single"
         },
         "jp": {
           "artist": "HAEBOM",
-          "type": "HAEBOM 3rd Single",
-          "description": "「好き」と伝えたい気持ちが、ドーパミンのように弾け出すHAEBOMの物語。"
+          "type": "HAEBOM 3rd Single"
         }
       },
       "roles": [
@@ -343,7 +319,6 @@
       "date": "2025.08.23",
       "byline": "company",
       "type": "DOLONGCHA(도롱챠) 1st Single",
-      "description": "좋아하는 사람을 향해 망설임 없이 달려가는 한 소녀(?)의 이야기",
       "credits": "[Credit]\nInvested by DOLONGCHA\nExecutive Produced by DOLONGCHA\nExecutive Directed by DOLONGCHA\nMusic Produced by MIEE\n\nComposed by MIEE, N4ML (TALETONE)\nLyrics Written by MIEE\nArranged by MIEE, N4ML (TALETONE)\n\nVocal Performed by DOLONGCHA\nPiano Played by MIEE, N4ML (TALETONE)\nBass Guitar Played by Jaeha Yoon\nElectric Guitar Played by JJ Kim\nDrum Designed by MIEE, N4ML (TALETONE)\nSynth Designed by MIEE, N4ML (TALETONE)\n\nVocal Guided by BIJOU\nVocal Chorus Designed by BIJOU\nVocal Coached by MIEE, N4ML (TALETONE)\nVocal Edited by N4ML (TALETONE)\n\nVocal Recorded by Moonsoo Park (U-il SoundWorks)\nMixed by Moonsoo Park (U-il SoundWorks)\nMastered by Junyong Lee (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq63sxo8-7fng-the-run-catch.webp-6448b643b3c4.webp",
       "thumb": "assets/works/images/asset-mq63sxo8-7fng-the-run-catch.webp-6448b643b3c4-w320.webp",
@@ -361,13 +336,11 @@
       "translations": {
         "en": {
           "artist": "DOLONGCHA",
-          "type": "DOLONGCHA 1st Single",
-          "description": "The story of a girl(?) who runs straight toward the person she likes without hesitation."
+          "type": "DOLONGCHA 1st Single"
         },
         "jp": {
           "artist": "DOLONGCHA",
-          "type": "DOLONGCHA 1st Single",
-          "description": "好きな人に向かって、迷わず駆け出す一人の少女（？）の物語。"
+          "type": "DOLONGCHA 1st Single"
         }
       },
       "roles": [
@@ -386,7 +359,6 @@
       "date": "2025.03.21",
       "byline": "company",
       "type": "V-llage 플로리스 로에 1st Single",
-      "description": "우리 둘만의 이야기를 써 내려가는, 작은 꽃의 요정의 이야기",
       "credits": "기획 : V-llage\n투자 : V-llage\n총괄 프로듀싱 : N4ML (TALETONE)\n\n1. Floris Waltz\n노래 : 플로리스 로에\n\n작곡 : N4ML (TALETONE)\n편곡 : N4ML (TALETONE)\n작사 : RuafKa (TALETONE)\n\n현악기 : N4ML (TALETONE)\n금관악기 : N4ML (TALETONE)\n목관악기 : N4ML (TALETONE)\n드럼 : N4ML (TALETONE)\n팀파니 : N4ML (TALETONE)\n하프 : N4ML (TALETONE)\n글로켄슈필 : N4ML (TALETONE)\n\n보컬 가이드 : RuafKa (TALETONE)\n보컬 코칭 : RuafKa (TALETONE)\n화음 제작 : RuafKa (TALETONE)\n보컬 디렉팅 : RuafKa (TALETONE), N4ML (TALETONE)\n보컬 편집 : N4ML (TALETONE)\n\n메인 멜로디 녹음 : 김지훈 @Only One J Studio\n화음 녹음 : 노상준 @JAKOB STUDIO\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq65qtk6-e5z6-.jpg-4045efbdfb06.webp",
       "thumb": "assets/works/images/asset-mq65qtk6-e5z6-.jpg-4045efbdfb06-w320.webp",
@@ -403,13 +375,11 @@
       "translations": {
         "en": {
           "artist": "Floweress Loe (V-llage)",
-          "type": "V-llage Floweress Loe 1st Single",
-          "description": "The tale of a little flower fairy, writing a story that belongs to just the two of us."
+          "type": "V-llage Floweress Loe 1st Single"
         },
         "jp": {
           "artist": "Floweress Loe (V-llage)",
-          "type": "V-llage Floweress Loe 1st Single",
-          "description": "ふたりだけの物語を綴っていく、小さな花の妖精のお話。"
+          "type": "V-llage Floweress Loe 1st Single"
         }
       },
       "roles": [
@@ -428,7 +398,6 @@
       "date": "2025.03.06",
       "byline": "company",
       "type": "Dear my heroes 1st EP",
-      "description": "죽음과 이별 이후, 남겨진 마음들이 시간과 계절의 순환 속에서 슬픔을 지나 다시 살아가는 이야기",
       "credits": "",
       "image": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1.webp",
       "thumb": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1-w320.webp",
@@ -442,7 +411,6 @@
           "title": "August",
           "date": "2025.03.06",
           "type": "Dear my heroes 1st EP 'Early Spring' 1st Track",
-          "description": "끝을 앞둔 계절 속에서 사랑을 만나고, 그리움과 원망 사이에 남겨진 한 사람의 이야기",
           "credits": "Executive Produced by Dear my heroes\nExecutive Directed by Dear my heroes\nInvested by Dear my Heroes\nPhotography by Koi Da\n\n1. August\nComposed by Dear my heroes\nLyrics Written by Dear my heroes\nArranged by N4ML, Dear my heroes\n\nVocal Played by Dear my heroes\nPiano Played by Ruafka\n\nVocal Edited by N4ML\nRecorded by JAKOB STUDIO @노상준\nAudio Mixed by N4ML\nAudio Mastered by JunYong Lee @ U-il SoundWorks",
           "image": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1.webp",
           "thumb": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1-w320.webp",
@@ -453,12 +421,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=fUo3rFXmvU0",
           "translations": {
-            "en": {
-              "description": "A story of meeting love at the edge of a season, left between longing and resentment."
-            },
-            "jp": {
-              "description": "終わりを目前にした季節の中で恋に出会い、恋しさと恨みの間に残された一人の物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "arrange",
@@ -470,7 +434,6 @@
           "title": "Early Spring",
           "date": "2025.03.06",
           "type": "Dear my heroes 1st EP 'Early Spring' 2nd Track (Title)",
-          "description": "봄이 찾아왔지만 아직 겨울에 머문 마음으로, 떠나간 사랑을 미워하고 그리워하는 이야기",
           "credits": "Executive Produced by Dear my heroes\nExecutive Directed by Dear my heroes\nInvested by Dear my Heroes\nPhotography by Koi Da\n\n2. Early Spring\nComposed by Dear my heroes\nLyrics Written by Dear my heroes\nArranged by N4ML\n\nVocal Played by Dear my heroes\nPiano Played by Ruafka\nDrum Designed by N4ML\nBass Designed by N4ML\nSynth Designed by N4ML\n\nVocal Edited by N4ML\nRecorded by JAKOB STUDIO @노상준\nAudio Mixed by N4ML\nAudio Mastered by JunYong Lee @ U-il SoundWorks",
           "image": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1.webp",
           "thumb": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1-w320.webp",
@@ -481,12 +444,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=0yGPCqrUASk",
           "translations": {
-            "en": {
-              "description": "A story of hating and missing a love that has left, with a heart still in winter even after spring arrives."
-            },
-            "jp": {
-              "description": "春が訪れても心はまだ冬にいて、去っていった恋を憎み、恋しがる物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "arrange",
@@ -498,7 +457,6 @@
           "title": "Balloon",
           "date": "2025.03.06",
           "type": "Dear my heroes 1st EP 'Early Spring' 3rd Track",
-          "description": "모든 모험이 끝난 뒤의 오후, 무덤덤한 풍경 속에 조용히 남아 있는 마음의 이야기",
           "credits": "Executive Produced by Dear my heroes\nExecutive Directed by Dear my heroes\nInvested by Dear my Heroes\nPhotography by Koi Da\n\n3. Balloon\nComposed by Dear my heroes\nLyrics Written by Dear my heroes\nArranged by N4ML\n\nVocal Played by Dear my heroes\nDrum Designed by N4ML\nBass Designed by N4ML\nSynth Designed by N4ML\n\nVocal Edited by N4ML\nRecorded by N4ML\nAudio Mixed by N4ML\nAudio Mastered by JunYong Lee @ U-il SoundWorks",
           "image": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1.webp",
           "thumb": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1-w320.webp",
@@ -509,12 +467,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=GwKXPt9Kkqc",
           "translations": {
-            "en": {
-              "description": "A quiet story of feelings left in an ordinary afternoon after every adventure has ended."
-            },
-            "jp": {
-              "description": "すべての冒険が終わった後の午後、何気ない風景の中に静かに残る心の物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "arrange",
@@ -527,7 +481,6 @@
           "title": "Lullaby For",
           "date": "2025.03.06",
           "type": "Dear my heroes 1st EP 'Early Spring' 4th Track",
-          "description": "잠들지 못하는 슬픔의 밤에, 남겨진 마음을 조용히 안아주는 이야기",
           "credits": "Executive Produced by Dear my heroes\nExecutive Directed by Dear my heroes\nInvested by Dear my Heroes\nPhotography by Koi Da\n\n4. Lullaby for\nComposed by Dear my heroes\nLyrics Written by Dear my heroes\nArranged by GUNHEE, Dear my heroes\n\nVocal Played by Dear my heroes\n\nVocal Edited by N4ML\nRecorded by N4ML\nAudio Mixed by N4ML\nAudio Mastered by JunYong Lee @ U-il SoundWorks\n",
           "image": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1.webp",
           "thumb": "assets/works/images/early-spring-cover-1024-f814379f3b3a-opt1-w320.webp",
@@ -538,12 +491,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=hgRS_eGvyII",
           "translations": {
-            "en": {
-              "description": "A story that quietly embraces the feelings left behind on a sleepless night of sorrow."
-            },
-            "jp": {
-              "description": "眠れない悲しみの夜に、残された心を静かに抱きしめる物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "rec",
@@ -559,13 +508,11 @@
       "translations": {
         "en": {
           "artist": "Dear my heroes",
-          "type": "Dear my heroes 1st EP",
-          "description": "A story of the hearts left behind after death and farewell, moving through grief and returning to life within the cycles of time and the seasons."
+          "type": "Dear my heroes 1st EP"
         },
         "jp": {
           "artist": "Dear my heroes",
-          "type": "Dear my heroes 1st EP",
-          "description": "死と別れの後に残された心が、時間と季節の巡りの中で悲しみを越え、再び生きていく物語です。"
+          "type": "Dear my heroes 1st EP"
         }
       },
       "field": "artist",
@@ -578,7 +525,6 @@
       "date": "2025.01.27",
       "byline": "company",
       "type": "V-LUP Beldir 1st Single",
-      "description": "SNS 속 허영과 인정욕구를 향해 거침없이 외치는 이야기",
       "credits": "프로젝트 디렉터 : 벨디르 미스틸테인 아스티즈 베들폴리니아 나인 아차트라 페이챠리온 나트리그\n프로젝트 프로듀싱 : N4ML\n\n노래 : 벨디르 미스틸테인 아스티즈 베들폴리니아 나인 아차트라 페이챠리온 나트리그\n작곡 : N4ML\n편곡 : N4ML\n작사 : RuafKa\n베이스 기타 연주 : 안보은\n일렉트릭 기타 연주 : 김재중\n오르간 연주 : RuafKa\n\n보컬 편집 : N4ML\n화음 제작 및 가이드 : RuafKa\n보컬 디렉팅 : N4ML, RuafKa\n\n레코딩 : 노상준 @JAKOB STUDIO\n믹싱 : N4ML\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq67q5mc-7xzx-.png-cc87f8264219.webp",
       "thumb": "assets/works/images/asset-mq67q5mc-7xzx-.png-cc87f8264219-w320.webp",
@@ -595,13 +541,11 @@
       "translations": {
         "en": {
           "artist": "Beldir (V-LUP)",
-          "type": "V-LUP Beldir 1st Single",
-          "description": "A story that shouts boldly toward vanity and the desire for approval on social media."
+          "type": "V-LUP Beldir 1st Single"
         },
         "jp": {
           "artist": "Beldir (V-LUP)",
-          "type": "V-LUP Beldir 1st Single",
-          "description": "SNSの中の虚栄と承認欲求へ、まっすぐ叫ぶ物語です。"
+          "type": "V-LUP Beldir 1st Single"
         }
       },
       "roles": [
@@ -621,7 +565,6 @@
       "date": "2025.04.02",
       "byline": "company",
       "type": "MAIMATSU 3rd Single",
-      "description": "올해도 지켜지지 않을 신년 계획을 세운 네 소녀의 이야기",
       "credits": "기획 : 피피아이프로덕션\n투자 : 피피아이프로덕션\n총괄 프로듀싱 : N4ML(TALETONE)\n\n작곡 : N4ML(TALETONE)\n편곡 : N4ML(TALETONE)\n작사 : N4ML(TALETONE)\n\n노래 : 미카, 치세, 키나코, 나나치\n악기 연주 및 프로그래밍 : N4ML(TALETONE)\n\n보컬 보정 : N4ML(TALETONE)\n보컬 디렉팅 : N4ML(TALETONE)\n레코딩 : N4ML(TALETONE)\n믹싱 : N4ML(TALETONE)\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq67x68i-u0rf-.jpg-2948bef820da.webp",
       "thumb": "assets/works/images/asset-mq67x68i-u0rf-.jpg-2948bef820da-w320.webp",
@@ -638,13 +581,11 @@
       "translations": {
         "en": {
           "artist": "MAIMATSU",
-          "type": "MAIMATSU 3rd Single",
-          "description": "A story of four girls making New Year's plans that will likely fail again."
+          "type": "MAIMATSU 3rd Single"
         },
         "jp": {
           "artist": "MAIMATSU",
-          "type": "MAIMATSU 3rd Single",
-          "description": "今年もきっと守れない新年の計画を立てる、四人の少女たちの物語です。"
+          "type": "MAIMATSU 3rd Single"
         }
       },
       "roles": [
@@ -669,7 +610,6 @@
       "date": "2024.11.22",
       "byline": "company",
       "type": "RoA 4th Single",
-      "description": "끝난 관계를 깔끔하게 정리하고 앞으로 나아가는 한 소녀의 이야기",
       "credits": "Song by ROA\nProduced by ROA\nComposed by ROA, N4ML\nLyrics by ROA\nArranged by N4ML\nBackground Vocal by ROA\n\nVocal Edited by HOZE\nVocal Directed by HOZE, N4ML, Mikael Bae\nRecorded by 김준상 @Dream Factory Studio\nMixed by 고현정 (Asst. 지민우, 김준영) @koko sound studio\nMastered by 고현정 (Asst. 지민우, 김준영) @koko sound studio",
       "image": "assets/works/images/asset-mq6861vi-brdu-wrap-up.jpg-3414f089ea8f.webp",
       "thumb": "assets/works/images/asset-mq6861vi-brdu-wrap-up.jpg-3414f089ea8f-w320.webp",
@@ -686,13 +626,11 @@
       "translations": {
         "en": {
           "artist": "RoA",
-          "type": "RoA 4th Single",
-          "description": "A story of a girl neatly wrapping up a finished relationship and moving forward."
+          "type": "RoA 4th Single"
         },
         "jp": {
           "artist": "RoA",
-          "type": "RoA 4th Single",
-          "description": "終わった関係をきれいに整理し、前へ進む少女の物語です。"
+          "type": "RoA 4th Single"
         }
       },
       "roles": [
@@ -710,7 +648,6 @@
       "date": "2024.07.16",
       "byline": "founder",
       "type": "SilverLine",
-      "description": "먹구름에 가려진 도시에 빛을 되찾아 주는 일곱 소녀의 이야기",
       "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n1. SilverLine\n노래 : 플로리스 로에, 요나, 에피오네 나시아, 아스테리 에프타, 쿠로가미 사샤, 티그리스 카닌, 코오리 세라\n작곡 : N4ML, RoA\n작사 : RoA, N4ML\n편곡 : N4ML\n어쿠스틱 기타 연주 : 김재중\n피아노 연주 : N4ML\n신디사이저 연주 : N4ML\n녹음 : 박문수 (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq68mm66-c53c-Silverline.jpg-811202ccef43.webp",
       "thumb": "assets/works/images/asset-mq68mm66-c53c-Silverline.jpg-811202ccef43-w320.webp",
@@ -724,7 +661,6 @@
           "title": "SilverLine",
           "date": "2024.07.16",
           "type": "V-llage 1st Album 'SilverLine' 1st Track (Title)",
-          "description": "먹구름에 가려진 도시에 빛을 되찾아 주는 일곱 소녀의 이야기",
           "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n1. SilverLine\n노래 : 플로리스 로에, 요나, 에피오네 나시아, 아스테리 에프타, 쿠로가미 사샤, 티그리스 카닌, 코오리 세라\n작곡 : N4ML, RoA\n작사 : RoA, N4ML\n편곡 : N4ML\n어쿠스틱 기타 연주 : 김재중\n피아노 연주 : N4ML\n신디사이저 연주 : N4ML\n녹음 : 박문수 (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/asset-mq68mm66-c53c-Silverline.jpg-811202ccef43.webp",
           "thumb": "assets/works/images/asset-mq68mm66-c53c-Silverline.jpg-811202ccef43-w320.webp",
@@ -735,12 +671,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=VmQu7uM5liI",
           "translations": {
-            "en": {
-              "description": "A story of seven girls bringing light back to a city hidden by dark clouds."
-            },
-            "jp": {
-              "description": "暗い雲に覆われた街へ、七人の少女たちが光を取り戻す物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -754,7 +686,6 @@
           "title": "RATATA",
           "date": "2024.07.16",
           "type": "V-llage 1st Album 'SilverLine' 2nd Track",
-          "description": "서로 다른 음악을 사랑하는 두 소녀가 함께 밴드를 시작하는 이야기",
           "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n노래 : 티그리스 카닌, 코오리 세라\n작곡 : N4ML\n작사 : Ruafka, N4ML\n편곡 : N4ML\n일렉트릭 기타 연주 : Goro.K\n베이스기타 연주 :Akikawa Yoshizumi\n가야금 연주 : N4ML\n드럼 연주 : N4ML\n녹음 : Moonsoo Park (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : Junyong Lee (U-il SoundWorks)\n마스터링 : Junyong Lee (U-il SoundWorks)",
           "image": "assets/works/images/asset-mq68xwv3-fv7m-ratata.png-4b0c8f45b2de.webp",
           "thumb": "assets/works/images/asset-mq68xwv3-fv7m-ratata.png-4b0c8f45b2de-w320.webp",
@@ -765,12 +696,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=5F8OFj4wkRc",
           "translations": {
-            "en": {
-              "description": "A story of two girls who love different kinds of music starting a band together."
-            },
-            "jp": {
-              "description": "異なる音楽を愛する二人の少女が、一緒にバンドを始める物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -784,7 +711,6 @@
           "title": "Cloudnine",
           "date": "2024.07.16",
           "type": "V-llage 1st Album 'SilverLine' 3rd Track",
-          "description": "각자의 고민을 안고 아이돌부에 모인 소녀들의 변화와 성장 이야기",
           "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n노래 : 플로리스 로에, 에피오네 나시아, 쿠로가미 사샤\n작곡 : N4ML, RoA\n작사 : RoA, N4ML\n편곡 : N4ML\n신디사이저 연주 : N4ML\n녹음 : Moonsoo Park (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : Junyong Lee (U-il SoundWorks)\n마스터링 : Junyong Lee (U-il SoundWorks)",
           "image": "assets/works/images/asset-mq69b0ta-u4wo-Cloudnine.png-c3e2d3325b33.webp",
           "thumb": "assets/works/images/asset-mq69b0ta-u4wo-Cloudnine.png-c3e2d3325b33-w320.webp",
@@ -795,12 +721,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=YDTh5dVImXs",
           "translations": {
-            "en": {
-              "description": "A story of change and growth for girls who gather in an idol club, each carrying her own worries."
-            },
-            "jp": {
-              "description": "それぞれの悩みを抱えてアイドル部に集まった少女たちの、変化と成長の物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -814,7 +736,6 @@
           "title": "Over the Night Sky",
           "date": "2024.07.16",
           "type": "V-llage 1st Album 'SilverLine' 4th Track",
-          "description": "음악을 통해 연결된 두 소녀가 함께 꿈을 그려 나가는 이야기",
           "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n노래 : 요나, 아스테리 에프타\n작곡 : Rabbit House\n작사 : Ruafka\n편곡 : Rabbit House\n신디사이저 연주 : Rabbit House\n녹음 : Moonsoo Park (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : Moonsoo Park (U-il SoundWorks)\n마스터링 : Junyong Lee (U-il SoundWorks)",
           "image": "assets/works/images/asset-mq69pxwk-qmw6-Over-the-Night-Sky.png-ff13be8ed1bf.webp",
           "thumb": "assets/works/images/asset-mq69pxwk-qmw6-Over-the-Night-Sky.png-ff13be8ed1bf-w320.webp",
@@ -825,12 +746,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=BxVJKaNYS_Y",
           "translations": {
-            "en": {
-              "description": "A story of two girls connected through music, drawing their dream together."
-            },
-            "jp": {
-              "description": "音楽を通じてつながった二人の少女が、ともに夢を描いていく物語です。"
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -845,13 +762,11 @@
       "translations": {
         "en": {
           "artist": "V-llage",
-          "type": "SilverLine",
-          "description": "A story of seven girls bringing light back to a city hidden by dark clouds."
+          "type": "SilverLine"
         },
         "jp": {
           "artist": "V-llage",
-          "type": "SilverLine",
-          "description": "暗い雲に覆われた街へ、七人の少女たちが光を取り戻す物語です。"
+          "type": "SilverLine"
         }
       },
       "field": "artist",
@@ -864,7 +779,6 @@
       "date": "2024.07.02",
       "byline": "founder",
       "type": "게임 '브이리지에 어서오세요!' 주제곡",
-      "description": "브이리지라는 작은 마을에 모인 모두가 함께 만들어가는 따뜻한 이야기",
       "credits": "Planned by V-llage\nInvested by V-llage\nExecutive Produced by N4ML\nSong by Floweress Loe, Yona, Epione Naxia, Asteri Ephta\nComposed by N4ML\nArranged by N4ML\nLyrics Written by Ruafka\nElectric Guitar by JJ Kim\nBass by Akikawa Yoshizumi\nChorus Designed by Ruafka\nRecorded by Moonsoo Park (U-il SoundWorks)\nRecording Operated by N4ML\nMixed by N4ML\nMastered by Junyong Lee (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq83ootf-hwdf-my-village.jpg-83c0d47a3b6c.webp",
       "thumb": "assets/works/images/asset-mq83ootf-hwdf-my-village.jpg-83c0d47a3b6c-w320.webp",
@@ -881,13 +795,11 @@
       "translations": {
         "en": {
           "artist": "V-llage",
-          "type": "Theme Song for Game 'Welcome to V-llage!'",
-          "description": "A warm story created together by everyone gathered in the small village of V-llage."
+          "type": "Theme Song for Game 'Welcome to V-llage!'"
         },
         "jp": {
           "artist": "V-llage",
-          "type": "ゲーム『Welcome to V-llage!』主題歌",
-          "description": "V-llageという小さな村に集まったみんなで作っていく、あたたかな物語。"
+          "type": "ゲーム『Welcome to V-llage!』主題歌"
         }
       },
       "roles": [
@@ -907,7 +819,6 @@
       "date": "2024.04.06",
       "byline": "founder",
       "type": "V-llage 티그리스 카닌 1st Single",
-      "description": "술집 '티그리스'에 모인 모두가 함께 웃고 떠들며 추억을 만들어가는 이야기",
       "credits": "투자 : V-llage\n프로젝트 매니지먼트 : V-llage\n기획 : 티그리스 카닌\n총괄 프로듀서 : 티그리스 카닌\n음악 : N4ML\n작사 : 티그리스 카닌\n보컬 : 티그리스 카닌\n보컬 디렉팅 : N4ML\n보컬 편집 : 이준용 (U-il SoundWorks)\n녹음 : 박문수 (U-il SoundWorks)\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)\n애니메이션 감독 : roasting\n영상 편집 : 먀카",
       "image": "assets/works/images/asset-mq6a2plf-g890-.jpg-bfb32fa0c88b.webp",
       "thumb": "assets/works/images/asset-mq6a2plf-g890-.jpg-bfb32fa0c88b-w320.webp",
@@ -921,7 +832,6 @@
           "title": "카니즘☆홀릭",
           "date": "2024.04.06",
           "type": "V-llage '티그리스 카닌' 1st Single",
-          "description": "술집 '티그리스'에 모인 모두가 함께 웃고 떠들며 추억을 만들어가는 이야기",
           "credits": "투자 : V-llage\n프로젝트 매니지먼트 : V-llage\n기획 : 티그리스 카닌\n총괄 프로듀서 : 티그리스 카닌\n음악 : N4ML\n작사 : 티그리스 카닌\n보컬 : 티그리스 카닌\n보컬 디렉팅 : N4ML\n보컬 편집 : 이준용 (U-il SoundWorks)\n녹음 : 박문수 (U-il SoundWorks)\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)\n애니메이션 감독 : roasting\n영상 편집 : 먀카",
           "image": "assets/works/images/asset-mq6a2plf-g890-.jpg-bfb32fa0c88b.webp",
           "audio": "assets/works/audio/asset-mq821nh8-7hfun-KR-AR-Master-4824.mp3-7a50684d859a.mp3",
@@ -934,13 +844,11 @@
           "translations": {
             "jp": {
               "title": "かにずむ☆ほりっく",
-              "type": "V-llage『Tygris Kanin』1st Single",
-              "description": "酒場『ティグリス』に集まったみんなが笑い、語り合い、思い出を作っていく物語。"
+              "type": "V-llage『Tygris Kanin』1st Single"
             },
             "en": {
               "title": "카니즘☆홀릭",
-              "type": "V-llage 'Tygris Kanin' 1st Single",
-              "description": "A story of everyone gathered at the Tigris tavern, laughing, talking, and making memories together."
+              "type": "V-llage 'Tygris Kanin' 1st Single"
             }
           }
         },
@@ -949,7 +857,6 @@
           "title": "카니즘☆홀릭",
           "date": "2024.04.06",
           "type": "V-llage '티그리스 카닌' 1st Single",
-          "description": "술집 '티그리스'에 모인 모두가 함께 웃고 떠들며 추억을 만들어가는 이야기",
           "credits": "투자 : V-llage\n프로젝트 매니지먼트 : V-llage\n기획 : 티그리스 카닌\n총괄 프로듀서 : 티그리스 카닌\n음악 : N4ML\n작사 : 티그리스 카닌\n보컬 : 티그리스 카닌\n보컬 디렉팅 : N4ML\n보컬 편집 : 이준용 (U-il SoundWorks)\n녹음 : 박문수 (U-il SoundWorks)\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)\n애니메이션 감독 : roasting\n영상 편집 : 먀카",
           "image": "assets/works/images/kanism-jp-cover-1024-78517c40b71d-v1.webp",
           "audio": "assets/works/audio/asset-mq83zj6q-sxn4-JP-AR-Master-4824.mp3-50c13ec12658.mp3",
@@ -962,13 +869,11 @@
           "translations": {
             "jp": {
               "title": "かにずむ☆ほりっく",
-              "type": "V-llage『Tygris Kanin』1st Single",
-              "description": "酒場『ティグリス』に集まったみんなが笑い、語り合い、思い出を作っていく物語。"
+              "type": "V-llage『Tygris Kanin』1st Single"
             },
             "en": {
               "title": "카니즘☆홀릭",
-              "type": "V-llage 'Tygris Kanin' 1st Single",
-              "description": "A story of everyone gathered at the Tigris tavern, laughing, talking, and making memories together."
+              "type": "V-llage 'Tygris Kanin' 1st Single"
             }
           }
         }
@@ -981,13 +886,11 @@
       "translations": {
         "en": {
           "artist": "Tygris Kanin",
-          "type": "V-llage Tygris Kanin 1st Single",
-          "description": "A story of everyone gathered at the Tigris tavern, laughing, talking, and making memories together."
+          "type": "V-llage Tygris Kanin 1st Single"
         },
         "jp": {
           "artist": "ティグリス・カニン",
-          "type": "V-llage Tygris Kanin 1st Single",
-          "description": "酒場『ティグリス』に集まったみんなが笑い、語り合い、思い出を作っていく物語。"
+          "type": "V-llage Tygris Kanin 1st Single"
         }
       },
       "roles": [
@@ -1008,7 +911,6 @@
       "date": "2024.03.03",
       "byline": "founder",
       "type": "Mafhills 1st Single",
-      "description": "라이브를 앞두고 팬들과 만날 그날만을 기다리는 아티스트들의 두근거리는 마음을 담은 이야기",
       "credits": "Official Vocalist :: Choikevin, Yeonbe, Lightsol, STwoD, SpearfishH, Nani\nFeaturing :: AnEGyeong\nSong Title :: Backstage\n\nExecutive Producer. N4ML\nExecutive Director. Choikevin, Yeonbe\nProject Manager. GroupM\n\nCompose & Arrange. N4ML\nVocal & Chorus Guide. GroupM\nLyrics. GroupM, Yeonbe, Choikevin, 청새치에이치\nRap Lyrics : SpearfishH, GroupM\n\nPiano. N4ML\nDrum. N4ML\nSynth. N4ML\nGuitar. Sangyoon\nBass. Akikawa Yoshizumi\n\nRecording. Moonsoo Park (U-il SoundWorks)\nRecord Operating. N4ML\nVocal Directing. GroupM, N4ML\nMixing. N4ML\nMastering. Junyong Lee (U-il SoundWorks)\n\nProduced by\n© Kevin Studio.\n© N4ML.\n© GroupM.",
       "image": "assets/works/images/asset-mq6atwwe-sbzm-.jpg-34758f6d6d36.webp",
       "thumb": "assets/works/images/asset-mq6atwwe-sbzm-.jpg-34758f6d6d36-w320.webp",
@@ -1025,13 +927,11 @@
       "translations": {
         "en": {
           "artist": "Mafhills",
-          "type": "Mafhills 1st Single",
-          "description": "A story of artists waiting with excitement to meet fans before a live show."
+          "type": "Mafhills 1st Single"
         },
         "jp": {
           "artist": "Mafhills",
-          "type": "Mafhills 1st Single",
-          "description": "ライブを前に、ファンと会えるその日だけを待つアーティストたちの高鳴る心を込めた物語です。"
+          "type": "Mafhills 1st Single"
         }
       },
       "roles": [
@@ -1051,7 +951,6 @@
       "date": "2024.02.22",
       "byline": "founder",
       "type": "soraniwa Project 1st Single",
-      "description": "잊힌 기억의 조각을 모아, 잃어버린 친구를 찾아가는 한 소녀의 이야기",
       "credits": "Planned by N4ML\nInvested by N4ML\nExecutive Produced by N4ML\n\nMusic Written by N4ML\nLyrics Written by RuafKa\n\nVocal by 황문경\nPiano by N4ML\nAcoustic Guitar by 김홍빈\nSynth Designed by N4ML\nDrums Designed by N4ML\nStrings Designed by  N4ML\n\nMixed by N4ML\nRecorded by 박문수 (U-il Soundworks)\nRecord Operated by N4ML\nMastered by 이준용 (U-il Soundworks)\n\nStoryboard Written by : N4ML\nCharacter Designed by 인쓰, N4ML \nIllustration by 인쓰\nAnimated by 인쓰",
       "image": "assets/works/images/asset-mq7l26qf-jqvi-.jpg-a9bb3c69bc18.webp",
       "thumb": "assets/works/images/asset-mq7l26qf-jqvi-.jpg-a9bb3c69bc18-w320.webp",
@@ -1065,7 +964,6 @@
           "title": "수채화 (Watercolour)",
           "date": "2024.02.22",
           "type": "soraniwa Project 1st Single",
-          "description": "잊힌 기억의 조각을 모아, 잃어버린 친구를 찾아가는 한 소녀의 이야기",
           "credits": "Planned by N4ML\nInvested by N4ML\nExecutive Produced by N4ML\n\nMusic Written by N4ML\nLyrics Written by RuafKa\n\nVocal by 황문경\nPiano by N4ML\nAcoustic Guitar by 김홍빈\nSynth Designed by N4ML\nDrums Designed by N4ML\nStrings Designed by  N4ML\n\nMixed by N4ML\nRecorded by 박문수 (U-il Soundworks)\nRecord Operated by N4ML\nMastered by 이준용 (U-il Soundworks)\n\nStoryboard Written by : N4ML\nCharacter Designed by 인쓰, N4ML \nIllustration by 인쓰\nAnimated by 인쓰",
           "image": "assets/works/images/asset-mq7l26qf-jqvi-.jpg-a9bb3c69bc18.webp",
           "audio": "assets/works/audio/asset-mq7ky3ls-nj7w-N4ML-KR-AR-Master-4824.mp3-f7b3919c6f5f.mp3",
@@ -1078,13 +976,11 @@
           "translations": {
             "en": {
               "title": "Watercolour",
-              "type": "soraniwa Project 1st Single",
-              "description": "A story of a girl collecting fragments of forgotten memories to find a lost friend."
+              "type": "soraniwa Project 1st Single"
             },
             "jp": {
               "title": "水絵",
-              "type": "soraniwa Project 1st Single",
-              "description": "忘れられた記憶のかけらを集め、失った友だちを探していく少女の物語。"
+              "type": "soraniwa Project 1st Single"
             }
           }
         },
@@ -1093,7 +989,6 @@
           "title": "수채화 (Watercolour)",
           "date": "2024.02.22",
           "type": "soraniwa Project 1st Single",
-          "description": "잊힌 기억의 조각을 모아, 잃어버린 친구를 찾아가는 한 소녀의 이야기",
           "credits": "Planned by N4ML\nInvested by N4ML\nExecutive Produced by N4ML\n\nMusic Written by N4ML\nLyrics Written by RuafKa\nJP Lyrics Adaptation by 氷露 \n\nVocal by CeVIO with KAFU\nPiano by N4ML\nAcoustic Guitar by Hongbin Kim\nSynth Designed by N4ML\nDrums Designed by N4ML\nStrings Designed by  N4ML\n\nMixed by N4ML\nMastered by Junyong Lee (U-il Soundworks)\n\nStoryboard Written by : N4ML\nCharacter Designed by 人間ごみ, N4ML \nIllustration by 人間ごみ\nAnimated by 人間ごみ\nVideo Edited by TEMACA",
           "image": "assets/works/images/asset-mq7l2lcd-rip9-.jpg-b23b63241c94.webp",
           "audio": "assets/works/audio/asset-mq7kygdn-gdh7-N4ML-JP-AR-Master-4824.mp3-52075a11f99f.mp3",
@@ -1106,13 +1001,11 @@
           "translations": {
             "en": {
               "title": "Watercolour",
-              "type": "soraniwa Project 1st Single",
-              "description": "A story of a girl collecting fragments of forgotten memories to find a lost friend."
+              "type": "soraniwa Project 1st Single"
             },
             "jp": {
               "title": "水絵",
-              "type": "soraniwa Project 1st Single",
-              "description": "忘れられた記憶のかけらを集め、失った友だちを探していく少女の物語。"
+              "type": "soraniwa Project 1st Single"
             }
           }
         }
@@ -1125,13 +1018,11 @@
       "translations": {
         "en": {
           "artist": "soraniwa",
-          "type": "soraniwa Project 1st Single",
-          "description": "A story of a girl collecting fragments of forgotten memories to find a lost friend."
+          "type": "soraniwa Project 1st Single"
         },
         "jp": {
           "artist": "soraniwa",
-          "type": "soraniwa Project 1st Single",
-          "description": "忘れられた記憶のかけらを集め、失った友だちを探していく少女の物語です。"
+          "type": "soraniwa Project 1st Single"
         }
       },
       "roles": [
@@ -1157,7 +1048,6 @@
       "date": "2023.06.30",
       "byline": "founder",
       "type": "붕괴 스타레일 '2023 Multiverse Vistas' 인기상·우수상 수상작",
-      "description": "별과 별을 잇는 여정 속에서 운명에 맞서 개척을 이어가는 이야기",
       "credits": "총괄 프로듀싱, 작곡, 편곡, 믹싱 : N4ML\n노래 : Shabel Tonya\n작사 : Ruafka\n기타 연주 : BaekHal\n베이스 연주 : Akikawa Yoshizumi\n마스터링 : JunYong Lee (U-il Soundworks)\n영상편집, 썸네일 : TEMACA",
       "image": "assets/works/images/asset-mq6bwn83-9boi-.jpg-cef332c6c1b0.webp",
       "thumb": "assets/works/images/asset-mq6bwn83-9boi-.jpg-cef332c6c1b0-w320.webp",
@@ -1174,13 +1064,11 @@
       "translations": {
         "en": {
           "artist": "Shabel Tonya",
-          "type": "Honkai: Star Rail '2023 Multiverse Vistas' Popularity & Excellence Award Winner",
-          "description": "A story of continuing a pioneering journey against fate while connecting star to star."
+          "type": "Honkai: Star Rail '2023 Multiverse Vistas' Popularity & Excellence Award Winner"
         },
         "jp": {
           "artist": "Shabel Tonya",
-          "type": "崩壊：スターレイル『2023 Multiverse Vistas』人気賞・優秀賞受賞作",
-          "description": "星と星をつなぐ旅の中で、運命に抗いながら開拓を続ける物語です。"
+          "type": "崩壊：スターレイル『2023 Multiverse Vistas』人気賞・優秀賞受賞作"
         }
       },
       "roles": [
@@ -1200,7 +1088,6 @@
       "date": "2021.11.19",
       "byline": "founder",
       "type": "침대점령(Bed Taker) 1st Single",
-      "description": "아무에게도 말하지 못한 아픔을 밤하늘에 털어놓는 이야기",
       "credits": "Producer. 침대점령 BED TAKER\nVocal. 침대점령 BED TAKER\nLyrics. 침대점령 BED TAKER, N4ML\nComposition & Arrangement & Audio Mix. N4ML\nAudio Mix & Master. 마감요정\nGuitar. 나원호\nBass. 이주영\nDrum. 김승우, N4ML\nArtworks. 한울넴",
       "image": "assets/works/images/asset-mq6c610d-mf2j-.jpg-4cd6791b5d5f.webp",
       "thumb": "assets/works/images/asset-mq6c610d-mf2j-.jpg-4cd6791b5d5f-w320.webp",
@@ -1217,13 +1104,11 @@
       "translations": {
         "en": {
           "artist": "Bed Taker",
-          "type": "Bed Taker 1st Single",
-          "description": "A story of telling the night sky about pain that could not be shared with anyone."
+          "type": "Bed Taker 1st Single"
         },
         "jp": {
           "artist": "Bed Taker",
-          "type": "Bed Taker 1st Single",
-          "description": "誰にも言えなかった痛みを夜空へ打ち明ける物語です。"
+          "type": "Bed Taker 1st Single"
         }
       },
       "roles": [
@@ -1247,7 +1132,6 @@
       "date": "2019.10.06",
       "byline": "founder",
       "type": "우타이테 8인 합창 프로젝트",
-      "description": "서로의 손을 잡고 빛나는 내일을 향해 나아가는 이야기",
       "credits": "Producer : NSML\nLyrics : 유시\nVocal : 꽃핀, 쁘띠허브, Taramaxu, 휴복, 로메론, Enae, Sherie, APON\nGuitar Solo : BlueArpeggio\nMV : 테마카(Temaca)\nIllust : 밤메\nGuide : SharPlaw",
       "image": "assets/works/images/asset-mq6iyu68-b1ao-Sailing-StarS-.png-1349627f54be.webp",
       "thumb": "assets/works/images/asset-mq6iyu68-b1ao-Sailing-StarS-.png-1349627f54be-w320.webp",
@@ -1264,13 +1148,11 @@
       "translations": {
         "en": {
           "artist": "N4ML",
-          "type": "Eight utaite chorus project",
-          "description": "A story of holding each other's hands and moving toward a shining tomorrow."
+          "type": "Eight utaite chorus project"
         },
         "jp": {
           "artist": "N4ML",
-          "type": "歌い手8人合唱プロジェクト",
-          "description": "互いの手を取り合い、輝く明日へ進んでいく物語です。"
+          "type": "歌い手8人合唱プロジェクト"
         }
       },
       "roles": [
@@ -1291,7 +1173,6 @@
       "date": "2022.10.28",
       "byline": "founder",
       "type": "PROJECT CONNECT 'SEASON 1'",
-      "description": "",
       "credits": "Executive Producer - N4ML",
       "image": "assets/works/images/project-connect-season-1-art-1024.webp",
       "thumb": "assets/works/images/project-connect-season-1-art-1024-w320.webp",
@@ -1305,7 +1186,6 @@
           "title": "Intro (Teaser)",
           "date": "2022.10.28",
           "type": "PROJECT CONNECT 'SEASON 1' 1st Track",
-          "description": "",
           "credits": "Composition - N4ML\nArrangement - N4ML",
           "image": "assets/works/images/project-connect-season-1-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-art-1024-w320.webp",
@@ -1316,12 +1196,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=nbTzAphMvbY",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1334,7 +1210,6 @@
           "title": "CONNECT, to World!",
           "date": "2023.03.18",
           "type": "PROJECT CONNECT 'SEASON 1' 2nd Track (Title)",
-          "description": "",
           "credits": "Song - 밍턴, 도롱챠, 오맑음, 오리꿍, 먀릴리, 얌, 달체솜, 고유사\nComposition - N4ML\nArrangement - N4ML\nLyrics - 순백, N4ML\nGuitar - PoDoDan\nBass - CK\nVocal Edit - N4ML, 비쥬\nRecording - 박문수 (U-il SoundWorks), RME Studio\nMixing - 이준용 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)\nDirector - 밍턴, N4ML",
           "image": "assets/works/images/project-connect-season-1-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-art-1024-w320.webp",
@@ -1345,12 +1220,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=O4kHRkVERdQ",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1364,7 +1235,6 @@
           "title": "Party Night",
           "date": "2022.11.08",
           "type": "PROJECT CONNECT 'SEASON 1' 3rd Track",
-          "description": "",
           "credits": "Song - 밍턴\nComposition - STELLAR\nArrangement - N4ML, STELLAR\nLyrics - 밍턴, 순백\nGuitar - PoDoDan\nBass - CK\nVocal Edit - 비쥬\nRecording - 박문수 (U-il SoundWorks)\nMixing - 이준용 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-3-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-3-art-1024-w320.webp",
@@ -1375,12 +1245,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=DFzAGS3nLCs",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1392,7 +1258,6 @@
           "title": "별 사이 우리 (Altair and Vega)",
           "date": "2022.11.11",
           "type": "PROJECT CONNECT 'SEASON 1' 4th Track",
-          "description": "",
           "credits": "Song - 도롱챠\nComposition - N4ML\nArrangement - N4ML\nLyrics - 도롱챠, 유시, N4ML\nGuitar - PoDoDan\nBass - CK\nVocal Edit - N4ML, 화평\nRecording - 박문수 (U-il SoundWorks)\nMixing - 박문수 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-4-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-4-art-1024-w320.webp",
@@ -1403,12 +1268,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=gZPk0lxvOng",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1422,7 +1283,6 @@
           "title": "남겨진 자의 염원",
           "date": "2022.11.18",
           "type": "PROJECT CONNECT 'SEASON 1' 5th Track",
-          "description": "",
           "credits": "Song - 고유사\nComposition - STELLAR\nArrangement - STELLAR\nLyrics - 고유사\nVocal Edit - 비쥬\nRecording - 박문수 (U-il SoundWorks)\nMixing - 박문수 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)\nExecutive Producer - N4ML",
           "image": "assets/works/images/project-connect-season-1-5-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-5-art-1024-w320.webp",
@@ -1433,12 +1293,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=sotEommmk78",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1449,7 +1305,6 @@
           "title": "CHERRY POP",
           "date": "2022.11.15",
           "type": "PROJECT CONNECT 'SEASON 1' 6th Track",
-          "description": "",
           "credits": "Song - 달체솜\nComposition - C.COSETTE\nArrangement - C.COSETTE, N4ML\nLyrics - 순백\nGuitar - PoDoDan\nBass - CK\nRecording - 박문수 (U-il SoundWorks)\nMixing - 이준용 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-6-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-6-art-1024-w320.webp",
@@ -1460,12 +1315,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=aj3qDtxndDQ",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1477,7 +1328,6 @@
           "title": "맑음 FANFARE!",
           "date": "2022.11.22",
           "type": "PROJECT CONNECT 'SEASON 1' 7th Track",
-          "description": "",
           "credits": "Song - 오맑음\nComposition - PoDoDan, N4ML\nLyrics - 순백\nVocal Edit - N4ML\nRecording - 박문수 (U-il SoundWorks)\nMixing - 이준용 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-7-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-7-art-1024-w320.webp",
@@ -1488,12 +1338,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=Zuy13RmN47Y",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1506,7 +1352,6 @@
           "title": "Luvvy Luvvy",
           "date": "2022.11.25",
           "type": "PROJECT CONNECT 'SEASON 1' 8th Track",
-          "description": "",
           "credits": "Song - 먀릴리\nComposition - STELLAR\nArrangement - STELLAR\nLyrics - 순백\nVocal Edit - 비쥬\nRecording - RME Studio\nMixing - 박문수 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)\nDirector - 먀릴리, N4ML",
           "image": "assets/works/images/project-connect-season-1-8-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-8-art-1024-w320.webp",
@@ -1517,12 +1362,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=w4NC8jcnswc",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1533,7 +1374,6 @@
           "title": "blank",
           "date": "2022.11.29",
           "type": "PROJECT CONNECT 'SEASON 1' 9th Track",
-          "description": "",
           "credits": "Song - 얌 (YAM)\nComposition - N4ML\nArrangement - N4ML\nLyrics - 유시\nGuitar - PoDoDan\nBass - Akikawa Yoshizumi\nVocal Edit - 화평\nMixing - 박문수 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-9-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-9-art-1024-w320.webp",
@@ -1544,12 +1384,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=5Z8-hE38dzU",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1562,7 +1398,6 @@
           "title": "꿍차GAME",
           "date": "2022.12.02",
           "type": "PROJECT CONNECT 'SEASON 1' 10th Track",
-          "description": "",
           "credits": "Song - 오리꿍\nComposition - N4ML\nArrangement - N4ML\nLyrics - 유시\nGuitar - PoDoDan\nVocal Edit - N4ML\nRecording - 박문수 (U-il SoundWorks)\nMixing - 이준용 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)",
           "image": "assets/works/images/project-connect-season-1-10-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-10-art-1024-w320.webp",
@@ -1573,12 +1408,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=Guo69H0z1SM",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1591,7 +1422,6 @@
           "title": "샛길 (ED)",
           "date": "2023.04.18",
           "type": "PROJECT CONNECT 'SEASON 1' 11th Track",
-          "description": "",
           "credits": "Song - 밍턴, 도롱챠, 달체솜, 고유사, 오맑음, 먀릴리, 얌, 오리꿍\nComposition - N4ML\nArrangement - N4ML\nLyrics - 유시\nGuitar - PoDoDan\nBass - CK\nVocal Tune - N4ML\nRecording - 박문수 (U-il SoundWorks)\nMixing - 박문수 (U-il SoundWorks)\nMastering - 이준용 (U-il SoundWorks)\nDirector - N4ML",
           "image": "assets/works/images/project-connect-season-1-11-art-1024.webp",
           "thumb": "assets/works/images/project-connect-season-1-11-art-1024-w320.webp",
@@ -1602,12 +1432,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=MybIyEksk3A",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1624,13 +1450,11 @@
       "translations": {
         "en": {
           "artist": "PROJECT CONNECT",
-          "type": "PROJECT CONNECT 'SEASON 1'",
-          "description": ""
+          "type": "PROJECT CONNECT 'SEASON 1'"
         },
         "jp": {
           "artist": "プロジェクトコネクト",
-          "type": "PROJECT CONNECT『SEASON 1』",
-          "description": ""
+          "type": "PROJECT CONNECT『SEASON 1』"
         }
       },
       "field": "artist",
@@ -1643,7 +1467,6 @@
       "date": "2022.11.01",
       "byline": "founder",
       "type": "게임 '라스트오리진' 미스 오르카",
-      "description": "",
       "credits": "총괄 프로듀싱 : N4ML (1기·3기)",
       "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
       "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1657,7 +1480,6 @@
           "title": "New Page",
           "date": "2022.11.01",
           "type": "게임 '라스트오리진' 미스 오르카 1st Track",
-          "description": "",
           "credits": "제1회 미스 오르카 · 뽀끄루 대마왕 트랙\n\n노래 : 뽀끄루 대마왕\n작곡 : N4ML\n편곡 : N4ML\n작사 : 유시\n가이드/화음제작 : JeeE\n믹스 : 박문수 (U-il SoundWorks)\n마스터 : 이준용 (U-il SoundWorks)\n총괄 프로듀싱 : N4ML",
           "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
           "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1668,12 +1490,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=Hh2cWKGjGO8",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1686,7 +1504,6 @@
           "title": "북극성",
           "date": "2022.11.01",
           "type": "게임 '라스트오리진' 미스 오르카 2nd Track",
-          "description": "",
           "credits": "제3회 미스 오르카 · 이터니티 트랙\n\n노래 : 이터니티\n작곡 : N4ML\n편곡 : N4ML\n작사 : 유시\n화음제작 / 가이드 : BiA\n보컬 편집 : N4ML\n녹음 : Kyle Park, N4ML\n믹싱 : N4ML\n마스터링 : 이준용 (U-il SoundWorks)\n총괄 프로듀싱 : N4ML",
           "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
           "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1697,12 +1514,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=S1Nv3KTNO-s",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1717,7 +1530,6 @@
           "title": "주인님 Overdose",
           "date": "2022.11.01",
           "type": "게임 '라스트오리진' 미스 오르카 3rd Track (Title)",
-          "description": "",
           "credits": "제3회 미스 오르카 · 블랙 리리스 트랙\n\n노래 : 블랙 리리스\n작곡 : STELLAR, N4ML, RoA\n편곡 : STELLAR, N4ML\n작사 : 유시\n기타 연주 : PoDoDan\n베이스 연주 : Akikawa Yoshizumi\n가이드/화음제작 : RoA\n보컬 편집 : N4ML\n녹음 : Kyle Park, N4ML\n믹스 : N4ML\n마스터 : 이준용 (U-il SoundWorks)\n총괄 프로듀싱 : N4ML",
           "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
           "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1728,12 +1540,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=VWiC3twzVyA",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1748,7 +1556,6 @@
           "title": "들려주고픈 이야기",
           "date": "2022.11.01",
           "type": "게임 '라스트오리진' 미스 오르카 4th Track",
-          "description": "",
           "credits": "제3회 미스 오르카 · 사멸의 세크메트 트랙\n\n노래 : 사멸의 세크메트\n작곡 : PoDoDan\n편곡 : PoDoDan\n작사 : 유시\n기타 연주 : PoDoDan\n베이스 연주 : Akikawa Yoshizumi\n가이드/화음제작 : Serentium\n보컬 편집 : N4ML\n녹음 : 박문수 (U-il SoundWorks)\n믹스 : 이준용 (U-il SoundWorks)\n마스터 : 이준용 (U-il SoundWorks)\n총괄 프로듀싱 : N4ML",
           "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
           "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1759,12 +1566,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=ABCuAo3-Co8",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "produce",
@@ -1779,13 +1582,11 @@
       "translations": {
         "en": {
           "artist": "Last Origin",
-          "type": "Game 'Last Origin' Miss ORCA",
-          "description": ""
+          "type": "Game 'Last Origin' Miss ORCA"
         },
         "jp": {
           "artist": "ラストオリジン",
-          "type": "ゲーム『ラストオリジン』ミスオルカ",
-          "description": ""
+          "type": "ゲーム『ラストオリジン』ミスオルカ"
         }
       },
       "field": "game",
@@ -1802,7 +1603,6 @@
       "date": "2021.11.10",
       "byline": "founder",
       "type": "게임 '라스트오리진' 제2회 미스 오르카",
-      "description": "",
       "credits": "제2회 미스 오르카 · B-11 나이트 앤젤 트랙\n\n노래 : B-11 나이트 앤젤\n작곡, 편곡 : N4ML\n작사 : 마감요정\n기타 연주 : PoDoDan\n믹스 : 이준용 @Mixology Studio\n마스터 : 이준용 @Mixology Studio",
       "image": "assets/works/images/last-origin-miss-orca-art-1024.webp",
       "thumb": "assets/works/images/last-origin-miss-orca-art-1024-w320.webp",
@@ -1819,13 +1619,11 @@
       "translations": {
         "en": {
           "artist": "Last Origin",
-          "type": "Game 'Last Origin' 2nd Miss ORCA",
-          "description": ""
+          "type": "Game 'Last Origin' 2nd Miss ORCA"
         },
         "jp": {
           "artist": "ラストオリジン",
-          "type": "ゲーム『ラストオリジン』第2回ミスオルカ",
-          "description": ""
+          "type": "ゲーム『ラストオリジン』第2回ミスオルカ"
         }
       },
       "roles": [
@@ -1843,7 +1641,6 @@
       "date": "2022.01.20",
       "byline": "founder",
       "type": "게임 '라스트오리진' Café Amor × Horizon",
-      "description": "",
       "credits": "",
       "image": "assets/works/images/last-origin-cafe-amor-4-art-1024.webp",
       "thumb": "assets/works/images/last-origin-cafe-amor-4-art-1024-w320.webp",
@@ -1857,7 +1654,6 @@
           "title": "GO UP!",
           "date": "2022.01.20",
           "type": "게임 '라스트오리진' Café Amor × Horizon 1st Track (Title)",
-          "description": "",
           "credits": "노래 : 해체자 아자즈, 로열 아스널, CS페로\n작곡 : N4ML\n작사 : RoA\n편곡 : N4ML\n기타 연주 : PoDoDan\n믹스 : 이준용 @Mixology Studio\n마스터 : 이준용 @Mixology Studio",
           "image": "assets/works/images/last-origin-cafe-amor-art-1024.webp",
           "thumb": "assets/works/images/last-origin-cafe-amor-art-1024-w320.webp",
@@ -1868,12 +1664,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=Fph1MIh8JKU",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "compose",
@@ -1885,7 +1677,6 @@
           "title": "Gray Clouds",
           "date": "2022.01.20",
           "type": "게임 '라스트오리진' Café Amor × Horizon 2nd Track",
-          "description": "",
           "credits": "노래 : 로열 아스널\n작곡 : RoA, N4ML\n작사 : RoA\n편곡 : N4ML\n기타 연주 : PoDoDan\n피아노 연주 : N4ML\n믹스 : 이준용 @Mixology Studio\n마스터 : 이준용 @Mixology Studio",
           "image": "assets/works/images/last-origin-cafe-amor-art-1024.webp",
           "thumb": "assets/works/images/last-origin-cafe-amor-art-1024-w320.webp",
@@ -1896,12 +1687,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=6cBLGWYG_Iw",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "compose",
@@ -1913,7 +1700,6 @@
           "title": "사랑은 파르페처럼",
           "date": "2022.01.20",
           "type": "게임 '라스트오리진' Café Amor × Horizon 3rd Track",
-          "description": "",
           "credits": "노래 : CS페로\n작곡 : C.Cosette, 마감요정\n작사 : 마감요정\n편곡 : C.Cosette, N4ML\n기타 연주 : PoDoDan\n피아노 연주 : N4ML\n믹스 : 박문수 @Loudbell Studio\n마스터 : 이준용 @Mixology Studio",
           "image": "assets/works/images/last-origin-cafe-amor-art-1024.webp",
           "thumb": "assets/works/images/last-origin-cafe-amor-art-1024-w320.webp",
@@ -1924,12 +1710,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=B4M-c_n2Fic",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "arrange",
@@ -1940,7 +1722,6 @@
           "title": "어서오세요, 라스트 파라다이스!",
           "date": "2022.01.20",
           "type": "게임 '라스트오리진' Café Amor × Horizon 4th Track",
-          "description": "",
           "credits": "노래 : Cafe amor, Cafe Horizon\n작곡 : N4ML, PoDoDan\n편곡 : N4ML, PoDoDan\n작사 : 마감요정\n기타 연주 : PoDoDan\n베이스 연주 : CK\n피아노 연주 : N4ML\n믹스 : 이준용 @Mixology Studio\n마스터 : 이준용 @Mixology Studio",
           "image": "assets/works/images/last-origin-cafe-amor-4-art-1024.webp",
           "thumb": "assets/works/images/last-origin-cafe-amor-4-art-1024-w320.webp",
@@ -1951,12 +1732,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=_lGpNSYn53I",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "compose",
@@ -1972,13 +1749,11 @@
       "translations": {
         "en": {
           "artist": "Last Origin",
-          "type": "Game 'Last Origin' Café Amor × Horizon",
-          "description": ""
+          "type": "Game 'Last Origin' Café Amor × Horizon"
         },
         "jp": {
           "artist": "ラストオリジン",
-          "type": "ゲーム『ラストオリジン』Café Amor × Horizon",
-          "description": ""
+          "type": "ゲーム『ラストオリジン』Café Amor × Horizon"
         }
       },
       "field": "game",
@@ -1991,7 +1766,6 @@
       "date": "2023.04.01",
       "byline": "founder",
       "type": "리듬게임 'Sixtar Gate: STARTRAIL' POCOTONE Pack",
-      "description": "",
       "credits": "프로젝트 매니지먼트 : N4ML\n전곡 믹싱 : N4ML",
       "image": "assets/works/images/pocotone-sixtar-gate-art-1024.webp",
       "thumb": "assets/works/images/pocotone-sixtar-gate-art-1024-w320.webp",
@@ -2005,7 +1779,6 @@
           "title": "코스믹 텔레파시",
           "date": "2023.04.01",
           "type": "리듬게임 'Sixtar Gate: STARTRAIL' POCOTONE Pack 1st Track (Title)",
-          "description": "",
           "credits": "작곡 : N4ML\n편곡 : N4ML\n믹싱 : N4ML",
           "image": "assets/works/images/pocotone-sixtar-gate-art-1024.webp",
           "thumb": "assets/works/images/pocotone-sixtar-gate-art-1024-w320.webp",
@@ -2016,12 +1789,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=e395Bz8ZRq8",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "compose",
@@ -2038,7 +1807,6 @@
           "title": "Flower Garden",
           "date": "2023.04.01",
           "type": "리듬게임 'Sixtar Gate: STARTRAIL' POCOTONE Pack 2nd Track",
-          "description": "",
           "credits": "Artist : STELLAR\n편곡 : STELLAR\n코드 작곡·피아노 : N4ML\n믹싱 : N4ML",
           "image": "assets/works/images/pocotone-sixtar-gate-2-art-1024.webp",
           "thumb": "assets/works/images/pocotone-sixtar-gate-2-art-1024-w320.webp",
@@ -2049,12 +1817,8 @@
           "versions": [],
           "youtube": "https://www.youtube.com/watch?v=9_kzThVik1c",
           "translations": {
-            "en": {
-              "description": ""
-            },
-            "jp": {
-              "description": ""
-            }
+            "en": {},
+            "jp": {}
           },
           "roles": [
             "compose",
@@ -2070,13 +1834,11 @@
       "translations": {
         "en": {
           "artist": "POCOTONE",
-          "type": "Rhythm game 'Sixtar Gate: STARTRAIL' POCOTONE Pack",
-          "description": ""
+          "type": "Rhythm game 'Sixtar Gate: STARTRAIL' POCOTONE Pack"
         },
         "jp": {
           "artist": "POCOTONE",
-          "type": "リズムゲーム『Sixtar Gate: STARTRAIL』POCOTONE Pack",
-          "description": ""
+          "type": "リズムゲーム『Sixtar Gate: STARTRAIL』POCOTONE Pack"
         }
       },
       "field": "game",
@@ -2089,7 +1851,6 @@
       "date": "2022.12.22",
       "byline": "founder",
       "type": "POCOTONE Single",
-      "description": "",
       "credits": "총괄 프로듀서 - N4ML\n노래 - 오리꿍, 얌, 히요코\n작곡 - RoA, N4ML\n편곡 - N4ML\n작사 - RoA\n보컬 편집 - N4ML\n보컬 디렉팅 - 얌\n믹싱 - N4ML\n마스터링 - 이준용 (U-il SoundWorks)\n영상 편집 - TEMACA",
       "image": "assets/works/images/with-me-art-1024.webp",
       "thumb": "assets/works/images/with-me-art-1024-w320.webp",
@@ -2106,13 +1867,11 @@
       "translations": {
         "en": {
           "artist": "POCOTONE",
-          "type": "POCOTONE Single",
-          "description": ""
+          "type": "POCOTONE Single"
         },
         "jp": {
           "artist": "POCOTONE",
-          "type": "POCOTONE Single",
-          "description": ""
+          "type": "POCOTONE Single"
         }
       },
       "roles": [
@@ -2132,7 +1891,6 @@
       "date": "2022.07.30",
       "byline": "founder",
       "type": "V-LUP 'Eclipse' Original Song",
-      "description": "",
       "credits": "Producer : V-LUP (무르)\nVocal : 벨디르 미스틸테인, 다프네, 이아나 이그노시스\nComposition : N4ML, RoA\nArrangement : N4ML\nLyrics : RoA\nGuitar : PoDoDan\nBass : Akikawa Yoshizumi\nChorus Arrangement : RoA\nVocal Edit : N4ML\nRecording : 박문수 (U-il SoundWorks)\nMix : 이준용 (U-il SoundWorks)\nMaster : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/paradise-art-1024.webp",
       "thumb": "assets/works/images/paradise-art-1024-w320.webp",
@@ -2149,13 +1907,11 @@
       "translations": {
         "en": {
           "artist": "V-LUP Eclipse",
-          "type": "V-LUP 'Eclipse' Original Song",
-          "description": ""
+          "type": "V-LUP 'Eclipse' Original Song"
         },
         "jp": {
           "artist": "V-LUP Eclipse",
-          "type": "V-LUP『Eclipse』Original Song",
-          "description": ""
+          "type": "V-LUP『Eclipse』Original Song"
         }
       },
       "roles": [
@@ -2174,7 +1930,6 @@
       "date": "2022.07.19",
       "byline": "founder",
       "type": "V-LUP 이주인 Original Song",
-      "description": "",
       "credits": "Vocal : 이주인\nProducer : V-LUP (무르)\nComposition : 마감요정, N4ML\nLyrics : 마감요정\nArrangement : N4ML\nGuitar : PoDoDan\nBass : CK\nChorus Arrangement : N4ML\nVocal Edit : N4ML\nRecording : 박문수 (U-il SoundWorks)\nMix : 박문수 (U-il SoundWorks)\nMaster : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/shining-day-art-1024.webp",
       "thumb": "assets/works/images/shining-day-art-1024-w320.webp",
@@ -2191,13 +1946,11 @@
       "translations": {
         "en": {
           "artist": "Lee Jooin (V-LUP)",
-          "type": "V-LUP Lee Jooin Original Song",
-          "description": ""
+          "type": "V-LUP Lee Jooin Original Song"
         },
         "jp": {
           "artist": "イ・ジュイン (V-LUP)",
-          "type": "V-LUP イ・ジュイン Original Song",
-          "description": ""
+          "type": "V-LUP イ・ジュイン Original Song"
         }
       },
       "roles": [
@@ -2215,7 +1968,6 @@
       "date": "2022.11.10",
       "byline": "founder",
       "type": "게임 '에픽세븐' OST 프로젝트 #5",
-      "description": "함께였기에 시련을 이겨 낼 수 있었다는 고마움을 전하는 이야기",
       "credits": "노래 : 조경이 (이세리아), 여윤미 (메르세데스), 이경태 (라스), 남도형 (빌트레드)\n작곡 : N4ML\n작사 : 유시\n편곡 : N4ML\n베이스 연주 : 권순환\n기타 연주 : PoDoDan\n녹음 : 김광민 (개나리싸운드)\n믹싱 : N4ML\n마스터링 : 이준용 (U-il SoundWorks)\n프로듀싱 : N4ML",
       "image": "assets/works/images/always-with-you-cover-1024.webp",
       "thumb": "assets/works/images/always-with-you-cover-1024-w320.webp",
@@ -2229,7 +1981,6 @@
           "title": "7th world: Always with you",
           "date": "2022.11.10",
           "type": "게임 '에픽세븐' OST 프로젝트 #5",
-          "description": "",
           "credits": "노래 : 조경이 (이세리아), 여윤미 (메르세데스), 이경태 (라스), 남도형 (빌트레드)\n작곡 : N4ML\n작사 : 유시\n편곡 : N4ML\n믹싱 : N4ML\n프로듀싱 : N4ML",
           "image": "assets/works/images/always-with-you-cover-1024.webp",
           "audio": "assets/works/audio/always-with-you-kr.mp3",
@@ -2242,13 +1993,11 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5",
-              "description": ""
+              "type": "Game 'Epic Seven' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
-              "type": "ゲーム『エピックセブン』OST プロジェクト #5",
-              "description": ""
+              "type": "ゲーム『エピックセブン』OST プロジェクト #5"
             }
           }
         },
@@ -2257,7 +2006,6 @@
           "title": "7th world: Always with you",
           "date": "2022.11.10",
           "type": "게임 '에픽세븐' OST 프로젝트 #5",
-          "description": "",
           "credits": "노래 : 조경이 (이세리아), 여윤미 (메르세데스), 이경태 (라스), 남도형 (빌트레드)\n작곡 : N4ML\n작사 : 유시\n편곡 : N4ML\n믹싱 : N4ML\n프로듀싱 : N4ML",
           "image": "assets/works/images/always-with-you-cover-1024.webp",
           "audio": "assets/works/audio/always-with-you-en.mp3",
@@ -2270,13 +2018,11 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5",
-              "description": ""
+              "type": "Game 'Epic Seven' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
-              "type": "ゲーム『エピックセブン』OST プロジェクト #5",
-              "description": ""
+              "type": "ゲーム『エピックセブン』OST プロジェクト #5"
             }
           }
         },
@@ -2285,7 +2031,6 @@
           "title": "7th world: Always with you",
           "date": "2022.11.10",
           "type": "게임 '에픽세븐' OST 프로젝트 #5",
-          "description": "",
           "credits": "노래 : 조경이 (이세리아), 여윤미 (메르세데스), 이경태 (라스), 남도형 (빌트레드)\n작곡 : N4ML\n작사 : 유시\n편곡 : N4ML\n믹싱 : N4ML\n프로듀싱 : N4ML",
           "image": "assets/works/images/always-with-you-cover-1024.webp",
           "audio": "assets/works/audio/always-with-you-jp.mp3",
@@ -2298,13 +2043,11 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5",
-              "description": ""
+              "type": "Game 'Epic Seven' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
-              "type": "ゲーム『エピックセブン』OST プロジェクト #5",
-              "description": ""
+              "type": "ゲーム『エピックセブン』OST プロジェクト #5"
             }
           }
         }
@@ -2317,13 +2060,11 @@
       "translations": {
         "en": {
           "artist": "Epic Seven",
-          "type": "Game 'Epic Seven' OST Project #5",
-          "description": "A story of the many trials overcome by being together, and of the thanks that follow."
+          "type": "Game 'Epic Seven' OST Project #5"
         },
         "jp": {
           "artist": "エピックセブン",
-          "type": "ゲーム『エピックセブン』OST プロジェクト #5",
-          "description": "共にいたからこそ数々の試練を乗り越えられた、その感謝を伝える物語。"
+          "type": "ゲーム『エピックセブン』OST プロジェクト #5"
         }
       },
       "roles": [
@@ -2361,7 +2102,6 @@
       "date": "2021.12.30",
       "byline": "founder",
       "type": "웹툰 엔딩곡",
-      "description": "",
       "credits": "그림 : 임달영\n작사 : RoA (한국어), Risa Yuzuki (日本語)\n작곡 : 마감요정\n편곡 : N4ML, NEMP\n노래 : RoA (한국어), Risa Yuzuki (日本語)\n\nGuitar : PoDoDan\nBass : CK\nMix / Mastering : N4ML",
       "image": "assets/works/images/unmyeong-art-1024.webp",
       "thumb": "assets/works/images/unmyeong-art-1024-w320.webp",
@@ -2375,7 +2115,6 @@
           "title": "운명",
           "date": "2021.12.30",
           "type": "웹툰 엔딩곡",
-          "description": "",
           "credits": "그림 : 임달영\n작사 : Risa Yuzuki\n작곡 : 마감요정 (DREAMSCAPEY)\n편곡 : N4ML, NEMP\n노래 : Risa Yuzuki\n\nGuitar : PoDoDan (DREAMSCAPEY)\nBass : CK (DREAMSCAPEY)\nMix / Mastering : N4ML",
           "image": "assets/works/images/unmyeong-art-1024.webp",
           "audio": "assets/works/audio/unmyeong-kr.mp3",
@@ -2388,13 +2127,11 @@
           "translations": {
             "en": {
               "title": "운명",
-              "type": "Webtoon ending theme",
-              "description": ""
+              "type": "Webtoon ending theme"
             },
             "jp": {
               "title": "運命",
-              "type": "SNSコミック エンディング",
-              "description": ""
+              "type": "SNSコミック エンディング"
             }
           }
         },
@@ -2403,7 +2140,6 @@
           "title": "운명",
           "date": "2021.12.30",
           "type": "웹툰 엔딩곡",
-          "description": "",
           "credits": "그림 : 임달영\n작사 : Risa Yuzuki\n작곡 : 마감요정 (DREAMSCAPEY)\n편곡 : N4ML, NEMP\n노래 : Risa Yuzuki\n\nGuitar : PoDoDan (DREAMSCAPEY)\nBass : CK (DREAMSCAPEY)\nMix / Mastering : N4ML",
           "image": "assets/works/images/unmyeong-art-1024.webp",
           "audio": "assets/works/audio/unmyeong-jp.mp3",
@@ -2416,13 +2152,11 @@
           "translations": {
             "en": {
               "title": "운명",
-              "type": "Webtoon ending theme",
-              "description": ""
+              "type": "Webtoon ending theme"
             },
             "jp": {
               "title": "運命",
-              "type": "SNSコミック エンディング",
-              "description": ""
+              "type": "SNSコミック エンディング"
             }
           }
         }
@@ -2435,13 +2169,11 @@
       "translations": {
         "en": {
           "artist": "웹툰 '이웃집 남동생이 초등학생인데 너무 잘해!'",
-          "type": "Webtoon ending theme",
-          "description": ""
+          "type": "Webtoon ending theme"
         },
         "jp": {
           "artist": "お隣の煉くんは小学生なのにとても上手！",
-          "type": "SNSコミック エンディング",
-          "description": ""
+          "type": "SNSコミック エンディング"
         }
       },
       "roles": [
@@ -2463,7 +2195,6 @@
       "date": "2024.07.01",
       "byline": "founder",
       "type": "1st GXG 게임음악 경연대회 금상",
-      "description": "",
       "credits": "총괄 프로듀싱 : N4ML\n작곡 : N4ML\n편곡 : N4ML\n믹싱 : N4ML",
       "image": "assets/works/images/run-into-galaxy-band-1024.webp",
       "thumb": "assets/works/images/run-into-galaxy-band-1024-w320.webp",
@@ -2480,13 +2211,11 @@
       "translations": {
         "en": {
           "artist": "GXG Game Music Competition",
-          "type": "1st GXG Game Music Competition · Gold Prize",
-          "description": ""
+          "type": "1st GXG Game Music Competition · Gold Prize"
         },
         "jp": {
           "artist": "GXG ゲーム音楽コンペティション",
-          "type": "第1回 GXG ゲーム音楽コンペティション 金賞",
-          "description": ""
+          "type": "第1回 GXG ゲーム音楽コンペティション 金賞"
         }
       },
       "roles": [
@@ -2506,7 +2235,6 @@
       "date": "2021.10.01",
       "byline": "founder",
       "type": "서울예술대학교 실용음악과 홍보영상",
-      "description": "",
       "credits": "프로듀싱 : N4ML\n작곡 : N4ML 외\n편곡 및 믹싱 : N4ML 외\n마스터링 : N4ML\n보컬 튠 : N4ML",
       "image": "assets/works/images/we-are-sia-art-1024.webp",
       "thumb": "assets/works/images/we-are-sia-art-1024-w320.webp",
@@ -2523,13 +2251,11 @@
       "translations": {
         "en": {
           "artist": "Seoul Institute of the Arts",
-          "type": "Seoul Institute of the Arts, Applied Music · Promotional film",
-          "description": ""
+          "type": "Seoul Institute of the Arts, Applied Music · Promotional film"
         },
         "jp": {
           "artist": "ソウル芸術大学",
-          "type": "ソウル芸術大学 実用音楽科 プロモーション映像",
-          "description": ""
+          "type": "ソウル芸術大学 実用音楽科 プロモーション映像"
         }
       },
       "roles": [
@@ -2550,7 +2276,6 @@
       "date": "2018.03.01",
       "byline": "founder",
       "type": "교가",
-      "description": "",
       "credits": "총괄 프로듀싱 : N4ML\n작곡 : N4ML\n편곡 : N4ML\n작사 : N4ML\n믹싱 : N4ML\n마스터링 : N4ML",
       "image": "assets/works/images/sejong-arts-anthem-art-1024.webp",
       "thumb": "assets/works/images/sejong-arts-anthem-art-1024-w320.webp",
@@ -2567,13 +2292,11 @@
       "translations": {
         "en": {
           "artist": "Sejong Arts High School",
-          "type": "School anthem",
-          "description": ""
+          "type": "School anthem"
         },
         "jp": {
           "artist": "世宗芸術高等学校",
-          "type": "校歌",
-          "description": ""
+          "type": "校歌"
         }
       },
       "roles": [
@@ -2595,7 +2318,6 @@
       "date": "2019.02.21",
       "byline": "founder",
       "type": "N4ML Original",
-      "description": "",
       "credits": "작곡, 편곡, 프로듀싱 : N4ML\n작사 : 순백\n보컬 : 도레미, 타마, oldfox, SHAO\n일러스트 : 미츠",
       "image": "assets/works/images/growing-art-1024.webp",
       "thumb": "assets/works/images/growing-art-1024-w320.webp",
@@ -2612,13 +2334,11 @@
       "translations": {
         "en": {
           "artist": "N4ML",
-          "type": "N4ML Original",
-          "description": ""
+          "type": "N4ML Original"
         },
         "jp": {
           "artist": "N4ML",
-          "type": "N4ML Original",
-          "description": ""
+          "type": "N4ML Original"
         }
       },
       "roles": [
@@ -2639,7 +2359,6 @@
       "date": "2018.09.08",
       "byline": "founder",
       "type": "N4ML Original",
-      "description": "",
       "credits": "작편곡 / 믹싱 : N4ML\n작사 : Quet\n보컬 : 반카포, 설도, 별달, 박솔, 이구, 빈혈여우\n일러스트 / 디자인 : 뱨뱨\n영상 : 테마카",
       "image": "assets/works/images/tomorrow-art-1024.webp",
       "thumb": "assets/works/images/tomorrow-art-1024-w320.webp",
@@ -2656,13 +2375,11 @@
       "translations": {
         "en": {
           "artist": "N4ML",
-          "type": "N4ML Original",
-          "description": ""
+          "type": "N4ML Original"
         },
         "jp": {
           "artist": "N4ML",
-          "type": "N4ML Original",
-          "description": ""
+          "type": "N4ML Original"
         }
       },
       "roles": [

@@ -68,7 +68,6 @@
 .jy-info{padding:52px 44px 32px;display:flex;flex-direction:column;min-width:0;overflow:auto}
 .jy-info h3{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:var(--tt-track-title)}
 .jy-s-meta{margin:10px 0 0;font-size:14px;color:var(--tt-ink-muted);line-height:1.6}
-.jy-s-desc{margin:24px 0 0;font-size:16px;line-height:1.8;max-width:34ch}
 .jy-s-roles{margin:12px 0 0;font-size:13px;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-s-tracks{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:2px}
 .jy-s-tracks button{width:100%;display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer;font-size:14px}

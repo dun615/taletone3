@@ -22,10 +22,10 @@
 // 'company' (N4ML (TALETONE MUSIC)). A work released near the date can go either way: its byline says which, not
 // the date. The words for each are site-content.json's journey.bylines, the only two the site shows.
 
-export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'description', 'credits', 'image', 'thumb', 'audio',
+export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',
   'fit', 'posX', 'posY', 'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
   'translations', 'roles', 'field', 'pinned', 'officialCovers', 'origin', 'titles', 'cdZoom', 'byline'];
-export const TRACK_KEYS = ['title', 'date', 'type', 'description', 'credits', 'image', 'thumb', 'audio', 'fit', 'posX',
+export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'audio', 'fit', 'posX',
   'posY', 'versions', 'youtube', 'translations', 'roles', 'titles', 'cdZoom'];
 export const KINDS = ['single', 'multilingual', 'album'];
 export const LANGS = ['kr', 'en', 'jp'];

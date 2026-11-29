@@ -97,9 +97,6 @@ function frameLoop(now) {
     if (pf.z2 != null && pf.f > 0.01) { const z0 = penZ, c0 = getCam(); penZ = pf.z2; setCam(rig(penZ, worldOf(penZ))); drawWorld(worldA); penZ = z0; setCam(c0); }
     drawWorld(worldA * (pf.z2 != null ? 1 - (pf.f || 0) : 1));
   }
-  // (the line's place in the whole page, while it is drawing a world and no phone is passing)
-  // (not on a phone, where the pen's tip is under the head of the reading spot and the number would sit on it)
-  if (worldA > 0 && u >= CH.tale[0] && u < CH.record[0] && !passing && !PHONE && !html.classList.contains('jy-held')) drawCoord(u, lineRGB, worldA);
   placeToWork(u);
 }
 function resize() {

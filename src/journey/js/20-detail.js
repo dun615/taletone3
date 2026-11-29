@@ -69,7 +69,6 @@ function openStory(slug, from) {
   $('#jy-s-fmt').textContent = [w.format, (w.date || '').slice(0, 4)].filter(Boolean).join(' · ');
   $('#jy-s-title').textContent = w.title;
   $('#jy-s-meta').textContent = w.artist || '';
-  $('#jy-s-desc').textContent = w.description || '';
   $('#jy-s-roles').textContent = roleLine(w.roles, w.byline);
   const facts = $('#jy-s-facts'); facts.textContent = '';
   [['date', w.date], ['format', w.format], ['type', w.type]].forEach(([k, v]) => { if (!v || !facts.dataset[k]) return; const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = facts.dataset[k]; dd.textContent = v; facts.append(dt, dd); });
