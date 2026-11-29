@@ -79,6 +79,8 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-stage-mode .jy-record.list .jy-sw.pin .jy-pin{position:static;transform:none}
 /* (on a short screen the ring is tight: a neighbour's badge would be cut by the CD in focus, so only that one wears its own) */
 @media (max-height:720px){.jy-stage-mode .jy-record:not(.list) .jy-sw.pin:not(.cur) .jy-pin{opacity:0}}
+/* (and the work's card sits a little lower, clear of the filters above it) */
+@media (max-height:720px){html:not(.jy-narrow).jy-stage-mode .jy-readout{top:calc(50% + 30px)}}
 .jy-tracks{display:none}
 .jy-stage-mode .jy-tracks{display:block;position:absolute;inset:0;pointer-events:none}
 .jy-trks{position:absolute;inset:0;pointer-events:none}
