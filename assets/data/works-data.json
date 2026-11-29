@@ -424,7 +424,7 @@
     {
       "slug": "early-spring",
       "artist": "Dear my heroes",
-      "title": "Early Spring [ALBUM]",
+      "title": "Early Spring",
       "date": "2025.03.06",
       "byline": "company",
       "type": "Dear my heroes 1st EP",
@@ -706,10 +706,10 @@
     {
       "slug": "silverline",
       "artist": "V-llage",
-      "title": "SilverLine [ALBUM]",
+      "title": "SilverLine",
       "date": "2024.07.16",
       "byline": "founder",
-      "type": "SilverLine [ALBUM]",
+      "type": "SilverLine",
       "description": "먹구름에 가려진 도시에 빛을 되찾아 주는 일곱 소녀의 이야기",
       "credits": "기획 : N4ML\n투자 : V-llage\n총괄 프로듀싱 : N4ML\n\n1. SilverLine\n노래 : 플로리스 로에, 요나, 에피오네 나시아, 아스테리 에프타, 쿠로가미 사샤, 티그리스 카닌, 코오리 세라\n작곡 : N4ML, RoA\n작사 : RoA, N4ML\n편곡 : N4ML\n어쿠스틱 기타 연주 : 김재중\n피아노 연주 : N4ML\n신디사이저 연주 : N4ML\n녹음 : 박문수 (U-il SoundWorks)\n녹음 오퍼레이팅 : N4ML\n믹싱 : 이준용 (U-il SoundWorks)\n마스터링 : 이준용 (U-il SoundWorks)",
       "image": "assets/works/images/asset-mq68mm66-c53c-Silverline.jpg-811202ccef43.webp",
@@ -845,12 +845,12 @@
       "translations": {
         "en": {
           "artist": "V-llage",
-          "type": "SilverLine [ALBUM]",
+          "type": "SilverLine",
           "description": "A story of seven girls bringing light back to a city hidden by dark clouds."
         },
         "jp": {
           "artist": "V-llage",
-          "type": "SilverLine [ALBUM]",
+          "type": "SilverLine",
           "description": "暗い雲に覆われた街へ、七人の少女たちが光を取り戻す物語です。"
         }
       },
@@ -1287,7 +1287,7 @@
     {
       "slug": "project-connect-season-1",
       "artist": "프로젝트 커넥트",
-      "title": "PROJECT CONNECT SEASON 1 [ALBUM]",
+      "title": "PROJECT CONNECT SEASON 1",
       "date": "2022.10.28",
       "byline": "founder",
       "type": "PROJECT CONNECT 'SEASON 1'",
@@ -1639,7 +1639,7 @@
     {
       "slug": "last-origin-miss-orca",
       "artist": "라스트오리진",
-      "title": "Last Origin 제1회, 3회 Miss ORCA [ALBUM]",
+      "title": "Last Origin 제1회, 3회 Miss ORCA",
       "date": "2022.11.01",
       "byline": "founder",
       "type": "게임 '라스트오리진' 미스 오르카",
@@ -1791,8 +1791,8 @@
       "field": "game",
       "origin": "kr",
       "titles": {
-        "en": "Last Origin 1st & 3rd Miss ORCA [ALBUM]",
-        "jp": "Last Origin 第1回・第3回 Miss ORCA [ALBUM]"
+        "en": "Last Origin 1st & 3rd Miss ORCA",
+        "jp": "Last Origin 第1回・第3回 Miss ORCA"
       }
     },
     {
@@ -1839,7 +1839,7 @@
     {
       "slug": "last-origin-cafe-amor",
       "artist": "라스트오리진",
-      "title": "Last Origin Café Amor × Horizon [ALBUM]",
+      "title": "Last Origin Café Amor × Horizon",
       "date": "2022.01.20",
       "byline": "founder",
       "type": "게임 '라스트오리진' Café Amor × Horizon",
@@ -1987,7 +1987,7 @@
     {
       "slug": "pocotone-sixtar-gate",
       "artist": "포코톤",
-      "title": "POCOTONE × Sixtar Gate: STARTRAIL [ALBUM]",
+      "title": "POCOTONE × Sixtar Gate: STARTRAIL",
       "date": "2023.04.01",
       "byline": "founder",
       "type": "리듬게임 'Sixtar Gate: STARTRAIL' POCOTONE Pack",
