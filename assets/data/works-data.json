@@ -119,7 +119,11 @@
         "edit"
       ],
       "field": "game",
-      "origin": "kr"
+      "origin": "kr",
+      "titles": {
+        "en": "Drawing Summer",
+        "jp": "Drawing Summer"
+      }
     },
     {
       "slug": "love-novel",
@@ -1963,7 +1967,7 @@
     },
     {
       "slug": "always-with-you",
-      "artist": "에픽세븐 (EPIC SEVEN)",
+      "artist": "에픽세븐",
       "title": "7th world: Always with you",
       "date": "2022.11.10",
       "byline": "founder",
@@ -1993,7 +1997,7 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5"
+              "type": "Game 'EPIC SEVEN' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
@@ -2018,7 +2022,7 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5"
+              "type": "Game 'EPIC SEVEN' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
@@ -2043,7 +2047,7 @@
           "translations": {
             "en": {
               "title": "7th world: Always with you",
-              "type": "Game 'Epic Seven' OST Project #5"
+              "type": "Game 'EPIC SEVEN' OST Project #5"
             },
             "jp": {
               "title": "7th world: Always with you",
@@ -2059,8 +2063,8 @@
       "format": "Single",
       "translations": {
         "en": {
-          "artist": "Epic Seven",
-          "type": "Game 'Epic Seven' OST Project #5"
+          "artist": "EPIC SEVEN",
+          "type": "Game 'EPIC SEVEN' OST Project #5"
         },
         "jp": {
           "artist": "エピックセブン",

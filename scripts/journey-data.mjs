@@ -26,12 +26,18 @@ function creditsIn(text, lang, roles) {
   }).join('\n');
 }
 
+// An artist line of the other work in another language: the names stay as written; only the words around them
+// (an original's singer, 'and N others', a contest's number, a musical, a Japanese edition) are said in that language.
+const artistIn = (text, lang) => (lang === 'kr' ? text : lang === 'en'
+  ? text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1').replace(/뮤지컬\s*/g, 'musical ').replace(/일본판/g, 'Japanese edition')
+  : text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回').replace(/뮤지컬\s*/g, 'ミュージカル ').replace(/일본판/g, '日本版'));
+
 export function journeyWorks(worksData, lang, creditRoles) {
   const local = (item) => (lang === 'kr' ? item : merge(item, lang));
   // (a work's or a track's title by the works model's rule: official titles only, never a translation)
   const unit = (item, origin) => {
     const u = local(item);
-    return { cdZoom: item.cdZoom || 1, title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: item.date || '', roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
+    return { cdZoom: item.cdZoom || 1, title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
   };
   const gains = (worksData.loudness && worksData.loudness.files) || {};
   const gainOf = (src) => (src && gains[src] && typeof gains[src].gain === 'number' ? gains[src].gain : 0);
@@ -66,11 +72,12 @@ export function journeyExtras(site, worksData, lang) {
   const c = journeyCopy(site, lang), cardRoles = c.cardRoles || {}, dates = site.videoDates || {};
   const keysOf = (roles) => String(roles || '').split(/\s*·\s*/).map((w) => w.replace(/\s*\(.*\)$/, '')).filter(Boolean);
   const roleText = (roles) => String(roles || '').split(/\s*·\s*/).filter(Boolean).map((word) => { const m = word.match(/^(.*?)(\s*\(.*\))?$/); return (cardRoles[m[1]] || m[1]) + (m[2] || ''); }).join(' · ');
-  const dateText = (d) => { const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return String(d); return lang === 'en' ? `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1]} ${+m[3]}, ${m[1]}` : `${m[1]}.${m[2]}.${m[3]}`; };
+  // (dates are written the international way in every language: 2022-11-10)
+  const dateText = (d) => String(d).replace(/\./g, '-');
   const gains = (worksData.loudness && worksData.loudness.files) || {};
   const card = (it, extra = {}) => {
     const yt = ytId(it.youtube), shown = String((yt && dates[yt]) || it.date || '');
-    return { title: plain(titleIn(it, it.origin, lang)), artist: it.artist || '', roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), gain: (it.audio && gains[it.audio] && gains[it.audio].gain) || 0, date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
+    return { title: plain(titleIn(it, it.origin, lang)), artist: artistIn(it.artist || '', lang), roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), gain: (it.audio && gains[it.audio] && gains[it.audio].gain) || 0, date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
   };
   const own = [];
   for (const w of worksData.works) {
