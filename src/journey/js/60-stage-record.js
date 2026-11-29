@@ -21,6 +21,8 @@ let cur = null, recK = 0, recShown = -1, flow = [], trackEls = {}, albumOpen = -
 // (where the record sits across a wide screen: further left where the screen is not so wide, as a tablet held on its
 // side, so the card on the right does not cover the record in front)
 const recX = () => (W < 1360 ? 0.3 : 0.36);
+// (and across the screen: a tablet held upright a little left of the middle, so the CD in focus on the right keeps inside it)
+const cxAt = () => (NARROW && W >= 700 ? W * 0.44 : NARROW ? W / 2 : W * recX());
 // a CD's hub and hole read from 160px across (the design system's CD); on a large phone it grows with the layout
 const CD_READ = 165, cdRead = () => CD_READ * Math.max(1, PZ);
 // where on the swirl the work in focus sits (an angle, 0 to the right, clockwise): on the right on a wide screen or
@@ -34,10 +36,10 @@ const cardTopNow = () => (cardTop == null ? (cardTop = readout.getBoundingClient
 // (and again whenever the card changes height: its Play becoming Pause can take another row)
 if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; }).observe(readout);
 function buildCurrent() {
-  // (a tablet held upright gets a record as big as its width allows, above its card)
+  // (a tablet held upright gets a record as big as its width allows, filling the room above its card)
   const TAB = NARROW && W >= 700;
-  let Rf = TAB ? Math.min(W * 0.4, H * 0.26) : NARROW ? Math.min(W * 0.34, H * 0.2) : Math.min(W * (W < 1360 ? 0.22 : 0.26), H * 0.37), size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.14, 92, 128 * PZ);
-  const cy0 = TAB ? H * 0.34 : NARROW ? H * 0.31 : H * 0.5;
+  let Rf = TAB ? Math.min(W * 0.42, H * 0.31) : NARROW ? Math.min(W * 0.34, H * 0.2) : Math.min(W * (W < 1360 ? 0.22 : 0.26), H * 0.37), size = TAB ? clamp(W * 0.2, 90, 180) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.14, 92, 128 * PZ);
+  const cy0 = TAB ? H * 0.37 : NARROW ? H * 0.31 : H * 0.5;
   cardTop = null;
   // (on a phone the swirl fills the room between the tabs and the work's card, the same on every phone: its radius
   // from that room, the whole of it in the middle of it, the CD in focus at its bottom; see placeCurrent)
@@ -49,7 +51,7 @@ function buildCurrent() {
     phoneFit = { r, lift: 18 * PZ + Math.max(0, room - r * RISE) / 2, veil: top };
   }
   if (phoneFit) Rf = phoneFit.r;
-  cur = { cx: NARROW ? W / 2 : W * recX(), cy: cy0, cy0, F: Rf * VIEW, size, Rf, Rf0: Rf, merge: 0, far: FAR, fade: 1, focus: focusAngle(), lift: phoneFit ? phoneFit.lift : 26, cd: cdRead(), veil: phoneFit ? phoneFit.veil : null };
+  cur = { cx: cxAt(), cy: cy0, cy0, F: Rf * VIEW, size, Rf, Rf0: Rf, merge: 0, far: FAR, fade: 1, focus: focusAngle(), lift: phoneFit ? phoneFit.lift : 26, cd: cdRead(), veil: phoneFit ? phoneFit.veil : null };
   // where the staff begins on screen when the record opens: the world's line comes in there along the way the
   // staff leaves it. The staff is turned so its head sits upper right, and turns back as the camera dives in.
   { const c0 = -VIEW - 2.2, r0 = cur.focus - ((c0 + VIEW) / DZ) * TURN, at = (z) => { const a = (z / DZ) * TURN + r0 + cur.off, r = Rf * shrink(z - c0); return [W / 2 + Math.cos(a) * r, cur.cy0 + Math.sin(a) * r]; };
@@ -99,7 +101,7 @@ function placeCurrent(lr) {
   const dive = ease((lr - 0.02) / 0.1), out = ease((lr - 0.91) / 0.09);
   // diving: from above the groove (a flat spiral) down into it; leaving: back up out of it, to see it whole
   const camIn = lerp(-VIEW - 2.2, focusZ - VIEW, dive), camZ = lerp(camIn, CEND, out);
-  cur.cx = lerp(lerp(W / 2, NARROW ? W / 2 : W * recX(), dive), W / 2, out); cur.cy = lerp(cur.cy0, H * 0.5, out);
+  cur.cx = lerp(lerp(W / 2, cxAt(), dive), W / 2, out); cur.cy = lerp(cur.cy0, H * 0.5, out);
   // (seen whole, it is as big as the record it becomes)
   cur.Rf = lerp(cur.Rf0, (Math.min(W, H) * 0.34) / shrink(HEAD - CEND), out); cur.merge = out; cur.far = lerp(FAR, 40, out); cur.fade = 1 - ease(out / 0.5);
   const roll = cur.focus - ((camZ + VIEW) / DZ) * TURN + (cur.off || 0) * (1 - dive);

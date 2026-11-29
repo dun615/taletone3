@@ -49,6 +49,10 @@
   --tt-sans:"TALETONE Latin Ko",NanumSquareRound,"M PLUS Rounded 1c",Manjari,sans-serif;
   /* letter-spacing by language (the design system's tokens.json): headings, titles (a work's name), running text, and
      text of 13px or less; Latin labels in capitals take --tt-track-label whatever the page's language */
+  /* the design system's text steps (tokens.json type): label, caption, a control's words, body, title, whisper,
+     heading, display-ko. Every size on the page is one of them; a size that follows the screen moves between two. */
+  --tt-fs-label:12px; --tt-fs-caption:13px; --tt-fs-ui:14px; --tt-fs-body:16px; --tt-fs-title:20px; --tt-fs-whisper:28px;
+  --tt-fs-heading:32px; --tt-fs-display:48px;
   --tt-track-head:-.02em; --tt-track-title:-.02em; --tt-track:-.01em; --tt-track-small:0; --tt-track-label:.11em; /* (.16em with the +.05em
      the Korean pages' Latin carries in its capitals) */
   /* motion: the brand's spring (the story's own pieces arriving: messages, cards, the record), and two crisp curves
@@ -74,7 +78,7 @@ html:lang(ja) body{word-break:normal;word-break:auto-phrase;line-break:strict;ov
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--tt-canvas)}
-body{margin:0;background:var(--tt-canvas);color:var(--tt-ink);font-family:var(--tt-sans);font-size:16px;line-height:1.8;letter-spacing:var(--tt-track);font-synthesis-weight:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--tt-canvas);color:var(--tt-ink);font-family:var(--tt-sans);font-size:var(--tt-fs-body);line-height:1.8;letter-spacing:var(--tt-track);font-synthesis-weight:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 b,strong,h1,h2,h3{font-weight:700}
 button{font:inherit;color:inherit}
 a{color:inherit}
@@ -88,12 +92,12 @@ img{max-width:100%}
 /* TALETONE's face in a conversation: the ink mark on the pale light, as the invitation's icon */
 .jy-av{flex:none;width:var(--av,40px);height:var(--av,40px);border-radius:50%;background:var(--tt-holo);color:var(--tt-ink);display:grid;place-items:center}
 .jy-av svg{width:50%;height:auto;display:block}
-.jy-say{display:flex;align-items:flex-end;gap:12px;margin:0;max-width:min(540px,100%);font-size:clamp(18px,1.55vw,22px);line-height:1.5}
+.jy-say{display:flex;align-items:flex-end;gap:12px;margin:0;max-width:min(540px,100%);font-size:clamp(16px,1.4vw,20px);line-height:1.5}
 .jy-bub{display:grid;margin:0;background:var(--tt-canvas);color:var(--tt-ink);border-radius:22px 22px 22px 6px;padding:14px 20px;outline:1px solid var(--tt-canvas-shade);outline-offset:-1px}
 .jy-bub>*{grid-area:1/1}
-.jy-tx b{display:block;font-size:18px}
-.jy-tx small{display:block;margin-top:4px;font-size:15px;line-height:1.6;color:var(--tt-ink-muted)}
-.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:15px;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
+.jy-tx b{display:block;font-size:var(--tt-fs-title)}
+.jy-tx small{display:block;margin-top:4px;font-size:var(--tt-fs-ui);line-height:1.6;color:var(--tt-ink-muted)}
+.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
 .jy-btn-ink{background:var(--tt-ink);color:var(--tt-on-ink);border-color:var(--tt-ink)}
 .jy-btn-quiet{border-color:var(--tt-canvas-shade)}
 .jy-round{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--tt-ink);border-radius:50%;background:var(--tt-canvas);cursor:pointer;transition:transform .16s var(--tt-ease-out)}
@@ -116,7 +120,7 @@ img{max-width:100%}
 .jy-menu ul{list-style:none;margin:0;padding:0}
 /* the languages, in the header */
 .jy-langtog{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(254,254,254,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade)}
-.jy-langtog a{display:grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:999px;text-decoration:none;font-family:var(--tt-display);font-weight:700;font-size:12px;letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted);transition:background .25s,color .25s}
+.jy-langtog a{display:grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:999px;text-decoration:none;font-family:var(--tt-display);font-weight:700;font-size:var(--tt-fs-label);letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted);transition:background .25s,color .25s}
 .jy-langtog a:hover{color:var(--tt-ink)}
 .jy-langtog a[aria-current]{background:var(--tt-ink);color:var(--tt-on-ink)}
 .jy-ink .jy-langtog{background:rgba(20,28,48,.58);outline-color:rgba(254,254,254,.16)}

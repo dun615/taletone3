@@ -27,10 +27,15 @@ function creditsIn(text, lang, roles) {
 }
 
 // An artist line of the other work in another language: the names stay as written; only the words around them
-// (an original's singer, 'and N others', a contest's number, a musical, a Japanese edition) are said in that language.
-const artistIn = (text, lang) => (lang === 'kr' ? text : lang === 'en'
-  ? text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1').replace(/뮤지컬\s*/g, 'musical ').replace(/일본판/g, 'Japanese edition')
-  : text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回').replace(/뮤지컬\s*/g, 'ミュージカル ').replace(/일본판/g, '日本版'));
+// (an original's singer, 'and N others', a contest's number, and the events and games of site-content.json artistWords)
+// are said in that language.
+function artistIn(text, lang, words = {}) {
+  if (lang === 'kr') return text;
+  for (const k of Object.keys(words).sort((x, y) => y.length - x.length)) if (text.includes(k)) text = text.split(k).join(words[k][lang] || k);
+  return lang === 'en'
+    ? text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1')
+    : text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回');
+}
 
 export function journeyWorks(worksData, lang, creditRoles) {
   const local = (item) => (lang === 'kr' ? item : merge(item, lang));
@@ -77,7 +82,7 @@ export function journeyExtras(site, worksData, lang) {
   const gains = (worksData.loudness && worksData.loudness.files) || {};
   const card = (it, extra = {}) => {
     const yt = ytId(it.youtube), shown = String((yt && dates[yt]) || it.date || '');
-    return { title: plain(titleIn(it, it.origin, lang)), artist: artistIn(it.artist || '', lang), roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), gain: (it.audio && gains[it.audio] && gains[it.audio].gain) || 0, date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
+    return { title: plain(titleIn(it, it.origin, lang)), artist: artistIn(it.artist || '', lang, site.artistWords), roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), gain: (it.audio && gains[it.audio] && gains[it.audio].gain) || 0, date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
   };
   const own = [];
   for (const w of worksData.works) {

@@ -28,27 +28,27 @@
 .jy-nh{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:var(--tt-track-small)}
 .jy-nh b{font-family:var(--tt-display);letter-spacing:var(--tt-track-label)}
 .jy-nh em{margin-left:auto;font-style:normal;color:var(--tt-on-ink-muted)}
-.jy-nb{display:block;font-size:12px;margin-top:3px;line-height:1.45;letter-spacing:var(--tt-track-small)}
-.jy-nb strong{display:block;font-size:13px;font-weight:700;letter-spacing:var(--tt-track-small)}
+.jy-nb{display:block;font-size:var(--tt-fs-label);margin-top:3px;line-height:1.45;letter-spacing:var(--tt-track-small)}
+.jy-nb strong{display:block;font-size:var(--tt-fs-caption);font-weight:700;letter-spacing:var(--tt-track-small)}
 /* the invitation's icon: an envelope sealed with a star, on the charm's iridescent colours */
 .jy-ni{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--tt-holo)}
 /* its action: enter (the whole phone is the button; this shows what it does) */
 /* (in a row of its own, in the middle) */
 .jy-na-row{flex-basis:100%;display:flex;justify-content:center}
-.jy-na{display:inline-grid;place-items:center;min-width:96px;height:30px;margin-top:2px;padding:0 18px;border-radius:999px;background:var(--tt-on-ink);color:var(--tt-ink);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-small)}
+.jy-na{display:inline-grid;place-items:center;min-width:96px;height:30px;margin-top:2px;padding:0 18px;border-radius:999px;background:var(--tt-on-ink);color:var(--tt-ink);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-small)}
 .jy-phone:hover .jy-na{background:#fff}
 
 .jy-voice{display:flex;flex-direction:column;gap:12px}
-.jy-hint{margin:0;font-size:15px;color:var(--tt-ink-muted)}
+.jy-hint{margin:0;font-size:var(--tt-fs-body);color:var(--tt-ink-muted)}
 .jy-filters{display:flex;flex-direction:column;gap:8px}
 .jy-frow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .jy-frow-sub{padding-left:22px;position:relative}
 .jy-frow-sub::before{content:"";position:absolute;left:8px;top:-8px;width:10px;height:24px;border-left:1.5px solid var(--tt-hair-shadow);border-bottom:1.5px solid var(--tt-hair-shadow);border-bottom-left-radius:6px}
-.jy-fcap{margin-right:6px;font-size:13px;font-weight:700;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
-.jy-fchip{height:36px;padding:0 14px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.jy-fcap{margin-right:6px;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
+.jy-fchip{height:36px;padding:0 14px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font-size:var(--tt-fs-ui);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .jy-fchip:hover{border-color:var(--tt-ink)}
 .jy-fchip[aria-pressed="true"]{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink);font-weight:700}
-.jy-frow-sub .jy-fchip{height:32px;font-size:13px;letter-spacing:var(--tt-track-small)}
+.jy-frow-sub .jy-fchip{height:32px;font-size:var(--tt-fs-caption);letter-spacing:var(--tt-track-small)}
 .jy-record{position:relative}
 .jy-spiral{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .jy-sw-btn{width:100%;display:flex;align-items:center;gap:14px;padding:6px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer;line-height:1.4}
@@ -60,16 +60,16 @@
 .jy-vy{position:relative;flex:none;display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--tt-canvas-hair);-webkit-mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px));mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px))}
 .jy-vy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:var(--z,1)} /* (--z: a cover with a frame at its edge, drawn larger: cdZoom) */
 .jy-vy::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 12.5%,rgb(254 254 254/.55) 12.5%,rgb(254 254 254/.55) calc(19% - 1px),rgb(20 28 48/.14) calc(19% - 1px),rgb(20 28 48/.14) 19%,transparent 19%,transparent calc(100% - 1px),rgb(20 28 48/.1) calc(100% - 1px))}
-.jy-sw-t b{display:block;font-size:15px}
-.jy-sw-t span{display:block;font-size:13px;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
+.jy-sw-t b{display:block;font-size:var(--tt-fs-body)}
+.jy-sw-t span{display:block;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-sw.dim{opacity:.35}
 /* the featured works: a badge */
-.jy-pin{display:inline-block;margin-left:auto;flex:none;padding:3px 9px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-small);white-space:nowrap}
-.jy-ro-pin{display:inline-block;align-self:flex-start;width:max-content;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-small)}
+.jy-pin{display:inline-block;margin-left:auto;flex:none;padding:3px 9px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-small);white-space:nowrap}
+.jy-ro-pin{display:inline-block;align-self:flex-start;width:max-content;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-small)}
 .jy-sw.dim .jy-vy{filter:grayscale(1)}
 .jy-readout{display:none}
 .jy-contact{display:flex;flex-direction:column;gap:22px}
-.jy-ct{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.35;font-weight:400;letter-spacing:var(--tt-track-head)}
+.jy-ct{margin:0;font-size:clamp(28px,2.6vw,32px);line-height:1.35;font-weight:400;letter-spacing:var(--tt-track-head)}
 
 /* the Epilogue is the only dark place */
 /* the inquiry: on Paper, as every page is (the form is the one place with the function colours) */
@@ -79,14 +79,14 @@ html:not(.jy-stage-mode) .jy-ch[data-ch="epi"],.jy-stage-mode.jy-ink .jy-contact
 html:not(.jy-stage-mode) .jy-ch[data-ch="epi"]{background:var(--tt-canvas)}
 .jy-form{display:flex;flex-direction:column;gap:16px}
 .jy-field{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;border:0;min-width:0}
-.jy-field label,.jy-field legend{font-size:13px;color:var(--tt-ink-muted);padding:0;letter-spacing:var(--tt-track-small)}
+.jy-field label,.jy-field legend{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);padding:0;letter-spacing:var(--tt-track-small)}
 /* a field is a line to write on: ink, 1px, no box */
-.jy-field input{font:inherit;font-size:16px;color:var(--tt-ink);background:transparent;border:0;border-bottom:1px solid var(--tt-ink);padding:8px 0;border-radius:0;min-width:0}
+.jy-field input{font:inherit;font-size:var(--tt-fs-body);color:var(--tt-ink);background:transparent;border:0;border-bottom:1px solid var(--tt-ink);padding:8px 0;border-radius:0;min-width:0}
 .jy-field input::placeholder,.jy-field textarea::placeholder{color:var(--tt-ink-muted);opacity:1}
 .jy-field input:focus,.jy-field textarea:focus{outline:2px solid var(--tt-focus);outline-offset:3px}
 .jy-field input[aria-invalid="true"]{border-bottom:2px solid var(--tt-status-error);padding-bottom:7px}
-.jy-ferr{margin:0;font-size:13px;line-height:1.6;color:var(--tt-status-error);letter-spacing:var(--tt-track-small)}
-.jy-field textarea{font:inherit;font-size:16px;color:var(--tt-ink);background:transparent;border:0;border-bottom:1px solid var(--tt-ink);padding:8px 0;border-radius:0;min-width:0;resize:vertical;min-height:56px}
+.jy-ferr{margin:0;font-size:var(--tt-fs-caption);line-height:1.6;color:var(--tt-status-error);letter-spacing:var(--tt-track-small)}
+.jy-field textarea{font:inherit;font-size:var(--tt-fs-body);color:var(--tt-ink);background:transparent;border:0;border-bottom:1px solid var(--tt-ink);padding:8px 0;border-radius:0;min-width:0;resize:vertical;min-height:56px}
 .jy-more{border-top:1px solid var(--tt-canvas-shade);padding-top:8px}
 .jy-more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700;color:var(--tt-ink-muted);list-style:none}
 .jy-more summary::-webkit-details-marker{display:none}
@@ -96,15 +96,15 @@ html:not(.jy-stage-mode) .jy-ch[data-ch="epi"]{background:var(--tt-canvas)}
 .jy-chips{display:flex;flex-wrap:wrap;gap:6px}
 .jy-chip{position:relative;display:inline-flex;cursor:pointer}
 .jy-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.jy-chip span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--tt-ink);border-radius:999px;font-size:14px}
+.jy-chip span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--tt-ink);border-radius:999px;font-size:var(--tt-fs-ui)}
 .jy-chip input:checked+span{background:var(--tt-ink);color:var(--tt-canvas);border-color:var(--tt-ink);font-weight:700}
 .jy-chip input:focus-visible+span{outline:2px solid var(--tt-focus);outline-offset:3px}
 /* the button: an ink pill, 52px; resting (while it sends) on canvas-shade with ink-muted words */
 .jy-send{align-self:flex-start;margin-top:6px;height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-canvas);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-send:disabled{background:var(--tt-canvas-shade);color:var(--tt-ink-muted);cursor:default;transform:none}
-.jy-note{margin:0;min-height:1.6em;font-size:14px;color:var(--tt-ink-muted)}
+.jy-note{margin:0;min-height:1.6em;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
 .jy-note.err{color:var(--tt-status-error)}
 .jy-note.ok{color:var(--tt-status-success)}
-.jy-mail{margin:0;font-size:14px}
+.jy-mail{margin:0;font-size:var(--tt-fs-ui)}
 .jy-mail a{display:inline-flex;align-items:center;min-height:44px;color:var(--tt-ink-muted);text-underline-offset:3px}
 .jy-rewind{align-self:flex-start;height:44px;padding:0 18px 0 14px;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:10px;cursor:pointer}
