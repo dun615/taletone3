@@ -1,0 +1,10 @@
+/* A monitor larger than a 1680 by 980 desk screen (html.jy-big, with --pz from 62-stage-loop): the bar, the chapter
+   list, the first screen's words, the record's tabs, filters and card, the player, the inquiry and the sheets take the
+   screen's scale, as a phone's controls take the phone's, so nothing stays the size of a small screen on a large one.
+   (The words on the line and the CDs are scaled by the script: 54-stage-conversation, 60-stage-record.) */
+html.jy-big.jy-stage-mode .jy-top,html.jy-big.jy-stage-mode .jy-rail,html.jy-big.jy-stage-mode .jy-tabs,html.jy-big.jy-stage-mode .jy-filters,html.jy-big.jy-stage-mode .jy-readout,html.jy-big.jy-stage-mode .jy-np,html.jy-big.jy-stage-mode .jy-towork,html.jy-big.jy-stage-mode .jy-lead,html.jy-big.jy-stage-mode .jy-contact,html.jy-big.jy-stage-mode .jy-hint,html.jy-big.jy-stage-mode .jy-cue,html.jy-big.jy-stage-mode .jy-sheet,html.jy-big .jy-box,html.jy-big.jy-stage-mode .jy-shelf-in,html.jy-big.jy-stage-mode .jy-shelf .jy-x,html.jy-big.jy-stage-mode .jy-room-h{zoom:var(--pz,1)}
+/* (the way on is placed by the script, so its words and button grow by their sizes) */
+html.jy-big .jy-goon p{font-size:calc(16px * var(--pz,1))}
+html.jy-big .jy-goon button{height:calc(46px * var(--pz,1));font-size:calc(16px * var(--pz,1))}
+html.jy-big .jy-goon button svg{width:calc(14px * var(--pz,1));height:calc(14px * var(--pz,1))}
+html.jy-big .jy-goon button{padding:0 calc(18px * var(--pz,1)) 0 calc(22px * var(--pz,1))}

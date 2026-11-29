@@ -46,7 +46,7 @@ const grain = `<svg class="jy-grain" aria-hidden="true" focusable="false"><filte
 
 export function renderJourney({ lang, route, seoPage, site, worksData, assets, head = '' }) {
   const c = journeyCopy(site, lang.key);
-  const works = journeyWorks(worksData, lang.key);
+  const works = journeyWorks(worksData, lang.key, site.creditRoles);
   const extras = journeyExtras(site, worksData, lang.key);
   const wm = merge(site.worksMeta || {}, lang.key);
   const html = lang.html;
@@ -106,11 +106,11 @@ ${MARK_DEFS}
   <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters || c.menu)}">
     <ul>
 ${['pro', 'tale', 'tone', 'record', 'epi'].map((k) => `      <li><a href="${href({ pro: '/', tale: '/about/', tone: '/approach/', record: '/discography/', epi: '/contact/' }[k])}" data-go="${k}">${esc(c.rail[k])}</a></li>`).join('\n')}
-      <li><a href="${href('/about/')}" data-go="profile">${esc(c.profile)}</a></li>
+      <li><a href="${href('/about/')}?profile" data-go="profile">${esc(c.profile)}</a></li>
     </ul>
   </nav>
 </header>
-<nav class="jy-rail" aria-label="${esc(c.chapters || c.menu)}"><ol>${['pro', 'tale', 'tone', 'record', 'epi'].map((k) => `<li><a href="${href({ pro: '/', tale: '/about/', tone: '/approach/', record: '/discography/', epi: '/contact/' }[k])}" data-go="${k}"><span>${esc(c.rail[k])}</span><i aria-hidden="true"></i></a></li>`).join('') + `<li class="jy-rail-pf"><a href="${href('/about/')}" data-go="profile"><span>${esc(c.profile)}</span><i aria-hidden="true"></i></a></li>`}</ol></nav>
+<nav class="jy-rail" aria-label="${esc(c.chapters || c.menu)}"><ol>${['pro', 'tale', 'tone', 'record', 'epi'].map((k) => `<li><a href="${href({ pro: '/', tale: '/about/', tone: '/approach/', record: '/discography/', epi: '/contact/' }[k])}" data-go="${k}"><span>${esc(c.rail[k])}</span><i aria-hidden="true"></i></a></li>`).join('') + `<li class="jy-rail-pf"><a href="${href('/about/')}?profile" data-go="profile"><span>${esc(c.profile)}</span><i aria-hidden="true"></i></a></li>`}</ol></nav>
 <div class="jy-track" id="jy-track" aria-hidden="true"></div>
 <main class="jy" id="journey">
 <div class="jy-stage" id="jy-stage">
@@ -174,21 +174,16 @@ ${c.caseStudy ? (() => {
   ${hx('/discography/', 'jy-h-record', route === '/discography/' ? c.rail.record : labels[4])}
   <div class="jy-voice" aria-live="polite">${bubble('jy-found', lines(c.found))}</div>
   <p class="jy-hint" id="jy-hint">${esc(c.turnHint)}</p>
+  <div class="jy-tabs" id="jy-tabs" role="tablist" aria-label="${esc(c.discography)}">${[['songs', works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0)], ['mix', extras[0].items.length], ['etc', extras[1].items.length]].map(([k, n], i) => `<button type="button" role="tab" class="jy-tab" data-tab="${k}" aria-selected="${i === 0}"${i ? ' aria-controls="jy-shelf"' : ''}>${esc(c.tabs[k])}<small>${n}${esc((c.tabUnits || {})[k] || '')}</small></button>`).join('')}<button type="button" class="jy-hist" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
   <button type="button" class="jy-fbtn" id="jy-fbtn" aria-expanded="false" aria-controls="jy-filters">${esc(c.filter)}</button>
   <div class="jy-filters" id="jy-filters">
     <p class="jy-fhead"><b>${esc(c.filter)}</b><button class="jy-x jy-fclose" type="button" id="jy-fclose" aria-label="${esc(c.close)}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></p>
     <div class="jy-frow" role="group" aria-label="${esc(c.fieldCaption)}"><span class="jy-fcap" aria-hidden="true">${esc(c.fieldCaption)}</span>${['all', 'game', 'artist', 'original'].map((f) => `<button type="button" class="jy-fchip" data-field="${f}" aria-pressed="${f === 'all'}">${esc(f === 'all' ? c.all : field(f))}</button>`).join('')}</div>
     <div class="jy-frow jy-frow-sub" role="group" aria-label="${esc(c.roleCaption)}"><span class="jy-fcap" aria-hidden="true">${esc(c.roleCaption)}</span>${['all', 'produce', 'compose', 'arrange', 'lyrics'].map((r) => `<button type="button" class="jy-fchip" data-role="${r}" aria-pressed="${r === 'all'}">${esc(r === 'all' ? c.all : c.roles[r])}</button>`).join('')}</div>
   </div>
-  <div class="jy-record" id="jy-record">
-    <div class="jy-tracks" id="jy-tracks"></div>
-    <ol class="jy-spiral" id="jy-spiral" aria-label="${esc(c.discography)}">
-${works.map((w, i) => `      <li class="jy-sw${w.pinned ? ' pin' : ''}" data-i="${i}" data-slug="${esc(w.slug)}" data-field="${esc(w.field)}" data-roles="${esc(w.roles.join(' '))}"${w.tracks.length > 1 ? ' data-album=""' : ''}><button type="button" class="jy-sw-btn" data-open="${esc(w.slug)}"><span class="jy-glow" aria-hidden="true" style="--g:url(/${esc(w.thumb)})"></span><span class="jy-vy" aria-hidden="true"${w.cdZoom > 1 ? ` style="--z:${w.cdZoom}"` : ''}><img src="/${esc(w.thumb)}" alt="" loading="lazy" decoding="async"></span><span class="jy-sw-t"><b>${esc(w.title)}</b><span>${esc(w.artist)} · ${esc(year(w))}</span></span>${w.pinned ? `<span class="jy-pin">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}</button></li>`).join('\n')}
-    </ol>
-  </div>
   <div class="jy-readout" id="jy-readout" aria-live="polite">
     <p class="jy-ro-pin" id="jy-ro-pin" hidden></p>
-    <p class="jy-ro-n"><span id="jy-ro-i">01</span> / ${String(works.length).padStart(2, '0')}<span id="jy-ro-c"></span></p>
+    <p class="jy-ro-n">${esc(c.countLabel || '')} <span id="jy-ro-i">01</span> / ${String(works.length).padStart(2, '0')}<span id="jy-ro-c"></span></p>
     <p class="jy-ro-t" id="jy-ro-t"></p>
     <p class="jy-ro-a" id="jy-ro-a"></p>
     <p class="jy-ro-m" id="jy-ro-m"></p>
@@ -198,12 +193,17 @@ ${works.map((w, i) => `      <li class="jy-sw${w.pinned ? ' pin' : ''}" data-i="
     <div class="jy-ro-btns"><button type="button" class="jy-btn jy-btn-ink" id="jy-ro-play">${esc(c.listen)}</button><button type="button" class="jy-btn" id="jy-ro-open">${esc(c.detail)}</button></div>
     <div class="jy-ro-nav"><button type="button" class="jy-round" id="jy-ro-prev" aria-label="${esc(c.prev)}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="jy-round" id="jy-ro-next" aria-label="${esc(c.next)}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="jy-btn jy-btn-quiet" id="jy-view" aria-pressed="false" data-on="${esc(c.recordView)}" data-off="${esc(c.listView)}">${esc(c.listView)}</button></div>
   </div>
-  <div class="jy-tabs" id="jy-tabs" role="tablist" aria-label="${esc(c.discography)}">${[['songs', works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0)], ['mix', extras[0].items.length], ['etc', extras[1].items.length]].map(([k, n], i) => `<button type="button" role="tab" class="jy-tab" data-tab="${k}" aria-selected="${i === 0}"${i ? ' aria-controls="jy-shelf"' : ''}>${esc(c.tabs[k])}<small>${n}</small></button>`).join('')}<button type="button" class="jy-hist" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
+  <div class="jy-record" id="jy-record">
+    <div class="jy-tracks" id="jy-tracks"></div>
+    <ol class="jy-spiral" id="jy-spiral" aria-label="${esc(c.discography)}">
+${works.map((w, i) => `      <li class="jy-sw${w.pinned ? ' pin' : ''}" data-i="${i}" data-slug="${esc(w.slug)}" data-field="${esc(w.field)}" data-roles="${esc(w.roles.join(' '))}"${w.tracks.length > 1 ? ' data-album=""' : ''}><button type="button" class="jy-sw-btn" data-open="${esc(w.slug)}"><span class="jy-glow" aria-hidden="true" style="--g:url(/${esc(w.thumb)})"></span><span class="jy-vy" aria-hidden="true"${w.cdZoom > 1 ? ` style="--z:${w.cdZoom}"` : ''}><img src="/${esc(w.thumb)}" alt="" loading="lazy" decoding="async"></span><span class="jy-sw-t"><b>${esc(w.title)}</b><span>${esc(w.artist)} · ${esc(year(w))}</span></span>${w.pinned ? `<span class="jy-pin">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}</button></li>`).join('\n')}
+    </ol>
+  </div>
   <section class="jy-shelf" id="jy-shelf" aria-labelledby="jy-shelf-h" hidden>
     <button class="jy-x" type="button" id="jy-shelf-x" aria-label="${esc(c.close)}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
-    <div class="jy-shelf-in"><p class="jy-shelf-k" id="jy-shelf-k"></p><h3 id="jy-shelf-h"></h3><p class="jy-shelf-n" id="jy-shelf-n"></p><div class="jy-shelf-roles" id="jy-shelf-roles" role="group"></div><ul class="jy-cards" id="jy-cards"></ul><button type="button" class="jy-btn jy-more-btn" id="jy-more" hidden></button></div>
+    <div class="jy-shelf-in"><h3 id="jy-shelf-h"></h3><p class="jy-shelf-n" id="jy-shelf-n"></p><div class="jy-shelf-roles" id="jy-shelf-roles" role="group"></div><ul class="jy-cards" id="jy-cards"></ul><button type="button" class="jy-btn jy-more-btn" id="jy-more" hidden></button></div>
   </section>
-  <div class="jy-extra">${extras.map((g) => `<details><summary>${esc(g.label)} · ${g.items.length}</summary><p>${esc(g.note)}</p><ul>${g.items.map((it) => `<li><b>${esc(it.title)}</b> · ${esc(it.artist)}${it.cover ? ` · ${esc(g.coverTag)}` : ''}${it.own ? ` · ${esc(c.ownSong)}` : ''} · ${esc(it.roles)}${it.dateText ? ` · <time datetime="${esc(it.date)}">${esc(it.dateText)}</time>` : ''}${it.yt ? ` <a href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener">YouTube ${outIcon}</a>` : ''}</li>`).join('')}</ul></details>`).join('')}</div>
+  <div class="jy-extra">${extras.map((g) => `<details><summary>${esc(c.tabs[g.key === 'mixWorks' ? 'mix' : 'etc'])} · ${g.items.length}</summary><p>${esc(g.note)}</p><ul>${g.items.map((it) => `<li><b>${esc(it.title)}</b> · ${esc(it.artist)}${it.cover ? ` · ${esc(g.coverTag)}` : ''}${it.own ? ` · ${esc(c.ownSong)}` : ''} · ${esc(it.roles)}${it.dateText ? ` · <time datetime="${esc(it.date)}">${esc(it.dateText)}</time>` : ''}${it.yt ? ` <a href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener">YouTube ${outIcon}</a>` : ''}</li>`).join('')}</ul></details>`).join('')}</div>
 </section>
 
 <section class="jy-ch" data-ch="done" aria-labelledby="jy-h-done">
@@ -263,7 +263,7 @@ ${works.map((w, i) => `      <li class="jy-sw${w.pinned ? ' pin' : ''}" data-i="
 </section>
 
 <div class="jy-story" id="jy-story" hidden>
-  <div class="jy-box" role="dialog" aria-modal="true" aria-labelledby="jy-s-title">
+  <div class="jy-box" role="dialog" aria-modal="true" aria-labelledby="jy-s-title" tabindex="-1">
     <button class="jy-x" id="jy-s-close" type="button" aria-label="${esc(c.close)}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
     <div class="jy-in">
       <div class="jy-artside"><figure class="jy-s-cover"><span class="jy-vy jy-s-lp" id="jy-s-lp"><img id="jy-s-v" alt=""></span><img class="jy-art" id="jy-s-a" alt=""></figure><div class="jy-s-video" id="jy-s-video" hidden></div><div class="jy-s-film" id="jy-s-film" hidden><button type="button" class="jy-s-filmb" id="jy-s-filmb"><img id="jy-s-filmi" alt="" decoding="async"><span class="jy-s-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></span><span class="jy-s-filml">${esc(c.video)}</span></button></div></div>

@@ -64,7 +64,7 @@
 .jy-sw-t span{display:block;font-size:13px;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-sw.dim{opacity:.35}
 /* the featured works: a badge */
-.jy-pin{display:inline-block;margin-left:auto;flex:none;padding:3px 9px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:11px;font-weight:700;letter-spacing:var(--tt-track-small);white-space:nowrap}
+.jy-pin{display:inline-block;margin-left:auto;flex:none;padding:3px 9px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-small);white-space:nowrap}
 .jy-ro-pin{display:inline-block;align-self:flex-start;width:max-content;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-size:12px;font-weight:700;letter-spacing:var(--tt-track-small)}
 .jy-sw.dim .jy-vy{filter:grayscale(1)}
 .jy-readout{display:none}
@@ -106,5 +106,5 @@ html:not(.jy-stage-mode) .jy-ch[data-ch="epi"]{background:var(--tt-canvas)}
 .jy-note.err{color:var(--tt-status-error)}
 .jy-note.ok{color:var(--tt-status-success)}
 .jy-mail{margin:0;font-size:14px}
-.jy-mail a{color:var(--tt-ink-muted);text-underline-offset:3px}
+.jy-mail a{display:inline-flex;align-items:center;min-height:44px;color:var(--tt-ink-muted);text-underline-offset:3px}
 .jy-rewind{align-self:flex-start;height:44px;padding:0 18px 0 14px;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:10px;cursor:pointer}

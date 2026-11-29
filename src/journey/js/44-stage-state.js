@@ -13,7 +13,8 @@ let W = 0, H = 0, DPR = 1, T = 0, last = 0, passing = false;
 // bottom, the record sits in the middle above its card.
 let NARROW = false, HZ = 0.46;
 // a phone (narrow and under 700px across): its controls are laid out for a 390px phone and scaled to its width (PZ,
-// as --pz in the styles), so every phone shows the same layout whatever its size or shape
+// as --pz in the styles), so every phone shows the same layout whatever its size or shape; a monitor larger than a
+// 1680 by 980 desk screen takes the same scale the other way (html.jy-big), so nothing stays small on it
 let PHONE = false, PZ = 1;
 let chapter = '', caseOffer = false;
 const CASE = ($('.jy-case-btn') || {}).dataset ? $('.jy-case-btn').dataset.open : null;

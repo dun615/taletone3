@@ -54,7 +54,8 @@ function frameLoop(now) {
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
   if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); }
-  on(recordEl, inRecord); on(filtersEl, lr > 0.1 && lr < 0.93); on(fbtn, lr > 0.1 && lr < 0.93); on(tabsEl, lr > 0.1 && lr < 0.93); on(readout, lr > (NARROW ? 0.06 : 0.004) && lr < 0.93); // (on a phone it shares the bottom with the words on arriving, so it waits for them)
+  on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
+  on(readout, lr > (NARROW ? 0.06 : 0.004) && lr < 0.93); // (on a phone it shares the bottom with the words on arriving, so it waits for them)
   on(foundEl, (lm > 0.88 && lm < 1.1 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
   if (inRecord) { recK = clamp((lr - 0.1) / 0.82) * (N - 1); placeCurrent(lr); }
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
@@ -105,8 +106,8 @@ function resize() {
   const keep = steadyU, first = !W;
   W = innerWidth; H = innerHeight; NARROW = W < 761 || H > W * 1.05; HZ = NARROW ? 0.38 : 0.46;
   html.classList.toggle('jy-narrow', NARROW);
-  PHONE = NARROW && W < 700; PZ = PHONE ? clamp(W / 390, 0.8, 1.1) : 1;
-  html.classList.toggle('jy-phone', PHONE); html.style.setProperty('--pz', PZ.toFixed(3));
+  PHONE = NARROW && W < 700; PZ = PHONE ? clamp(W / 390, 0.8, 1.1) : NARROW ? 1 : clamp(Math.min(W / 1680, H / 980), 1, 2.4);
+  html.classList.toggle('jy-phone', PHONE); html.classList.toggle('jy-big', !NARROW && PZ > 1); html.style.setProperty('--pz', PZ.toFixed(3));
   DPR = Math.min(NARROW ? 1.75 : 2, devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   buildWorld(); buildCurrent(); ANCHORS.forEach((a) => { a.w = 0; }); recShown = -1; cloud = null;

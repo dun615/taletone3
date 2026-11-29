@@ -12,12 +12,26 @@ export const merge = (base, lang) => {
 // Each work localized, with only the fields the page and its script use; where its media are found is decided in
 // scripts/works-model.mjs, the same rules the site check and `npm run audit` use.
 
-export function journeyWorks(worksData, lang) {
+// A work's credits in another language: the role names its Korean credits use (site-content.json creditRoles) are said
+// in that language; the people's names and every line it does not know stay as written.
+function creditsIn(text, lang, roles) {
+  if (lang === 'kr' || !roles) return text;
+  const say = (t) => (roles[t.trim()] || {})[lang];
+  return String(text).split('\n').map((line) => {
+    const m = line.match(/^(\s*)(.+?)(\s*[:：]\s*|\s+-\s+)(.*)$/);
+    if (!m) return line;
+    const parts = m[2].split(/(\s*[,/·]\s*|\s+및\s+)/);
+    if (!parts.every((t, i) => i % 2 || say(t))) return line;
+    return m[1] + parts.map((t, i) => (i % 2 ? (/및/.test(t) ? (lang === 'jp' ? '・' : ' & ') : lang === 'jp' && /,/.test(t) ? '、' : t) : say(t))).join('') + m[3] + m[4];
+  }).join('\n');
+}
+
+export function journeyWorks(worksData, lang, creditRoles) {
   const local = (item) => (lang === 'kr' ? item : merge(item, lang));
   // (a work's or a track's title by the works model's rule: official titles only, never a translation)
   const unit = (item, origin) => {
     const u = local(item);
-    return { cdZoom: item.cdZoom || 1, title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), description: plain(u.description || item.description), credits: String(u.credits || item.credits || ''), ...mediaOf(item), youtube: item.youtube || '', date: item.date || '', roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
+    return { cdZoom: item.cdZoom || 1, title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), description: plain(u.description || item.description), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: item.date || '', roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
   };
   const gains = (worksData.loudness && worksData.loudness.files) || {};
   const gainOf = (src) => (src && gains[src] && typeof gains[src].gain === 'number' ? gains[src].gain : 0);
@@ -74,7 +88,7 @@ export function journeyExtras(site, worksData, lang) {
     const g = merge(site[key] || {}, lang), seen = new Set();
     const list = items.filter((it) => { const k = ytId(it.youtube) || it.audio; if (!k || seen.has(k)) return false; seen.add(k); return true; })
       .map((it) => card(it, it.own ? { own: true } : {})).sort((a, b) => b.date.localeCompare(a.date));
-    return { key, label: g.label || '', note: g.note || '', coverTag: g.coverTag || '', roles, items: list };
+    return { key, note: g.note || '', coverTag: g.coverTag || '', roles, items: list };
   };
   return [
     group('mixWorks', [...((site.mixWorks || {}).items || []), ...own, ...etcPost], [['Rec', c.roleRec], ['Edit', c.roleEdit], ['Mix', c.roleMix], ['Master', c.roleMaster]]),
@@ -89,5 +103,5 @@ export function journeyData(site, worksData, lang, copyKeys) {
   const copy = Object.fromEntries(copyKeys.map((k) => [k, c[k]]));
   const missing = copyKeys.filter((k) => c[k] === undefined);
   if (missing.length) throw new Error(`src/journey/js/ reads COPY.${missing.join(', COPY.')}, which ${lang} copy does not have`);
-  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: journeyWorks(worksData, lang), extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
+  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: journeyWorks(worksData, lang, site.creditRoles), extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
 }
