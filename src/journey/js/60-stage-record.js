@@ -19,10 +19,15 @@ const radiusOf = (p) => 1 + (p - 4) * GAP * 0.5;
 const trackLayer = $('#jy-tracks');
 let cur = null, recK = 0, recShown = -1, flow = [], trackEls = {}, albumOpen = -1;
 // (where the record sits across a wide screen: further left where the screen is not so wide, as a tablet held on its
-// side, so the card on the right does not cover the record in front)
-const recX = () => (W < 1360 ? 0.3 : 0.36);
+// side or a 4:3 screen, so the card on the right does not cover the record in front; with room between them)
+const recX = () => (W < 1200 ? 0.27 : W < 1360 ? 0.3 : 0.34);
 // (and across the screen: a tablet held upright a little left of the middle, so the CD in focus on the right keeps inside it)
 const cxAt = () => (NARROW && W >= 700 ? W * 0.44 : NARROW ? W / 2 : W * recX());
+// (where the record goes when it is seen whole at the end, and how big: on a wide screen where the phone of the closing
+// will be, beside the inquiry's column (its right edge: contactRight; 62-stage-loop); on a phone in the middle)
+const contactRight = () => Math.max(180, W * 0.13) + Math.min(460, W - 48);
+const closingX = () => (NARROW ? W / 2 : Math.max(W * 0.72, (contactRight() + W) / 2));
+const closingR = () => (NARROW ? Math.min(W, H) * 0.34 : Math.min(Math.min(W, H) * 0.34, W - closingX() - 24));
 // a CD's hub and hole read from 160px across (the design system's CD); on a large phone it grows with the layout
 const CD_READ = 165, cdRead = () => CD_READ * Math.max(1, PZ);
 // where on the swirl the work in focus sits (an angle, 0 to the right, clockwise): on the right on a wide screen or
@@ -101,9 +106,9 @@ function placeCurrent(lr) {
   const dive = ease((lr - 0.02) / 0.1), out = ease((lr - 0.91) / 0.09);
   // diving: from above the groove (a flat spiral) down into it; leaving: back up out of it, to see it whole
   const camIn = lerp(-VIEW - 2.2, focusZ - VIEW, dive), camZ = lerp(camIn, CEND, out);
-  cur.cx = lerp(lerp(W / 2, cxAt(), dive), W / 2, out); cur.cy = lerp(cur.cy0, H * 0.5, out);
+  cur.cx = lerp(lerp(W / 2, cxAt(), dive), closingX(), out); cur.cy = lerp(cur.cy0, H * 0.5, out);
   // (seen whole, it is as big as the record it becomes)
-  cur.Rf = lerp(cur.Rf0, (Math.min(W, H) * 0.34) / shrink(HEAD - CEND), out); cur.merge = out; cur.far = lerp(FAR, 40, out); cur.fade = 1 - ease(out / 0.5);
+  cur.Rf = lerp(cur.Rf0, closingR() / shrink(HEAD - CEND), out); cur.merge = out; cur.far = lerp(FAR, 40, out); cur.fade = 1 - ease(out / 0.5);
   const roll = cur.focus - ((camZ + VIEW) / DZ) * TURN + (cur.off || 0) * (1 - dive);
   cur.camZ = camZ; cur.roll = roll;
   // (on a phone the swirl is held so that the CD in focus, at its bottom, rests just above the card: where that CD
@@ -227,7 +232,7 @@ function veilCurrent(lr) {
 let grooveSpin = 0;
 function drawGroove(ld, sc, cx, cy) {
   if (!cur) return;
-  cur.cx = cx; cur.cy = cy; cur.Rf = ((Math.min(W, H) * 0.34) / shrink(HEAD - CEND)) * sc;
+  cur.cx = cx; cur.cy = cy; cur.Rf = (closingR() / shrink(HEAD - CEND)) * sc;
   cur.camZ = CEND; cur.merge = 1; cur.far = 40; cur.fade = 0; cur.zMax = 1e9;
   cur.roll = cur.focus - ((CEND + VIEW) / DZ) * TURN + grooveSpin;
   drawCurrent(1, 1 - ease((ld - 0.06) / 0.22));

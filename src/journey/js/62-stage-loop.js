@@ -9,16 +9,29 @@ function syncInert() {
 }
 // (once near the record, its CDs are drawn and their covers fetched; 30-stage)
 let nearRecord = false;
+// (while the visitor reads a chapter's words, its world all but stops (an eighth of its pace) and, as long as nothing
+// is scrolled, is drawn at half the frames: the words are the one thing to look at)
+let worldRate = 1, drawnU = -1, drawnAt = 0;
+// (the address follows the chapter once the visitor is where they came in: 90-start)
+let followUrl = false;
 function frameLoop(now) {
   requestAnimationFrame(frameLoop);
   if (!sized()) resize();
   sceneU = null; autoStep(now);
-  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; if (!reduce) T += dt;
   const u = sceneU != null ? sceneU : U();
+  const zr = auto ? null : zoneOf(u), reading = !!zr && (zr.part === 'read' || u <= readEnd(zr.k) + 0.002); // (the words' end, where the button asks, is reading too)
+  if (reading && u === drawnU && worldRate < 0.3 && now - drawnAt < 30) return;
+  drawnU = u; drawnAt = now;
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  worldRate += ((reading ? 0.12 : 1) - worldRate) * Math.min(1, dt * 2.5);
+  if (!reduce) T += dt * worldRate;
   if (frozenU == null) steadyU = u;
   const ch = chapterOf(u);
   mprog.style.transform = `scaleX(${clamp(u / TOTAL)})`;
-  if (ch !== chapter) { chapter = ch; html.classList.toggle('jy-at-pro', ch === 'pro'); syncInert(); mchap.textContent = COPY.rail[railOf[ch]] || ''; if (ch !== 'record' && sheet === 'filters') setSheet(null); rail.forEach((a) => { if (a.dataset.go === railOf[ch]) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); }
+  if (ch !== chapter) { chapter = ch; html.classList.toggle('jy-at-pro', ch === 'pro'); syncInert(); mchap.textContent = COPY.rail[railOf[ch]] || ''; if (ch !== 'record' && sheet === 'filters') setSheet(null); rail.forEach((a) => { if (a.dataset.go === railOf[ch]) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    // (the address follows: what is read is what a copied link opens; not while a work or the profile has its own)
+    const path = BASE + ROUTE_OF[railOf[ch]];
+    if (followUrl && story.hidden && !profile.classList.contains('open') && location.pathname !== path) setUrl(path); }
   // Prologue: fall into the phone
   const ip = clamp(local(u, 'pro')), cover = Math.max(W / 218, H / 400) * 1.08;
   // the phone grows with the screen: a tablet held upright shows it large, a big monitor too
@@ -54,8 +67,8 @@ function frameLoop(now) {
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
   if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); }
-  on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
-  on(readout, lr > (NARROW ? 0.06 : 0.004) && lr < 0.93); // (on a phone it shares the bottom with the words on arriving, so it waits for them)
+  on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); if (sheet === 'filters' && !(lr > 0.004 && lr < 0.93)) setSheet(null); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
+  on(readout, lr > 0.06 && lr < 0.93); // (it takes the place of the words said on arriving, so it waits for them)
   on(foundEl, (lm > 0.88 && lm < 1.1 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
   if (inRecord) { recK = clamp((lr - 0.1) / 0.82) * (N - 1); placeCurrent(lr); }
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
@@ -70,15 +83,18 @@ function frameLoop(now) {
   letterEl.classList.toggle('up', both); if (both) letterEl.style.setProperty('--up', `${-(emptyEl.offsetHeight + 10)}px`);
   // the phone (416px with its charm below) keeps inside short screens
   // (on a phone smaller and higher, so the letter and the empty seat fit under it)
-  const RR = Math.min(W, H) * 0.34, FS = NARROW ? Math.min(1, (H * 0.48) / 486) : Math.min(1, (H - 110) / 486);
+  // (on a wide screen it sits from the first where it stays beside the inquiry, in the middle of the room the inquiry
+  // leaves and no bigger than that room (a 4:3 screen has little): the letter, the empty seat and the inquiry come in
+  // one column on the left, and the phone does not move again; the record's groove that becomes it fits there too)
+  const FS = NARROW ? Math.min(1, (H * 0.48) / 486) : Math.min(1, (H - 110) / 486);
+  const fit = Math.min(1.25, (H - 70) / 486, (W - contactRight() - 48) / 250), xR = closingX(), RR = closingR();
   if (ld > 0 && le <= 0) {
-    const s0 = (2 * RR) / 192, s = lerp(s0, FS, ease(ld / 0.7));
-    frame.style.opacity = String(ease(ld / 0.25)); frame.style.transform = `scale(${s})`; frame.style.left = '50%'; frame.style.top = NARROW ? lerp(50, 40, ease(ld / 0.7)) + '%' : '50%';
+    const s0 = (2 * RR) / 192, s = lerp(s0, NARROW ? FS : Math.min(FS, fit), ease(ld / 0.7));
+    frame.style.opacity = String(ease(ld / 0.25)); frame.style.transform = `scale(${s})`; frame.style.left = NARROW ? '50%' : `${xR.toFixed(0)}px`; frame.style.top = NARROW ? lerp(50, 40, ease(ld / 0.7)) + '%' : '50%';
     const chrome = ld >= 0.35; frame.style.background = chrome ? '' : 'transparent'; frame.style.borderColor = chrome ? '' : 'transparent'; frameScr.style.background = chrome ? '' : 'transparent';
   } else if (le > 0) {
-    frame.style.opacity = NARROW ? String(1 - ease((le - 0.22) / 0.12)) : '1'; // (beside the inquiry, in the middle of the room it leaves, and no bigger than that room: a 4:3 screen has little)
-    const cR = Math.max(180, W * 0.13) + Math.min(460, W - 48), fit = Math.min(1.25, (H - 70) / 486, (W - cR - 48) / 250);
-    frame.style.transform = `scale(${NARROW ? FS : lerp(Math.min(FS, fit), fit, ease(le / 0.3))})`; frame.style.left = NARROW ? '50%' : `${Math.max(W * 0.72, (cR + W) / 2).toFixed(0)}px`; frame.style.top = NARROW ? '40%' : '50%';
+    frame.style.opacity = NARROW ? String(1 - ease((le - 0.22) / 0.12)) : '1';
+    frame.style.transform = `scale(${NARROW ? FS : lerp(Math.min(FS, fit), fit, ease(le / 0.3))})`; frame.style.left = NARROW ? '50%' : `${xR.toFixed(0)}px`; frame.style.top = NARROW ? '40%' : '50%';
     frame.style.background = ''; frame.style.borderColor = ''; frameScr.style.background = '';
   } else frame.style.opacity = '0';
   // Epilogue
@@ -107,7 +123,7 @@ function resize() {
   html.classList.toggle('jy-phone', PHONE); html.classList.toggle('jy-big', !NARROW && PZ > 1); html.style.setProperty('--pz', PZ.toFixed(3));
   DPR = Math.min(NARROW ? 1.75 : 2, devicePixelRatio || 1);
   cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  buildWorld(); buildCurrent(); ANCHORS.forEach((a) => { a.w = 0; }); recShown = -1; cloud = null;
+  buildWorld(); buildCurrent(); ANCHORS.forEach((a) => { a.w = 0; }); recShown = -1; cloud = null; drawnU = -1;
   // (the page is as long as the screen is tall, so the same place is another scroll: go back to it, unless a scene
   // drives the scroll or the story is held, which keep their own place)
   scrollMax = -1;

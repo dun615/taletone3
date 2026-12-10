@@ -71,17 +71,17 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `32-shelf-and-go` | Sound Engineering and ETC cards; `go()`, moving to a chapter from any link. |
 | `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, dark, points, drawn in), shared state, phone sheets. |
 | `47-stage-phone-tilt` | The phone's back in 2.5D: the card tilts toward the pointer (no light laid over the drawing); layers in its frame's colour between the faces give it depth. |
-| `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end; input. |
-| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world), and a way past the story straight to the discography. |
+| `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. |
+| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world), and on a phone a way past the story straight to the discography (on a wide screen the chapter list is that way). |
 | `50-stage-clock` | The lock screen's clock (the visitor's own time). |
 | `51-stage-loops` | The worlds as backgrounds that run by themselves: each chapter's round (`LOOPS`), the ways between them (`WAY`), and where the pen is for a scroll position (`penFor`, `zoneOf`). |
 | `52-stage-world` | The world in depth: the line's path, the camera (`rig`), building the world. |
-| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
+| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: on a wide screen as wide as its cards, all one width), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
 | `55-stage-forming` | How a thing comes into being as the line comes (`formAt`): scattered points ahead, gathering into its outline, the outline drawn, then filled and coloured as the pen reaches it. |
 | `56-stage-scenery` | Drawing the land and sky, the sea, space, and the line; each thing through `formAt`, the sky's colour spreading in over the first stretch. |
 | `58-stage-phone-passage` | The phone between worlds, on a way on, while the world keeps running: it comes along the line and stops; its screen (the next world's start) grows to fill the view (`passP`, `phoneIn`, `nextWorld`); and `drawWorld`. |
 | `60-stage-record` | The record: the staff as a 3D current with every work, album tracks on a cord, the card. |
-| `62-stage-loop` | The frame loop: what each frame draws for the scroll position; resize; `stage`, the stage's interface. |
+| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; resize; `stage`, the stage's interface. |
 | `90-start` | Where the visitor came in (route, `?work=`). |
 
 The timeline is in scroll units `u` (`CH` in `00-base`): `pro 0–1, tale 1–3.6, tone 3.6–6.2, case 6.2–8.8,
@@ -102,13 +102,15 @@ The design system (TALETONE's, its source the design system artifact) in short: 
 the designer's drawing); Paper is the ground, ink the words; Ink for the moment of going in, the dark worlds and the
 inquiry (its form in the Ink theme's colours); the CD light (`--tt-holo`) is the one accent, only inside a clear shape;
 a work's colours stay inside the phone's screen and on its CD; the CD only in the discography; no shadows; square
-cards, rounded message bubbles, pill controls, round CDs (the case's request shows its sender's face); TALETONE Latin
+cards, rounded message bubbles, pill controls, round CDs (the case's request shows its sender's face; the pieces'
+grounds, corners and heights are one set, written down in `00-base`); TALETONE Latin
 for Latin letters and digits with the three rounded faces, in weights matched by stroke; one lockup (one line).
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
 Four visitors the page is kept fit for: one looking for someone to commission (the inquiry is one press away from a
-work's page and the profile), one passing the site on (a work's page and the profile have their own address,
+work's page and the profile), one passing the site on (each chapter has its own address, which follows the chapter read; a work's page and the
+profile have their own address,
 `/discography/?work=slug` and `/about/?profile`, set while they are open, and a button that copies it), a listener
 (a song that ends hands over to the next work the filter lights), and one presenting on a shared screen (keys 1 to 5
 go to the chapters, left and right step through the works, a long scene shows a skip button and ends on Escape).

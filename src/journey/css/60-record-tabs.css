@@ -7,12 +7,23 @@
 .jy-extra ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:var(--tt-fs-ui);line-height:1.6}
 .jy-stage-mode .jy-tabs{display:flex;align-items:center;gap:4px;position:absolute;z-index:1250;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);padding:4px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:rgba(254,254,254,.94);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,transform .4s,visibility 0s .4s;white-space:nowrap} /* (hidden, it is out of the keyboard's way too) */
 .jy-stage-mode .jy-tabs.on{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .4s,transform .4s}
-.jy-tab{height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);cursor:pointer;letter-spacing:var(--tt-track-small)}
+.jy-tab{height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);cursor:pointer;letter-spacing:var(--tt-track-small)}
 .jy-tab small{margin-left:5px;font-size:var(--tt-fs-label);font-weight:400;letter-spacing:var(--tt-track-small)}
 .jy-tab[aria-selected="true"] small{color:var(--tt-on-ink-muted)}
 .jy-tab[aria-selected="true"]{background:var(--tt-ink);color:var(--tt-on-ink)}
-.jy-hist{height:34px;padding:0 14px;border:0;background:transparent;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);cursor:pointer;margin-left:4px;border-left:1px solid var(--tt-canvas-shade);border-radius:0 999px 999px 0;font-weight:400;letter-spacing:var(--tt-track-small)}
-.jy-stage-mode .jy-filters{position:absolute;z-index:1200;left:50%;transform:translate(-50%,-10px);padding:6px 10px 8px;border:1px solid var(--tt-canvas-shade);border-radius:0;background:rgba(254,254,254,.9);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s,transform .7s var(--tt-spring),visibility 0s .5s;top:calc(70px + env(safe-area-inset-top,0px))}
+.jy-tablist{display:flex;flex:none;align-items:center;gap:4px}
+/* (the history is a way to another view, not one of the tabs: a plain underlined link beside them) */
+.jy-hist{height:36px;padding:0 12px 0 8px;border:0;background:transparent;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);cursor:pointer;border-radius:999px;font-weight:400;letter-spacing:var(--tt-track-small);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.jy-hist:hover{color:var(--tt-ink)}
+/* on a wide screen the filters are one button under the tabs (as on a phone); its choices drop down under it */
+.jy-stage-mode:not(.jy-narrow) .jy-fbtn{display:block;position:absolute;z-index:1200;left:50%;top:calc(70px + env(safe-area-inset-top,0px));height:36px;padding:0 16px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:rgba(254,254,254,.94);font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink);white-space:nowrap;cursor:pointer;letter-spacing:var(--tt-track-small);transform:translate(-50%,-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,transform .4s,visibility 0s .4s}
+.jy-stage-mode:not(.jy-narrow) .jy-fbtn.on{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .4s,transform .4s}
+.jy-stage-mode:not(.jy-narrow) .jy-fbtn::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--tt-ease-out)}
+.jy-stage-mode:not(.jy-narrow) .jy-fbtn[aria-expanded="true"]::after{transform:translate(0,4px) rotate(225deg)}
+.jy-stage-mode:not(.jy-narrow) .jy-fbtn:focus-visible{outline:2px solid var(--tt-ink);outline-offset:2px}
+.jy-stage-mode:not(.jy-narrow) .jy-scrim{background:transparent}
+.jy-stage-mode .jy-filters{position:absolute;z-index:1200;left:50%;transform:translate(-50%,-10px);padding:6px 10px 8px;border:1px solid var(--tt-canvas-shade);border-radius:0;background:rgba(254,254,254,.94);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .4s var(--tt-ease-out),visibility 0s .3s;top:calc(116px + env(safe-area-inset-top,0px))}
+.jy-stage-mode:not(.jy-narrow) .jy-filters{z-index:1400}
 .jy-stage-mode .jy-shelf:not([hidden]){display:block;position:fixed;inset:0;z-index:1240;overflow:auto;overscroll-behavior:contain;background:var(--tt-canvas);padding:calc(76px + env(safe-area-inset-top,0px)) max(24px,5vw) 60px;opacity:0;transition:opacity .3s}
 .jy-stage-mode .jy-shelf.open{opacity:1}
 .jy-shelf .jy-x{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));z-index:1260;display:grid}

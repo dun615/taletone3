@@ -48,7 +48,7 @@
 .jy-fchip{height:36px;padding:0 14px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font-size:var(--tt-fs-ui);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .jy-fchip:hover{border-color:var(--tt-ink)}
 .jy-fchip[aria-pressed="true"]{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink);font-weight:700}
-.jy-frow-sub .jy-fchip{height:32px;font-size:var(--tt-fs-caption);letter-spacing:var(--tt-track-small)}
+.jy-frow-sub .jy-fchip{height:36px;font-size:var(--tt-fs-caption);letter-spacing:var(--tt-track-small)}
 .jy-record{position:relative}
 .jy-spiral{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .jy-sw-btn{width:100%;display:flex;align-items:center;gap:14px;padding:6px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer;line-height:1.4}
@@ -100,7 +100,7 @@ html:not(.jy-stage-mode) .jy-ch[data-ch="epi"]{background:var(--tt-canvas)}
 .jy-chip input:checked+span{background:var(--tt-ink);color:var(--tt-canvas);border-color:var(--tt-ink);font-weight:700}
 .jy-chip input:focus-visible+span{outline:2px solid var(--tt-focus);outline-offset:3px}
 /* the button: an ink pill, 52px; resting (while it sends) on canvas-shade with ink-muted words */
-.jy-send{align-self:flex-start;margin-top:6px;height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-canvas);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-send{align-self:flex-start;margin-top:6px;height:44px;padding:0 28px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-canvas);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-send:disabled{background:var(--tt-canvas-shade);color:var(--tt-ink-muted);cursor:default;transform:none}
 .jy-note{margin:0;min-height:1.6em;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
 .jy-note.err{color:var(--tt-status-error)}
