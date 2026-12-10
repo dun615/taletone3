@@ -16,6 +16,6 @@ let NARROW = false, HZ = 0.46;
 // as --pz in the styles), so every phone shows the same layout whatever its size or shape; a monitor larger than a
 // 1680 by 980 desk screen takes the same scale the other way (html.jy-big), so nothing stays small on it
 let PHONE = false, PZ = 1;
-let chapter = '', caseOffer = false;
+let chapter = '';
 const CASE = ($('.jy-case-btn') || {}).dataset ? $('.jy-case-btn').dataset.open : null;
 const rail = $$('.jy-rail a'), railOf = { pro: 'pro', tale: 'tale', tone: 'tone', case: 'tone', music: 'tone', record: 'record', done: 'record', epi: 'epi' };

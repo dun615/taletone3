@@ -36,7 +36,7 @@ const GROUPS = [0, 1, 2].map((g) => ANCHORS.map((_, i) => i).filter((i) => group
 function placeAnchors(u) {
   const RB = roomBox(), x0 = RB.x + 18, top0 = RB.top + RB.head + 14, bot = RB.bottom - RB.foot - 12, avail = bot - top0, gap = 14, perU = rangeNow() / TOTAL;
   const zn = zoneOf(u), cur = zn && !passing && (zn.part === 'read' || zn.s < 0.04) ? STORY.indexOf(zn.k) : -1;
-  let end = top0;
+  let end = top0, roomW = RB.w;
   GROUPS.forEach((ids, g) => {
     if (!ids.length) return;
     for (const i of ids) { const a = ANCHORS[i]; if (!a.w) { a.w = a.el.offsetWidth; a.h = a.el.offsetHeight; } }
@@ -44,7 +44,10 @@ function placeAnchors(u) {
     // and lets them scroll)
     // (the question and its button, at their own size, come after them and must fit too)
     const h1 = ids.reduce((t, i) => t + ANCHORS[i].h, 0) + gap * (ids.length - 1), fitH = NARROW && W < 700 ? Infinity : (avail - gap - goOnHeight() - 8) / h1;
-    const sc = clamp(Math.min(wordScale(), (RB.w - 36) / Math.max(...ids.map((i) => ANCHORS[i].w)), fitH), 0.8, 1.5 * Math.max(1, PZ));
+    const cw = Math.max(...ids.map((i) => ANCHORS[i].w)), sc = clamp(Math.min(wordScale(), (RB.w - 36) / cw, fitH), 0.8, 1.5 * Math.max(1, PZ));
+    // (on a wide screen the room is as wide as its cards, all one width (40-stage-pieces); a phone's or an upright
+    // tablet's keeps the width of the screen, in the middle)
+    if (g === cur && !NARROW) roomW = Math.min(RB.w, cw * sc + 36);
     // (the question and the button come after the words, as part of them)
     const hs = ids.reduce((t, i) => t + ANCHORS[i].h * sc, 0) + gap * ids.length + goOnHeight(), over = Math.max(0, hs - avail), k = STORY[g];
     readLen[k] = clamp(READ0 + 0.03 + over / Math.max(1, perU), READ0 + 0.03, READ_MAX);
@@ -69,7 +72,7 @@ function placeAnchors(u) {
   if (!show) return;
   if (cur !== roomOf) { roomOf = cur; const r = (COPY.rooms || {})[ROOMS[cur]] || {}; roomT.textContent = r.title || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? bySlug[CASE].title : r.sub || ''; }
   const top = top0 - 14 - RB.head;
-  roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${RB.w}px`; roomEl.style.height = `${end + 14 - top}px`;
+  roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${roomW.toFixed(1)}px`; roomEl.style.height = `${end + 14 - top}px`;
 }
 function polyline(pts, n) { ctx.beginPath(); let started = false; for (let i = 0; i < n; i++) { const q = pts[i]; if (!q) { started = false; continue; } if (started) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); started = true; } } }
 function drawTip(rgb, A, P = pathAt, hook = false) {

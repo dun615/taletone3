@@ -97,6 +97,12 @@ img{max-width:100%}
 .jy-bub>*{grid-area:1/1}
 .jy-tx b{display:block;font-size:var(--tt-fs-title)}
 .jy-tx small{display:block;margin-top:4px;font-size:var(--tt-fs-ui);line-height:1.6;color:var(--tt-ink-muted)}
+/* The pieces over the stage keep one set of rules, so nothing on screen differs from its kind by chance:
+   - grounds: a control, a bar or a card floating over a world is paper at .94 (ink at .86 on the dark worlds), blurred
+     8px behind; a wash that lets its world show through (the chat room, the profile) is paper at .6 (ink at .5);
+   - corners: a card that holds reading is square (the work's card, the chapter list, the filters); what N4ML says is
+     rounded 18px (in a room or not); a button, a chip, a bar of tabs is a pill;
+   - heights: a button is 44px, a chip or a tab 36px (on a phone's touch screen a chip is 40px). */
 .jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
 .jy-btn-ink{background:var(--tt-ink);color:var(--tt-on-ink);border-color:var(--tt-ink)}
 .jy-btn-quiet{border-color:var(--tt-canvas-shade)}
@@ -119,11 +125,11 @@ img{max-width:100%}
 .jy-menu.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .2s var(--tt-ease-out),visibility 0s}
 .jy-menu ul{list-style:none;margin:0;padding:0}
 /* the languages, in the header */
-.jy-langtog{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(254,254,254,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade)}
-.jy-langtog a{display:grid;place-items:center;min-width:44px;height:38px;padding:0 10px;border-radius:999px;text-decoration:none;font-family:var(--tt-display);font-weight:700;font-size:var(--tt-fs-label);letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted);transition:background .25s,color .25s}
+.jy-langtog{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade)}
+.jy-langtog a{display:grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:999px;text-decoration:none;font-family:var(--tt-display);font-weight:700;font-size:var(--tt-fs-label);letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted);transition:background .25s,color .25s}
 .jy-langtog a:hover{color:var(--tt-ink)}
 .jy-langtog a[aria-current]{background:var(--tt-ink);color:var(--tt-on-ink)}
-.jy-ink .jy-langtog{background:rgba(20,28,48,.58);outline-color:rgba(254,254,254,.16)}
+.jy-ink .jy-langtog{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
 .jy-ink .jy-langtog a{color:var(--tt-on-ink-muted)}
 .jy-ink .jy-langtog a:hover{color:var(--tt-on-ink)}
 .jy-ink .jy-langtog a[aria-current]{background:var(--tt-on-ink);color:var(--tt-ink)}

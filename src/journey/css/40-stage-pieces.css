@@ -10,7 +10,7 @@
 .jy-cta-link:hover,.jy-cta-link:focus-visible{color:var(--tt-ink)}
 /* the first screen: the phone rings (a buzz, a little hop) until it is tapped, the only thing that moves there; the
    hint asks for the tap */
-.jy-taphint{display:none;margin:14px 0 0;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:inherit;font-size:var(--tt-fs-body);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-taphint{display:none;margin:14px 0 0;align-items:center;gap:10px;height:44px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:inherit;font-size:var(--tt-fs-body);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-taphint i{position:relative;display:block;width:9px;height:9px;border-radius:50%;background:var(--tt-holo)}
 .jy-taphint:active{transform:scale(.97)}
 .jy-taphint:focus-visible{outline:2px solid var(--tt-ink);outline-offset:3px}
@@ -23,25 +23,25 @@
 @media (prefers-reduced-motion:reduce){.jy-stage-mode.jy-ringing .jy-phone{animation:none}}
 /* under a chapter's words: shall we go on? and the way on, as a button (49-stage-ways-on) */
 .jy-goon{display:none}
-.jy-stage-mode .jy-goon{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;position:absolute;left:0;top:0;z-index:31;margin:-8px -8px -8px -18px;padding:8px 8px 8px 18px;border-radius:31px;background:rgba(254,254,254,.94);opacity:0;pointer-events:none;transition:opacity .35s var(--tt-ease-out)} /* (on its own paper: the line passing behind never crosses the question) */
+.jy-stage-mode .jy-goon{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;position:absolute;left:0;top:0;z-index:31;margin:-8px -8px -8px -18px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(254,254,254,.94);opacity:0;pointer-events:none;transition:opacity .35s var(--tt-ease-out)} /* (on its own paper: the line passing behind never crosses the question) */
 .jy-stage-mode .jy-goon.on{opacity:1;pointer-events:auto}
 .jy-goon p{margin:0;font-size:var(--tt-fs-body);font-weight:700;color:var(--tt-ink)}
-.jy-goon button{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 22px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:inherit;font-size:var(--tt-fs-body);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-goon button{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 22px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:inherit;font-size:var(--tt-fs-body);font-weight:700;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-goon button:active{transform:scale(.97)}
 .jy-goon button:focus-visible{outline:2px solid var(--tt-ink);outline-offset:3px}
 .jy-goon.jy-nudge button{animation:jy-nudge .6s var(--tt-spring)}
-.jy-ink .jy-goon{background:rgba(20,28,48,.9)}
+.jy-ink .jy-goon{background:rgba(20,28,48,.86)}
 .jy-ink .jy-goon p{color:var(--tt-on-ink)}
 .jy-ink .jy-goon button{background:var(--tt-on-ink);color:var(--tt-ink)}
 .jy-ink .jy-goon button:focus-visible{outline-color:var(--tt-on-ink)}
 @media (prefers-reduced-motion:reduce){.jy-goon.jy-nudge button{animation:none}}
 /* while the story's chapters are read, a way past them straight to the discography (49-stage-ways-on) */
 .jy-towork{display:none}
-.jy-stage-mode .jy-towork{display:inline-flex;align-items:center;gap:8px;position:fixed;z-index:56;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));height:38px;padding:0 14px 0 16px;border:1px solid rgba(159,161,166,.4);border-radius:999px;background:rgba(254,254,254,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tt-ink);font:inherit;font-size:var(--tt-fs-caption);font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s var(--tt-ease-out),transform .16s var(--tt-ease-out);letter-spacing:var(--tt-track-small)}
+.jy-stage-mode .jy-towork{display:inline-flex;align-items:center;gap:8px;position:fixed;z-index:56;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));height:44px;padding:0 16px 0 18px;border:1px solid rgba(159,161,166,.4);border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--tt-ink);font:inherit;font-size:var(--tt-fs-caption);font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s var(--tt-ease-out),transform .16s var(--tt-ease-out);letter-spacing:var(--tt-track-small)}
 .jy-stage-mode .jy-towork.on{opacity:1;pointer-events:auto}
 .jy-towork:active{transform:scale(.97)}
 .jy-towork:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.jy-ink .jy-towork{background:rgba(20,28,48,.6);border-color:rgba(255,255,255,.18);color:var(--tt-on-ink)}
+.jy-ink .jy-towork{background:rgba(20,28,48,.86);border-color:rgba(255,255,255,.18);color:var(--tt-on-ink)}
 .jy-narrow.jy-stage-mode .jy-towork{left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;height:36px;white-space:nowrap} /* (set from the middle, it would otherwise wrap at half the screen) */
 /* (a long scene's skip: where the way to the works is on a phone, bottom right on a wide screen; the way to the works
    steps aside while it shows) */
@@ -50,6 +50,7 @@
 .jy-skipscene kbd{font:inherit;font-size:var(--tt-fs-label);font-weight:400;padding:1px 6px;border-radius:999px;outline:1px solid currentColor;opacity:.6}
 .jy-narrow .jy-skipscene kbd{display:none}
 .jy-skipping .jy-towork:not(.jy-skipscene){opacity:0;pointer-events:none}
+.jy-stage-mode:not(.jy-narrow) .jy-towork:not(.jy-skipscene){display:none} /* (on a wide screen the rail is the way past the story: one way, not two) */
 /* the lock screen's enter, asked for again when someone tries to scroll past it */
 .jy-nudge .jy-na{animation:jy-nudge .6s var(--tt-spring)}
 @keyframes jy-nudge{30%{transform:scale(1.18)}60%{transform:scale(.96)}}
@@ -71,7 +72,7 @@
 .jy-np{position:fixed;z-index:58;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 7px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);line-height:1.3;max-width:calc(100vw - 32px)}
 .jy-stage-mode.jy-np-on .jy-wm{display:none} /* (gone, not only hidden: the mark's link would still lie over the player and take its presses) */
 .jy-stage-mode .jy-np{left:calc(max(16px,env(safe-area-inset-left,0px)) + 56px);top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;transform:none;animation:jy-arrive .6s var(--tt-spring);z-index:1100}
-.jy-np-play{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 4px 0 0;border:0;border-radius:999px;background:none;color:var(--tt-on-ink);cursor:pointer}
+.jy-np-play{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 0;border:0;border-radius:999px;background:none;color:var(--tt-on-ink);cursor:pointer}
 .jy-np-play svg{flex:none}
 /* (what is playing: its cover on its CD, the same CD as on the record: the hole, the clear hub, the edge) */
 .jy-npd{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--tt-ink-muted) center/calc(var(--z,1) * 100%) no-repeat;-webkit-mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px));mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px))}
@@ -116,7 +117,7 @@
 .jy-stage-mode .jy-case .jy-say{left:var(--x,0);top:var(--y,0);bottom:auto;right:auto;max-width:min(440px,36vw);align-items:flex-start}
 .jy-stage-mode .jy-case .jy-step-l{letter-spacing:var(--tt-track-small)}
 
-.jy-stage-mode .jy-case-mark{position:absolute;left:0;top:0;max-width:min(300px,24vw);padding:8px 12px;border-radius:12px;background:rgba(254,254,254,.94);transform:translate(calc(var(--x) + 14px),calc(var(--y) - 50%));opacity:0;transition:opacity .4s}
+.jy-stage-mode .jy-case-mark{position:absolute;left:0;top:0;max-width:min(300px,24vw);padding:14px 20px;border-radius:18px;outline:1px solid var(--tt-canvas-shade);outline-offset:-1px;background:rgba(254,254,254,.94);transform:translate(calc(var(--x) + 14px),calc(var(--y) - 50%));opacity:0;transition:opacity .4s}
 
 /* the words' layers over the stage; each chapter's words are placed in the reading spot (54-stage-conversation) */
 .jy-stage-mode .jy-case.jy-voice{display:block!important;position:absolute!important;inset:0!important;width:auto!important;transform:none!important;pointer-events:none}
@@ -128,14 +129,15 @@
 @media (prefers-reduced-motion:reduce){.jy-stage-mode [data-anchor]{transition:opacity .2s ease!important}}
 /* (said like slides: no faces beside them, no bubble tails or hanging strings, the same rounded card for all) */
 .jy-stage-mode [data-anchor]:not(.jy-case-req)>.jy-av{display:none} /* (the case's request keeps its sender's face: 해봄 writing to TALETONE) */
-.jy-stage-mode [data-anchor] .jy-bub{border-radius:18px}
-.jy-stage-mode [data-anchor] .jy-bub::before{display:none}
+.jy-stage-mode .jy-bub{border-radius:18px}
+.jy-stage-mode .jy-bub::before{display:none}
 .jy-stage-mode .jy-track{display:block;height:var(--track,1810vh);position:relative}
 .jy-stage-mode [data-anchor].on{pointer-events:auto}
 
 /* the case notes keep ink text on their paper, even on the night sky */
 .jy-case-mark{font-size:var(--tt-fs-ui);line-height:1.6;color:var(--tt-ink)}
-.jy-stage-mode .jy-case-mark[data-anchor]{display:block!important;max-width:min(300px,24vw)!important;background:rgba(254,254,254,.96)}
-/* cards of one kind are one width: the three steps, and the case's two notes (as wide as their reading spot allows) */
-.jy-stage-mode .jy-step[data-anchor],.jy-stage-mode .jy-case-mark[data-anchor]{width:100vw!important}
-.jy-stage-mode .jy-step[data-anchor] .jy-bub{flex:1;min-width:0}
+.jy-stage-mode .jy-case-mark[data-anchor]{display:block!important;background:rgba(254,254,254,.94)}
+/* every card in a room is one width (as wide as its reading spot allows), and the room as wide as its cards
+   (54-stage-conversation) */
+.jy-stage-mode [data-anchor]{width:100vw!important}
+.jy-stage-mode [data-anchor] .jy-bub{flex:1;min-width:0}

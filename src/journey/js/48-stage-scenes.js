@@ -2,9 +2,10 @@
    Each chapter of the story (the about, the philosophy, the case) is one screen: all its words at once, read at the
    visitor's own pace (a scroll moves them only when they do not all fit), over its world, which runs by itself
    (51-stage-loops). At the words' end a scroll stops, and a question and a button ask whether to go on
-   (49-stage-ways-on); the button plays the way into the next world at the story's own pace, all the way (going back
-   up is plain scrolling). The other scenes play when scrolled into, the same way, swallowing the rest of that flick:
-   the phone turning over, entering, the first song, the inquiry.
+   (49-stage-ways-on); the button, or a new scroll from there, plays the way into the next world at the story's own
+   pace, all the way (going back up is plain scrolling). The other scenes play when scrolled into, the same way,
+   swallowing the rest of that flick: the phone turning over, entering (a new scroll once it is turned over), the
+   first song, the inquiry. A scroll back against a scene stops it where it is, and the page is the visitor's again.
    [from, to, ms, , steps] in story units; steps are [where, ms to get there]. */
 const FLIP = [0.02, 0.30, 900];   // the phone turns over: a message on its lock screen
 // entering: the film breaks up and goes out and the room goes dark; points gather into the land in the screen; it
@@ -33,11 +34,21 @@ function wayScene(k) {
   return [readEnd('case'), CH.record[0] + 0.4, 0, 0, [[CH.music[0], 1400], [FOUND, 2200], [CH.record[0] + 0.4, 1800]]];
 }
 let auto = null, hold = null, lastU = 0, inputAt = 0;
+// (a gesture: one flick of the wheel or the trackpad, one touch, one key press. Where the story has stopped (the
+// phone turned over, a chapter's words' end, a scene's end) the rest of the gesture that got there stays stopped; a
+// new one that starts there goes on)
+let gestT = 0, gestU = 0, wheelT = 0, stopT = 0, touchY = 0;
+const gestStart = () => { gestT = performance.now(); gestU = sized() ? U() : 0; };
+const freshFrom = (v) => gestT > stopT && (v - gestU) * (rangeNow() / TOTAL) <= 3; // (begun there: within 3 pixels)
+addEventListener('wheel', () => { const now = performance.now(); if (now - wheelT > 260) gestStart(); wheelT = now; }, { passive: true, capture: true });
+addEventListener('touchstart', (e) => { touchY = e.touches[0] ? e.touches[0].clientY : 0; gestStart(); }, { passive: true, capture: true });
+const SCROLL_KEYS = [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
+addEventListener('keydown', (e) => { if (!e.repeat && SCROLL_KEYS.includes(e.key) && !e.target.closest('input,textarea,select,[contenteditable]')) gestStart(); }, true);
 // (while a scene plays, the frame draws the exact place the scene is at: reading the scroll back would round it to a
 // whole pixel and make the browser settle its layout mid-frame)
 let sceneU = null;
-// the first screen: the visitor goes in by pressing the lock screen's enter, not by scrolling; until then the story
-// stays at the lock screen (scrolling there only turns the phone over and nudges the button)
+// the first screen: a scroll turns the phone over, and the rest of that flick stops at the lock screen (the enter is
+// nudged); the visitor goes in by pressing the enter or by a new scroll from there
 let entered = false;
 const nudgeEnter = () => { phone.classList.remove('jy-nudge'); void phone.offsetWidth; phone.classList.add('jy-nudge'); };
 const cueEl = $('#jy-cue'), cue = (v) => cueEl && cueEl.classList.toggle('on', v);
@@ -81,10 +92,21 @@ function autoStep(now) {
   if (auto) {
     const t = now - auto.t0;
     sceneU = sceneAt(auto, t); scrollTo({ top: topFor(sceneU), behavior: 'instant' });
-    if (t >= auto.end) { const u = auto.pts[auto.pts.length - 1][1]; hold = { u, t0: now }; lastU = u; auto = null; skipOn(false); }
+    if (t >= auto.end) { const u = auto.pts[auto.pts.length - 1][1]; hold = { u, t0: now }; lastU = u; auto = null; skipOn(false); stopT = now; }
   } else if (hold && ((now - hold.t0 > 450 && now - inputAt > 220) || now - hold.t0 > 1800)) { cue(hold.u >= CH.music[0]); hold = null; } // (at the lock screen the enter asks instead, under a chapter's words its button)
 }
-const swallow = (e) => { if (!auto && !hold) return; inputAt = performance.now(); if (e.cancelable) e.preventDefault(); };
+// a scene stops where it is, and the scroll is the visitor's again
+function stopScene() {
+  if (auto) { lastU = sceneU == null ? U() : sceneU; auto = null; skipOn(false); }
+  hold = null; stopT = performance.now(); navUntil = 0;
+}
+// (the rest of the flick that started a scene is swallowed; a scroll back stops it)
+const swallow = (e) => {
+  if (!auto && !hold) return;
+  const back = e.type === 'wheel' ? e.deltaY < -1 : !!e.touches[0] && e.touches[0].clientY - touchY > 2;
+  if (back) { stopScene(); return; }
+  inputAt = performance.now(); if (e.cancelable) e.preventDefault();
+};
 addEventListener('wheel', swallow, { passive: false });
 addEventListener('touchmove', swallow, { passive: false });
 // presenting (a shared screen, a meeting): the number keys 1 to 5 go straight to the chapters
@@ -93,7 +115,10 @@ addEventListener('keydown', (e) => {
   const n = '12345'.indexOf(e.key); if (n < 0) return;
   const a = $$('.jy-rail a[data-go]')[n]; if (a) { e.preventDefault(); a.click(); }
 });
-addEventListener('keydown', (e) => { if ((auto || hold) && [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && !e.target.closest('input,textarea,select')) e.preventDefault(); });
+addEventListener('keydown', (e) => {
+  if (!(auto || hold) || !SCROLL_KEYS.includes(e.key) || e.target.closest('input,textarea,select')) return;
+  if (e.key === 'PageUp' || e.key === 'ArrowUp' || e.key === 'Home' || (e.key === ' ' && e.shiftKey)) stopScene(); else e.preventDefault();
+});
 addEventListener('scrollend', () => { if (navUntil && !auto) { navUntil = 0; lastU = U(); } });
 addEventListener('scroll', () => {
   if (auto || !sized()) return;
@@ -101,13 +126,20 @@ addEventListener('scroll', () => {
   if (hold) { if (Math.abs(u - hold.u) > 0.002) scrollTo({ top: topFor(hold.u), behavior: 'instant' }); return; }
   if (performance.now() < navUntil || frozenU != null) { lastU = u; if (u >= ENTER[1] - 0.01) entered = true; return; }
   if (u >= ENTER[1] - 0.01) entered = true;
+  // (the phone turned over, the rest of that flick stops there and the enter is nudged; a new scroll goes in)
   if (!entered && u > FLIP[1] + 0.004) {
-    if (lastU < FLIP[1] - 0.02) playScene(FLIP, Math.max(lastU, FLIP[0] + 0.001)); else { scrollTo({ top: topFor(FLIP[1]), behavior: 'instant' }); lastU = FLIP[1]; nudgeEnter(); }
+    if (lastU < FLIP[1] - 0.02) playScene(FLIP, Math.max(lastU, FLIP[0] + 0.001));
+    else if (freshFrom(FLIP[1])) { entered = true; playScene(ENTER, u); }
+    else { scrollTo({ top: topFor(FLIP[1]), behavior: 'instant' }); lastU = FLIP[1]; stopT = performance.now(); nudgeEnter(); }
     return;
   }
-  // (at a chapter's words' end a scroll goes no further: going on is the button's; going back from the next chapter is
-  // plain scrolling)
-  { const zn = zoneOf(u); if (zn && zn.part === 'pass' && lastU <= readEnd(zn.k) + 0.02) { const r = readEnd(zn.k); scrollTo({ top: topFor(r), behavior: 'instant' }); lastU = r; nudgeGoOn(); return; } }
+  // (at a chapter's words' end the scroll that got there stops, and the button is nudged; a new scroll from there goes
+  // on, as the button does; going back from the next chapter is plain scrolling)
+  { const zn = zoneOf(u); if (zn && zn.part === 'pass' && lastU <= readEnd(zn.k) + 0.02) {
+    const r = readEnd(zn.k);
+    if (freshFrom(r)) { goOn(); return; }
+    scrollTo({ top: topFor(r), behavior: 'instant' }); lastU = r; stopT = performance.now(); nudgeGoOn(); return;
+  } }
   cue(false);
   // only going on plays a scene (from wherever in it the visitor is); going back is plain scrolling
   if (u > lastU) for (const sc of scenes()) {

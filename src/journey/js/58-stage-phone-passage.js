@@ -1,8 +1,9 @@
 /* A phone at each change of world, and the visitor goes into it. Two beats over p (0 to 1):
      0 - .45  it comes along the line from far ahead, turning to face the visitor, and stops in the middle; the line
               runs on into it, over its bezel and through the glass to its very middle, where the next world's line goes on
-   .45 - 1    its screen grows until it is the whole view. Through the screen the next world is really there (inside
-              draws it), so when it fills the view it simply is the next scene.
+   .45 - 1    its screen grows until it is the whole view, its bezel thinning away as it does, so the visitor goes into
+              the glass rather than past a frame. Through the screen the next world is really there (inside draws it), so
+              when it fills the view it simply is the next scene.
    (Nothing else happens meanwhile: the world outside stays as it is, so each beat has room.) */
 // the phone's scale (its screen is 1.9556 of it tall) through the passage
 function phoneScale(p) {
@@ -59,9 +60,9 @@ function phoneIn(p, an, dark, A, inside, lineAt, zE) {
   const k = ease((p - 0.16) / (PH_HOLD - 0.16)), cx = lerp(an[0], W / 2, k), cy = lerp(an[1], H * 0.5, k);
   const roll = (1 - ease(p / PH_HOLD)) * 0.42 * (dark ? -1 : 1), yaw = (1 - ease(p / (PH_HOLD - 0.04))) * 1.05 * (dark ? 1 : -1);
   // how far the visitor has gone into it (0 to 1)
-  const pull = phonePull(p);
-  // a 9:16 phone
-  const w = 1.1 * s3, h = 1.9556 * s3, m = 0.06 * s3;
+  const pull = phonePull(p), bz = 1 - ease(pull / 0.55);
+  // a 9:16 phone (its bezel, bz, thins to nothing as the visitor is pulled in)
+  const w = 1.1 * s3, h = 1.9556 * s3, m = 0.06 * s3 * bz;
   // the phone's own plane (u across, v down), turned by yaw about its upright axis and seen in perspective, so a
   // turned phone narrows to its far edge instead of just getting thinner; then rolled
   const cyw = Math.cos(yaw), syw = Math.sin(yaw), cr = Math.cos(roll), sr = Math.sin(roll), fp = h * 1.6;
@@ -76,9 +77,9 @@ function phoneIn(p, an, dark, A, inside, lineAt, zE) {
   ctx.globalAlpha = show;
   // the phone as the character designer drew it (the page's phone takes the same outline, 00-base.css): a frame of
   // #3c4968 (10/984 of its width) round a pale body, a corner of 100/984 of its width; no light or shadow round it
-  const r0 = (100 / 984) * w, fl = (10 / 984) * w;
-  ctx.fillStyle = `rgba(60,73,104,${A})`; rr(-w / 2, -h / 2, w, h, r0); ctx.fill();
-  ctx.fillStyle = `rgba(233,240,254,${A})`; rr(-w / 2 + fl, -h / 2 + fl, w - 2 * fl, h - 2 * fl, r0 - fl); ctx.fill();
+  const r0 = (100 / 984) * w, fl = (10 / 984) * w * bz;
+  if (bz > 0.004) { ctx.fillStyle = `rgba(60,73,104,${A * bz})`; rr(-w / 2, -h / 2, w, h, r0); ctx.fill();
+  ctx.fillStyle = `rgba(233,240,254,${A * bz})`; rr(-w / 2 + fl, -h / 2 + fl, w - 2 * fl, h - 2 * fl, r0 - fl); ctx.fill(); }
   rr(-w / 2 + m, -h / 2 + m, w - 2 * m, h - 2 * m, Math.max(0, r0 - m)); ctx.clip();
   // the next world, through the glass from the first (its own line comes in as the visitor is pulled in; until then the
   // line from outside is the one that reaches its tip)

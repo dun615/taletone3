@@ -16,4 +16,6 @@ requestAnimationFrame(() => {
   }
   // (…/about/?profile opens the profile)
   if (params.has('profile')) setTimeout(() => openProfile(), 300);
+  // (from here on the address follows the chapter read, 62-stage-loop)
+  requestAnimationFrame(() => { followUrl = true; });
 });
