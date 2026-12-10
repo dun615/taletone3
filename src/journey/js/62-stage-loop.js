@@ -37,19 +37,19 @@ function frameLoop(now) {
   if (lockVid && document.readyState === 'complete' && !document.hidden) lockVidPlay(ip < 0.43);
   drawEnter(ip);
   // Tale to Music: the pen moves forward through the world; the camera follows a few steps behind
-  const lc = local(u, 'case'), lm = local(u, 'music');
+  const lm = local(u, 'music');
   const pf = penFor(u); penZ = pf.z;
   // the camera rides the line behind the pen, turning up and down with it (see rig)
   { const cam = rig(penZ, worldOf(penZ)); if (ip < 1) cam.z = lerp(-2.6, cam.z, ease(ip)); setCam(cam); }
   // while a phone between worlds is on screen, the conversation steps aside for it
   { const pp = passP > 0.08 ? 1 : 0;
     if ((pp > 0.5) !== passing) { passing = pp > 0.5; html.classList.toggle('jy-passing', passing); } }
+  // (while a scene plays or a phone passes, the chapter list steps back: the scene is the one thing to watch)
+  { const sc = !!auto || passP > 0.04; if (sc !== html.classList.contains('jy-scene')) html.classList.toggle('jy-scene', sc); }
   placeAnchors(u);
   // how dark the scene is: the deep sea, then the night sky, until the record
   spaceDark = Math.max(spaceIn(), penZ >= ZS ? clamp((depthK() - 0.4) / 0.3) : 0) * spaceFade();
   { const m = (c0, c1) => Math.round(lerp(c0, c1, spaceDark)); lineRGB = `${m(20, 244)},${m(28, 244)},${m(48, 252)}`; }
-  const caseWork = CASE && bySlug[CASE];
-  if (caseWork) { if (lc > 0.04 && lc < 1) { setOffer(caseWork); caseOffer = true; } else if (caseOffer) { caseOffer = false; setOffer(null); } }
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;

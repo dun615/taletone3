@@ -143,6 +143,8 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-stage-mode .jy-rail{display:block;position:fixed;z-index:55;left:max(20px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
 .jy-rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .jy-rail a{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px;min-height:36px;padding:0 12px 0 4px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);transition:color .25s;letter-spacing:var(--tt-track-small)}
+.jy-stage-mode.jy-scene .jy-rail{opacity:0;transition:opacity .4s var(--tt-ease-out)}
+.jy-stage-mode.jy-scene .jy-rail:hover,.jy-stage-mode.jy-scene .jy-rail:focus-within{opacity:1}
 .jy-rail-pf{margin-top:4px;padding-top:4px;border-top:1px solid rgba(159,161,166,.3)}
 .jy-rail a i{display:block;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:transform .5s var(--tt-spring),background .25s}
 .jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
