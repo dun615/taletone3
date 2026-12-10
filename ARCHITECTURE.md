@@ -69,16 +69,17 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `24-profile`, `26-chapter-menu`, `28-filters` | The profile sheet, the chapter list (and the language switch, which keeps the chapter, the open work or profile and the place in the story; 90-start takes it up), the discography's filters. |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
 | `32-shelf-and-go` | Sound Engineering and ETC cards; `go()`, moving to a chapter from any link. |
-| `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, dark, points, drawn in), shared state, phone sheets. |
+| `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, the room gives way to the paper, points of ink gather into the land, the glass clears to the land itself), shared state, phone sheets. |
 | `47-stage-phone-tilt` | The phone's back in 2.5D: the card tilts toward the pointer (no light laid over the drawing); layers in its frame's colour between the faces give it depth. |
 | `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. |
-| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world), and on a phone a way past the story straight to the discography (on a wide screen the chapter list is that way). |
+| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world). The way past the story is the chapter list (numbered in the top bar; on a phone under the chapter's name). |
 | `50-stage-clock` | The lock screen's clock (the visitor's own time). |
 | `51-stage-loops` | The worlds as backgrounds that run by themselves: each chapter's round (`LOOPS`), the ways between them (`WAY`), and where the pen is for a scroll position (`penFor`, `zoneOf`). |
 | `52-stage-world` | The world in depth: the line's path, the camera (`rig`), building the world. |
-| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: on a wide screen as wide as its cards, all one width), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
+| `53-stage-bend` | The pointer and the land's lines: lines near a mouse or a pen give way round it and spring back (`bendQ`, only while the land is drawn; not for touch). |
+| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: on a wide screen as wide as its cards, all one width; the about's on the paper itself, no box), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
 | `55-stage-forming` | How a thing comes into being as the line comes (`formAt`): scattered points ahead, gathering into its outline, the outline drawn, then filled and coloured as the pen reaches it. |
-| `56-stage-scenery` | Drawing the land and sky, the sea, space, and the line; each thing through `formAt`, the sky's colour spreading in over the first stretch. |
+| `56-stage-scenery` | Drawing the land (in ink on the paper: outlines over the paper's own grain, no fills), the sea, space, and the line; each thing through `formAt`. |
 | `58-stage-phone-passage` | The phone between worlds, on a way on, while the world keeps running: it comes along the line and stops; its screen (the next world's start) grows to fill the view (`passP`, `phoneIn`, `nextWorld`); and `drawWorld`. |
 | `60-stage-record` | The record: the staff as a 3D current with every work, album tracks on a cord, the card. |
 | `62-stage-loop` | The frame loop: what each frame draws for the scroll position (while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; resize; `stage`, the stage's interface. |
@@ -94,7 +95,7 @@ world. In the music chapter the pen follows the scroll again (`penAt`, `uOfPen`)
 ## The styles, part by part (`src/journey/css/`)
 
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, header),
-`10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage`,
+`10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage` (the stage; its chapters numbered in the top bar, the progress line),
 `40-stage-pieces` (first screen, the phone, player, case), `50-stage-narrow` (phones and upright screens),
 `60-record-tabs` (shelf, history, detail credits), `70-chat-room`, `80-tablet` (an upright tablet, shown to a room), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
 

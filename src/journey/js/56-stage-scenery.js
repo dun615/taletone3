@@ -1,20 +1,17 @@
-// Drawing each world: the sky and the land, the sea, space (backdrop and elements), and the line itself.
+// Drawing each world: the land (in ink on the paper), the sea, space (backdrop and elements), and the line itself.
 // fish in pastel colours
 const SETC = ['252,226,160', '246,190,222', '204,192,250', '172,230,240'], FISHC = ['248,168,156', '252,210,128', '140,190,238'], KELPC = ['104,170,138', '148,186,116'];
-const TREE = [136, 190, 146], FLOWER = [[248, 186, 204], [252, 226, 150], [255, 255, 255]];
 const JELLY = ['246,190,222', '204,192,250', '172,230,240'], GLOW = ['150,236,240', '246,180,226', '240,236,170'];
-// the sky at the zenith and the water at the top of the dive share one colour: that is the change of world
-const ZEN = [196, 228, 242], HAZE = [252, 240, 230];
+// the water at the top of the dive
+const ZEN = [196, 228, 242];
 const mixA = (c0, c1, k) => c0.map((v, i) => lerp(v, c1[i], k));
+// The land is a drawing in ink on the paper, as the first screen is: no sky and no colours. What the pen has passed is
+// in full ink, what is still ahead in a paler grey (tint). A thing in front hides what stands behind it by being cut
+// out of the drawing (so the paper and its grain show through it), then its outline is drawn.
+const INKC = [20, 28, 48];
+const inkA = (k, a) => tint(INKC, k, a);
+function cutOut(a) { if (a <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${Math.min(1, a).toFixed(3)})`; ctx.fill(); ctx.restore(); }
 const rgbA = (c, a) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
-// a gradient down the screen, coloured row by row by how far up or down that row looks
-// (drawn as a one-pixel-wide strip, row by row, stretched over the screen: much lighter than a many-stop gradient)
-const strip = document.createElement('canvas'), sctx = strip.getContext('2d'), SN = 96; strip.width = 1; strip.height = SN;
-const sdata = sctx.createImageData(1, SN);
-function skyFill(colAt, a) {
-  for (let i = 0; i < SN; i++) { const [c, al] = colAt(elevAt(((i + 0.5) / SN) * H)), o = i * 4; sdata.data[o] = c[0]; sdata.data[o + 1] = c[1]; sdata.data[o + 2] = c[2]; sdata.data[o + 3] = 255 * clamp(al * a); }
-  sctx.putImageData(sdata, 0, 0); ctx.imageSmoothingEnabled = true; ctx.drawImage(strip, 0, 0, 1, SN, 0, 0, W, H);
-}
 // the water by depth: the sky's own colour at the top, then blue, navy, and the colour of the night it opens onto
 const WATER = [[0, ZEN], [0.12, [178, 216, 236]], [0.3, [122, 178, 216]], [0.5, [66, 112, 170]], [0.72, [34, 56, 110]], [1, [22, 24, 50]]];
 const waterAt = (k) => { for (let i = 1; i < WATER.length; i++) if (k <= WATER[i][0]) return mixA(WATER[i - 1][1], WATER[i][1], (k - WATER[i - 1][0]) / (WATER[i][0] - WATER[i - 1][0])); return WATER[WATER.length - 1][1]; };
@@ -43,7 +40,7 @@ function drawLine(z0, z1, rgb, A, P = pathAt) {
     let sw = 1; for (const az of swellZ) sw += 0.8 * Math.exp(-Math.pow((z - az) / 0.35, 2));
     const wd = Math.round(clamp(2.3 * AHEAD / p[2], 0.5, 5) * sw * 4) / 4, al = Math.round(A * fogA(p[2]) * 20) / 20;
     if (wd !== wPrev || al !== aPrev) { const lastP = run[run.length - 1]; flush(); run = lastP ? [lastP] : []; wPrev = wd; aPrev = al; }
-    run.push(p);
+    run.push(bendQ(p));
   }
   flush(); ctx.lineCap = 'round';
 }
@@ -52,16 +49,11 @@ const near = (z, far = FAR3) => { const dz = z - camZ; return dz > 0.3 && dz < f
 const spaceFade = () => 1 - ease(clamp((penZ - (PEN.music[1] - 0.8)) / 0.7));
 function backdrop(w, A) {
   if (w === 0) {
-    // (paper at first; the sky's colour spreads in over the first stretch of the walk, as the land takes shape)
-    const k = ease(clamp((penZ - 2.4) / 6)) * A;
-    skyFill((e) => (e < 0.3 ? [mixA(HAZE, PASTEL.land.sky, clamp(e / 0.3)), e < 0 ? 0.5 * clamp(1 + e / 0.25) : lerp(0.5, 0.85, e / 0.3)] : [mixA(PASTEL.land.sky, ZEN, ease((e - 0.3) / 0.9)), lerp(0.85, 1, ease((e - 0.3) / 0.9))]), k);
-    // deeper blue at the zenith, exactly as the water at the top of the dive is deeper straight below
-    well(waterAt(0.12), 0.85 * k * clamp((camP - 0.6) / 0.6), false);
-    // the sun, far away in one direction, so it only moves when the camera turns
-    const sd = 1 * cP + 0.31 * sP; if (sd < 0.05) return;
-    const sx = W / 2 + (0.39 * F3) / sd, sy = H * HZ + ((-0.31 * cP + sP) * F3) / sd, R = Math.min(W, H) * 0.045, gl = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 6);
-    gl.addColorStop(0, `rgba(255,246,222,${0.7 * k})`); gl.addColorStop(1, 'rgba(255,246,222,0)'); ctx.fillStyle = gl; ctx.fillRect(sx - R * 6, sy - R * 6, R * 12, R * 12);
-    ctx.fillStyle = `rgba(255,244,214,${0.95 * k})`; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
+    // (the paper itself; only the sun, far away in one direction, drawn as a ring, so it only moves when the camera
+    // turns; it appears as the land takes shape)
+    const k = ease(clamp((penZ - 2.4) / 6)) * A, sd = 1 * cP + 0.31 * sP; if (k <= 0.01 || sd < 0.05) return;
+    const sx = W / 2 + (0.39 * F3) / sd, sy = H * HZ + ((-0.31 * cP + sP) * F3) / sd, R = Math.min(W, H) * 0.045;
+    ctx.strokeStyle = `rgba(${INK},${(0.4 * k).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.stroke();
     return;
   }
   if (w === 1) { seaBackdrop(A); return; }
@@ -93,47 +85,40 @@ function elements(w, A, zLo = -1e9, zHi = 1e9) {
   const inR = (z) => z >= zLo && z < zHi;
   if (w === 0) {
     const t = reduce ? 0 : T, kL = passed(2, 0);
-    // far ranges: big and pale, bluer and hazier the farther, snow on the highest peaks
+    // far ranges: a quiet ridgeline each, the nearer hiding the farther
     for (const mt of mounts) {
       if (!near(mt.z, 40)) continue;
       const dz = mt.z - camZ, Q = mt.pts.map(V), first = Q[0], last = Q[Q.length - 1]; if (!first || !last) continue;
-      const a = A * clamp((40 - dz) / 10), top = V([0, GROUND - mt.hMax, mt.z]), bot = V([0, GROUND, mt.z]);
-      // (far off, so they form over the whole walk: points at first, the ridgeline drawn by its middle, filled near the end)
+      const a = A * clamp((40 - dz) / 10);
+      // (far off, so they form over the whole walk: points at first, the ridgeline drawn by its middle, whole near the end)
       const fm = formAt(lerp(6, -1.2, clamp((penZ - 2) / (CL0 - 4)))), kc = kL * fm.fill;
-      dotsOn(Q, fm.scatter, a * fm.dots * 0.8, '150,160,190', mt.z);
-      // (far off and large: a quiet outline, without the pen's ink running along it)
-      lineOn(Q, fm.line, tint(mt.c, 0.5, 0.3 * a), 1, false, 1);
-      if (fm.fill <= 0.01) continue;
-      const g = ctx.createLinearGradient(0, top ? top[1] : 0, 0, bot ? bot[1] : H); g.addColorStop(0, tint(mt.c, kc, 0.75 * a * fm.fill)); g.addColorStop(1, tint(mt.c, kc, 0.12 * a * fm.fill));
-      polyline(Q, Q.length); ctx.lineTo(last[0], H * 2); ctx.lineTo(first[0], H * 2); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
-      ctx.fillStyle = `rgba(255,255,255,${0.85 * a * fm.fill * (0.3 + 0.7 * kL)})`;
-      for (const pk of mt.peaks) { const p0 = V(pk[0]), p1 = V(pk[1]), p2 = V(pk[2]); if (!p0 || !p1 || !p2) continue; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.closePath(); ctx.fill(); }
+      dotsOn(Q, fm.scatter, a * fm.dots * 0.8, '', mt.z);
+      if (fm.fill > 0.01) { polyline(Q, Q.length); ctx.lineTo(last[0], H * 2); ctx.lineTo(first[0], H * 2); ctx.closePath(); cutOut(a * fm.fill); }
+      lineOn(Q, fm.line, inkA(kc * 0.6, 0.32 * a), 1, false, 1);
     }
     for (const cl of clouds) {
       if (!near(cl.z)) continue;
       const dz = cl.z - camZ, fm = formAt((cl.z - penZ) / 1.6), k = passed(cl.z - 3), fa = fogA(dz) * A, Q = cl.pts.map((p) => V([p[0] + (reduce ? 0 : Math.sin(T * 0.08 + cl.ci) * 0.15), p[1], p[2]]));
-      dotsOn(Q, fm.scatter, fa * fm.dots * 0.7, '170,176,200', cl.ci + 50);
-      if (fm.fill > 0.01) { polyline(Q, Q.length); ctx.closePath(); ctx.fillStyle = tint(PASTEL.land.cloud, k, 0.8 * fm.fill * fa); ctx.fill(); }
-      lineOn(Q, fm.line, tint(PASTEL.land.cloud, k * 0.4, 0.5 * fa), clamp(1.2 * AHEAD / dz, 0.5, 1.8), false, fm.fill);
+      dotsOn(Q, fm.scatter, fa * fm.dots * 0.7, '', cl.ci + 50);
+      if (fm.fill > 0.01) { polyline(Q, Q.length); ctx.closePath(); cutOut(fm.fill * fa); }
+      lineOn(Q, fm.line, inkA(k * 0.7, 0.45 * fa), clamp(1.2 * AHEAD / dz, 0.6, 1.6), true, fm.fill);
     }
-    // the hills, hazier with distance, with round trees on their ridges
+    // the hills, their ridges in ink, round trees on them
     for (const r of ridges) {
       if (!near(r.z)) continue;
       const dz = r.z - camZ, fm = formAt((r.z - penZ) / 1.4);
-      const Q = r.pts.map(V), k = passed(r.z - 4), haze = clamp(dz / 14) * 0.6, c = PASTEL.land.hill[r.k % 3].map((v, i) => lerp(v, PASTEL.land.sky[i], haze)), a = fogA(dz) * A;
-      dotsOn(Q, fm.scatter, a * fm.dots * 0.75, '130,150,140', r.k + 100);
-      if (fm.fill > 0.01 && Q[0] && Q[Q.length - 1]) { const first = Q[0], lastQ = Q[Q.length - 1]; polyline(Q, Q.length); ctx.lineTo(lastQ[0], H * 2); ctx.lineTo(first[0], H * 2); ctx.closePath(); ctx.fillStyle = tint(c, Math.max(k, fm.fill), 0.62 * fm.fill * a); ctx.fill(); }
-      lineOn(Q, fm.line, tint([110, 140, 120], k, 0.5 * a), clamp(1.4 * AHEAD / dz, 0.5, 2), false, fm.fill);
+      const Q = r.pts.map(V), k = passed(r.z - 4), haze = clamp(dz / 14), a = fogA(dz) * A * (1 - 0.45 * haze);
+      dotsOn(Q, fm.scatter, a * fm.dots * 0.75, '', r.k + 100);
+      if (fm.fill > 0.01 && Q[0] && Q[Q.length - 1]) { const first = Q[0], lastQ = Q[Q.length - 1]; polyline(Q, Q.length); ctx.lineTo(lastQ[0], H * 2); ctx.lineTo(first[0], H * 2); ctx.closePath(); cutOut(fm.fill * fogA(dz) * A); }
+      lineOn(Q, fm.line, inkA(k, 0.7 * a), clamp(1.4 * AHEAD / dz, 0.6, 2), false, fm.fill);
       if (fm.line < 0.6) continue;
-      const leaf = TREE.map((v, i) => lerp(v, PASTEL.land.sky[i], haze * 0.8)), wood = [170, 140, 120];
       for (const tr of r.trees) {
         const [x, y] = r.pts[tr.i], b0 = V([x, y + 0.02, r.z]), b1 = V([x, y - 0.12 * tr.s, r.z]), cc = V([x, y - 0.2 * tr.s, r.z]); if (!b0 || !b1 || !cc) continue;
-        const R = 0.1 * tr.s * F3 / dz;
-        ctx.strokeStyle = tint(wood, k, 0.8 * a); ctx.lineWidth = Math.max(1, R * 0.28); ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
-        // (a ring first, then the round crown filling in)
-        if (fm.fill < 0.99) lineOn(ringPts(cc[0], cc[1], R), 1, tint(leaf, k, 0.7 * a * (1 - fm.fill)), Math.max(1, R * 0.12), true);
-        ctx.fillStyle = tint(leaf, k, 0.9 * a * fm.fill); ctx.beginPath(); ctx.arc(cc[0], cc[1], R, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(255,255,255,${0.22 * a * k * fm.fill})`; ctx.beginPath(); ctx.arc(cc[0] - R * 0.3, cc[1] - R * 0.3, R * 0.45, 0, Math.PI * 2); ctx.fill();
+        const R = 0.1 * tr.s * F3 / dz, lw = clamp(R * 0.1, 0.8, 1.8);
+        ctx.strokeStyle = inkA(k, 0.7 * a); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+        // (a ring drawn round, then the paper inside it)
+        const ring = ringPts(cc[0], cc[1], R, 24); polyline(ring, 24); ctx.closePath(); cutOut(fm.fill * fogA(dz) * A);
+        lineOn(ring, 1, inkA(k, 0.7 * a), lw, true, fm.fill);
       }
     }
     // the other wires, crossarm to crossarm, sagging between the poles, drawn as far as the pen has gone
@@ -144,37 +129,37 @@ function elements(w, A, zLo = -1e9, zHi = 1e9) {
       for (const s of [-0.2, 0.2]) {
         const Q = []; for (let n = 0; n <= 20; n++) { const p = wireAt(i, s, (n / 20) * fMax); Q.push(p[2] - camZ > 0.2 ? V(p) : null); }
         const mid = wireAt(i, s, 0.5), dz = Math.max(0.3, mid[2] - camZ);
-        ctx.strokeStyle = tint([120, 126, 146], k, 0.55 * fogA(dz) * A); ctx.lineWidth = clamp(1 * AHEAD / dz, 0.5, 1.6); polyline(Q, Q.length); ctx.stroke();
+        ctx.strokeStyle = inkA(k, 0.5 * fogA(dz) * A); ctx.lineWidth = clamp(1 * AHEAD / dz, 0.5, 1.4); polyline(Q, Q.length); ctx.stroke();
       }
     }
     for (const z of poles) {
       if (!near(z)) continue; const dz = z - camZ;
-      if (penZ < z) { const top = pathAt(z), fm = formAt((z - penZ) / 1.2), col = []; for (let n = 0; n <= 10; n++) col.push(V([top[0], lerp(top[1], GROUND + 0.05, n / 10), z])); dotsOn(col, fm.scatter, 0.8 * fogA(dz) * A * fm.dots, '150,140,130', z * 10); continue; }
+      if (penZ < z) { const top = pathAt(z), fm = formAt((z - penZ) / 1.2), col = []; for (let n = 0; n <= 10; n++) col.push(V([top[0], lerp(top[1], GROUND + 0.05, n / 10), z])); dotsOn(col, fm.scatter, 0.8 * fogA(dz) * A * fm.dots, '', z * 10); continue; }
       const top = pathAt(z), a = V(top), b = V([top[0], GROUND + 0.05, z]), ca = V([top[0] - 0.26, top[1] + 0.1, z]), cb = V([top[0] + 0.26, top[1] + 0.1, z]);
       if (!a || !b) continue;
       const k = passed(z), al = 0.85 * fogA(dz) * A;
-      ctx.strokeStyle = tint(PASTEL.land.pole, k, al); ctx.lineWidth = clamp(2.8 * AHEAD / dz, 0.8, 5.5); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      if (ca && cb) { ctx.lineWidth = clamp(1.8 * AHEAD / dz, 0.6, 3.5); ctx.beginPath(); ctx.moveTo(ca[0], ca[1]); ctx.lineTo(cb[0], cb[1]); ctx.stroke(); }
-      ctx.fillStyle = tint([206, 220, 232], k, al);
-      for (const s of [-0.2, 0.2]) { const ins = V([top[0] + s, top[1] + 0.06, z]); if (ins) { ctx.beginPath(); ctx.arc(ins[0], ins[1], clamp(0.03 * F3 / dz, 1, 4.5), 0, Math.PI * 2); ctx.fill(); } }
+      ctx.strokeStyle = inkA(k, al); ctx.lineWidth = clamp(2.2 * AHEAD / dz, 0.8, 4); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      if (ca && cb) { ctx.lineWidth = clamp(1.4 * AHEAD / dz, 0.6, 2.6); ctx.beginPath(); ctx.moveTo(ca[0], ca[1]); ctx.lineTo(cb[0], cb[1]); ctx.stroke(); }
+      ctx.fillStyle = inkA(k, al);
+      for (const s of [-0.2, 0.2]) { const ins = V([top[0] + s, top[1] + 0.06, z]); if (ins) { ctx.beginPath(); ctx.arc(ins[0], ins[1], clamp(0.022 * F3 / dz, 0.8, 3.2), 0, Math.PI * 2); ctx.fill(); } }
     }
     // birds on the wires, which take off as the camera comes near
     for (const bd of birds) {
       const p = wireAt(bd.i, bd.s, bd.f); if (penZ < p[2]) continue;
       const fly = reduce ? 0 : clamp((camZ - (p[2] - 2.4)) / 1.4), q = V([p[0] + fly * 1.5 * bd.dir, p[1] - fly * 1.8, p[2] + fly * 0.7]); if (!q || q[2] > FAR3) continue;
       const L = 0.04 * F3 / q[2], a = fogA(q[2]) * A * (1 - clamp((fly - 0.75) / 0.25)); if (a <= 0.02) continue;
-      ctx.fillStyle = ctx.strokeStyle = tint([92, 100, 124], passed(p[2]), 0.9 * a);
+      ctx.fillStyle = ctx.strokeStyle = inkA(passed(p[2]), 0.9 * a);
       if (fly <= 0) { ctx.beginPath(); ctx.ellipse(q[0], q[1] - L * 0.55, L * 0.75, L * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(q[0] + bd.dir * L * 0.6, q[1] - L * 1.05, L * 0.32, 0, Math.PI * 2); ctx.fill(); }
       else { const fl = Math.sin(t * 14 + bd.ph) * 0.6; ctx.lineWidth = Math.max(1, L * 0.22); ctx.beginPath(); ctx.moveTo(q[0] - L * 1.3, q[1] - L * fl); ctx.quadraticCurveTo(q[0] - L * 0.4, q[1] - L * 0.5, q[0], q[1]); ctx.quadraticCurveTo(q[0] + L * 0.4, q[1] - L * 0.5, q[0] + L * 1.3, q[1] - L * fl); ctx.stroke(); }
     }
-    // grass in tufts, some with a flower
+    // grass in tufts, some with a small flower (a ring)
     for (const g of grass) {
       if (!near(g.z, 10) || penZ < g.z) continue;
-      const dz = g.z - camZ, k = passed(g.z), sw = reduce ? 0 : Math.sin(t * 1.8 + g.z * 3) * 0.012, al = 0.7 * A * clamp((dz - 0.3) / 0.6);
-      ctx.strokeStyle = tint(PASTEL.land.grass, k, al); ctx.lineWidth = clamp(1.3 * AHEAD / dz, 0.6, 2.4); ctx.beginPath();
+      const dz = g.z - camZ, k = passed(g.z), sw = reduce ? 0 : Math.sin(t * 1.8 + g.z * 3) * 0.012, al = 0.6 * A * clamp((dz - 0.3) / 0.6);
+      ctx.strokeStyle = inkA(k, al); ctx.lineWidth = clamp(1.1 * AHEAD / dz, 0.5, 1.8); ctx.beginPath();
       for (const b of g.blades) { const base = V([g.x + b.dx, GROUND, g.z]), mid = V([g.x + b.dx + b.lean * 0.3, GROUND - b.h * 0.55, g.z]), tip = V([g.x + b.dx + b.lean + sw, GROUND - b.h, g.z]); if (!base || !mid || !tip) continue; ctx.moveTo(base[0], base[1]); ctx.quadraticCurveTo(mid[0], mid[1], tip[0], tip[1]); }
       ctx.stroke();
-      if (g.flower) { const b = g.blades[2], f = V([g.x + b.dx + b.lean + sw, GROUND - b.h - 0.012, g.z]); if (f) { ctx.fillStyle = tint(FLOWER[g.flower - 1], k, al / 0.7); ctx.beginPath(); ctx.arc(f[0], f[1], clamp(0.024 * F3 / dz, 1.2, 5), 0, Math.PI * 2); ctx.fill(); } }
+      if (g.flower) { const b = g.blades[2], f = V([g.x + b.dx + b.lean + sw, GROUND - b.h - 0.012, g.z]); if (f) { ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(f[0], f[1], clamp(0.024 * F3 / dz, 1.2, 4.5), 0, Math.PI * 2); ctx.stroke(); } }
     }
     return;
   }

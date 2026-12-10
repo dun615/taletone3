@@ -44,7 +44,6 @@ function frameLoop(now) {
   // once turned over, the back and its silver sides are out of sight: drop them before the phone grows to fill the view
   { const turned = ip >= 0.3; if (turned !== phone.classList.contains('jy-turned')) phone.classList.toggle('jy-turned', turned); }
   phone.tabIndex = ip > 0.3 ? -1 : 0;
-  screen.style.background = ip > 0.86 ? `rgb(${Math.round(lerp(20, 254, ease((ip - 0.86) / 0.1)))},${Math.round(lerp(28, 254, ease((ip - 0.86) / 0.1)))},${Math.round(lerp(48, 254, ease((ip - 0.86) / 0.1)))})` : '';
   lead.style.opacity = String(1 - ease(ip * 3)); lead.style.visibility = ip > 0.34 ? 'hidden' : 'visible';
   // (the film fades as the screen turns to paper, and rests once the phone is gone)
   if (lockVid && document.readyState === 'complete' && !document.hidden) lockVidPlay(ip < 0.43);
@@ -101,6 +100,7 @@ function frameLoop(now) {
   on(contactEl, le > 0.32);
 
   // ---- canvas ----
+  bendFrame(dt); bend.on = false;
   ctx.clearRect(0, 0, W, H);
   if (inRecord) { drawCurrent(lr); veilCurrent(lr); }
   else if (ld > 0 && ld < 0.4) { const fr = frame.getBoundingClientRect(); drawGroove(ld, fr.width / 234 / ((2 * RR) / 192), fr.left + fr.width / 2, fr.top + fr.height / 2); }
@@ -113,7 +113,6 @@ function frameLoop(now) {
     if (pf.z2 != null && pf.f > 0.01) { const z0 = penZ, c0 = getCam(); penZ = pf.z2; setCam(rig(penZ, worldOf(penZ))); drawWorld(worldA); penZ = z0; setCam(c0); }
     drawWorld(worldA * (pf.z2 != null ? 1 - (pf.f || 0) : 1));
   }
-  placeToWork(u);
 }
 function resize() {
   const keep = steadyU, first = !W;

@@ -100,6 +100,7 @@ function phoneIn(p, an, dark, A, inside, lineAt, zE) {
 }
 function drawWorld(A) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  bend.on = penZ < ZS;
   if (penZ < ZS) {
     // the land; on the way on a phone comes along the line to it, and through the phone is the sea, looked straight
     // down into
@@ -108,6 +109,7 @@ function drawWorld(A) {
     const zP = atDepth(pathAt, phoneDepth(p), penZ - 6, CL0), an = steadied(V(evenLand(zP)) || [W / 2, H * 0.5, AHEAD]), landAt = (z) => V(pathAt(z));
     const zE = phoneEntry(p, an, landAt, Math.min(penZ, zP));
     backdrop(0, A); elements(0, A); drawLine(-1e9, Math.min(penZ, zE), lineRGB, A); if (penZ <= zE) drawTip(lineRGB, A);
+    bend.on = false;
     phoneIn(p, an, false, A, (trail, aim, keep) => nextWorld(1, seaPath, ZS - 4, INK, true, A, trail, aim, keep, WAY.tale.to), landAt, zE);
     return;
   }

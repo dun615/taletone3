@@ -2,9 +2,9 @@
    a few steps behind. Hills, poles, the wire, grass and clouds stand along the way. At the end the same line
    coils around the view, and in the next chapter it splits into the five lines of the staff. ---- */
 // three worlds along one line, a gate (a phone's screen) between them: the land of the intro (mountains,
-// grass, poles and the wire), the sea of the philosophy (the line dives in like a fishing line) and the space
-// of the real project (the line joins star to star). Everything starts pale and colourless; what the pen has
-// passed slowly takes on a pastel colour.
+// grass, poles and the wire, drawn in ink on the paper), the sea of the philosophy (the line dives in like a fishing line) and the space
+// of the real project (the line joins star to star). Everything starts pale; what the pen has passed slowly takes on
+// its colour (on the land, the full ink of a drawing).
 // the land ends where the line lifts off the last pole and swings up into the sky (from CL0, CLH high at ZS); the
 // land's round stops short of it, so it is only seen ahead. In the sea the line is a fishing line going straight
 // down into the deep (DD in all), past bubbles, fish, rays and jellyfish, darker and darker; space opens at S0.
@@ -13,8 +13,7 @@
 // light in the sea (the line threads through them and they light up), stars in space (the line turns at them).
 const CLH = 40, CLX = 2.6, DD = 232, YS = 7.25, YB = 7;
 const WIRE = [OBJ.land[0], OBJ.land[7]], POLE = 1.8, GROUND = 1.35, AHEAD = 4.2, FAR3 = 26, TAIL = PEN.music[1] - 2.5;
-const PASTEL = { land: { sky: [214, 233, 246], hill: [[190, 222, 199], [214, 230, 186], [200, 214, 236]], grass: [140, 190, 150], pole: [196, 170, 150], cloud: [250, 226, 236] },
-  space: { sky: [226, 220, 245], star: [[252, 232, 170], [246, 196, 222], [196, 214, 250]] } };
+const PASTEL = { space: { star: [[252, 232, 170], [246, 196, 222], [196, 214, 250]] } };
 const tint = (c, k, a) => `rgba(${Math.round(lerp(150, c[0], k))},${Math.round(lerp(152, c[1], k))},${Math.round(lerp(160, c[2], k))},${a})`;
 const passed = (z, lag = 0.4) => ease(clamp((penZ - z - lag) / 2.6)); // 0 pale, 1 fully coloured
 const penAt = (u) => { for (const k of ['music', 'case', 'tone', 'tale']) { const l = local(u, k); if (l > 0) return lerp(PEN[k][0], PEN[k][1], clamp(k === 'tale' ? (l - 0.08) / 0.92 : l)); } return PEN.tale[0]; };
@@ -80,8 +79,6 @@ let penZ = PEN.tale[0], camX = 0, camY = 0, camZ = -1, camP = 0, cP = 1, sP = 0,
 const setCam = (c) => { camX = c.x; camY = c.y; camZ = c.z; camP = c.p; cP = Math.cos(c.p); sP = Math.sin(c.p); };
 const getCam = () => ({ x: camX, y: camY, z: camZ, p: camP });
 const V = (p) => { const rx = p[0] - camX, ry = p[1] - camY, rz = p[2] - camZ, d = rz * cP - ry * sP; if (d < 0.12) return null; const s3 = F3 / d; return [W / 2 + rx * s3, H * HZ + (ry * cP + rz * sP) * s3, d]; };
-// how far above the horizon (radians) the camera looks at screen row y
-const elevAt = (y) => camP - Math.atan((y - H * HZ) / F3);
 // the camera rides the line AHEAD behind the pen (measured along the line), a little above it, looking along the
 // chord to the pen: on the level it is the old view, where the line bends up or down the camera turns with it
 function rig(pz, w) {

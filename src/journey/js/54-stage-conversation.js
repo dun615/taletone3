@@ -70,11 +70,11 @@ function placeAnchors(u) {
   const show = cur >= 0;
   roomEl.classList.toggle('on', show);
   if (!show) return;
-  if (cur !== roomOf) { roomOf = cur; const r = (COPY.rooms || {})[ROOMS[cur]] || {}; roomT.textContent = r.title || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? bySlug[CASE].title : r.sub || ''; }
+  if (cur !== roomOf) { roomOf = cur; roomEl.classList.toggle('paper', cur === 0); const r = (COPY.rooms || {})[ROOMS[cur]] || {}; roomT.textContent = r.title || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? bySlug[CASE].title : r.sub || ''; }
   const top = top0 - 14 - RB.head;
   roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${roomW.toFixed(1)}px`; roomEl.style.height = `${end + 14 - top}px`;
 }
-function polyline(pts, n) { ctx.beginPath(); let started = false; for (let i = 0; i < n; i++) { const q = pts[i]; if (!q) { started = false; continue; } if (started) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); started = true; } } }
+function polyline(pts, n) { ctx.beginPath(); let started = false; for (let i = 0; i < n; i++) { const q = bendQ(pts[i]); if (!q) { started = false; continue; } if (started) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); started = true; } } }
 function drawTip(rgb, A, P = pathAt, hook = false) {
   const tip = V(P(penZ)); if (!tip || penZ <= PEN.tale[0] + 0.05) return;
   ctx.fillStyle = `rgba(${rgb},${A})`;

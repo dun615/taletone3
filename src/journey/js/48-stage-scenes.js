@@ -8,8 +8,8 @@
    first song, the inquiry. A scroll back against a scene stops it where it is, and the page is the visitor's again.
    [from, to, ms, , steps] in story units; steps are [where, ms to get there]. */
 const FLIP = [0.02, 0.30, 900];   // the phone turns over: a message on its lock screen
-// entering: the film breaks up and goes out and the room goes dark; points gather into the land in the screen; it
-// lights up and the visitor is drawn in, to the about (beats: the dark, the land formed, inside)
+// entering: the film breaks up and goes out and the room gives way to the paper; points of ink gather into the land in the screen; it
+// lights up and the visitor is drawn in, to the about (beats: the paper, the land formed, inside)
 const ENTER = [0.33, CH.tale[0] + READ0, 0, 0, [[0.45, 1500], [0.7, 2000], [1, 1500], [CH.tale[0] + READ0, 700]]];
 // the record found, at the end of the stars
 const FOUND = uOfPen(PEN.music[1] - 0.75);
@@ -69,7 +69,7 @@ function runPath(pts) { // pts: [[ms from the start, u], ...], the first [0, whe
 }
 // a long scene (going in, the way to the record, the way to the inquiry) can be skipped: it runs to its end at once
 const skipBtn = $('#jy-skipscene');
-function skipOn(v) { html.classList.toggle('jy-skipping', v); skipBtn.classList.toggle('on', v); skipBtn.tabIndex = v ? 0 : -1; skipBtn.setAttribute('aria-hidden', String(!v)); }
+function skipOn(v) { skipBtn.classList.toggle('on', v); skipBtn.tabIndex = v ? 0 : -1; skipBtn.setAttribute('aria-hidden', String(!v)); }
 function skipScene() { if (!auto || auto.end < 600) return; const to = auto.pts[auto.pts.length - 1][1]; runPath([[0, sceneU == null ? U() : sceneU], [320, to]]); }
 skipBtn.addEventListener('click', skipScene);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && auto && auto.end >= 4000) { e.preventDefault(); skipScene(); } });

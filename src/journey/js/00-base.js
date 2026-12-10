@@ -4,7 +4,7 @@
 //
 // The story, by scroll position u (0 to TOTAL; CH below):
 //   pro     the back of a phone turns over to its lock screen and an invitation; "enter" breaks the film up, the room
-//           goes dark, points gather into the land and the visitor is drawn in (ENTER)
+//           gives way to the paper, points of ink gather into the land and the visitor is drawn in (ENTER)
 //   tale    the about, all on one screen over the land, which runs by itself (a line past poles, round and round);
 //           its button goes on: a phone comes along the line, and its screen (the sea) grows to fill the view
 //   tone    the philosophy over the sea (straight down past jellyfish of light, round and round); its button goes on:

@@ -148,17 +148,23 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 
 /* chapters, always in reach: business visitors jump straight to the music */
 .jy-rail{display:none}
-.jy-stage-mode .jy-rail{display:block;position:fixed;z-index:55;left:max(20px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
-.jy-rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.jy-rail a{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px;min-height:36px;padding:0 12px 0 4px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);transition:color .25s;letter-spacing:var(--tt-track-small)}
+/* the chapters, in the top bar between the name and the languages, on the same pill as the languages: numbered as
+   the keys that go to them (1 to 5), the one being read in ink and underlined; the profile after them. Under the bar,
+   along the top edge, a hairline shows how far into the whole story the visitor is (.jy-mprog). */
+.jy-stage-mode .jy-rail{display:block;position:fixed;z-index:61;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%)}
+.jy-rail ol{list-style:none;margin:0;padding:3px;display:flex;align-items:center;gap:2px;counter-reset:jy-ch;border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade);transition:background .3s}
+.jy-rail li{counter-increment:jy-ch}
+.jy-rail a{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);white-space:nowrap;transition:color .25s;letter-spacing:var(--tt-track-small)}
+.jy-rail a::before{content:counter(jy-ch,decimal-leading-zero);font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:400;letter-spacing:var(--tt-track-label)}
+.jy-rail a i{display:none}
+.jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
+.jy-rail a[aria-current] span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.jy-rail li.jy-rail-pf{counter-increment:none;margin-left:2px;padding-left:2px;border-left:1px solid var(--tt-canvas-shade)}
+.jy-rail-pf a::before{content:none}
 .jy-stage-mode.jy-scene .jy-rail{opacity:0;transition:opacity .4s var(--tt-ease-out)}
 .jy-stage-mode.jy-scene .jy-rail:hover,.jy-stage-mode.jy-scene .jy-rail:focus-within{opacity:1}
-.jy-rail-pf{margin-top:4px;padding-top:4px;border-top:1px solid rgba(159,161,166,.3)}
-.jy-rail a i{display:block;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:transform .5s var(--tt-spring),background .25s}
-.jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
-.jy-rail a[aria-current] i{background:currentColor;transform:scale(1.25)}
+.jy-ink .jy-rail ol{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
 .jy-ink .jy-rail a{color:var(--tt-on-ink-muted)}
 .jy-ink .jy-rail a:hover,.jy-ink .jy-rail a[aria-current]{color:var(--tt-on-ink)}
-/* a quiet backing, so the chapters stay readable over any sky, sea or night */
-.jy-stage-mode .jy-rail ol{padding:6px 2px;border-radius:0;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade);transition:background .3s}
-.jy-ink .jy-rail ol{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
+.jy-ink .jy-rail li.jy-rail-pf{border-left-color:rgba(254,254,254,.16)}
+.jy-stage-mode:not(.jy-narrow) .jy-mprog{display:block;position:fixed;left:0;right:0;top:0;height:2px;background:rgba(159,161,166,.22);pointer-events:none}

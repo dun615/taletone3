@@ -14,6 +14,11 @@
 .jy-narrow .jy-room-h{height:44px;top:7px;left:7px;right:7px}
 .jy-narrow .jy-room-av{width:32px;height:32px}
 @media (prefers-reduced-motion:reduce){.jy-stage-mode .jy-room{transition:opacity .2s}}
+/* the about's room on paper (its world is a drawing in ink): no panel round the words, only the paper under them,
+   fading out at its edges, so the drawing goes on round the words without crossing them */
+.jy-stage-mode .jy-room.paper{background:none;outline:0;border-radius:0}
+.jy-stage-mode .jy-room.paper::before{content:"";position:absolute;inset:-48px;background:rgba(254,254,254,.86);-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(transparent,#000 48px,#000 calc(100% - 48px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-composite:intersect}
+.jy-stage-mode .jy-room.paper .jy-room-h{left:0;right:0;padding-left:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* a phone between worlds has the stage: the conversation steps aside while it passes */
 .jy-stage-mode.jy-passing .jy-room,.jy-stage-mode.jy-passing [data-anchor]{opacity:0!important;transition:opacity .35s ease!important}
