@@ -1,11 +1,11 @@
 /* ---- one world in depth. The pen draws a single line forward through it and the camera follows the pen,
    a few steps behind. Hills, poles, the wire, grass and clouds stand along the way. At the end the same line
-   coils around the view, and in the next chapter it splits into the five lines of the staff. ---- */
+   runs on from the last star into the head of the staff, where it splits into the staff's five lines. ---- */
 // three worlds along one line, a gate (a phone's screen) between them, all three drawn in ink on the paper: the land
 // of the intro (mountains, grass, poles and the wire), the sea of the philosophy (the line dives in like a fishing
 // line) and the space of the real project (the line joins star to star). Everything starts pale; what the pen has
-// passed slowly takes on the full ink of a drawing, and the colour its world has (the CD light in the sea, the works'
-// colours in the music; 56-stage-scenery).
+// passed slowly takes on the full ink of a drawing, and the colour its world has (the CD light in the sea;
+// 56-stage-scenery).
 // the land ends where the line lifts off the last pole and swings up into the sky (from CL0, CLH high at ZS); the
 // land's round stops short of it, so it is only seen ahead. In the sea the line is a fishing line going straight
 // down into the deep (DD in all), past bubbles, fish, rays and jellyfish, all drawn on the paper; space opens at S0.
@@ -13,7 +13,7 @@
 // Each world has one kind of thing along its line: poles on the land (the line rests on their tops), jellyfish of
 // light in the sea (the line threads through them and they light up), stars in space (the line turns at them).
 const CLH = 40, CLX = 2.6, DD = 232, YS = 7.25, YB = 7;
-const WIRE = [OBJ.land[0], OBJ.land[7]], POLE = 1.8, GROUND = 1.35, AHEAD = 4.2, FAR3 = 26, TAIL = PEN.music[1] - 2.5;
+const WIRE = [OBJ.land[0], OBJ.land[7]], POLE = 1.8, GROUND = 1.35, AHEAD = 4.2, FAR3 = 26;
 const tint = (c, k, a) => `rgba(${Math.round(lerp(150, c[0], k))},${Math.round(lerp(152, c[1], k))},${Math.round(lerp(160, c[2], k))},${a})`;
 const passed = (z, lag = 0.4) => ease(clamp((penZ - z - lag) / 2.6)); // 0 pale, 1 fully coloured
 const penAt = (u) => { for (const k of ['music', 'case', 'tone', 'tale']) { const l = local(u, k); if (l > 0) return lerp(PEN[k][0], PEN[k][1], clamp(k === 'tale' ? (l - 0.08) / 0.92 : l)); } return PEN.tale[0]; };
@@ -35,21 +35,47 @@ const baseOf = (z, w) => (w === 0 ? -CLH * Math.pow(climbK(z), CLX) : w === 1 ? 
 const xAt = (z) => -0.35 + 0.5 * Math.sin(z * 0.33) + 0.15 * Math.sin(z * 0.91 + 1.2);
 // how deep the camera is in the sea: 0 at the top, 1 at the bottom where space opens
 const depthK = () => clamp(camY / DD);
-const tailK = (z) => ease((z - TAIL) / (PEN.music[1] - TAIL));
-// tail.T: the staff's head on screen, tail.tg: the way the staff leaves it (both from the final camera)
-let tail = { T: [0, 0], tg: [1, 0], L: 0 };
+// the end of the constellation: the last of the case's stars is the last star (TAIL). From it the line goes on in one
+// curve to the head of the staff (tail.T, and tail.tg the way the staff leaves it: set by headOfStaff in
+// 60-stage-record), drawn on a still view: the camera, which has followed the pen through all the stars, slows to a
+// stop as the pen leaves the last star (camPen, the pen it rides behind, comes to rest at CAM_STOP), and the curve
+// is laid out on the screen of that still camera, so it leaves the star the way the line came in and arrives along
+// the staff
+const CAM_STOP = PEN.music[0], CAM_R = 0.8;
+const camPen = (pz) => { const a = CAM_STOP - CAM_R, x = pz - a; return x <= 0 ? pz : x >= 2 * CAM_R ? CAM_STOP : a + x - (x * x) / (4 * CAM_R); };
+let tail = { T: [0, 0], tg: [1, 0], L: 0 }, finCam = null;
+// a point seen by camera c on the screen, and back: the point camera c sees at q, d deep
+const seenBy = (c, p) => { const cp = Math.cos(c.p), sp = Math.sin(c.p), rx = p[0] - c.x, ry = p[1] - c.y, rz = p[2] - c.z, d = rz * cp - ry * sp, s3 = F3 / d; return [W / 2 + rx * s3, H * HZ + (ry * cp + rz * sp) * s3, d]; };
+const unseen = (c, q, d) => { const cp = Math.cos(c.p), sp = Math.sin(c.p), rx = ((q[0] - W / 2) * d) / F3, v = ((q[1] - H * HZ) * d) / F3; return [c.x + rx, c.y + v * cp - d * sp, c.z + d * cp + v * sp]; };
+// the curve on the still camera's screen from the last star to T, leaving the star the way the line came in and
+// arriving along tg (its four points; the first carries the star's depth), and how sharply a curve bends where it
+// bends most (1 / its tightest radius)
+function tailCurve(T, tg, L) {
+  const c = finCam || (finCam = rig(CAM_STOP, 2)), a = seenBy(c, constAt(TAIL)), a0 = seenBy(c, constAt(TAIL - 0.4)), n = Math.hypot(a[0] - a0[0], a[1] - a0[1]) || 1;
+  const k0 = 0.45 * Math.hypot(T[0] - a[0], T[1] - a[1]);
+  return [a, [a[0] + ((a[0] - a0[0]) / n) * k0, a[1] + ((a[1] - a0[1]) / n) * k0], [T[0] - tg[0] * L, T[1] - tg[1] * L], T];
+}
+const bez = (P, s) => { const m = 1 - s, b = [m * m * m, 3 * m * m * s, 3 * m * s * s, s * s * s]; return [0, 1].map((j) => b[0] * P[0][j] + b[1] * P[1][j] + b[2] * P[2][j] + b[3] * P[3][j]); };
+function sharpest(P) {
+  let mx = 0, q0 = bez(P, 0), q1 = bez(P, 1 / 48);
+  for (let i = 2; i <= 48; i++) { const q2 = bez(P, i / 48), a1 = Math.atan2(q1[1] - q0[1], q1[0] - q0[0]), a2 = Math.atan2(q2[1] - q1[1], q2[0] - q1[0]), len = (Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) + Math.hypot(q2[0] - q1[0], q2[1] - q1[1])) / 2 || 1; mx = Math.max(mx, Math.abs(Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1))) / len); q0 = q1; q1 = q2; }
+  return mx;
+}
 function tailAt(z) {
-  const cz = PEN.music[1] - AHEAD, s = clamp((z - TAIL) / (PEN.music[1] - TAIL)), d = Math.max(0.2, z - cz) / F3;
-  return [(tail.T[0] - tail.tg[0] * tail.L * (1 - s) - W / 2) * d, (tail.T[1] - tail.tg[1] * tail.L * (1 - s) - H * HZ) * d + YS];
+  const c = finCam || (finCam = rig(CAM_STOP, 2)), s = clamp((z - TAIL) / (PEN.music[1] - TAIL)), P = tail.P || (tail.P = tailCurve(tail.T, tail.tg, tail.L));
+  return unseen(c, bez(P, s), lerp(P[0][2], AHEAD, s));
 }
 // the constellation: stars at fixed points, the line runs straight from one to the next
-// (the stars of the case's messages at SET.space; others before and after)
-const STARS = (() => { let sd = 5; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); const zs = [S0 + 1.2, S0 + 2.85, ...OBJ.space]; for (let z = OBJ.space[7] + 1.7; z < PEN.music[1] + 1; z += 1.5 + r() * 0.5) zs.push(z); return zs.map((z) => [-0.4 + (r() - 0.5) * 1.6, YS - 0.55 + (r() - 0.5) * 1.1, z]); })();
+// (the stars of the case's messages at SET.space, two before them; the last of the case's is the last star: from
+// there the line goes on into the staff. The draws once used for stars after it are still taken, so the stars stay
+// where they have always been)
+const STARS = (() => { let sd = 5; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); const zs = [S0 + 1.2, S0 + 2.85, ...OBJ.space]; for (let z = OBJ.space[7] + 1.7; z < S0 + 30; z += 1.5 + r() * 0.5); return zs.map((z) => [-0.4 + (r() - 0.5) * 1.6, YS - 0.55 + (r() - 0.5) * 1.1, z]); })();
 function constAt(z) {
   if (z <= STARS[0][2]) return STARS[0];
   for (let i = 1; i < STARS.length; i++) if (z <= STARS[i][2]) { const a = STARS[i - 1], b = STARS[i], f = (z - a[2]) / (b[2] - a[2]); return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), z]; }
   return STARS[STARS.length - 1];
 }
+const TAIL = STARS[STARS.length - 1][2];
 function pathAt(z, w = worldOf(z)) {
   let x = xAt(z), y = 0.35 + 0.16 * Math.sin(z * 0.47);
   if (w === 0) {
@@ -63,12 +89,10 @@ function pathAt(z, w = worldOf(z)) {
   } else {
     // space: level, then from star to star
     y = YS - 0.55;
-    // (past the last star drawn, the line does not turn for stars no one sees: it goes on from there into the staff)
     const ck2 = ease((z - S0) / 2.6);
-    if (ck2 > 0) { const c = constAt(Math.min(z, TAIL)); x = lerp(x, c[0], ck2); y = lerp(y, c[1], ck2); }
-    // aimed in screen terms: from the last star the line swings onto the way the staff leaves, and comes in along it
-    const tk = ease((z - TAIL) / 2.1);
-    if (tk > 0) { const t2 = tailAt(z); x = lerp(x, t2[0], tk); y = lerp(y, t2[1], tk); }
+    if (ck2 > 0) { const c = constAt(z); x = lerp(x, c[0], ck2); y = lerp(y, c[1], ck2); }
+    // (past the last star, the curve into the head of the staff)
+    if (z > TAIL) return tailAt(z);
   }
   return [x, y, z];
 }
@@ -82,19 +106,20 @@ const V = (p) => { const rx = p[0] - camX, ry = p[1] - camY, rz = p[2] - camZ, d
 // the camera rides the line AHEAD behind the pen (measured along the line), a little above it, looking along the
 // chord to the pen: on the level it is the old view, where the line bends up or down the camera turns with it
 function rig(pz, w) {
+  if (w === 2) pz = camPen(pz);
   let z = pz, y = baseOf(z, w), L = 0;
   while (L < AHEAD && z > -4) { const z2 = z - 0.02, y2 = baseOf(z2, w); L += Math.hypot(0.02, y - y2); z = z2; y = y2; }
-  const p = Math.atan2(y - baseOf(pz, w), pz - z), ck = tailK(pz), cp = Math.cos(p), sp = Math.sin(p);
+  const p = Math.atan2(y - baseOf(pz, w), pz - z), cp = Math.cos(p), sp = Math.sin(p);
   // where the line bows up between the camera and the pen (as it goes over into a dive), the camera rises just
   // enough above it that no part of the line shows above the pen on the screen (h high, d deep: o >= h L / (L - d))
   const Lc = Math.hypot(pz - z, baseOf(pz, w) - y); let o = 0.45;
   for (let i = 1; i < 12; i++) { const zi = lerp(z, pz, i / 12), dy = baseOf(zi, w) - y, h = -dy * cp - (zi - z) * sp, d = (zi - z) * cp - dy * sp; if (h > 0 && d < Lc - 0.05) o = Math.max(o, Math.min(3, (1.1 * h * Lc) / (Lc - d))); }
   // (and, while it runs level, partly follows the line's small waves and sags, and its stars sideways)
-  const pc = pathAt(pz - 1.2, w), wob = 0.7 * (pc[1] - baseOf(pz - 1.2, w)) * cp * cp;
+  const pc = pathAt(Math.min(pz - 1.2, TAIL), w), wob = 0.7 * (pc[1] - baseOf(pz - 1.2, w)) * cp * cp;
   // (raised, it looks down at the pen so the pen stays where it always is on the screen; turning does not change
   // which points show above which)
   const cy = y - o * cp, cz = z - o * sp, p2 = Math.atan2(cy - baseOf(pz, w), pz - cz) + Math.atan(0.45 / Lc);
-  return { x: lerp(pc[0] * 0.35, 0, ck), y: lerp(cy + wob, YS, ck), z: cz, p: p2 };
+  return { x: pc[0] * 0.35, y: cy + wob, z: cz, p: p2 };
 }
 const fogA = (dz) => clamp((FAR3 - dz) / 8) * clamp((dz - 0.15) / 0.5);
 

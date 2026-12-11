@@ -48,15 +48,26 @@ function buildCurrent() {
 // fill before the record opens (showReadout from 62-stage-loop), so the line and the staff meet.
 function headOfStaff() {
   const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
-  const T = flowAt(HEAD), T2 = flowAt(HEAD + 0.05), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1;
-  tail = { T, tg: [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L: Math.min(W, H) * 0.2 };
+  // (the head comes in from one side or the other, turning down a quarter round, or straight from above: whichever
+  // way the line from the last star, and the head itself, bend least sharply)
+  let best = null;
+  for (const side of [1, -1, 0]) {
+    cur.side = side;
+    const T = flowAt(HEAD), T2 = flowAt(HEAD + 0.05), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1, tg = [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L = Math.min(W, H) * 0.2;
+    const bend = Math.max(sharpest(tailCurve(T, tg, L)), side ? (Math.PI / 2) / (-HEAD * (cur.step + cur.push)) : 0);
+    if (!best || bend < best.bend * 0.9) best = { side, T, tg, L, bend };
+  }
+  cur.side = best.side; tail = { T: best.T, tg: best.tg, L: best.L };
   cur.k = k0; cur.fy = fy0;
 }
 // a point of the staff's middle line at t, with the work in focus at cur.k: the works near the focus make room for
 // its larger CD. Before the first work the staff's head turns a quarter round, so the pen line coming in from the side
-// runs straight on into it and down.
+// runs straight on into it and down (or, where the line comes in better from above, it comes straight down: headOfStaff).
 function flowAt(t) {
-  if (t < 0) { const p = flowAt(0), r = (-HEAD * (cur.step + cur.push)) / (Math.PI / 2), th = (t / HEAD) * (Math.PI / 2); return [p[0] + r - r * Math.cos(th), p[1] - r * Math.sin(th)]; }
+  if (t < 0) {
+    const p = flowAt(0), sd = cur.side == null ? 1 : cur.side; if (!sd) return [p[0], p[1] + t * (cur.step + cur.push)];
+    const r = (-HEAD * (cur.step + cur.push)) / (Math.PI / 2), th = (t / HEAD) * (Math.PI / 2); return [p[0] + sd * (r - r * Math.cos(th)), p[1] - r * Math.sin(th)];
+  }
   const d = t - cur.k;
   return [cur.cx + cur.amp * Math.cos(t * 0.62), cur.fy + d * cur.step + cur.push * clamp(d, -1, 1)];
 }
@@ -325,11 +336,15 @@ $('#jy-ro-open').addEventListener('click', (e) => { const w = cardWork(); if (w)
 // (where the last step is headed: pressed again while the record still glides there, the next step goes on from it,
 // not from the work the card still shows on the way)
 let stepAim = -1;
-const step = (dir) => {
+// (where a step that way goes: the next work the filter lights, the first and the last always; -1 past the end)
+function stepTarget(dir) {
   const from = stepAim >= 0 && performance.now() < navUntil ? stepAim : recShown;
   let i = from;
   for (let n = 0; n < N; n++) { i = clamp(i + dir, 0, N - 1); if (lit(bySlug[items[i].dataset.slug]) || i === 0 || i === N - 1) break; }
-  if (i === from) return;
+  return i === from ? -1 : i;
+}
+const step = (dir) => {
+  const i = stepTarget(dir); if (i < 0) return;
   stepAim = i; goU(recordU(i));
   // (while a song plays, or is about to (a multilingual single still being fetched), the work stepped to plays:
   // previous, next, and the arrow keys)

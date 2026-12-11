@@ -1,7 +1,7 @@
 // Drawing each world in ink on the paper: the land, the sea, space (backdrop and elements), and the line itself.
 // Every world is a line drawing on the one paper (the ground turns to Ink only at the inquiry). Colour comes only from
 // the CD light and the works: in the sea the CD light (--tt-holo, deepened enough to show on paper) seeps into the
-// line and lights the jellyfish it threads; in space the stars of the music take the colours of the works' covers.
+// line and lights the jellyfish it threads.
 const CDL = [[214, 200, 255], [190, 212, 255], [244, 206, 250], [255, 216, 232], [196, 232, 244]];
 const mixA = (c0, c1, k) => c0.map((v, i) => lerp(v, c1[i], k));
 // the CD light at s along a cycle through its colours
@@ -336,31 +336,9 @@ function seaElements(A) {
     ctx.strokeStyle = `rgba(${INK},${a.toFixed(3)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.stroke();
   }
 }
-// the works' colours, for the stars of the music: each cover's liveliest colour (the most vivid sixth of it, kept dark
-// enough to read on the paper), read once the record is near and its covers are fetched (62-stage-loop), the featured
-// works first; until a cover has come, its star keeps a colour of the CD light
-let coverCols = null;
-function readCovers() {
-  if (coverCols) return; coverCols = [];
-  const c2 = document.createElement('canvas'); c2.width = c2.height = 16; const x2 = c2.getContext('2d', { willReadFrequently: true });
-  const vivid = (img) => {
-    x2.clearRect(0, 0, 16, 16); x2.drawImage(img, 0, 0, 16, 16); const d = x2.getImageData(0, 0, 16, 16).data, px = [];
-    for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); px.push([((mx - mn) / (mx || 1)) * (mx / 255), d[i], d[i + 1], d[i + 2]]); }
-    px.sort((a, b) => b[0] - a[0]); const top = px.slice(0, 42), c0 = [1, 2, 3].map((k) => top.reduce((sum, p) => sum + p[k], 0) / top.length);
-    // (its colour made a little livelier, as a colour pencil would put it down)
-    const m = (c0[0] + c0[1] + c0[2]) / 3, c = c0.map((v) => clamp(m + (v - m) * 1.5, 0, 255)), l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
-    return l > 170 ? c.map((v) => (v * 170) / l) : c;
-  };
-  const order = [...items.filter((li) => li.classList.contains('pin')), ...items.filter((li) => !li.classList.contains('pin'))].slice(0, 16);
-  order.forEach((li, j) => {
-    const im0 = li.querySelector('.jy-vy img'), src = im0 && im0.getAttribute('src'); if (!src) return;
-    const im = new Image(); im.decoding = 'async'; im.onload = () => { try { coverCols[j] = vivid(im); } catch (e) { /* (a cover that cannot be read keeps its CD light) */ } }; im.src = src;
-  });
-}
-const coverCol = (j) => (coverCols && coverCols[j]) || CDL[j % CDL.length];
 function spaceElements(A, inR) {
   // space: points of graphite all around, a few of them sparkling; the stars of the constellation are where the line
-  // turns: drawn round until the line reaches them, then filled, in ink in the case, in a work's colour in the music
+  // turns: drawn round until the line reaches them, then filled in ink
   for (const st of stars) {
     if (!inR(st.z) || !near(st.z, 20) || penZ < st.z - 12) continue;
     const q = V([st.x, st.y, st.z]); if (!q) continue;
@@ -369,7 +347,6 @@ function spaceElements(A, inR) {
     if (st.sparkle) { const L = r * 3; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q[0] - L, q[1]); ctx.lineTo(q[0] + L, q[1]); ctx.moveTo(q[0], q[1] - L); ctx.lineTo(q[0], q[1] + L); ctx.stroke(); }
     else { ctx.fillStyle = col; ctx.fillRect(q[0] - r / 2, q[1] - r / 2, r, r); }
   }
-  const m0 = 2 + OBJ.space.length;
   for (let i = 0; i < STARS.length; i++) {
     const sp = STARS[i]; if (!inR(sp[2]) || sp[2] > TAIL || !near(sp[2]) || penZ < sp[2] - 10) continue;
     const q = V(sp); if (!q) continue;
@@ -377,12 +354,7 @@ function spaceElements(A, inR) {
     ctx.beginPath();
     for (let j = 0; j < 8; j++) { const an = (j / 8) * Math.PI * 2 - Math.PI / 2, rr = j % 2 ? R * 0.38 : R; ctx.lineTo(q[0] + Math.cos(an) * rr, q[1] + Math.sin(an) * rr); }
     ctx.closePath(); cutOut(a);
-    if (lit && i >= m0) {
-      // (the work's colour washed round the star, as a colour put down on the paper for the first time)
-      const c = coverCol(i - m0), kk = a * Math.max(0.6, k), gl = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], R * 3.6);
-      gl.addColorStop(0, rgbA(c, (0.55 * kk).toFixed(3))); gl.addColorStop(0.5, rgbA(c, (0.22 * kk).toFixed(3))); gl.addColorStop(1, rgbA(c, 0)); ctx.save(); ctx.fillStyle = gl; ctx.fillRect(q[0] - R * 3.6, q[1] - R * 3.6, R * 7.2, R * 7.2); ctx.restore();
-      ctx.fillStyle = rgbA(c, kk.toFixed(3)); ctx.fill();
-    } else if (lit) { ctx.fillStyle = `rgba(${INK},${(0.85 * a * Math.max(0.6, k)).toFixed(3)})`; ctx.fill(); }
+    if (lit) { ctx.fillStyle = `rgba(${INK},${(0.85 * a * Math.max(0.6, k)).toFixed(3)})`; ctx.fill(); }
     ctx.strokeStyle = `rgba(${INK},${((lit ? 0.7 : 0.45) * a).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke();
   }
 }

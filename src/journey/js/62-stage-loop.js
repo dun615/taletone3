@@ -49,7 +49,6 @@ function frameLoop(now) {
   if (lockVid && document.readyState === 'complete' && !document.hidden) lockVidPlay(ip < 0.43);
   drawEnter(ip);
   // Tale to Music: the pen moves forward through the world; the camera follows a few steps behind
-  const lm = local(u, 'music');
   const pf = penFor(u); penZ = pf.z;
   // the camera rides the line behind the pen, turning up and down with it (see rig)
   { const cam = rig(penZ, worldOf(penZ)); if (ip < 1) cam.z = lerp(-2.6, cam.z, ease(ip)); setCam(cam); }
@@ -62,10 +61,10 @@ function frameLoop(now) {
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
-  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); readCovers(); if (recShown < 0) showReadout(0, true); }
+  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); if (recShown < 0) showReadout(0, true); }
   on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); if (sheet === 'filters' && !(lr > 0.004 && lr < 0.93)) setSheet(null); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
   on(readout, lr > 0.06 && lr < 0.93); // (it takes the place of the words said on arriving, so it waits for them)
-  on(foundEl, (lm > 0.88 && lm < 1.1 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
+  on(foundEl, (u > FOUND - 0.09 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
   if (inRecord) { recK = clamp((lr - 0.1) / 0.82) * (N - 1); placeCurrent(lr); }
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
   // Done: out of the current, the record of every story seen whole
