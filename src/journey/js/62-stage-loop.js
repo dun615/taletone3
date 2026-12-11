@@ -9,8 +9,8 @@ function syncInert() {
 }
 // (once near the record, its CDs are drawn and their covers fetched; 30-stage)
 let nearRecord = false;
-// (while the visitor reads a chapter's words, its world all but stops (an eighth of its pace) and, as long as nothing
-// is scrolled, is drawn at half the frames: the words are the one thing to look at)
+// (while the visitor reads a chapter's words, its world goes on beside them at a quarter of its pace and, as long as
+// nothing is scrolled, is drawn at half the frames)
 let worldRate = 1, drawnU = -1, drawnAt = 0;
 // (the address follows the chapter once the visitor is where they came in: 90-start)
 let followUrl = false;
@@ -23,7 +23,7 @@ function frameLoop(now) {
   if (reading && u === drawnU && worldRate < 0.3 && now - drawnAt < 30) return;
   drawnU = u; drawnAt = now;
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-  worldRate += ((reading ? 0.12 : 1) - worldRate) * Math.min(1, dt * 2.5);
+  worldRate += ((reading ? 0.25 : 1) - worldRate) * Math.min(1, dt * 2.5);
   if (!reduce) T += dt * worldRate;
   if (frozenU == null) steadyU = u;
   const ch = chapterOf(u);
@@ -57,7 +57,7 @@ function frameLoop(now) {
     if ((pp > 0.5) !== passing) { passing = pp > 0.5; html.classList.toggle('jy-passing', passing); } }
   // (while a scene plays or a phone passes, the chapter list steps back: the scene is the one thing to watch)
   { const sc = !!auto || passP > 0.04; if (sc !== html.classList.contains('jy-scene')) html.classList.toggle('jy-scene', sc); }
-  placeAnchors(u); drawLasso();
+  placeAnchors(u); placeSheet(dt); drawLasso();
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
@@ -69,9 +69,9 @@ function frameLoop(now) {
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
   // Done: out of the current, the record of every story seen whole
   // (the ground turns to Ink once, at the inquiry: every world before it is drawn on the paper)
-  // (and while a room is read its world steps back under a veil of ink (70-chat-room): the top bar and the way on are
-  // then on a dark ground too, as at the inquiry)
-  const ink = le > 0, dim = roomEl.classList.contains('on'), dark = ink || dim;
+  // (and while a room is read its words lie on a sheet of ink beside the world (59-stage-spread, 70-chat-room): the top
+  // bar stays on the paper)
+  const ink = le > 0, dim = roomEl.classList.contains('on'), dark = ink;
   stageEl.classList.toggle('ink', ink); html.classList.toggle('jy-ink', dark); html.classList.toggle('jy-dim', dim);
   for (const im of markImgs) { const src = dark ? im.dataset.paper : im.dataset.ink; if (im.dataset.on !== src) { im.dataset.on = src; im.src = src; } }
   // the letter stays while the empty seat is said under it, as one thread; both give way to the inquiry
