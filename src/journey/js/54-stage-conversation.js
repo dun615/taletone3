@@ -27,7 +27,8 @@ function roomBox() {
   if (NARROW && W >= 700) { const w = Math.min(760, W - 64); return { x: (W - w) / 2, w, top: H * 0.3, bottom: H - 72, head: 64, foot: 6 }; }
   // a phone: the lower part, so the world stays in view above it, leaving the bottom edge to the way to the works
   if (NARROW) return { x: 8, w: W - 16, top: H * 0.32, bottom: H - 60, head: 58, foot: 4 };
-  const w = Math.min(620 * PZ, W * 0.42); return { x: Math.min(W * 0.54, W - w - 32), w, top: H * 0.1, bottom: H * 0.9, head: 66 * PZ, foot: 6 };
+  // (a narrow window keeps a reading width: names and roles are not broken letter by letter)
+  const w = Math.min(620 * PZ, Math.max(W * 0.42, Math.min(380, W * 0.5))); return { x: Math.min(W * 0.54, W - w - 32), w, top: H * 0.1, bottom: H * 0.9, head: 66 * PZ, foot: 6 };
 }
 // (a style is written only when it changes: twelve messages, several values each, every frame, would otherwise make the
 // browser look at them all again each frame)

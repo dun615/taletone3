@@ -38,7 +38,8 @@ function buildCurrent() {
   cur.push = (cur.cd - size) / 2 + 10;
   // (how far right the names and an album's tracks may reach: the screen's edge, or on a wide screen the card's)
   cur.edge = NARROW ? W - 10 : Math.min(W - 10, (readout.getBoundingClientRect().left || W) - 16);
-  cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : H * 0.5;
+  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs)
+  cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : Math.max(H * 0.5, veil + cur.cd / 2 + 16);
   spiral.style.setProperty('--s', size + 'px');
   headOfStaff();
 }
@@ -93,8 +94,10 @@ const roomA = (y, r) => clamp((y - r * 0.4 - cur.veil) / (28 * PZ)) * (NARROW ? 
 function branchOf(i, x, y, R, n) {
   const right = cur.edge - 8, roomL = x - 40, roomR = right - x, dir = roomR > roomL ? 1 : -1;
   const room = (dir > 0 ? roomR : roomL) - R - 34, sp = 70, fit = Math.max(1, Math.floor(room / sp)), lanes = Math.ceil(n / fit), per = Math.ceil(n / lanes);
-  const x0 = x + dir * (R + 46);
-  return { dir, pts: Array.from({ length: n }, (_, j) => { const lane = Math.floor(j / per), col = j % per, c = lane % 2 ? per - 1 - col : col; return [x0 + dir * sp * c, y + (lane - (lanes - 1) / 2) * 72 + Math.sin((j + 1) * 1.3) * 4]; }) };
+  // (the lanes keep between the tabs and the screen's foot: closer together, and moved, where the screen is short)
+  const x0 = x + dir * (R + 46), top = cur.veil + 34, bot = H - 34, lg = lanes > 1 ? Math.min(72, (bot - top) / (lanes - 1)) : 0, half = ((lanes - 1) * lg) / 2;
+  const yc = top + half > bot - half ? (top + bot) / 2 : clamp(y, top + half, bot - half);
+  return { dir, pts: Array.from({ length: n }, (_, j) => { const lane = Math.floor(j / per), col = j % per, c = lane % 2 ? per - 1 - col : col; return [x0 + dir * sp * c, yc + (lane - (lanes - 1) / 2) * lg + Math.sin((j + 1) * 1.3) * 4]; }) };
 }
 function placeCurrent(lr) {
   const k = recK, out = ease((lr - 0.91) / 0.09);
@@ -117,7 +120,10 @@ function placeCurrent(lr) {
     let left = branch ? branchOf(i, q[0], q[1], r, trackEls[i] ? trackEls[i].childElementCount : 0).dir > 0 : sideOf(i) < 0;
     if (!branch && (left ? roomL : roomR) < 120 && (left ? roomR : roomL) > (left ? roomL : roomR)) left = !left;
     if (left !== li.classList.contains('l')) li.classList.toggle('l', left);
-    li.style.setProperty('--lw', `${Math.max(48, (left ? roomL : roomR) / PZ).toFixed(0)}px`);
+    // (where there is no room for a name at all, the CD goes unnamed rather than have its words broken; the card names it)
+    const room = left ? roomL : roomR, nl = room < 90;
+    if (nl !== li.classList.contains('nl')) li.classList.toggle('nl', nl);
+    li.style.setProperty('--lw', `${Math.max(48, room / PZ).toFixed(0)}px`);
     li.style.setProperty('--k', sc2.toFixed(3));
     li.style.opacity = String(a); li.style.zIndex = String(i === Math.round(k) ? 900 : 500 - Math.round(Math.abs(i - k)));
   });
@@ -132,6 +138,8 @@ function placeCurrent(lr) {
     const btns = $$('.jy-trk', box), q = cdAt(near), br = branchOf(near, q[0], q[1], cur.cd / 2, btns.length);
     btns.forEach((b, n) => { b.style.transform = `translate(${br.pts[n][0].toFixed(1)}px,${br.pts[n][1].toFixed(1)}px)`; b.style.transitionDelay = (n * 30) + 'ms'; });
   });
+  // (while an album's tracks are out, the other works' names step back: the tracks may cross where they were)
+  if ((near >= 0) !== spiral.classList.contains('br')) spiral.classList.toggle('br', near >= 0);
   albumOpen = near;
 }
 // the staff: five ink lines along the flow, opening out of the one pen line at its head, drawn as far as the pen has come
