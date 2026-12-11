@@ -31,7 +31,7 @@ function nextWorld(w, P, z0, rgb, hook, A, trail, aim, keep, zIn) {
   const tip = V(P(penZ)), dx = tip && aim ? (aim[0] - tip[0]) * keep : 0, dy = tip && aim ? (aim[1] - tip[1]) * keep : 0;
   backdrop(w, A);
   ctx.save(); ctx.translate(dx, dy);
-  elements(w, A); if (trail > 0) drawLine(z0, penZ, rgb, A * trail, P); drawTip(rgb, A, P, hook);
+  elements(w, A); if (trail > 0) drawLine(z0, penZ, rgb, A * trail, P); throughGlass = true; drawTip(rgb, A, P, hook); throughGlass = false;
   ctx.restore(); setCam(c0); penZ = pz;
   return tip ? [tip[0] + dx, tip[1] + dy] : null;
 }
@@ -98,6 +98,8 @@ function phoneIn(p, an, mirror, A, inside, lineAt, zE) {
     ctx.lineWidth = clamp((2.3 * AHEAD) / (an[2] || AHEAD), 1.4, 4); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(mid[0], mid[1]); ctx.stroke();
   }
+  // and as the visitor is pulled in, the thread passes close in front, so the cut to the next world is made behind it
+  passOver(pull, A * 0.5);
 }
 function drawWorld(A) {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -107,7 +109,7 @@ function drawWorld(A) {
     // down into
     const p = passK === 'tale' ? passP : 0;
     if (p <= 0) { phoneAt = null; backdrop(0, A); elements(0, A); drawLine(-1e9, penZ, lineRGB, A); drawTip(lineRGB, A); return; }
-    const zP = atDepth(pathAt, phoneDepth(p), penZ - 6, CL0), an = steadied(V(evenLand(zP)) || [W / 2, H * 0.5, AHEAD]), landAt = (z) => V(pathAt(z));
+    const zP = atDepth(pathAt, phoneDepth(p), penZ - 6, CL0), an = steadied(V(evenLand(zP)) || [W / 2, H * 0.5, AHEAD]), landAt = (z) => V(knotted(pathAt)(z));
     const zE = phoneEntry(p, an, landAt, Math.min(penZ, zP));
     backdrop(0, A); elements(0, A); drawLine(-1e9, Math.min(penZ, zE), lineRGB, A); if (penZ <= zE) drawTip(lineRGB, A);
     bend.on = false;
@@ -118,7 +120,7 @@ function drawWorld(A) {
     // straight down into the deep; on the way on a phone comes up the line, and through it is space
     const p = passK === 'tone' ? passP : 0;
     if (p <= 0) { phoneAt = null; backdrop(1, A); elements(1, A); drawLine(ZS - 4, penZ, lineRGB, A, seaPath); drawTip(lineRGB, A, seaPath, true); return; }
-    const zP = atDepth(seaPath, phoneDepth(p), penZ - 2, S0 + 2), an = steadied(V(seaPath(zP)) || [W / 2, H * 0.5, AHEAD]), seaAt = (z) => V(seaPath(z));
+    const zP = atDepth(seaPath, phoneDepth(p), penZ - 2, S0 + 2), an = steadied(V(knotted(seaPath)(zP)) || [W / 2, H * 0.5, AHEAD]), seaAt = (z) => V(knotted(seaPath)(z));
     const zE = phoneEntry(p, an, seaAt, Math.min(penZ, zP));
     backdrop(1, A); elements(1, A); drawLine(ZS - 4, Math.min(penZ, zE), lineRGB, A, seaPath); if (penZ <= zE) drawTip(lineRGB, A, seaPath, true);
     phoneIn(p, an, true, A, (trail, aim, keep) => nextWorld(2, spacePath, S0 - 4, INK, false, A, trail, aim, keep, WAY.tone.to), seaAt, zE);

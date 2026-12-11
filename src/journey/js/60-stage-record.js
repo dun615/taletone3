@@ -268,11 +268,16 @@ function drawTrail(le, A) {
   const fr = frame.getBoundingClientRect(), r = tg.getBoundingClientRect(), field = tg.id === 'jy-f-project';
   const P0 = [fr.left + fr.width / 2, fr.top + fr.height / 2], P2 = field ? [r.right, r.bottom - 0.5] : [r.left + 22, r.top - 5], P3 = field ? [r.left, r.bottom - 0.5] : P2;
   const pts = []; let cut = 0;
+  // (where it reaches the inquiry it is tied once round, as a thread is tied at the end of its way, drifting on in the
+  // way it goes (dir) and hanging clear of the field or the button (below or above the point))
+  const tie = (p, dir, R, below) => { const sg = below ? -1 : 1; for (let i = 1; i <= 36; i++) { const t = i / 36, a = sg * (Math.PI / 2) - sg * dir * t * Math.PI * 2; pts.push([p[0] + dir * 8 * t + Math.cos(a) * R, p[1] - sg * R + Math.sin(a) * R]); } };
   if (field) {
-    // a curve out of the seat, across the ring, to the end of the field's line, then along it to where writing starts
+    // a curve out of the seat, across the ring, to the end of the field's line, tied there, then along it to where
+    // writing starts
     const c1 = [lerp(P0[0], P2[0], 0.25), P0[1] + H * 0.26], c2 = [P2[0] + Math.min(170, W * 0.12), P2[1] + 36];
     for (let i = 0; i <= 60; i++) { const t = i / 60, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; pts.push([a * P0[0] + b * c1[0] + c * c2[0] + d * P2[0], a * P0[1] + b * c1[1] + c * c2[1] + d * P2[1]]); }
-    for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0], P3[0], i / 30), P2[1]]);
+    tie(P2, -1, 13, true);
+    for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0] - 8, P3[0], i / 30), P2[1]]);
   } else {
     // on a phone, where the form opens from a button: out sideways to the margin while the record is still there
     // (that stretch goes as the words come), down the margin clear of the words, and onto the button
@@ -281,6 +286,7 @@ function drawTrail(le, A) {
     cut = pts.length - 1;
     for (let i = 1; i <= 30; i++) pts.push([X, lerp(P0[1], P2[1] - 26, i / 30)]);
     for (let i = 1; i <= 12; i++) { const t = i / 12; pts.push([lerp(X, P2[0], t * t), lerp(P2[1] - 26, P2[1], 1 - (1 - t) * (1 - t))]); }
+    tie(P2, 1, 10, false);
   }
   const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const end = L[L.length - 1] * pr, headA = field ? 1 : 1 - ease((le - 0.3) / 0.07);

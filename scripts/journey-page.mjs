@@ -117,6 +117,7 @@ ${['pro', 'tale', 'tone', 'record', 'epi'].map((k) => `      <li><a href="${href
 ${grain}
 <canvas class="jy-cv" id="jy-cv" aria-hidden="true"></canvas>
 <div class="jy-dimmer" aria-hidden="true"></div>
+<canvas class="jy-lasso" id="jy-lasso" aria-hidden="true"></canvas>
 <div class="jy-room" id="jy-room"><div class="jy-room-h" aria-hidden="true"><span class="jy-room-av">${markInkSvg()}</span><span class="jy-room-n"><b id="jy-room-t"></b><small id="jy-room-s"></small></span></div></div>
 
 <section class="jy-ch" data-ch="pro" aria-labelledby="jy-h-pro">

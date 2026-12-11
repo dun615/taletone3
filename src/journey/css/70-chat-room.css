@@ -29,3 +29,6 @@
 .jy-stage-mode.jy-dim .jy-room-n small{color:var(--tt-on-ink-muted)}
 .jy-stage-mode.jy-dim .jy-goon{background:transparent}
 @media (prefers-reduced-motion:reduce){.jy-stage-mode .jy-dimmer{transition:opacity .2s,visibility 0s .2s}.jy-stage-mode.jy-dim .jy-dimmer{transition:opacity .2s}}
+/* (the thread that goes round a room's words and ties the way on, over the veil: 57-stage-thread) */
+.jy-lasso{display:none}
+.jy-stage-mode .jy-lasso{display:block;position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;visibility:hidden}

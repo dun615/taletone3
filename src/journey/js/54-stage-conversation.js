@@ -1,16 +1,15 @@
 // The words of the about, the philosophy and the case: a chapter's all at once in the reading spot
-// (each: [selector, z of the thing in its world it belongs to (which chapter it is in), side (kept for the line's swell)])
+// (each: [selector, z of the thing in its world it belongs to (which chapter it is in)])
 const ANCHORS = [
-  ['#jy-hello', SET.land[0], 1], ['#jy-pcard', SET.land[1], -1], ['#jy-types', SET.land[2], 1], ['#jy-clients', SET.land[3], -1],
-  ['#jy-creed', SET.sea[0], 1], ['#jy-step-0', SET.sea[1], 0], ['#jy-step-1', SET.sea[2], 0], ['#jy-step-2', SET.sea[3], 0],
-  ['#jy-case-req', SET.space[0], 1], ['#jy-case-m0', SET.space[1], 0.5], ['#jy-case-m1', SET.space[2], -0.5], ['#jy-case-ans', SET.space[3], -1],
-].map(([sel, z, side]) => ({ el: $(sel), z, side, w: 0, h: 0 })).filter((a) => a.el);
+  ['#jy-hello', SET.land[0]], ['#jy-pcard', SET.land[1]], ['#jy-types', SET.land[2]], ['#jy-clients', SET.land[3]],
+  ['#jy-creed', SET.sea[0]], ['#jy-step-0', SET.sea[1]], ['#jy-step-1', SET.sea[2]], ['#jy-step-2', SET.sea[3]],
+  ['#jy-case-req', SET.space[0]], ['#jy-case-m0', SET.space[1]], ['#jy-case-m1', SET.space[2]], ['#jy-case-ans', SET.space[3]],
+].map(([sel, z]) => ({ el: $(sel), z, w: 0, h: 0 })).filter((a) => a.el);
 ANCHORS.forEach((a) => a.el.setAttribute('data-anchor', ''));
 // (a message's size is read once and kept, then read again whenever it changes: the site's faces arriving after a
 // fallback, or a wider face, can wrap a line differently, and a size kept from before would set the next message over it)
 if (window.ResizeObserver) { const ro = new ResizeObserver((es) => es.forEach((e) => { const a = ANCHORS.find((x) => x.el === e.target); if (a) a.w = 0; })); ANCHORS.forEach((a) => ro.observe(a.el)); }
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => ANCHORS.forEach((a) => { a.w = 0; }));
-const swellZ = ANCHORS.filter((a) => a.side === 0 || Math.abs(a.side) === 0.5).map((a) => a.z);
 ANCHORS.sort((a, b) => a.z - b.z);
 // A chapter's words are all on screen at once, one under the other in the reading spot under the chapter's name (the
 // room's head), to be read at the visitor's own pace. When they do not all fit, scrolling moves them up through the
@@ -74,11 +73,14 @@ function placeAnchors(u) {
   if (!show) return;
   if (cur !== roomOf) { roomOf = cur; const rs = COPY.rooms || {}, r = rs[ROOMS[cur]] || {}; roomT.textContent = (cur === 2 ? (rs.tone || {}).title : r.title) || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? `${r.title} · ${bySlug[CASE].title}` : r.sub || ''; } // (the case is read within the approach, as the top bar names it: the approach's name over the case's own)
   const top = top0 - 14 - RB.head;
+  roomRect = { x: RB.x, y: top, w: roomW, h: end + 14 - top };
   roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${roomW.toFixed(1)}px`; roomEl.style.height = `${end + 14 - top}px`;
 }
 function polyline(pts, n) { ctx.beginPath(); let started = false; for (let i = 0; i < n; i++) { const q = bendQ(pts[i]); if (!q) { started = false; continue; } if (started) ctx.lineTo(q[0], q[1]); else { ctx.moveTo(q[0], q[1]); started = true; } } }
-function drawTip(rgb, A, P = pathAt, hook = false) {
-  const tip = V(P(penZ)); if (!tip || penZ <= PEN.tale[0] + 0.05) return;
+function drawTip(rgb, A, P0 = pathAt, hook = false) {
+  const P = knotted(P0), tip = V(P(penZ)); if (!tip || penZ <= PEN.tale[0] + 0.05) return;
+  // (flakes of graphite come off it as it runs and turns: 57-stage-thread)
+  if (!throughGlass) { shed(tip); drawFlakes(rgb); }
   ctx.fillStyle = `rgba(${rgb},${A})`;
   if (!hook) { ctx.beginPath(); ctx.arc(tip[0], tip[1], clamp(4 * AHEAD / tip[2], 2, 6), 0, Math.PI * 2); ctx.fill(); return; }
   // a fishing hook on the end, turned the way the line runs on the screen

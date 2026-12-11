@@ -57,7 +57,7 @@ function frameLoop(now) {
     if ((pp > 0.5) !== passing) { passing = pp > 0.5; html.classList.toggle('jy-passing', passing); } }
   // (while a scene plays or a phone passes, the chapter list steps back: the scene is the one thing to watch)
   { const sc = !!auto || passP > 0.04; if (sc !== html.classList.contains('jy-scene')) html.classList.toggle('jy-scene', sc); }
-  placeAnchors(u);
+  placeAnchors(u); drawLasso();
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;

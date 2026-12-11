@@ -14,19 +14,20 @@ const inkA = (k, a) => tint(INKC, k, a);
 function cutOut(a) { if (a <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = `rgba(0,0,0,${Math.min(1, a).toFixed(3)})`; ctx.fill(); ctx.restore(); }
 const rgbA = (c, a) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
 // the sea and space have no ground of their own: the paper is their water and their night
-// what the pen's line looks like from z0 to z1: thick close by, a hair far away, swelling where something is written;
-// in the sea the CD light seeps out round it, its colours running along the line
-function drawLine(z0, z1, rgb, A, P = pathAt) {
-  const pts = [];
-  const wOf = P === seaPath ? () => 1 : P === spacePath ? () => 2 : worldOf;
-  // (it ends exactly at z1, so whatever goes on from its end meets it)
-  for (let z = Math.max(PEN.tale[0], camZ - 3, z0), end = false; !end; z += 0.03 / Math.max(1, Math.abs(baseOf(z + 0.01, wOf(z)) - baseOf(z, wOf(z))) * 50)) {
+// what the pen's line looks like from z0 to z1: a ribbon close by, a hair far away, tied in a knot where something is
+// written (57-stage-thread); in the sea the CD light seeps out round it, its colours running along the line
+function drawLine(z0, z1, rgb, A, P0 = pathAt) {
+  const pts = [], P = knotted(P0);
+  const wOf = P0 === seaPath ? () => 1 : P0 === spacePath ? () => 2 : worldOf;
+  // (it ends exactly at z1, so whatever goes on from its end meets it; finer through a knot)
+  // (and finer close to the camera, where a little of the way is a long stretch of the screen and the ribbon turns)
+  let near = AHEAD;
+  for (let z = Math.max(PEN.tale[0], camZ - 3, z0), end = false; !end; z += ((inKnot(z) ? 0.015 : 0.03) * clamp(near / AHEAD, 0.35, 1)) / Math.max(1, Math.abs(baseOf(z + 0.01, wOf(z)) - baseOf(z, wOf(z))) * 50)) {
     if (z >= z1) { z = z1; end = true; }
-    const p = V(P(z)); if (!p) continue;
-    let sw = 1; for (const az of swellZ) sw += 0.8 * Math.exp(-Math.pow((z - az) / 0.35, 2));
-    pts.push([bendQ(p), z, Math.round(clamp(2.3 * AHEAD / p[2], 0.5, 5) * sw * 4) / 4, Math.round(A * fogA(p[2]) * 20) / 20]);
+    const p = V(P(z)); if (!p) continue; near = p[2];
+    pts.push([bendQ(p), z, Math.round(clamp(2.3 * AHEAD / p[2], 0.5, 5) * 4) / 4, Math.round(A * fogA(p[2]) * 20) / 20]);
   }
-  if (P === seaPath) {
+  if (P0 === seaPath) {
     const t = reduce ? 0 : T; ctx.lineCap = 'round';
     for (let i = 0; i + 1 < pts.length; i += 4) {
       const seg = pts.slice(i, i + 5), [, z, wd, al] = seg[0]; if (al <= 0) continue;
@@ -34,13 +35,7 @@ function drawLine(z0, z1, rgb, A, P = pathAt) {
       ctx.beginPath(); ctx.moveTo(seg[0][0][0], seg[0][0][1]); for (let n = 1; n < seg.length; n++) ctx.lineTo(seg[n][0][0], seg[n][0][1]); ctx.stroke();
     }
   }
-  let run = [], wPrev = -1, aPrev = -1;
-  const flush = () => { if (run.length > 1) { ctx.lineWidth = wPrev; ctx.lineCap = aPrev < 1 ? 'butt' : 'round'; ctx.strokeStyle = `rgba(${rgb},${aPrev})`; ctx.beginPath(); ctx.moveTo(run[0][0], run[0][1]); for (let n2 = 1; n2 < run.length; n2++) ctx.lineTo(run[n2][0], run[n2][1]); ctx.stroke(); } };
-  for (const [q, , wd, al] of pts) {
-    if (wd !== wPrev || al !== aPrev) { const lastP = run[run.length - 1]; flush(); run = lastP ? [lastP] : []; wPrev = wd; aPrev = al; }
-    run.push(q);
-  }
-  flush(); ctx.lineCap = 'round';
+  drawRibbon(pts, rgb); ctx.lineCap = 'round';
 }
 const near = (z, far = FAR3) => { const dz = z - camZ; return dz > 0.3 && dz < far; };
 // the three worlds, each drawn whole from the same camera: 0 land, 1 sea, 2 space
