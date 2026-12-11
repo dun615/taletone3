@@ -36,6 +36,8 @@ function buildCurrent() {
   const veil = Math.max(tabsEl.getBoundingClientRect().bottom || 0, fbtn.getBoundingClientRect().bottom || 0, NARROW ? (106 + 52) * PZ : 96) + 12 * PZ;
   cur = { size, cd: cdRead(), veil, cx: cxAt(), step: size * (NARROW ? 1.42 : 1.3), gap: clamp(size * 0.1, 6, 13), amp: NARROW ? W * 0.06 : Math.min(W * 0.06, 90), fade: 1, drawn: 1e9, k: 0 };
   cur.push = (cur.cd - size) / 2 + 10;
+  // (how far right the names and an album's tracks may reach: the screen's edge, or on a wide screen the card's)
+  cur.edge = NARROW ? W - 10 : Math.min(W - 10, (readout.getBoundingClientRect().left || W) - 16);
   cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : H * 0.5;
   spiral.style.setProperty('--s', size + 'px');
   headOfStaff();
@@ -89,7 +91,7 @@ const roomA = (y, r) => clamp((y - r * 0.4 - cur.veil) / (28 * PZ)) * (NARROW ? 
 // an album's tracks leave its CD on a branch to the side with the more room (on a wide screen, before the card), in one
 // or a few lanes that wind back and forth; the album's name goes to the other side
 function branchOf(i, x, y, R, n) {
-  const right = (readout.getBoundingClientRect().left || W) - 24, roomL = x - 40, roomR = right - x, dir = roomR > roomL ? 1 : -1;
+  const right = cur.edge - 8, roomL = x - 40, roomR = right - x, dir = roomR > roomL ? 1 : -1;
   const room = (dir > 0 ? roomR : roomL) - R - 34, sp = 70, fit = Math.max(1, Math.floor(room / sp)), lanes = Math.ceil(n / fit), per = Math.ceil(n / lanes);
   const x0 = x + dir * (R + 46);
   return { dir, pts: Array.from({ length: n }, (_, j) => { const lane = Math.floor(j / per), col = j % per, c = lane % 2 ? per - 1 - col : col; return [x0 + dir * sp * c, y + (lane - (lanes - 1) / 2) * 72 + Math.sin((j + 1) * 1.3) * 4]; }) };
@@ -110,8 +112,12 @@ function placeCurrent(lr) {
     li.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) scale(${sc2.toFixed(3)})`;
     // (its name beside it, on the side it sits; an album's name on the other side from its tracks; the name and a
     // featured work's badge keep their own size however large the CD is drawn)
-    const left = i === near && li.hasAttribute('data-album') ? branchOf(i, q[0], q[1], r, trackEls[i] ? trackEls[i].childElementCount : 0).dir > 0 : sideOf(i) < 0;
+    // (and as wide as the room on that side; where one side is cramped and the other is not, on the other side)
+    const g = 14 * sc2, roomR = cur.edge - (q[0] + r + g), roomL = q[0] - r - g - 10, branch = i === near && li.hasAttribute('data-album');
+    let left = branch ? branchOf(i, q[0], q[1], r, trackEls[i] ? trackEls[i].childElementCount : 0).dir > 0 : sideOf(i) < 0;
+    if (!branch && (left ? roomL : roomR) < 120 && (left ? roomR : roomL) > (left ? roomL : roomR)) left = !left;
     if (left !== li.classList.contains('l')) li.classList.toggle('l', left);
+    li.style.setProperty('--lw', `${Math.max(48, (left ? roomL : roomR) / PZ).toFixed(0)}px`);
     li.style.setProperty('--k', sc2.toFixed(3));
     li.style.opacity = String(a); li.style.zIndex = String(i === Math.round(k) ? 900 : 500 - Math.round(Math.abs(i - k)));
   });

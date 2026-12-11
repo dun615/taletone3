@@ -91,7 +91,5 @@ html.jy-phone.jy-stage-mode .jy-lead{bottom:28px}
 html.jy-phone.jy-stage-mode [data-anchor]{max-width:334px!important}
 /* (on a phone only the CD in focus wears its badge: a neighbour's would sit under it, and its card says it anyway) */
 html.jy-phone.jy-stage-mode .jy-record:not(.list) .jy-sw.pin:not(.cur) .jy-pin{opacity:0}
-/* (on a phone or an upright tablet a work's name beside its CD keeps inside the screen; the one in focus is named by
-   its card just under it) */
-.jy-narrow.jy-stage-mode .jy-record:not(.list) .jy-sw-t{max-width:calc((50vw - var(--s,80px) / 2 - 36px) / var(--pz,1))}
+/* (on a phone or an upright tablet the CD in focus is named by its card just under it) */
 .jy-narrow.jy-stage-mode .jy-record:not(.list) .jy-sw.cur .jy-sw-t{opacity:0}
