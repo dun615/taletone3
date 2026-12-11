@@ -70,7 +70,7 @@ function placeAnchors(u) {
   const show = cur >= 0;
   roomEl.classList.toggle('on', show);
   if (!show) return;
-  if (cur !== roomOf) { roomOf = cur; roomEl.classList.toggle('paper', cur === 0); const r = (COPY.rooms || {})[ROOMS[cur]] || {}; roomT.textContent = r.title || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? bySlug[CASE].title : r.sub || ''; }
+  if (cur !== roomOf) { roomOf = cur; const rs = COPY.rooms || {}, r = rs[ROOMS[cur]] || {}; roomT.textContent = (cur === 2 ? (rs.tone || {}).title : r.title) || ''; roomS.textContent = cur === 2 && CASE && bySlug[CASE] ? `${r.title} · ${bySlug[CASE].title}` : r.sub || ''; } // (the case is read within the approach, as the top bar names it: the approach's name over the case's own)
   const top = top0 - 14 - RB.head;
   roomEl.style.transform = `translate(${RB.x}px,${top}px)`; roomEl.style.width = `${roomW.toFixed(1)}px`; roomEl.style.height = `${end + 14 - top}px`;
 }

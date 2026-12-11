@@ -1,19 +1,19 @@
 /* ---- one world in depth. The pen draws a single line forward through it and the camera follows the pen,
    a few steps behind. Hills, poles, the wire, grass and clouds stand along the way. At the end the same line
    coils around the view, and in the next chapter it splits into the five lines of the staff. ---- */
-// three worlds along one line, a gate (a phone's screen) between them: the land of the intro (mountains,
-// grass, poles and the wire, drawn in ink on the paper), the sea of the philosophy (the line dives in like a fishing line) and the space
-// of the real project (the line joins star to star). Everything starts pale; what the pen has passed slowly takes on
-// its colour (on the land, the full ink of a drawing).
+// three worlds along one line, a gate (a phone's screen) between them, all three drawn in ink on the paper: the land
+// of the intro (mountains, grass, poles and the wire), the sea of the philosophy (the line dives in like a fishing
+// line) and the space of the real project (the line joins star to star). Everything starts pale; what the pen has
+// passed slowly takes on the full ink of a drawing, and the colour its world has (the CD light in the sea, the works'
+// colours in the music; 56-stage-scenery).
 // the land ends where the line lifts off the last pole and swings up into the sky (from CL0, CLH high at ZS); the
 // land's round stops short of it, so it is only seen ahead. In the sea the line is a fishing line going straight
-// down into the deep (DD in all), past bubbles, fish, rays and jellyfish, darker and darker; space opens at S0.
+// down into the deep (DD in all), past bubbles, fish, rays and jellyfish, all drawn on the paper; space opens at S0.
 // The worlds are reached through a phone (58-stage-phone-passage), never by riding the line from one into the next.
 // Each world has one kind of thing along its line: poles on the land (the line rests on their tops), jellyfish of
 // light in the sea (the line threads through them and they light up), stars in space (the line turns at them).
 const CLH = 40, CLX = 2.6, DD = 232, YS = 7.25, YB = 7;
 const WIRE = [OBJ.land[0], OBJ.land[7]], POLE = 1.8, GROUND = 1.35, AHEAD = 4.2, FAR3 = 26, TAIL = PEN.music[1] - 2.5;
-const PASTEL = { space: { star: [[252, 232, 170], [246, 196, 222], [196, 214, 250]] } };
 const tint = (c, k, a) => `rgba(${Math.round(lerp(150, c[0], k))},${Math.round(lerp(152, c[1], k))},${Math.round(lerp(160, c[2], k))},${a})`;
 const passed = (z, lag = 0.4) => ease(clamp((penZ - z - lag) / 2.6)); // 0 pale, 1 fully coloured
 const penAt = (u) => { for (const k of ['music', 'case', 'tone', 'tale']) { const l = local(u, k); if (l > 0) return lerp(PEN[k][0], PEN[k][1], clamp(k === 'tale' ? (l - 0.08) / 0.92 : l)); } return PEN.tale[0]; };
@@ -35,7 +35,6 @@ const baseOf = (z, w) => (w === 0 ? -CLH * Math.pow(climbK(z), CLX) : w === 1 ? 
 const xAt = (z) => -0.35 + 0.5 * Math.sin(z * 0.33) + 0.15 * Math.sin(z * 0.91 + 1.2);
 // how deep the camera is in the sea: 0 at the top, 1 at the bottom where space opens
 const depthK = () => clamp(camY / DD);
-const spaceIn = () => (penZ >= S0 ? 1 : 0);
 const tailK = (z) => ease((z - TAIL) / (PEN.music[1] - TAIL));
 // tail.T: the staff's head on screen, tail.tg: the way the staff leaves it (both from the final camera)
 let tail = { T: [0, 0], tg: [1, 0], L: 0 };
@@ -98,8 +97,9 @@ function rig(pz, w) {
 }
 const fogA = (dz) => clamp((FAR3 - dz) / 8) * clamp((dz - 0.15) / 0.5);
 
-let mounts = [], birds = [], shafts = [], kelps = [], whale = null, fish = [], mantas = [], snow = [], jellies = [], glows = [], ridges = [], clouds = [], grass = [], poles = [], bubbles = [], stars = [], nebulae = [], milky = [], bodies = [];
-let spaceDark = 0, lineRGB = INK;
+let mounts = [], birds = [], kelps = [], whale = null, fish = [], mantas = [], snow = [], jellies = [], glows = [], ridges = [], clouds = [], grass = [], poles = [], bubbles = [], stars = [], nebulae = [], milky = [], bodies = [];
+// (the pen's ink: one colour in every world, all of them drawn on the paper)
+const lineRGB = INK;
 function buildWorld() {
   F3 = Math.min(NARROW ? Math.max(W, H * 0.75) : W, H * 1.6) * 0.62;
   const dens = NARROW ? 0.55 : 1;
@@ -141,10 +141,11 @@ function buildWorld() {
   for (let z = 3; z < CL0; z += 3 + rnd() * 3) cloudAt(z, (rnd() - 0.5) * 7, -2.1 + rnd() * 0.6, 0.9 + rnd() * 0.9);
   // (the sea has its own seed, the value the land's layout leaves: the land can change without moving the sea)
   seed = 1142786988;
-  // the sea, by depth along the fishing line (k: 0 the top, 1 the bottom): light from above and bubbles near the
-  // top, fish circling the line and rays gliding round it further down, jellyfish and glowing plankton in the dark
+  // the sea, by depth along the fishing line (k: 0 the top, 1 the bottom): bubbles near the top, fish circling the
+  // line and rays gliding round it further down, jellyfish and plankton giving off the CD light in the deep
   const around = (k, r0, r1) => { const y = k * DD, z = zOfDepth(y), a = rnd() * Math.PI * 2, r = r0 + rnd() * (r1 - r0); return [xAt(z) + Math.cos(a) * r, y, z + Math.sin(a) * r]; };
-  shafts = []; for (let i = 0; i < 26; i++) { const [x, , z] = around(0, 0.7, 6.5); shafts.push({ x, z, w: 0.07 + rnd() * 0.2, ph: rnd() * 6 }); }
+  // (the light from above is not drawn on paper; its draws are kept, so the rest of the sea stays where it was)
+  for (let i = 0; i < 26 * 4; i++) rnd();
   bubbles = []; for (let i = 0; i < Math.round(340 * dens); i++) { const k = 0.02 + Math.pow(rnd(), 1.3) * 0.43; bubbles.push({ p: around(k, 0.25, 4), r: 0.025 + rnd() * 0.06, off: rnd(), v: 0.4 + rnd() * 0.6 }); }
   fish = []; for (let s2 = 0; s2 < 8; s2++) { const c = around(0.1 + s2 * 0.05 + rnd() * 0.03, 0, 0.4), R = 0.9 + rnd() * 1.4, dir = rnd() < 0.5 ? -1 : 1, col = (rnd() * 3) | 0, n = 18 + ((rnd() * 12) | 0), ph0 = rnd() * 6.3; for (let j = 0; j < n; j++) fish.push({ c, R: R + (rnd() - 0.5) * 0.5, y: c[1] + (rnd() - 0.5) * 1.2, ph: ph0 + rnd() * 2.4, dir, col, sz: 0.1 + rnd() * 0.06, w: 0.4 + rnd() * 0.06 }); }
   mantas = [0.27, 0.4].map((k) => { const c = around(k, 0, 0.4); return { c, R: 2 + rnd() * 1, ph: rnd() * 6.3, dir: rnd() < 0.5 ? -1 : 1, s: 1.2 + rnd() * 0.4 }; });

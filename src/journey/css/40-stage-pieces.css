@@ -88,7 +88,7 @@
 /* trust, early: the companies we worked with */
 .jy-logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:10px}
 .jy-logo-row img{height:20px;width:auto;filter:grayscale(1) brightness(.25)}
-.jy-ro-r{margin:10px 0 0;font-size:var(--tt-fs-caption);font-weight:700;letter-spacing:var(--tt-track-small)}
+.jy-ro-r{margin:10px 0 0;font-size:var(--tt-fs-body);line-height:1.5} /* (the work's words at a reading size: its album and date, who made it and what we did) */
 .jy-form-note{margin:-6px 0 0;font-size:var(--tt-fs-ui);line-height:1.7;color:var(--tt-ink-muted)}
 
 /* the philosophy's words: their sizes (where they go: [data-anchor], below) */
@@ -96,18 +96,18 @@
 
 .jy-stage-mode .jy-trail .jy-bub{font-size:var(--tt-fs-body);position:relative}
 .jy-stage-mode .jy-trail .jy-tx b{font-size:var(--tt-fs-body)}
-.jy-stage-mode .jy-trail .jy-tx small{font-size:var(--tt-fs-caption);letter-spacing:var(--tt-track-small)}
+.jy-stage-mode .jy-trail .jy-tx small{font-size:var(--tt-fs-body);line-height:1.6;color:var(--tt-ink)}
 .jy-stage-mode #jy-creed .jy-bub{font-size:var(--tt-fs-title)}
 
-/* the case: her request (right), the pen's path with her strength and our question on it, our answer (left) */
+/* the case: her request (right, with her face), the pen's path with her strength and our question on it, our answer (left) */
 .jy-case-req{align-self:flex-end;flex-direction:row-reverse}
-.jy-case-req .jy-bub{background:var(--tt-canvas);border-radius:22px 22px 6px 22px;outline:1px solid var(--tt-ink);outline-offset:-1px}
+.jy-case-req .jy-bub{border-radius:22px 22px 6px 22px}
 .jy-av-them{overflow:hidden}
 .jy-av-them img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .jy-case-who{display:block;margin-bottom:2px;font-size:var(--tt-fs-label);font-weight:700;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-case .jy-bub{font-size:var(--tt-fs-body);line-height:1.6}
 .jy-case .jy-tx b,.jy-case .jy-bub b{display:block;font-size:var(--tt-fs-body);line-height:1.55}
-.jy-case .jy-bub small{display:block;margin-top:8px;font-size:var(--tt-fs-ui);line-height:1.7;color:var(--tt-ink-muted)}
+.jy-case .jy-bub small{display:block;margin-top:8px;font-size:var(--tt-fs-body);line-height:1.7;color:var(--tt-ink)}
 .jy-case-marks{list-style:none;margin:0;padding:0 0 0 52px;display:grid;gap:10px}
 
 .jy-case-mark span{display:block;font-size:var(--tt-fs-label);font-weight:700;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
@@ -123,7 +123,7 @@
 .jy-stage-mode .jy-case.jy-voice{display:block!important;position:absolute!important;inset:0!important;width:auto!important;transform:none!important;pointer-events:none}
 .jy-stage-mode .jy-chat.jy-voice{left:max(48px,6vw);bottom:12%;justify-content:flex-end;display:block!important;position:absolute!important;inset:0!important;width:auto!important;transform:none!important;pointer-events:none}
 .jy-stage-mode .jy-case-marks{display:block;padding:0;position:absolute;inset:0}
-.jy-stage-mode [data-anchor]{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;display:flex!important;margin:0!important;width:max-content;max-width:min(400px,30vw)!important;transform:translate(var(--ax,-9999px),var(--ay,0)) scale(var(--as,1))!important;transform-origin:0 0!important;clip-path:inset(var(--ct,0px) -60px var(--cb,0px) -60px);opacity:var(--aa,0)!important;visibility:visible!important;transition:opacity .35s var(--tt-ease-out),transform .45s var(--tt-ease-out)!important;animation:none!important;pointer-events:none;will-change:opacity}
+.jy-stage-mode [data-anchor]{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;display:flex!important;margin:0!important;width:max-content;max-width:min(500px,35vw)!important;transform:translate(var(--ax,-9999px),var(--ay,0)) scale(var(--as,1))!important;transform-origin:0 0!important;clip-path:inset(var(--ct,0px) -60px var(--cb,0px) -60px);opacity:var(--aa,0)!important;visibility:visible!important;transition:opacity .35s var(--tt-ease-out),transform .45s var(--tt-ease-out)!important;animation:none!important;pointer-events:none;will-change:opacity}
 .jy-stage-mode [data-anchor]:not(.on){transition:opacity .2s ease!important}
 /* (with reduced motion the messages fade in their places instead of gliding up the thread) */
 @media (prefers-reduced-motion:reduce){.jy-stage-mode [data-anchor]{transition:opacity .2s ease!important}}
@@ -134,16 +134,15 @@
 .jy-stage-mode .jy-track{display:block;height:var(--track,1810vh);position:relative}
 .jy-stage-mode [data-anchor].on{pointer-events:auto}
 
-/* the case notes keep ink text on their paper, even on the night sky */
-.jy-case-mark{font-size:var(--tt-fs-ui);line-height:1.6;color:var(--tt-ink)}
-.jy-stage-mode .jy-case-mark[data-anchor]{display:block!important;background:rgba(254,254,254,.94)}
+/* the case notes: cards like the other words, at the reading size */
+.jy-case-mark{font-size:var(--tt-fs-body);line-height:1.6;color:var(--tt-ink)}
+.jy-stage-mode .jy-case-mark[data-anchor]{display:block!important;background:var(--tt-canvas);outline-color:var(--tt-canvas-shade)}
 /* every card in a room is one width (as wide as its reading spot allows), and the room as wide as its cards
    (54-stage-conversation) */
 .jy-stage-mode [data-anchor]{width:100vw!important}
 .jy-stage-mode [data-anchor] .jy-bub{flex:1;min-width:0}
-/* the about, on paper: its words wider and at a reading size (16px and more once placed), set so they fit a laptop's
-   screen without being made smaller: on a wide screen the profile's button beside the name, the partners in one row */
-.jy-stage-mode [data-ch="tale"] [data-anchor]{max-width:min(500px,35vw)!important}
+/* the words on paper: wider and at a reading size (16px and more once placed), set so they fit a laptop's screen
+   without being made smaller: on a wide screen the profile's button beside the name, the partners in one row */
 .jy-stage-mode #jy-types small{font-size:var(--tt-fs-body);color:var(--tt-ink)}
 .jy-stage-mode:not(.jy-narrow) #jy-pcard .jy-tx{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
 .jy-stage-mode:not(.jy-narrow) #jy-pcard .jy-pc-btn{grid-column:2;grid-row:1;margin-top:0}

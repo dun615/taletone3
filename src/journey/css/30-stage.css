@@ -45,16 +45,19 @@ html:not(.jy-narrow).jy-stage-mode #jy-found .jy-bub{flex:1;min-width:0}
 .jy-eq i{width:3px;height:16px;border-radius:0;transform-origin:50% 100%;background:var(--tt-on-ink);animation:jy-eq .8s ease-in-out infinite alternate}
 .jy-eq i+i{background:var(--tt-on-ink-muted);animation-delay:.35s}
 
-/* the phone held again, the record inside it */
-.jy-stage-mode .jy-frame{display:block;pointer-events:none;position:absolute;left:50%;top:50%;width:234px;height:416px;margin:-208px 0 0 -117px;border-radius:var(--tt-phone-r);padding:8px;background:var(--tt-phone-body);border:var(--tt-phone-line) solid var(--tt-phone-frame);transform-origin:50% 50%;opacity:0;transition:left .9s var(--tt-spring),top .9s var(--tt-spring)}
-.jy-scr{position:relative;width:100%;height:100%;border-radius:14px;background:var(--tt-canvas);display:grid;place-items:center;transition:background .6s}
-.jy-stage.ink .jy-scr{background:var(--tt-ink)}
-/* the screen the inquiry is written on: a sheet before its story, where the line from the form ends (an ink dot) and
-   the project's name, as the visitor writes it, appears under it */
-.jy-rec{position:relative;width:192px;min-height:192px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+/* the seat left empty inside the record's ring (the ring of every work is drawn round it, 60-stage-record): a dashed
+   circle, the line from the inquiry ends in it (an ink dot) and the project's name, as the visitor writes it, appears
+   under the dot; set in its place and size by the loop (62-stage-loop) */
+.jy-stage-mode .jy-frame{display:block;pointer-events:none;position:absolute;left:0;top:0;width:192px;height:192px;margin:-96px 0 0 -96px;border-radius:50%;border:1.5px dashed var(--tt-ink);transform-origin:50% 50%;opacity:0;transition:border-color .6s}
+.jy-stage.ink .jy-frame{border-color:var(--tt-on-ink)}
+.jy-scr{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center}
+.jy-rec{position:relative;box-sizing:border-box;width:100%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .jy-rec-label{max-width:100%;color:var(--tt-ink);text-align:center;font-size:var(--tt-fs-ui);line-height:1.5;font-weight:700;letter-spacing:var(--tt-track-title);word-break:keep-all;overflow-wrap:anywhere}
-.jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:width .6s var(--tt-spring),height .6s var(--tt-spring)}
-.jy-rec.lit .jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:width .6s var(--tt-spring),height .6s var(--tt-spring)}
+.jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:background .6s}
+.jy-stage.ink .jy-rec-label{color:var(--tt-on-ink)}
+.jy-stage.ink .jy-core{background:var(--tt-on-ink)}
+/* (once the story is sent, the seat is taken: its circle drawn whole) */
+.jy-stage-mode .jy-frame:has(.jy-rec.lit){border-style:solid}
 
 /* the record of every story */
 .jy-stage-mode .jy-hint{position:absolute;left:max(48px,6vw);bottom:calc(14% - 40px);opacity:0;transition:opacity .5s}
@@ -106,7 +109,7 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-ro-n{margin:0;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted)}
 .jy-ro-t{margin:12px 0 0;font-size:clamp(20px,2.2vw,32px);font-weight:700;line-height:1.25;letter-spacing:var(--tt-track-title)}
 .jy-ro-a{margin:8px 0 0;font-size:var(--tt-fs-body)}
-.jy-ro-m{margin:6px 0 0;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
+.jy-ro-m{margin:6px 0 0;font-size:var(--tt-fs-body);line-height:1.5;color:var(--tt-ink-muted)}
 .jy-ro-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .jy-ro-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
 .jy-ro-nav .jy-btn{margin-left:auto;height:40px;font-size:var(--tt-fs-ui)}

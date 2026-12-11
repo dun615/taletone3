@@ -23,8 +23,8 @@ let cur = null, recK = 0, recShown = -1, flow = [], trackEls = {}, albumOpen = -
 const recX = () => (W < 1200 ? 0.27 : W < 1360 ? 0.3 : 0.34);
 // (and across the screen: a tablet held upright a little left of the middle, so the CD in focus on the right keeps inside it)
 const cxAt = () => (NARROW && W >= 700 ? W * 0.44 : NARROW ? W / 2 : W * recX());
-// (where the record goes when it is seen whole at the end, and how big: on a wide screen where the phone of the closing
-// will be, beside the inquiry's column (its right edge: contactRight; 62-stage-loop); on a phone in the middle)
+// (where the record goes when it is seen whole at the end, and how big: on a wide screen beside the inquiry's column
+// (its right edge: contactRight), where it stays through the inquiry; on a phone in the middle)
 const contactRight = () => Math.max(180, W * 0.13) + Math.min(460, W - 48);
 const closingX = () => (NARROW ? W / 2 : Math.max(W * 0.72, (contactRight() + W) / 2));
 const closingR = () => (NARROW ? Math.min(W, H) * 0.34 : Math.min(Math.min(W, H) * 0.34, W - closingX() - 24));
@@ -227,8 +227,8 @@ function veilCurrent(lr) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, y); ctx.fillStyle = g; ctx.fillRect(0, y, W, f);
   ctx.restore();
 }
-// Done: the groove, now where the record is, gives way to the record itself as it goes into the phone (sc: how
-// much the record has shrunk, cx/cy: its centre)
+// Done: the groove, where the record is seen whole, gives way to the works themselves on it (sc: how much the record
+// has shrunk, cx/cy: its centre)
 let grooveSpin = 0;
 function drawGroove(ld, sc, cx, cy) {
   if (!cur) return;
@@ -237,10 +237,58 @@ function drawGroove(ld, sc, cx, cy) {
   cur.roll = cur.focus - ((CEND + VIEW) / DZ) * TURN + grooveSpin;
   drawCurrent(1, 1 - ease((ld - 0.06) / 0.22));
 }
-// Epilogue: the line comes back out from under the record in the phone and runs to the inquiry, lies along the
-// first line to write on, and waits at its start, blinking, for the visitor to write the next line
+// Done and the epilogue: the record of every story seen whole, each work's cover a small disc on its groove, the first
+// at the rim and the last inside, and in the middle, inside the ring, the seat left empty (#jy-frame) for the
+// visitor's story. The covers are read once the record ends (62-stage-loop), each cut round once; until one has come,
+// its disc is a pale one.
+// (on a phone the ring is larger than the record the dive ended on, which opens out to it: the room under it is the
+// letter's)
+const ringR = () => (NARROW ? Math.min(W * 0.44, H * 0.27) : closingR()), seatR = () => clamp(ringR() * 0.36, 44, 104);
+let ringSpin = 0, ringGeo = null, ringLoading = false;
+const ringDiscs = items.map(() => null);
+function loadRing() {
+  if (ringLoading) return; ringLoading = true;
+  items.forEach((li, i) => {
+    const im0 = li.querySelector('.jy-vy img'), src = im0 && im0.getAttribute('src'); if (!src) return;
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { const c = document.createElement('canvas'), x = c.getContext('2d'), s = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 96; x.beginPath(); x.arc(48, 48, 48, 0, Math.PI * 2); x.clip(); x.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 96, 96); ringDiscs[i] = c; };
+    im.src = src;
+  });
+}
+// (the groove from the rim to just outside the seat, as many turns as leave the discs a little room between them,
+// the discs spread evenly along it; worked out again only when the screen changes)
+function ringAt() {
+  const key = `${W}x${H}`; if (ringGeo && ringGeo.key === key) return ringGeo;
+  const RR = ringR(), rIn = seatR() + Math.max(14, RR * 0.08), rOut = RR - 4, b = Math.max(10, rOut - rIn), ra = (rOut + rIn) / 2;
+  const d = clamp(b / Math.sqrt((b * N) / (2 * Math.PI * ra)) / 1.25, 14, 52), T = Math.max(1.2, b / (1.3 * d)), th = T * Math.PI * 2;
+  const pts = [], L = [0];
+  for (let k = 0; k <= 720; k++) { const a = (k / 720) * th, r = rOut - (b * a) / th; pts.push([r, a]); if (k) { const [r0, a0] = pts[k - 1]; L.push(L[k - 1] + Math.hypot(r * Math.cos(a) - r0 * Math.cos(a0), r * Math.sin(a) - r0 * Math.sin(a0))); } }
+  const len = L[720], at = (l) => { let k = 1; while (k < 720 && L[k] < l) k++; const f = (l - L[k - 1]) / (L[k] - L[k - 1] || 1); return [lerp(pts[k - 1][0], pts[k][0], f), lerp(pts[k - 1][1], pts[k][1], f)]; };
+  const discs = items.map((_, i) => at((len * (i + 0.5)) / N));
+  return (ringGeo = { key, d, pts, L, len, discs });
+}
+// (show: how far along the ring the works have come, 0 to 1; A: the whole ring's strength)
+function drawRing(show, cx, cy, A) {
+  if (A <= 0.01 || show <= 0) return;
+  const g = ringAt(), C = html.classList.contains('jy-ink') ? '244,244,252' : INK, a0 = -Math.PI / 2 + ringSpin, P = ([r, a]) => [cx + r * Math.cos(a + a0), cy + r * Math.sin(a + a0)];
+  // the groove under them, as far as they have come
+  ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${C},${(0.2 * A).toFixed(3)})`; ctx.beginPath();
+  for (let k = 0; k <= 720 && g.L[k] <= g.len * show; k += 4) { const q = P(g.pts[k]); if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  ctx.stroke();
+  for (let i = 0; i < N; i++) {
+    const k = clamp((show - (i / N) * 0.9) / 0.1); if (k <= 0) break;
+    const q = P(g.discs[i]), r = (g.d / 2) * (0.7 + 0.3 * ease(k)), a = A * k, disc = ringDiscs[i];
+    ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+    if (disc) { ctx.globalAlpha = a; ctx.drawImage(disc, q[0] - r, q[1] - r, r * 2, r * 2); ctx.globalAlpha = 1; } else { ctx.fillStyle = `rgba(${C},${(0.1 * a).toFixed(3)})`; ctx.fill(); }
+    ctx.strokeStyle = `rgba(${C},${(0.5 * a).toFixed(3)})`; ctx.stroke();
+    // (each a CD: its hole is the ground itself)
+    ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(2, r * 0.16), 0, Math.PI * 2); cutOut(a);
+  }
+}
+// Epilogue: the line comes back out of the empty seat and runs to the inquiry, lies along the first line to write on,
+// and waits at its start, blinking, for the visitor to write the next line
 function drawTrail(le, A) {
-  // (on a phone the phone leaves before the form shows, so the line sets out sooner, while it is still there)
+  // (on a phone the record leaves before the form shows, so the line sets out sooner, while it is still there)
   const pr = ease((le - (NARROW ? 0.16 : 0.33)) / 0.2); if (pr <= 0) return;
   // (in the paper's ink, light on the inquiry's Ink)
   const C = html.classList.contains('jy-ink') ? '244,244,252' : INK;
@@ -249,12 +297,12 @@ function drawTrail(le, A) {
   const P0 = [fr.left + fr.width / 2, fr.top + fr.height / 2], P2 = field ? [r.right, r.bottom - 0.5] : [r.left + 22, r.top - 5], P3 = field ? [r.left, r.bottom - 0.5] : P2;
   const pts = []; let cut = 0;
   if (field) {
-    // a curve out from under the phone to the end of the field's line, then along it to where writing starts
+    // a curve out of the seat, across the ring, to the end of the field's line, then along it to where writing starts
     const c1 = [lerp(P0[0], P2[0], 0.25), P0[1] + H * 0.26], c2 = [P2[0] + Math.min(170, W * 0.12), P2[1] + 36];
     for (let i = 0; i <= 60; i++) { const t = i / 60, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; pts.push([a * P0[0] + b * c1[0] + c * c2[0] + d * P2[0], a * P0[1] + b * c1[1] + c * c2[1] + d * P2[1]]); }
     for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0], P3[0], i / 30), P2[1]]);
   } else {
-    // on a phone, where the form opens from a button: out sideways to the margin while the phone is still there
+    // on a phone, where the form opens from a button: out sideways to the margin while the record is still there
     // (that stretch goes as the words come), down the margin clear of the words, and onto the button
     const X = 12;
     for (let i = 0; i <= 24; i++) pts.push([lerp(P0[0], X, i / 24), P0[1]]);
