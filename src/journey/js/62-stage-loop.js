@@ -62,7 +62,7 @@ function frameLoop(now) {
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
-  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); readCovers(); }
+  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); readCovers(); if (recShown < 0) showReadout(0, true); }
   on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); if (sheet === 'filters' && !(lr > 0.004 && lr < 0.93)) setSheet(null); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
   on(readout, lr > 0.06 && lr < 0.93); // (it takes the place of the words said on arriving, so it waits for them)
   on(foundEl, (lm > 0.88 && lm < 1.1 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
@@ -83,7 +83,7 @@ function frameLoop(now) {
   // gives way to it
   const xR = closingX(), yR = NARROW ? H * (le > 0 ? 0.4 : lerp(0.5, 0.4, ease(ld / 0.7))) : H / 2;
   const ringA = ld > 0 ? (NARROW && le > 0 ? 1 - ease((le - 0.22) / 0.12) : 1) : 0, ringShow = le > 0 ? 1 : clamp((ld - 0.12) / 0.6);
-  if (ld > 0) { loadRing(); if (!reduce) ringSpin += dt * 0.05; }
+  if (ld > 0) loadRing();
   frame.style.opacity = String(le > 0 ? ease((le - 0.02) / 0.13) * ringA : 0);
   if (ld > 0) { frame.style.transform = `scale(${(seatR() / 96).toFixed(3)})`; frame.style.left = `${xR.toFixed(0)}px`; frame.style.top = `${yR.toFixed(0)}px`; }
   // Epilogue
@@ -93,9 +93,9 @@ function frameLoop(now) {
   bendFrame(dt); bend.on = false;
   ctx.clearRect(0, 0, W, H);
   if (inRecord) { drawCurrent(lr); veilCurrent(lr); }
-  else if (ld > 0 && ld < 0.4) drawGroove(ld, lerp(1, ringR() / closingR(), ease(ld / 0.3)), xR, yR);
-  if (ringA > 0) drawRing(ringShow, xR, yR, ringA);
-  grooveSpin = ld > 0 && ld < 1 ? grooveSpin + dt * 0.9 : 0;
+  // (as the staff goes at the record's end, the groove of the record seen whole is drawn in where it will be)
+  if (inRecord && lr > 0.92) drawRing(0, xR, yR, 1, ease((lr - 0.92) / 0.08));
+  if (ringA > 0) drawRing(ringShow, xR, yR, ringA, 1);
   if (le > 0.15) drawTrail(le, 1);
   const worldA = (ip > 0.8 ? ease((ip - 0.8) / 0.2) : 0) * (1 - ease(lr / 0.06));
   if (worldA > 0) {

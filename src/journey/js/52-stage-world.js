@@ -63,8 +63,9 @@ function pathAt(z, w = worldOf(z)) {
   } else {
     // space: level, then from star to star
     y = YS - 0.55;
+    // (past the last star drawn, the line does not turn for stars no one sees: it goes on from there into the staff)
     const ck2 = ease((z - S0) / 2.6);
-    if (ck2 > 0) { const c = constAt(z); x = lerp(x, c[0], ck2); y = lerp(y, c[1], ck2); }
+    if (ck2 > 0) { const c = constAt(Math.min(z, TAIL)); x = lerp(x, c[0], ck2); y = lerp(y, c[1], ck2); }
     // aimed in screen terms: from the last star the line swings onto the way the staff leaves, and comes in along it
     const tk = ease((z - TAIL) / 2.1);
     if (tk > 0) { const t2 = tailAt(z); x = lerp(x, t2[0], tk); y = lerp(y, t2[1], tk); }
