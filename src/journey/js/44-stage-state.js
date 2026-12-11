@@ -24,3 +24,5 @@ const rail = $$('.jy-rail a'), railOf = { pro: 'pro', tale: 'tale', tone: 'tone'
 let roomRect = null, goOnRect = null, goOnSize = null;
 // (while the next world is drawn through a phone's glass: its pen sheds no flakes, 58-stage-phone-passage)
 let throughGlass = false;
+// (how far the world's middle is moved aside while a room is read: 59-stage-spread)
+let lensX = 0, lensY = 0;

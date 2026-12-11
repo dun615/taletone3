@@ -45,7 +45,7 @@ function backdrop(w, A) {
     // (the paper itself; only the sun, far away in one direction, drawn as a ring, so it only moves when the camera
     // turns; it appears as the land takes shape)
     const k = ease(clamp((penZ - 2.4) / 6)) * A, sd = 1 * cP + 0.31 * sP; if (k <= 0.01 || sd < 0.05) return;
-    const sx = W / 2 + (0.39 * F3) / sd, sy = H * HZ + ((-0.31 * cP + sP) * F3) / sd, R = Math.min(W, H) * 0.045;
+    const sx = W / 2 + lensX + (0.39 * F3) / sd, sy = H * HZ + lensY + ((-0.31 * cP + sP) * F3) / sd, R = Math.min(W, H) * 0.045;
     ctx.strokeStyle = `rgba(${INK},${(0.4 * k).toFixed(3)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.stroke();
     return;
   }

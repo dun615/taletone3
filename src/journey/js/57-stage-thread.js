@@ -86,10 +86,11 @@ function drawFlakes(rgb) {
     ctx.stroke();
   }
 }
-// The room's thread, over the veil of ink: as a chapter's words open, the thread comes up out of the world from the
-// pen, goes once round the words (loosely, as a hand circles something on a page), and turns in at the end to tie a
-// loop round the way on, so the eye is led from the words to the next step; as the words close it runs off along
-// itself, its start first. It boils with the pencil and is drawn on its own canvas over the veil (#jy-lasso).
+// The room's thread, on the sheet of ink the words lie on: as a chapter's words open, the thread comes from the pen in
+// the world beside them, goes once round the words (loosely, as a hand circles something on a page), and turns in at
+// the end to tie a loop round the way on, so the eye is led from the world to the words and on to the next step; as
+// the words close it runs off along itself, its start first. It boils with the pencil and is drawn on its own canvas
+// over the sheet (#jy-lasso): light on the sheet, in ink over the paper.
 const lassoCv = $('#jy-lasso'), lctx = lassoCv && lassoCv.getContext('2d');
 let lassoShown = false, lassoT0 = -1e9, lassoT1 = -1e9, lassoRoom = -1, lassoG = null, goOnT0 = -1e9, lassoDrawn = false, lassoFrom = null, lassoKey = '';
 const hashL = (i, s) => { let h = Math.imul(i | 0, 374761393) ^ Math.imul(s | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296 - 0.5; };
@@ -101,14 +102,21 @@ function lassoPath(r, g, from, room) {
   const curve = (a, b, c, d, n) => { for (let i = 1; i <= n; i++) { const s = i / n, k = 1 - s; add(k * k * k * a[0] + 3 * k * k * s * b[0] + 3 * k * s * s * c[0] + s * s * s * d[0], k * k * k * a[1] + 3 * k * k * s * b[1] + 3 * k * s * s * c[1] + s * s * s * d[1]); } };
   const line = (a, b) => { const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let i = 1; i <= n; i++) add(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n)); };
   const arc = (cx, cy, rad, a0, a1) => { const n = Math.max(3, Math.ceil((Math.abs(a1 - a0) * rad) / 6)); for (let i = 1; i <= n; i++) { const a = lerp(a0, a1, i / n); add(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); } };
-  // (in from the pen, arriving at the left side going up; where the pen is out of sight, it starts on that side)
-  if (from) {
+  // (in from the pen, arriving at the left side going up; where the pen is out of sight, it starts on that side. On a
+  // phone the world is above the words (59-stage-spread): there it swings down from the pen and lies onto the top going
+  // right, clear of the room's name)
+  const fromAbove = NARROW && from && from[1] < y0 - 8;
+  if (fromAbove) {
+    const xs = x0 + cr + 16, d0 = Math.max(24, (y0 - from[1]) * 0.7);
+    pts.push([from[0], from[1]]);
+    curve(from, [from[0], from[1] + d0], [xs - 70, y0], [xs, y0], Math.ceil(Math.hypot(from[0] - xs, from[1] - y0) / 5));
+  } else if (from) {
     pts.push([from[0], from[1]]);
     const d0 = Math.max(60, Math.hypot(from[0] - x0, from[1] - ym) * 0.45);
     curve(from, [from[0] + (x0 - from[0]) * 0.2, from[1] + d0 * 0.6], [x0, ym + d0], [x0, ym], Math.ceil(d0 / 5));
   } else pts.push([x0, ym]);
-  line([x0, ym], [x0, y0 + cr]); arc(x0 + cr, y0 + cr, cr, Math.PI, Math.PI * 1.5);
-  line([x0 + cr, y0], [x1 - cr, y0]); arc(x1 - cr, y0 + cr, cr, -Math.PI / 2, 0);
+  if (!fromAbove) { line([x0, ym], [x0, y0 + cr]); arc(x0 + cr, y0 + cr, cr, Math.PI, Math.PI * 1.5); }
+  line([fromAbove ? x0 + cr + 16 : x0 + cr, y0], [x1 - cr, y0]); arc(x1 - cr, y0 + cr, cr, -Math.PI / 2, 0);
   line([x1, y0 + cr], [x1, y1 - cr]); arc(x1 - cr, y1 - cr, cr, 0, Math.PI / 2);
   line([x1 - cr, y1], [x0 + cr, y1]); arc(x0 + cr, y1 - cr, cr, Math.PI / 2, Math.PI * 0.95);
   const loopEnd = pts.length; let loopL = 0;
@@ -140,8 +148,9 @@ function drawLasso() {
   if ((closing && e >= 1) || !roomRect) { if (lassoDrawn) { lassoCv.style.visibility = 'hidden'; lassoDrawn = false; lassoKey = ''; lassoFrom = null; } return; }
   // (the way on keeps its loop while the thread runs off; it is tied once the way on shows, after the round is drawn)
   if (show) { const g = goOnRect && goOnOn ? goOnRect : null; if (g && !lassoG) goOnT0 = now; lassoG = g; }
-  // (where it comes in from is taken as it begins and kept while it stays, so it does not follow the pen about)
-  if (now - lassoT0 < 0.05 || lassoFrom === null) lassoFrom = flakeTip && flakeTip[0] > 0 && flakeTip[0] < W && flakeTip[1] > 0 && flakeTip[1] < H ? flakeTip.slice() : 0;
+  // (where it comes in from follows the pen while the world turns aside (59-stage-spread), then is kept while it stays,
+  // so it does not follow the pen about)
+  if (now - lassoT0 < 1.2 || lassoFrom === null) lassoFrom = flakeTip && flakeTip[0] > 0 && flakeTip[0] < W && flakeTip[1] > 0 && flakeTip[1] < H ? flakeTip.slice() : 0;
   const P = lassoPath(roomRect, lassoG, lassoFrom || null, lassoRoom), Ltot = P[P.length - 1][2], Lr = P.loopL;
   // (drawn in at a hand's pace, faster for a short way; with reduced motion all at once)
   const dur = clamp(Lr / 1500, 0.9, 1.7), p = reduce ? 1 : ease((now - lassoT0) / dur), tie = reduce ? 1 : ease((now - Math.max(goOnT0, lassoT0 + dur)) / 0.6);
@@ -164,18 +173,20 @@ function drawLasso() {
   lctx.setTransform(DPR, 0, 0, DPR, -x0 * DPR, -y0 * DPR);
   // (the thread a little wider and narrower as it turns, and boiling with the pencil; a fainter second stroke beside it
   // gives it the pencil's grain)
+  // (light on the sheet of ink, in the paper's ink where it comes in over the paper: 59-stage-spread)
+  const onSheet = (q) => (NARROW ? q[1] : q[0]) > sheetEdge, col = (s, al) => (s ? `rgba(254,254,254,${(al * A).toFixed(3)})` : `rgba(${INK},${(al * A * 0.85).toFixed(3)})`);
   for (const [off, al, wk] of [[0, 0.9, 1], [0.8, 0.32, 0.45]]) {
-    let w0 = -1; lctx.lineCap = 'round'; lctx.lineJoin = 'round'; lctx.strokeStyle = `rgba(254,254,254,${(al * A).toFixed(3)})`;
+    let w0 = -1, s0 = null; lctx.lineCap = 'round'; lctx.lineJoin = 'round';
     for (let i = 1; i < P.length; i++) {
       if (P[i][2] < sA) continue; if (P[i - 1][2] > sB) break;
-      const w = Math.round((1 + 1.2 * Math.abs(Math.cos(P[i][2] / 55))) * wk * 4) / 4;
-      if (w !== w0) { if (w0 > 0) lctx.stroke(); lctx.lineWidth = w; lctx.beginPath(); const q = P[i - 1]; lctx.moveTo(q[0] + off + hashL(i - 1, seed) * 1.4, q[1] + off + hashL(i + 7, seed) * 1.4); w0 = w; }
+      const w = Math.round((1 + 1.2 * Math.abs(Math.cos(P[i][2] / 55))) * wk * 4) / 4, s = onSheet(P[i]);
+      if (w !== w0 || s !== s0) { if (w0 > 0) lctx.stroke(); lctx.lineWidth = w; lctx.strokeStyle = col(s, al); lctx.beginPath(); const q = P[i - 1]; lctx.moveTo(q[0] + off + hashL(i - 1, seed) * 1.4, q[1] + off + hashL(i + 7, seed) * 1.4); w0 = w; s0 = s; }
       const q = P[i]; lctx.lineTo(q[0] + off + hashL(i, seed) * 1.4, q[1] + off + hashL(i + 8, seed) * 1.4);
     }
     if (w0 > 0) lctx.stroke();
   }
   // (the needle at its head while it is drawn)
-  if (p < 1 && !closing) { const i = P.findIndex((q) => q[2] >= sB), q = P[i < 0 ? P.length - 1 : i]; lctx.fillStyle = 'rgba(254,254,254,.95)'; lctx.beginPath(); lctx.arc(q[0], q[1], 2.4, 0, Math.PI * 2); lctx.fill(); }
+  if (p < 1 && !closing) { const i = P.findIndex((q) => q[2] >= sB), q = P[i < 0 ? P.length - 1 : i]; lctx.fillStyle = col(onSheet(q), 1); lctx.beginPath(); lctx.arc(q[0], q[1], 2.4, 0, Math.PI * 2); lctx.fill(); }
 }
 // the thread passing close in front, as the visitor goes into a phone's glass: one wide ribbon sweeps across the view
 // as the next world fills it, so the cut is made behind the thread (q from 0 to 1 over the way in; none with reduced

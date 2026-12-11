@@ -102,7 +102,7 @@ let penZ = PEN.tale[0], camX = 0, camY = 0, camZ = -1, camP = 0, cP = 1, sP = 0,
 // the camera looks along +z, tilted up by camP (down when negative); y runs downward
 const setCam = (c) => { camX = c.x; camY = c.y; camZ = c.z; camP = c.p; cP = Math.cos(c.p); sP = Math.sin(c.p); };
 const getCam = () => ({ x: camX, y: camY, z: camZ, p: camP });
-const V = (p) => { const rx = p[0] - camX, ry = p[1] - camY, rz = p[2] - camZ, d = rz * cP - ry * sP; if (d < 0.12) return null; const s3 = F3 / d; return [W / 2 + rx * s3, H * HZ + (ry * cP + rz * sP) * s3, d]; };
+const V = (p) => { const rx = p[0] - camX, ry = p[1] - camY, rz = p[2] - camZ, d = rz * cP - ry * sP; if (d < 0.12) return null; const s3 = F3 / d; return [W / 2 + lensX + rx * s3, H * HZ + lensY + (ry * cP + rz * sP) * s3, d]; };
 // the camera rides the line AHEAD behind the pen (measured along the line), a little above it, looking along the
 // chord to the pen: on the level it is the old view, where the line bends up or down the camera turns with it
 function rig(pz, w) {
