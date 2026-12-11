@@ -15,9 +15,11 @@ function placeGoOn(k, x, y, visible) {
   if (k && k !== goOnOf) { goOnOf = k; goOnT.textContent = nextName(k); }
   if (show !== goOnOn) { goOnOn = show; goOnEl.classList.toggle('on', show); goOnBtn.tabIndex = show ? 0 : -1; goOnEl.setAttribute('aria-hidden', String(!show)); }
   if (k) goOnEl.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  // (where it is, for the room's thread to tie its loop round: 57-stage-thread; its size read once a chapter)
+  if (k && show) { if (!goOnSize || goOnSize.k !== k) goOnSize = { k, w: goOnEl.offsetWidth, h: goOnEl.offsetHeight }; goOnRect = { x: x - 18, y: y - 8, w: goOnSize.w, h: goOnSize.h }; }
 }
 // (its height, read once and again only when the window changes size: not every frame)
 let goOnH = 0;
 const goOnHeight = () => goOnH || (goOnH = goOnEl.offsetHeight || 46);
-addEventListener('resize', () => { goOnH = 0; });
-if (document.fonts) document.fonts.addEventListener('loadingdone', () => { goOnH = 0; });
+addEventListener('resize', () => { goOnH = 0; goOnSize = null; });
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => { goOnH = 0; goOnSize = null; });

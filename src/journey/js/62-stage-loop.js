@@ -49,7 +49,6 @@ function frameLoop(now) {
   if (lockVid && document.readyState === 'complete' && !document.hidden) lockVidPlay(ip < 0.43);
   drawEnter(ip);
   // Tale to Music: the pen moves forward through the world; the camera follows a few steps behind
-  const lm = local(u, 'music');
   const pf = penFor(u); penZ = pf.z;
   // the camera rides the line behind the pen, turning up and down with it (see rig)
   { const cam = rig(penZ, worldOf(penZ)); if (ip < 1) cam.z = lerp(-2.6, cam.z, ease(ip)); setCam(cam); }
@@ -58,21 +57,23 @@ function frameLoop(now) {
     if ((pp > 0.5) !== passing) { passing = pp > 0.5; html.classList.toggle('jy-passing', passing); } }
   // (while a scene plays or a phone passes, the chapter list steps back: the scene is the one thing to watch)
   { const sc = !!auto || passP > 0.04; if (sc !== html.classList.contains('jy-scene')) html.classList.toggle('jy-scene', sc); }
-  placeAnchors(u);
+  placeAnchors(u); drawLasso();
   // Record: the dive into the current
   const lr = local(u, 'record'), ld = local(u, 'done'), le = local(u, 'epi');
   const inRecord = lr > 0 && lr < 1;
-  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); readCovers(); if (recShown < 0) showReadout(0, true); }
+  if (!nearRecord && u >= CH.music[0] - 0.5) { nearRecord = true; html.classList.add('jy-near-record'); if (recShown < 0) showReadout(0, true); }
   on(recordEl, inRecord); on(filtersEl, lr > 0.004 && lr < 0.93); if (sheet === 'filters' && !(lr > 0.004 && lr < 0.93)) setSheet(null); on(fbtn, lr > 0.004 && lr < 0.93); on(tabsEl, lr > 0.004 && lr < 0.93); // (the tabs and the filters are there on arriving: the way to the other work is never hidden)
   on(readout, lr > 0.06 && lr < 0.93); // (it takes the place of the words said on arriving, so it waits for them)
-  on(foundEl, (lm > 0.88 && lm < 1.1 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
+  on(foundEl, (u > FOUND - 0.09 && lr <= 0) || (lr > 0 && lr < 0.06)); on(hintEl, lr > 0.05 && lr < 0.18);
   if (inRecord) { recK = clamp((lr - 0.1) / 0.82) * (N - 1); placeCurrent(lr); }
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
   // Done: out of the current, the record of every story seen whole
   // (the ground turns to Ink once, at the inquiry: every world before it is drawn on the paper)
-  const ink = le > 0;
-  stageEl.classList.toggle('ink', ink); html.classList.toggle('jy-ink', ink);
-  for (const im of markImgs) { const src = ink ? im.dataset.paper : im.dataset.ink; if (im.dataset.on !== src) { im.dataset.on = src; im.src = src; } }
+  // (and while a room is read its world steps back under a veil of ink (70-chat-room): the top bar and the way on are
+  // then on a dark ground too, as at the inquiry)
+  const ink = le > 0, dim = roomEl.classList.contains('on'), dark = ink || dim;
+  stageEl.classList.toggle('ink', ink); html.classList.toggle('jy-ink', dark); html.classList.toggle('jy-dim', dim);
+  for (const im of markImgs) { const src = dark ? im.dataset.paper : im.dataset.ink; if (im.dataset.on !== src) { im.dataset.on = src; im.src = src; } }
   // the letter stays while the empty seat is said under it, as one thread; both give way to the inquiry
   const both = le > 0.05 && le < 0.3;
   on(letterEl, (ld > 0.1 && le <= 0) || (le > 0 && le < 0.3)); on(emptyEl, both);
@@ -107,7 +108,9 @@ function frameLoop(now) {
 }
 function resize() {
   const keep = steadyU, first = !W;
-  W = innerWidth; H = innerHeight; NARROW = W < 761 || H > W * 1.05; HZ = NARROW ? 0.38 : 0.46;
+  // (a phone held on its side is laid out as a wide screen: the narrow layout's card under the work would leave the
+  // record no room at that height)
+  W = innerWidth; H = innerHeight; NARROW = (W < 761 || H > W * 1.05) && !(W > H * 1.3 && H < 520); HZ = NARROW ? 0.38 : 0.46;
   html.classList.toggle('jy-narrow', NARROW);
   PHONE = NARROW && W < 700; PZ = PHONE ? clamp(W / 390, 0.8, 1.1) : NARROW ? 1 : clamp(Math.min(W / 1680, H / 980), 1, 2.4);
   html.classList.toggle('jy-phone', PHONE); html.classList.toggle('jy-big', !NARROW && PZ > 1); html.style.setProperty('--pz', PZ.toFixed(3));

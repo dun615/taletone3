@@ -15,3 +15,20 @@
 
 /* a phone between worlds has the stage: the conversation steps aside while it passes */
 .jy-stage-mode.jy-passing .jy-room,.jy-stage-mode.jy-passing [data-anchor]{opacity:0!important;transition:opacity .35s ease!important}
+
+/* while a room is read, the world behind it steps back under a dimmed, blurred veil of ink, and only the words' cards
+   stay paper white: the chapter's name and the question under the cards turn to the ink's light words, as the top bar
+   does (html.jy-ink, 62-stage-loop) */
+.jy-dimmer{display:none}
+.jy-stage-mode .jy-dimmer{display:block;position:absolute;inset:0;background:rgba(20,28,48,.6);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s var(--tt-ease-out),visibility 0s .45s}
+.jy-stage-mode.jy-dim .jy-dimmer{opacity:1;visibility:visible;transition:opacity .45s var(--tt-ease-out)}
+.jy-stage-mode.jy-dim .jy-room::before{opacity:0}
+.jy-stage-mode .jy-room::before{transition:opacity .45s}
+.jy-stage-mode .jy-room-n b,.jy-stage-mode .jy-room-n small{transition:color .45s}
+.jy-stage-mode.jy-dim .jy-room-n b{color:var(--tt-on-ink)}
+.jy-stage-mode.jy-dim .jy-room-n small{color:var(--tt-on-ink-muted)}
+.jy-stage-mode.jy-dim .jy-goon{background:transparent}
+@media (prefers-reduced-motion:reduce){.jy-stage-mode .jy-dimmer{transition:opacity .2s,visibility 0s .2s}.jy-stage-mode.jy-dim .jy-dimmer{transition:opacity .2s}}
+/* (the thread that goes round a room's words and ties the way on, over the veil: 57-stage-thread) */
+.jy-lasso{display:none}
+.jy-stage-mode .jy-lasso{display:block;position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;visibility:hidden}

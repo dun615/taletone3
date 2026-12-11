@@ -9,8 +9,8 @@
 //           its button goes on: a phone comes along the line, and its screen (the sea) grows to fill the view
 //   tone    the philosophy over the sea (straight down past jellyfish of light, round and round); its button goes on:
 //           a phone comes up the line, and through it is space
-//   case    a real project over space (star to star, round and round); its button goes on along the stars to the record
-//   music   the record: found
+//   case    a real project over space (star to star, round and round); its button goes on to the last star and the record
+//   music   from the last star the line swings into the head of the staff: the record, found
 //   record  the staff flows down the screen with every work's CD on it; an album lets its tracks out on a branch
 //   done    the record goes into the phone (the letter)
 //   epi     the only dark place: one seat is still empty; the visitor writes it (the inquiry)
@@ -21,8 +21,8 @@ const DATA = window.TT_JOURNEY;
 const COPY = DATA.copy, WORKS = DATA.works, EXTRAS = DATA.extras || [];
 const esc = (t) => String(t).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 // (each story chapter: its words, then its way on into the next world)
-const CH = { pro: [0, 1], tale: [1, 3.6], tone: [3.6, 6.2], case: [6.2, 8.8], music: [8.8, 10.4], record: [10.4, 14.4], done: [14.4, 15.3], epi: [15.3, 16.3] };
-const TOTAL = 16.3;
+const CH = { pro: [0, 1], tale: [1, 3.6], tone: [3.6, 6.2], case: [6.2, 8.8], music: [8.8, 9.6], record: [9.6, 13.6], done: [13.6, 14.5], epi: [14.5, 15.5] };
+const TOTAL = 15.5;
 // (where a story chapter's words are read from: just past its start, where the scenes into it stop)
 const READ0 = 0.02;
 /* The things of each world the line passes, in its depth z: eight poles on the land, eight jellyfish of light in the
@@ -34,7 +34,7 @@ OBJ.sea = Array.from({ length: 8 }, (_, k) => ZS + 2.6 + 2.6 * k);
 const S0 = ZS + 22.5; // where the deep opens onto space
 OBJ.space = Array.from({ length: 8 }, (_, k) => S0 + 4.5 + 1.6 * k);
 const SET = { land: OBJ.land.filter((_, i) => i % 2 === 0), sea: OBJ.sea.filter((_, i) => i % 2 === 0), space: OBJ.space.filter((_, i) => i % 2 === 0) };
-const PEN = { tale: [2, CL0 + 1], tone: [CL0 + 1, S0], case: [S0, S0 + 17], music: [S0 + 17, S0 + 29] };
+const PEN = { tale: [2, CL0 + 1], tone: [CL0 + 1, S0], case: [S0, S0 + 17], music: [S0 + 17, S0 + 21] };
 // the phone between worlds (58-stage-phone-passage), by the way's progress: where it rests, where it has woken
 const PH_HOLD = 0.45, PH_WAKE = 0.62;
 const INK = '20,28,48';

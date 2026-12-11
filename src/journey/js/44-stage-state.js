@@ -19,3 +19,8 @@ let PHONE = false, PZ = 1;
 let chapter = '';
 const CASE = ($('.jy-case-btn') || {}).dataset ? $('.jy-case-btn').dataset.open : null;
 const rail = $$('.jy-rail a'), railOf = { pro: 'pro', tale: 'tale', tone: 'tone', case: 'tone', music: 'tone', record: 'record', done: 'record', epi: 'epi' };
+// (the room and the way on as they are laid out this frame, for the room's thread: placeAnchors, placeGoOn,
+// 57-stage-thread)
+let roomRect = null, goOnRect = null, goOnSize = null;
+// (while the next world is drawn through a phone's glass: its pen sheds no flakes, 58-stage-phone-passage)
+let throughGlass = false;

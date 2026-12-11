@@ -17,29 +17,41 @@ let cur = null, recK = 0, recShown = -1, trackEls = {}, albumOpen = -1;
 const recX = () => (W < 1200 ? 0.27 : W < 1360 ? 0.3 : 0.34);
 const cxAt = () => (NARROW ? W / 2 : W * recX());
 // (where the record goes when it is seen whole at the end, and how big: on a wide screen beside the inquiry's column
-// (its right edge: contactRight), where it stays through the inquiry; on a phone in the middle)
-const contactRight = () => Math.max(180, W * 0.13) + Math.min(460, W - 48);
+// (its right edge: contactRight, as it is laid out, read again when the screen changes), where it stays through the
+// inquiry; on a phone in the middle)
+let contactR = null;
+const contactRight = () => contactR == null ? (contactR = contactEl.getBoundingClientRect().right || Math.max(180, W * 0.13) + Math.min(460, W - 48)) : contactR;
 const closingX = () => (NARROW ? W / 2 : Math.max(W * 0.72, (contactRight() + W) / 2));
 const closingR = () => (NARROW ? Math.min(W, H) * 0.34 : Math.min(Math.min(W, H) * 0.34, W - closingX() - 24));
 // a CD's hub and hole read from 160px across (the design system's CD); on a large phone it grows with the layout
 const CD_READ = 165, cdRead = () => CD_READ * Math.max(1, PZ);
 // (the top of the work's card on a phone, read again only when the card's words change or the screen does)
 let cardTop = null;
+// (on a phone the work in focus rests just above its card, as large as the room between the filter and the card lets
+// it be (a short phone's is smaller), up to the size its hub reads at)
+function restOnCard() {
+  const top = cardTopNow(); cur.cd = Math.min(cdRead(), Math.max(cur.size * 1.3, (top - cur.veil - 46 * PZ) / 0.9));
+  cur.push = (cur.cd - cur.size) / 2 + 10; cur.fy = top - 18 * PZ - cur.cd / 2;
+}
 const cardTopNow = () => { if (cardTop == null) { cardTop = readout.getBoundingClientRect().top || H - 212; if (cur && NARROW) headOfStaff(); } return cardTop; };
 // (and again whenever the card changes height: its Play becoming Pause can take another row)
 if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; if (cur) cardTopNow(); }).observe(readout);
 function buildCurrent() {
   const TAB = NARROW && W >= 700;
   const size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.13, 88, 120 * PZ);
-  cardTop = null;
+  cardTop = null; contactR = null;
   // (the staff keeps below the tabs and the filter; on a phone or a tablet it rests the work in focus just above its card)
   const veil = Math.max(tabsEl.getBoundingClientRect().bottom || 0, fbtn.getBoundingClientRect().bottom || 0, NARROW ? (106 + 52) * PZ : 96) + 12 * PZ;
   cur = { size, cd: cdRead(), veil, cx: cxAt(), step: size * (NARROW ? 1.42 : 1.3), gap: clamp(size * 0.1, 6, 13), amp: NARROW ? W * 0.06 : Math.min(W * 0.06, 90), fade: 1, drawn: 1e9, k: 0 };
   cur.push = (cur.cd - size) / 2 + 10;
   // (how far right the names and an album's tracks may reach: the screen's edge, or on a wide screen the card's)
   cur.edge = NARROW ? W - 10 : Math.min(W - 10, (readout.getBoundingClientRect().left || W) - 16);
-  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs)
-  cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : Math.max(H * 0.5, veil + cur.cd / 2 + 16);
+  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs; on a
+  // screen as short as a phone on its side it is as large as the room under the tabs lets it be, and the card keeps
+  // to that room too: --veil, 82-phone-sideways)
+  if (NARROW) restOnCard();
+  else { cur.cd = Math.min(cdRead(), Math.max(size * 1.3, H - veil - 30)); cur.push = (cur.cd - size) / 2 + 10; cur.fy = Math.min(Math.max(H * 0.5, veil + cur.cd / 2 + 16), H - cur.cd / 2 - 18); }
+  readout.style.setProperty('--veil', ((tabsEl.offsetTop + tabsEl.offsetHeight) || 112) + 8 + 'px');
   spiral.style.setProperty('--s', size + 'px');
   headOfStaff();
 }
@@ -47,16 +59,27 @@ function buildCurrent() {
 // the way the staff's head runs (tail, 52-stage-world). On a phone it follows the card, which the first work's facts
 // fill before the record opens (showReadout from 62-stage-loop), so the line and the staff meet.
 function headOfStaff() {
-  const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
-  const T = flowAt(HEAD), T2 = flowAt(HEAD + 0.05), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1;
-  tail = { T, tg: [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L: Math.min(W, H) * 0.2 };
+  const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) restOnCard();
+  // (the head comes in from one side or the other, turning down a quarter round, or straight from above: whichever
+  // way the line from the last star, and the head itself, bend least sharply)
+  let best = null;
+  for (const side of [1, -1, 0]) {
+    cur.side = side;
+    const T = flowAt(HEAD), T2 = flowAt(HEAD + 0.05), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1, tg = [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L = Math.min(W, H) * 0.2;
+    const bend = Math.max(sharpest(tailCurve(T, tg, L)), side ? (Math.PI / 2) / (-HEAD * (cur.step + cur.push)) : 0);
+    if (!best || bend < best.bend * 0.9) best = { side, T, tg, L, bend };
+  }
+  cur.side = best.side; tail = { T: best.T, tg: best.tg, L: best.L };
   cur.k = k0; cur.fy = fy0;
 }
 // a point of the staff's middle line at t, with the work in focus at cur.k: the works near the focus make room for
 // its larger CD. Before the first work the staff's head turns a quarter round, so the pen line coming in from the side
-// runs straight on into it and down.
+// runs straight on into it and down (or, where the line comes in better from above, it comes straight down: headOfStaff).
 function flowAt(t) {
-  if (t < 0) { const p = flowAt(0), r = (-HEAD * (cur.step + cur.push)) / (Math.PI / 2), th = (t / HEAD) * (Math.PI / 2); return [p[0] + r - r * Math.cos(th), p[1] - r * Math.sin(th)]; }
+  if (t < 0) {
+    const p = flowAt(0), sd = cur.side == null ? 1 : cur.side; if (!sd) return [p[0], p[1] + t * (cur.step + cur.push)];
+    const r = (-HEAD * (cur.step + cur.push)) / (Math.PI / 2), th = (t / HEAD) * (Math.PI / 2); return [p[0] + sd * (r - r * Math.cos(th)), p[1] - r * Math.sin(th)];
+  }
   const d = t - cur.k;
   return [cur.cx + cur.amp * Math.cos(t * 0.62), cur.fy + d * cur.step + cur.push * clamp(d, -1, 1)];
 }
@@ -102,7 +125,7 @@ function branchOf(i, x, y, R, n) {
 function placeCurrent(lr) {
   const k = recK, out = ease((lr - 0.91) / 0.09);
   cur.k = k; cur.fade = 1 - out;
-  if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
+  if (NARROW) restOnCard();
   // the pen draws the staff on from its head as the record opens; a work shows once its part of the staff is drawn
   cur.drawn = lerp(HEAD, k + (H - cur.fy) / cur.step + 1, ease(lr / 0.1));
   const list = recordEl.classList.contains('list');
@@ -245,11 +268,16 @@ function drawTrail(le, A) {
   const fr = frame.getBoundingClientRect(), r = tg.getBoundingClientRect(), field = tg.id === 'jy-f-project';
   const P0 = [fr.left + fr.width / 2, fr.top + fr.height / 2], P2 = field ? [r.right, r.bottom - 0.5] : [r.left + 22, r.top - 5], P3 = field ? [r.left, r.bottom - 0.5] : P2;
   const pts = []; let cut = 0;
+  // (where it reaches the inquiry it is tied once round, as a thread is tied at the end of its way, drifting on in the
+  // way it goes (dir) and hanging clear of the field or the button (below or above the point))
+  const tie = (p, dir, R, below) => { const sg = below ? -1 : 1; for (let i = 1; i <= 36; i++) { const t = i / 36, a = sg * (Math.PI / 2) - sg * dir * t * Math.PI * 2; pts.push([p[0] + dir * 8 * t + Math.cos(a) * R, p[1] - sg * R + Math.sin(a) * R]); } };
   if (field) {
-    // a curve out of the seat, across the ring, to the end of the field's line, then along it to where writing starts
+    // a curve out of the seat, across the ring, to the end of the field's line, tied there, then along it to where
+    // writing starts
     const c1 = [lerp(P0[0], P2[0], 0.25), P0[1] + H * 0.26], c2 = [P2[0] + Math.min(170, W * 0.12), P2[1] + 36];
     for (let i = 0; i <= 60; i++) { const t = i / 60, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; pts.push([a * P0[0] + b * c1[0] + c * c2[0] + d * P2[0], a * P0[1] + b * c1[1] + c * c2[1] + d * P2[1]]); }
-    for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0], P3[0], i / 30), P2[1]]);
+    tie(P2, -1, 13, true);
+    for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0] - 8, P3[0], i / 30), P2[1]]);
   } else {
     // on a phone, where the form opens from a button: out sideways to the margin while the record is still there
     // (that stretch goes as the words come), down the margin clear of the words, and onto the button
@@ -258,6 +286,7 @@ function drawTrail(le, A) {
     cut = pts.length - 1;
     for (let i = 1; i <= 30; i++) pts.push([X, lerp(P0[1], P2[1] - 26, i / 30)]);
     for (let i = 1; i <= 12; i++) { const t = i / 12; pts.push([lerp(X, P2[0], t * t), lerp(P2[1] - 26, P2[1], 1 - (1 - t) * (1 - t))]); }
+    tie(P2, 1, 10, false);
   }
   const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const end = L[L.length - 1] * pr, headA = field ? 1 : 1 - ease((le - 0.3) / 0.07);
@@ -325,11 +354,15 @@ $('#jy-ro-open').addEventListener('click', (e) => { const w = cardWork(); if (w)
 // (where the last step is headed: pressed again while the record still glides there, the next step goes on from it,
 // not from the work the card still shows on the way)
 let stepAim = -1;
-const step = (dir) => {
+// (where a step that way goes: the next work the filter lights, the first and the last always; -1 past the end)
+function stepTarget(dir) {
   const from = stepAim >= 0 && performance.now() < navUntil ? stepAim : recShown;
   let i = from;
   for (let n = 0; n < N; n++) { i = clamp(i + dir, 0, N - 1); if (lit(bySlug[items[i].dataset.slug]) || i === 0 || i === N - 1) break; }
-  if (i === from) return;
+  return i === from ? -1 : i;
+}
+const step = (dir) => {
+  const i = stepTarget(dir); if (i < 0) return;
   stepAim = i; goU(recordU(i));
   // (while a song plays, or is about to (a multilingual single still being fetched), the work stepped to plays:
   // previous, next, and the arrow keys)

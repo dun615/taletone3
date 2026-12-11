@@ -93,7 +93,7 @@ ${head || '<meta name="robots" content="noindex, nofollow">'}
 <link rel="icon" href="${hashed('assets/icons/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${hashed('assets/icons/apple-touch-icon.png')}">
 ${fontHead(lang.key)}<link rel="stylesheet" href="${assets.css}">
-<script>(function(h,w,v){h.classList.add('jy-js','jy-stage-mode');if(w<761||v>w*1.05)h.classList.add('jy-narrow')})(document.documentElement,innerWidth,innerHeight)</script>
+<script>(function(h,w,v){h.classList.add('jy-js','jy-stage-mode');if((w<761||v>w*1.05)&&!(w>v*1.3&&v<520))h.classList.add('jy-narrow')})(document.documentElement,innerWidth,innerHeight)</script>
 </head>
 <body data-route="${esc(route)}" data-lang="${lang.key}" data-base="${esc(prefix)}" data-assets="/">
 ${MARK_DEFS}
@@ -116,6 +116,8 @@ ${['pro', 'tale', 'tone', 'record', 'epi'].map((k) => `      <li><a href="${href
 <div class="jy-stage" id="jy-stage">
 ${grain}
 <canvas class="jy-cv" id="jy-cv" aria-hidden="true"></canvas>
+<div class="jy-dimmer" aria-hidden="true"></div>
+<canvas class="jy-lasso" id="jy-lasso" aria-hidden="true"></canvas>
 <div class="jy-room" id="jy-room"><div class="jy-room-h" aria-hidden="true"><span class="jy-room-av">${markInkSvg()}</span><span class="jy-room-n"><b id="jy-room-t"></b><small id="jy-room-s"></small></span></div></div>
 
 <section class="jy-ch" data-ch="pro" aria-labelledby="jy-h-pro">

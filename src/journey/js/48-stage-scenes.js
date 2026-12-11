@@ -11,7 +11,7 @@ const FLIP = [0.02, 0.30, 900];   // the phone turns over: a message on its lock
 // entering: the film breaks up and goes out and the room gives way to the paper; points of ink gather into the land in the screen; it
 // lights up and the visitor is drawn in, to the about (beats: the paper, the land formed, inside)
 const ENTER = [0.33, CH.tale[0] + READ0, 0, 0, [[0.45, 1000], [0.7, 1500], [1, 1000], [CH.tale[0] + READ0, 400]]];
-// the record found, at the end of the stars
+// the record found, where the line from the last star has swung into the head of the staff
 const FOUND = uOfPen(PEN.music[1] - 0.75);
 // the scenes a scroll plays (each chapter's way on is played by its button instead: wayScene)
 function scenes() {
@@ -26,12 +26,12 @@ function scenes() {
   ];
 }
 // a chapter's way on, in two calm beats while its world keeps running: a phone comes along the line and stops in the
-// middle; the line goes into its middle and its screen, the next world, grows to fill the view. The case's: along
-// the stars to the record (found), and the staff's first song.
+// middle; the line goes into its middle and its screen, the next world, grows to fill the view. The case's: on to
+// the last star, from where the line swings into the head of the staff (found), and the staff's first song.
 function wayScene(k) {
   if (k === 'tale') return [readEnd('tale'), CH.tone[0] + READ0, 0, 0, [[uAtS('tale', PH_HOLD), 1200], [CH.tone[0] + READ0, 1400]]];
   if (k === 'tone') return [readEnd('tone'), CH.case[0] + READ0, 0, 0, [[uAtS('tone', PH_HOLD), 1200], [CH.case[0] + READ0, 1400]]];
-  return [readEnd('case'), CH.record[0] + 0.4, 0, 0, [[CH.music[0], 1000], [FOUND, 1700], [CH.record[0] + 0.4, 1200]]];
+  return [readEnd('case'), CH.record[0] + 0.4, 0, 0, [[CH.music[0], 1000], [FOUND, 1000], [CH.record[0] + 0.4, 1200]]];
 }
 let auto = null, hold = null, lastU = 0, inputAt = 0;
 // (a gesture: one flick of the wheel or the trackpad, one touch, one key press. Where the story has stopped (the
