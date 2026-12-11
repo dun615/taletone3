@@ -1,6 +1,7 @@
 // The story's ways on. Under each chapter's words a question and a button: going on into the next world is the
 // visitor's to choose (a scroll stops at the words' end and the button asks, 48-stage-scenes); the button plays the
-// way through the phone. And a way past the whole story, straight to the discography, while its chapters are read.
+// way through the phone. (The way past the whole story is the chapter list: in the top bar, on a phone under the
+// chapter's name.)
 const goOnEl = $('#jy-goon'), goOnBtn = $('#jy-goon-b'), goOnT = $('#jy-goon-t');
 let goOnOf = null, goOnOn = false;
 // the next chapter's name on the button
@@ -20,11 +21,3 @@ let goOnH = 0;
 const goOnHeight = () => goOnH || (goOnH = goOnEl.offsetHeight || 46);
 addEventListener('resize', () => { goOnH = 0; });
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => { goOnH = 0; });
-// (the way past: on screen for the whole story)
-const toWork = $('#jy-towork');
-let toWorkOn = false;
-toWork.addEventListener('click', () => goStage('record'));
-function placeToWork(u) {
-  const show = u >= CH.tale[0] && u < CH.music[0] && frozenU == null && story.hidden && !html.classList.contains('jy-held');
-  if (show !== toWorkOn) { toWorkOn = show; toWork.classList.toggle('on', show); toWork.tabIndex = show ? 0 : -1; toWork.setAttribute('aria-hidden', String(!show)); }
-}

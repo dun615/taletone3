@@ -4,14 +4,14 @@
 //
 // The story, by scroll position u (0 to TOTAL; CH below):
 //   pro     the back of a phone turns over to its lock screen and an invitation; "enter" breaks the film up, the room
-//           goes dark, points gather into the land and the visitor is drawn in (ENTER)
+//           gives way to the paper, points of ink gather into the land and the visitor is drawn in (ENTER)
 //   tale    the about, all on one screen over the land, which runs by itself (a line past poles, round and round);
 //           its button goes on: a phone comes along the line, and its screen (the sea) grows to fill the view
 //   tone    the philosophy over the sea (straight down past jellyfish of light, round and round); its button goes on:
 //           a phone comes up the line, and through it is space
 //   case    a real project over space (star to star, round and round); its button goes on along the stars to the record
 //   music   the record: found
-//   record  the staff swirls into a 3D current with every work on it; an album lets its tracks out on a cord
+//   record  the staff flows down the screen with every work's CD on it; an album lets its tracks out on a branch
 //   done    the record goes into the phone (the letter)
 //   epi     the only dark place: one seat is still empty; the visitor writes it (the inquiry)
 // Each chapter's words and its world are apart: the words are read at the visitor's pace, the world runs at its own
@@ -37,7 +37,6 @@ const SET = { land: OBJ.land.filter((_, i) => i % 2 === 0), sea: OBJ.sea.filter(
 const PEN = { tale: [2, CL0 + 1], tone: [CL0 + 1, S0], case: [S0, S0 + 17], music: [S0 + 17, S0 + 29] };
 // the phone between worlds (58-stage-phone-passage), by the way's progress: where it rests, where it has woken
 const PH_HOLD = 0.45, PH_WAKE = 0.62;
-const FLOW_DOTS = { wide: 260, narrow: 120 };    // Record: specks drifting along the current
 const INK = '20,28,48';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));

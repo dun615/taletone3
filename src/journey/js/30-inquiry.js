@@ -1,4 +1,4 @@
-/* ---------------- the inquiry: the visitor writes on the phone's blank screen ----------------
+/* ---------------- the inquiry: the visitor writes the story for the seat left empty in the record ----------------
    The design system's form: a field that needs fixing turns its line to the error colour and says under it what to
    fix; the result is one sentence under the form (sent, in the success colour; or what happens instead). */
 const form = $('#jy-form'), note = $('#jy-note'), label = $('#jy-rec-label'), rec = $('#jy-rec'), sendBtn = $('.jy-send', form);

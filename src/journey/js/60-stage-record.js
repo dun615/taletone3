@@ -1,73 +1,70 @@
-// The record of every story: the staff swirling into the screen with every work on it, its card, the groove.
+// The record of every story: the staff flowing down the screen with every work's CD on it, its card, the ring at the end.
 
-/* ---- the record of every story: its groove opens into a staff swirling into the screen ----
-   World: five helices around the view axis (a staff); work i is a note on it at depth i*DZ, angle i*TURN and a
-   pitch from a gentle melody. The camera flies down the axis; the view rolls so the note in focus always sits
-   at the same place, so the swirl turns around the visitor.
-   The staff is the pen line itself: it arrives as one line and splits in five. An album in focus lets its tracks out on an earphone cord. */
-const DZ = 0.6, TURN = 0.5, VIEW = 1.5, NEAR = 0.25, FAR = 11, GAP = 0.066, HEAD = -1.6;
-// past the last song the camera rises back out of the staff to CEND, where the whole of it, its five lines joined
-// into one again, is seen face on: one spiral from the first song at the rim to the last at the label, the groove
-// of a record (the same as at the start, when the dive went into that groove)
-const CEND = -7.6;
-// the five lines open out of one over the first stretch of the staff (and close into one again at the end)
-const splitAt = (z) => ease((z - HEAD) / 1.1), lineRad = (l, z) => 1 + (l * 2 - 4) * GAP * 0.5 * splitAt(z) * (1 - ((cur && cur.merge) || 0));
-// depth shrinks the swirl gently (a power below 1), so the far turns open out instead of knotting at the centre
-const OPEN = 0.55, shrink = (dz) => Math.pow(VIEW / dz, OPEN);
-const pitchOf = (i) => Math.round(4 + 3 * Math.sin(i * 0.83 + 0.4)); // 0..8: lines and spaces, bottom to top
-const radiusOf = (p) => 1 + (p - 4) * GAP * 0.5;
+/* ---- the record of every story: one staff, a slow S down the screen, every work's CD on it ----
+   The grammar of the deep-sea site's discography, its current made the staff: the pen line comes down into the
+   staff's head and splits into its five lines; the works sit on them one after another, on either side in turn, each
+   named beside its CD, the featured first. Scrolling moves the staff up past the reading head (FOCUS: the middle of a
+   wide screen; on a phone or an upright tablet just above the work's card): the work there is in focus, its CD grown
+   to where its hub and hole read, its card beside it. An album in focus lets its tracks out on a branch to the side
+   (on a phone they are chips in its card). Past the last work the staff gives way to the record seen whole: its groove
+   (drawRing), where the works come round the seat left empty. Positions run on t, in works: work i is at t = i. */
+const HEAD = -0.9; // where the staff begins, before the first work (its five lines open out of one over 0.9)
+const pitchOf = (i) => Math.round(4 + 3 * Math.sin(i * 0.83 + 0.4)); // 0..8: a gentle melody, how far off the middle line
 const trackLayer = $('#jy-tracks');
-let cur = null, recK = 0, recShown = -1, flow = [], trackEls = {}, albumOpen = -1;
-// (where the record sits across a wide screen: further left where the screen is not so wide, as a tablet held on its
-// side or a 4:3 screen, so the card on the right does not cover the record in front; with room between them)
+let cur = null, recK = 0, recShown = -1, trackEls = {}, albumOpen = -1;
+// (where the staff runs across a wide screen: further left where the screen is not so wide, as a tablet held on its
+// side or a 4:3 screen, so the card on the right keeps clear of the works and their names)
 const recX = () => (W < 1200 ? 0.27 : W < 1360 ? 0.3 : 0.34);
-// (and across the screen: a tablet held upright a little left of the middle, so the CD in focus on the right keeps inside it)
-const cxAt = () => (NARROW && W >= 700 ? W * 0.44 : NARROW ? W / 2 : W * recX());
-// (where the record goes when it is seen whole at the end, and how big: on a wide screen where the phone of the closing
-// will be, beside the inquiry's column (its right edge: contactRight; 62-stage-loop); on a phone in the middle)
+const cxAt = () => (NARROW ? W / 2 : W * recX());
+// (where the record goes when it is seen whole at the end, and how big: on a wide screen beside the inquiry's column
+// (its right edge: contactRight), where it stays through the inquiry; on a phone in the middle)
 const contactRight = () => Math.max(180, W * 0.13) + Math.min(460, W - 48);
 const closingX = () => (NARROW ? W / 2 : Math.max(W * 0.72, (contactRight() + W) / 2));
 const closingR = () => (NARROW ? Math.min(W, H) * 0.34 : Math.min(Math.min(W, H) * 0.34, W - closingX() - 24));
 // a CD's hub and hole read from 160px across (the design system's CD); on a large phone it grows with the layout
 const CD_READ = 165, cdRead = () => CD_READ * Math.max(1, PZ);
-// where on the swirl the work in focus sits (an angle, 0 to the right, clockwise): on the right on a wide screen or
-// a tablet; at the bottom on a phone, in the middle just above its card, where its CD has room to read
-const focusAngle = () => (PHONE ? Math.PI / 2 : 0.5);
-// the swirl above the CD in focus, once settled, rises about this many times its radius (measured)
-const RISE = 1.2;
 // (the top of the work's card on a phone, read again only when the card's words change or the screen does)
 let cardTop = null;
-const cardTopNow = () => (cardTop == null ? (cardTop = readout.getBoundingClientRect().top || H - 212) : cardTop);
+const cardTopNow = () => { if (cardTop == null) { cardTop = readout.getBoundingClientRect().top || H - 212; if (cur && NARROW) headOfStaff(); } return cardTop; };
 // (and again whenever the card changes height: its Play becoming Pause can take another row)
-if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; }).observe(readout);
+if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; if (cur) cardTopNow(); }).observe(readout);
 function buildCurrent() {
-  // (a tablet held upright gets a record as big as its width allows, filling the room above its card)
   const TAB = NARROW && W >= 700;
-  let Rf = TAB ? Math.min(W * 0.42, H * 0.31) : NARROW ? Math.min(W * 0.34, H * 0.2) : Math.min(W * (W < 1360 ? 0.22 : 0.26), H * 0.37), size = TAB ? clamp(W * 0.2, 90, 180) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.14, 92, 128 * PZ);
-  const cy0 = TAB ? H * 0.37 : NARROW ? H * 0.31 : H * 0.5;
+  const size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.13, 88, 120 * PZ);
   cardTop = null;
-  // (on a phone the swirl fills the room between the tabs and the work's card, the same on every phone: its radius
-  // from that room, the whole of it in the middle of it, the CD in focus at its bottom; see placeCurrent)
-  let phoneFit = null;
-  if (PHONE) {
-    // (under the tabs, the row the player and the filter take: 106px down, 52px high, on the 390px layout)
-    const top = Math.max(tabsEl.getBoundingClientRect().bottom || 0, fbtn.getBoundingClientRect().bottom || 0, (106 + 52) * PZ) + 12 * PZ;
-    const room = cardTopNow() - 18 * PZ - cdRead() - top, r = clamp(room / RISE, W * 0.2, W * 0.42);
-    phoneFit = { r, lift: 18 * PZ + Math.max(0, room - r * RISE) / 2, veil: top };
-  }
-  if (phoneFit) Rf = phoneFit.r;
-  cur = { cx: cxAt(), cy: cy0, cy0, F: Rf * VIEW, size, Rf, Rf0: Rf, merge: 0, far: FAR, fade: 1, focus: focusAngle(), lift: phoneFit ? phoneFit.lift : 26, cd: cdRead(), veil: phoneFit ? phoneFit.veil : null };
-  // where the staff begins on screen when the record opens: the world's line comes in there along the way the
-  // staff leaves it. The staff is turned so its head sits upper right, and turns back as the camera dives in.
-  { const c0 = -VIEW - 2.2, r0 = cur.focus - ((c0 + VIEW) / DZ) * TURN, at = (z) => { const a = (z / DZ) * TURN + r0 + cur.off, r = Rf * shrink(z - c0); return [W / 2 + Math.cos(a) * r, cur.cy0 + Math.sin(a) * r]; };
-    cur.off = 0; cur.off = -0.8 - ((HEAD / DZ) * TURN + r0);
-    cur.off = Math.atan2(Math.sin(cur.off), Math.cos(cur.off));
-    const T = at(HEAD), T2 = at(HEAD + 0.12), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1;
-    tail = { T, tg: [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L: Math.min(W, H) * 0.42 }; }
+  // (the staff keeps below the tabs and the filter; on a phone or a tablet it rests the work in focus just above its card)
+  const veil = Math.max(tabsEl.getBoundingClientRect().bottom || 0, fbtn.getBoundingClientRect().bottom || 0, NARROW ? (106 + 52) * PZ : 96) + 12 * PZ;
+  cur = { size, cd: cdRead(), veil, cx: cxAt(), step: size * (NARROW ? 1.42 : 1.3), gap: clamp(size * 0.1, 6, 13), amp: NARROW ? W * 0.06 : Math.min(W * 0.06, 90), fade: 1, drawn: 1e9, k: 0 };
+  cur.push = (cur.cd - size) / 2 + 10;
+  // (how far right the names and an album's tracks may reach: the screen's edge, or on a wide screen the card's)
+  cur.edge = NARROW ? W - 10 : Math.min(W - 10, (readout.getBoundingClientRect().left || W) - 16);
+  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs)
+  cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : Math.max(H * 0.5, veil + cur.cd / 2 + 16);
   spiral.style.setProperty('--s', size + 'px');
-  const n = W <= 760 ? FLOW_DOTS.narrow : FLOW_DOTS.wide;
-  flow = Array.from({ length: n }, () => ({ z: Math.random() * (N + 4) - 2, a: Math.random() * Math.PI * 2, r: 0.7 + Math.random() * 0.6, v: 0.15 + Math.random() * 0.3 }));
+  headOfStaff();
 }
+// where the staff begins on screen when the record opens (the first work in focus): the world's line comes in along
+// the way the staff's head runs (tail, 52-stage-world). On a phone it follows the card, which the first work's facts
+// fill before the record opens (showReadout from 62-stage-loop), so the line and the staff meet.
+function headOfStaff() {
+  const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
+  const T = flowAt(HEAD), T2 = flowAt(HEAD + 0.05), n = Math.hypot(T2[0] - T[0], T2[1] - T[1]) || 1;
+  tail = { T, tg: [(T2[0] - T[0]) / n, (T2[1] - T[1]) / n], L: Math.min(W, H) * 0.2 };
+  cur.k = k0; cur.fy = fy0;
+}
+// a point of the staff's middle line at t, with the work in focus at cur.k: the works near the focus make room for
+// its larger CD. Before the first work the staff's head turns a quarter round, so the pen line coming in from the side
+// runs straight on into it and down.
+function flowAt(t) {
+  if (t < 0) { const p = flowAt(0), r = (-HEAD * (cur.step + cur.push)) / (Math.PI / 2), th = (t / HEAD) * (Math.PI / 2); return [p[0] + r - r * Math.cos(th), p[1] - r * Math.sin(th)]; }
+  const d = t - cur.k;
+  return [cur.cx + cur.amp * Math.cos(t * 0.62), cur.fy + d * cur.step + cur.push * clamp(d, -1, 1)];
+}
+// the staff's normal at t (to the right of the way it runs)
+function normalAt(t) { const a = flowAt(t - 0.02), b = flowAt(t + 0.02), dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1; return [dy / n, -dx / n]; }
+// work i's CD: on the staff, to one side and then the other, a little further off or nearer as the melody goes
+const sideOf = (i) => (i % 2 ? 1 : -1);
+function cdAt(i) { const p = flowAt(i), nv = normalAt(i), off = sideOf(i) * cur.gap * (1 + (pitchOf(i) % 3) * 0.5); return [p[0] + nv[0] * off, p[1] + nv[1] * off]; }
 // tracks of each album, built once
 items.forEach((li, i) => {
   const w = bySlug[li.dataset.slug];
@@ -90,157 +87,157 @@ items.forEach((li, i) => {
 });
 listeners.add(() => Object.entries(trackEls).forEach(([i, box]) => { const w = bySlug[items[i].dataset.slug]; $$('.jy-trk', box).forEach((b, j) => b.setAttribute('aria-pressed', String(isPlaying(w.slug, j)))); }));
 const recordU = (k) => CH.record[0] + (CH.record[1] - CH.record[0]) * (0.1 + 0.82 * (N > 1 ? k / (N - 1) : 0));
-// whatever has passed the note in focus fades out, so nothing covers the words on the right
-const behind = (dz) => clamp((dz - VIEW * 0.45) / (VIEW * 0.4));
-const proj = (theta, z, camZ, roll, rad = 1) => { const dz = z - camZ; if (dz < NEAR) return null; const r = cur.Rf * rad * shrink(dz); return [cur.cx + Math.cos(theta + roll) * r, cur.cy + Math.sin(theta + roll) * r, dz]; };
-// an album's tracks hang on an earphone cord that runs out of the album along the bottom
-const cord = (n, fx) => {
-  if (NARROW) {
-    // on a narrow screen: one or two rows across, just above the record's card
-    const top = (readout.getBoundingClientRect().top || H * 0.7) - 52, rows = n > 6 ? 2 : 1, per = Math.ceil(n / rows), sp = Math.min(64, (W - 56) / per);
-    return Array.from({ length: n }, (_, j) => { const r = Math.floor(j / per), c = j % per; return [W - 34 - (c + 0.5) * sp - (r ? sp / 2 : 0), top - r * 58 + Math.sin(c * 1.35 + 0.6) * 6]; });
-  }
-  const y = H * 0.905, x0 = fx - 70, sp = Math.min(78, (x0 - 72) / Math.max(1, n)); return Array.from({ length: n }, (_, j) => [x0 - (j + 0.5) * sp, y + Math.sin(j * 1.35 + 0.6) * 16]); };
+// whatever is above the staff's top (under the tabs) or below the room (behind the card on a phone) fades out
+const roomA = (y, r) => clamp((y - r * 0.4 - cur.veil) / (28 * PZ)) * (NARROW ? clamp((cardTopNow() + r * 0.2 - y) / (28 * PZ)) : 1);
+// an album's tracks leave its CD on a branch to the side with the more room (on a wide screen, before the card), in one
+// or a few lanes that wind back and forth; the album's name goes to the other side
+function branchOf(i, x, y, R, n) {
+  const right = cur.edge - 8, roomL = x - 40, roomR = right - x, dir = roomR > roomL ? 1 : -1;
+  const room = (dir > 0 ? roomR : roomL) - R - 34, sp = 70, fit = Math.max(1, Math.floor(room / sp)), lanes = Math.ceil(n / fit), per = Math.ceil(n / lanes);
+  // (the lanes keep between the tabs and the screen's foot: closer together, and moved, where the screen is short)
+  const x0 = x + dir * (R + 46), top = cur.veil + 34, bot = H - 34, lg = lanes > 1 ? Math.min(72, (bot - top) / (lanes - 1)) : 0, half = ((lanes - 1) * lg) / 2;
+  const yc = top + half > bot - half ? (top + bot) / 2 : clamp(y, top + half, bot - half);
+  return { dir, pts: Array.from({ length: n }, (_, j) => { const lane = Math.floor(j / per), col = j % per, c = lane % 2 ? per - 1 - col : col; return [x0 + dir * sp * c, yc + (lane - (lanes - 1) / 2) * lg + Math.sin((j + 1) * 1.3) * 4]; }) };
+}
 function placeCurrent(lr) {
-  const k = recK, focusZ = k * DZ;
-  const dive = ease((lr - 0.02) / 0.1), out = ease((lr - 0.91) / 0.09);
-  // diving: from above the groove (a flat spiral) down into it; leaving: back up out of it, to see it whole
-  const camIn = lerp(-VIEW - 2.2, focusZ - VIEW, dive), camZ = lerp(camIn, CEND, out);
-  cur.cx = lerp(lerp(W / 2, cxAt(), dive), closingX(), out); cur.cy = lerp(cur.cy0, H * 0.5, out);
-  // (seen whole, it is as big as the record it becomes)
-  cur.Rf = lerp(cur.Rf0, closingR() / shrink(HEAD - CEND), out); cur.merge = out; cur.far = lerp(FAR, 40, out); cur.fade = 1 - ease(out / 0.5);
-  const roll = cur.focus - ((camZ + VIEW) / DZ) * TURN + (cur.off || 0) * (1 - dive);
-  cur.camZ = camZ; cur.roll = roll;
-  // (on a phone the swirl is held so that the CD in focus, at its bottom, rests just above the card: where that CD
-  // falls is found as it is drawn, between the two works the focus is between, so the swirl moves smoothly)
-  if (PHONE && !recordEl.classList.contains('list')) {
-    const below = (i) => { const q = proj(i * TURN, i * DZ, camZ, roll, radiusOf(pitchOf(i))); return q ? q[1] - cur.cy : 0; };
-    const i0 = clamp(Math.floor(k), 0, N - 1), i1 = Math.min(N - 1, i0 + 1), fall = lerp(below(i0), below(i1), k - i0);
-    cur.cy = lerp(clamp(cardTopNow() - cur.lift - cur.cd / 2 - fall, H * 0.15, H * 0.62), H * 0.5, out);
-  }
-  // the pen draws the staff forward from its head; works appear once their part of the staff is drawn
-  cur.zMax = HEAD + (camIn + FAR - HEAD) * ease(lr / 0.15);
+  const k = recK, out = ease((lr - 0.91) / 0.09);
+  cur.k = k; cur.fade = 1 - out;
+  if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
+  // the pen draws the staff on from its head as the record opens; a work shows once its part of the staff is drawn
+  cur.drawn = lerp(HEAD, k + (H - cur.fy) / cur.step + 1, ease(lr / 0.1));
   const list = recordEl.classList.contains('list');
-  spiral.style.opacity = list ? '1' : String(ease((lr - 0.02) / 0.06) * cur.fade);
+  spiral.style.opacity = list ? '1' : String(clamp(lr / 0.03) * cur.fade);
+  const near = Math.abs(k - Math.round(k)) < 0.32 && lr > 0.1 && lr < 0.92 && !list && !NARROW ? Math.round(k) : -1;
   if (!list) items.forEach((li, i) => {
-    const p = proj(i * TURN, i * DZ, camZ, roll, radiusOf(pitchOf(i)));
-    if (!p || p[2] > cur.far) { li.style.visibility = 'hidden'; return; }
-    // a note fades as soon as it has passed the focus, so it never covers the words on the right
-    let sc2 = Math.pow(VIEW / p[2], 0.8) * (li.classList.contains('pin') ? 1.3 : 1);
-    // (the work in focus grows to a CD of 165px or more, where its hub and hole read)
-    sc2 = Math.max(sc2, lerp(sc2, cur.cd / cur.size, clamp(1 - Math.abs(i - k))));
-    let a = clamp((p[2] - VIEW * 0.72) / (VIEW * 0.22)) * clamp((FAR - p[2]) / 5) * clamp((cur.zMax - i * DZ) / 0.5);
-    // (on a phone, a work whose CD would reach up into the row of the tabs, the player and the filter fades out
-    // before it gets there; the one in focus never does)
-    if (cur.veil != null) a *= Math.max(clamp((p[1] - (cur.size / 2) * sc2 - cur.veil) / (28 * PZ) + out * 40), clamp(1 - Math.abs(i - k)));
-    li.style.visibility = a > 0.02 ? 'visible' : 'hidden';
-    li.style.transform = `translate(${p[0]}px,${p[1]}px) scale(${sc2})`;
-    // (a featured work's badge keeps its own size however large its CD is drawn)
-    if (li.classList.contains('pin')) li.style.setProperty('--k', sc2.toFixed(3));
-    li.style.opacity = String(a); li.style.zIndex = String(Math.round(1000 - p[2] * 40));
+    const q = cdAt(i), f = clamp(1 - Math.abs(i - k)), sc2 = lerp(li.classList.contains('pin') ? 1.12 : 1, cur.cd / cur.size, f), r = (cur.size / 2) * sc2;
+    const a = roomA(q[1], r * 2) * clamp((cur.drawn - i) / 0.4) * (q[1] > -r && q[1] < H + r ? 1 : 0);
+    li.style.visibility = a > 0.02 ? 'visible' : 'hidden'; if (a <= 0.02) return;
+    li.style.transform = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) scale(${sc2.toFixed(3)})`;
+    // (its name beside it, on the side it sits; an album's name on the other side from its tracks; the name and a
+    // featured work's badge keep their own size however large the CD is drawn)
+    // (and as wide as the room on that side; where one side is cramped and the other is not, on the other side)
+    const g = 14 * sc2, roomR = cur.edge - (q[0] + r + g), roomL = q[0] - r - g - 10, branch = i === near && li.hasAttribute('data-album');
+    let left = branch ? branchOf(i, q[0], q[1], r, trackEls[i] ? trackEls[i].childElementCount : 0).dir > 0 : sideOf(i) < 0;
+    if (!branch && (left ? roomL : roomR) < 120 && (left ? roomR : roomL) > (left ? roomL : roomR)) left = !left;
+    if (left !== li.classList.contains('l')) li.classList.toggle('l', left);
+    // (where there is no room for a name at all, the CD goes unnamed rather than have its words broken; the card names it)
+    const room = left ? roomL : roomR, nl = room < 90;
+    if (nl !== li.classList.contains('nl')) li.classList.toggle('nl', nl);
+    li.style.setProperty('--lw', `${Math.max(48, room / PZ).toFixed(0)}px`);
+    li.style.setProperty('--k', sc2.toFixed(3));
+    li.style.opacity = String(a); li.style.zIndex = String(i === Math.round(k) ? 900 : 500 - Math.round(Math.abs(i - k)));
   });
   const i = Math.round(k);
   if (i !== recShown) { recShown = i; showReadout(i); }
-  const near = Math.abs(k - i) < 0.32 && lr > 0.1 && lr < 0.92 && !list && !NARROW ? i : -1;
   Object.entries(trackEls).forEach(([j, box]) => {
     const show = Number(j) === near;
     box.classList.toggle('on', show);
     $$('.jy-trk', box).forEach((b) => { b.tabIndex = show ? 0 : -1; });
     if (!show) return;
     $$('img[data-src]', box).forEach((im) => { im.src = im.dataset.src; delete im.dataset.src; });
-    const btns = $$('.jy-trk', box), fp = proj(near * TURN, near * DZ, camZ, roll, radiusOf(pitchOf(near))), pts2 = cord(btns.length, fp ? fp[0] : W * 0.5);
-    btns.forEach((b, n) => { b.style.transform = `translate(${pts2[n][0]}px,${pts2[n][1]}px)`; b.style.transitionDelay = (n * 30) + 'ms'; });
+    const btns = $$('.jy-trk', box), q = cdAt(near), br = branchOf(near, q[0], q[1], cur.cd / 2, btns.length);
+    btns.forEach((b, n) => { b.style.transform = `translate(${br.pts[n][0].toFixed(1)}px,${br.pts[n][1].toFixed(1)}px)`; b.style.transitionDelay = (n * 30) + 'ms'; });
   });
+  // (while an album's tracks are out, the other works' names step back: the tracks may cross where they were)
+  if ((near >= 0) !== spiral.classList.contains('br')) spiral.classList.toggle('br', near >= 0);
   albumOpen = near;
 }
-// one helix of the staff, stroked in short runs so the width can follow the depth
-function staffLine(l, z0, z1, camZ, roll, alpha, width) {
-  let run = [], wPrev = -1, aPrev = -1;
-  const flush = () => { if (run.length > 1) { ctx.lineWidth = wPrev; ctx.lineCap = aPrev < 1 ? 'butt' : 'round'; ctx.strokeStyle = `rgba(${lineRGB},${aPrev})`; ctx.beginPath(); ctx.moveTo(run[0][0], run[0][1]); for (let n = 1; n < run.length; n++) ctx.lineTo(run[n][0], run[n][1]); ctx.stroke(); } };
-  for (let z = z0; z <= z1; z += 0.04) {
-    const p = proj((z / DZ) * TURN, z, camZ, roll, lineRad(l, z)); if (!p) continue;
-    // still one line before it splits: as thick as the pen line it continues
-    const wd = Math.round(clamp(width * VIEW / p[2] * (1 + 1.4 * Math.max(1 - splitAt(z), cur.merge)), lerp(0.4, 1.5, cur.merge), 3.2) * 4) / 4, al = Math.round(0.85 * alpha * behind(p[2]) * clamp((cur.far - p[2]) / 6) * 20) / 20;
-    if (wd !== wPrev || al !== aPrev) { const last = run[run.length - 1]; flush(); run = last ? [last] : []; wPrev = wd; aPrev = al; }
-    run.push(p);
-  }
-  flush(); ctx.lineCap = 'round';
-}
-function drawCurrent(lr, lineA = 1) {
-  if (!cur || cur.camZ == null) return;
-  const { camZ, roll, zMax } = cur, FAR = cur.far, alpha = cur.fade;
-  if (lineA <= 0) return;
-  // the staff: five ink lines swirling in, thick close by, a hair far away
-  const z0 = Math.max(HEAD, camZ + NEAR + 0.02), z1 = Math.min((N - 1) * DZ + 2.5, camZ + FAR, zMax);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  // (once the five have closed into one, only the middle one is drawn)
-  for (let l = 0; l < 5; l++) if (cur.merge < 0.97 || l === 2) staffLine(l, z0, z1, camZ, roll, lineA, 1.3);
-  if (alpha <= 0) return;
-  // while it is still being drawn, the five pen tips at the front
-  if (z1 >= z0 && zMax < camZ + FAR - 0.05) {
-    ctx.fillStyle = `rgba(${lineRGB},${alpha})`;
-    for (let l = 0; l < 5; l++) { const p = proj((z1 / DZ) * TURN, z1, camZ, roll, lineRad(l, z1)); if (!p) continue; ctx.beginPath(); ctx.arc(p[0], p[1], clamp(2.6 * VIEW / p[2], 1.2, 4), 0, Math.PI * 2); ctx.fill(); }
-  }
-  // bar lines every four notes
-  for (let i = 3; i < N; i += 4) {
-    const z = (i + 0.5) * DZ, a = proj((z / DZ) * TURN, z, camZ, roll, radiusOf(0)), b2 = proj((z / DZ) * TURN, z, camZ, roll, radiusOf(8));
-    if (!a || !b2 || a[2] > FAR || z > zMax) continue;
-    ctx.strokeStyle = `rgba(${INK},${0.85 * alpha * behind(a[2]) * clamp((FAR - a[2]) / 6)})`; ctx.lineWidth = clamp(1.6 * VIEW / a[2], 0.4, 3); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b2[0], b2[1]); ctx.stroke();
-  }
-  // stems: from each note, across the staff, away from the middle line
-  for (let i = 0; i < N; i++) {
-    const pi = pitchOf(i), up = pi < 4, th = i * TURN, z = i * DZ;
-    const a = proj(th, z, camZ, roll, radiusOf(pi)); if (!a || a[2] > FAR || a[2] < VIEW * 0.72 || z > zMax) continue;
-    const rr = (cur.size / 2) * Math.pow(VIEW / a[2], 0.8), dir = up ? 1 : -1, ang = th + roll, len = cur.Rf * GAP * 3.4 * shrink(a[2]);
-    const sx = a[0] + Math.cos(ang) * rr * dir, sy = a[1] + Math.sin(ang) * rr * dir;
-    ctx.strokeStyle = `rgba(${INK},${0.85 * alpha * clamp((FAR - a[2]) / 6) * clamp((a[2] - VIEW * 0.72) / (VIEW * 0.22))})`; ctx.lineWidth = clamp(2 * VIEW / a[2], 0.5, 3);
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(ang) * len * dir, sy + Math.sin(ang) * len * dir); ctx.stroke();
-  }
-  // specks drifting down the swirl
-  ctx.fillStyle = `rgb(${INK})`;
-  for (const d of flow) {
-    if (!reduce) d.z -= d.v * 0.016; if (d.z < camZ) d.z += FAR; if (d.z > zMax) continue;
-    const p = proj((d.z / DZ) * TURN + d.a * 0.08, d.z, camZ, roll, d.r); if (!p) continue;
-    const r = clamp(2.4 * VIEW / p[2], 0.6, 3.5);
-    ctx.globalAlpha = alpha * 0.45 * clamp((FAR - p[2]) / 6) * behind(p[2]); ctx.fillRect(p[0] - r / 2, p[1] - r / 2, r, r);
-  }
-  ctx.globalAlpha = 1;
-  // the album's earphone cord: out of the album and along its tracks
-  if (albumOpen >= 0 && trackEls[albumOpen]) {
-    const p = proj(albumOpen * TURN, albumOpen * DZ, camZ, roll, radiusOf(pitchOf(albumOpen))), n = trackEls[albumOpen].childElementCount;
-    if (p) {
-      const pts2 = cord(n, p[0]);
-      let prev = [p[0], p[1] + (cur.size / 2) * Math.pow(VIEW / p[2], 0.8)];
-      ctx.strokeStyle = `rgba(${INK},${0.85 * alpha})`; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]);
-      for (const q of pts2) { const mx = (prev[0] + q[0]) / 2; ctx.bezierCurveTo(mx, prev[1] + 26, mx, q[1] + 26, q[0], q[1]); prev = q; }
-      ctx.stroke();
+// the staff: five ink lines along the flow, opening out of the one pen line at its head, drawn as far as the pen has come
+function drawCurrent(lr) {
+  if (!cur || recordEl.classList.contains('list')) return;
+  const A = cur.fade; if (A <= 0) return;
+  const t0 = Math.max(HEAD, cur.k - (cur.fy + cur.push) / cur.step - 1), t1 = Math.min(N - 1 + 0.9, cur.drawn, cur.k + (H - cur.fy + cur.push) / cur.step + 1);
+  if (t1 <= t0) return;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = `rgba(${lineRGB},${(0.85 * A).toFixed(3)})`;
+  for (let l = 0; l < 5; l++) {
+    ctx.lineWidth = 1.3; ctx.beginPath();
+    for (let t = t0, m = 0; t <= t1 + 1e-6; t += 0.05, m++) {
+      const p = flowAt(t), nv = normalAt(t), o = (l - 2) * cur.gap * ease((t - HEAD) / 0.9);
+      if (m) ctx.lineTo(p[0] + nv[0] * o, p[1] + nv[1] * o); else ctx.moveTo(p[0] + nv[0] * o, p[1] + nv[1] * o);
     }
+    ctx.stroke();
+  }
+  // while it is still being drawn, the five pen tips at the front
+  if (cur.drawn < N - 1 + 0.9 && lr < 0.12) { ctx.fillStyle = `rgba(${lineRGB},${A})`; const p = flowAt(t1), nv = normalAt(t1); for (let l = 0; l < 5; l++) { const o = (l - 2) * cur.gap * ease((t1 - HEAD) / 0.9); ctx.beginPath(); ctx.arc(p[0] + nv[0] * o, p[1] + nv[1] * o, 2.2, 0, Math.PI * 2); ctx.fill(); } }
+  // bar lines every four works, across the staff
+  ctx.lineWidth = 1.6;
+  for (let i = 3; i < N - 1; i += 4) {
+    const t = i + 0.5; if (t < t0 || t > t1) continue;
+    const p = flowAt(t), nv = normalAt(t), o = 2 * cur.gap + 3;
+    ctx.beginPath(); ctx.moveTo(p[0] - nv[0] * o, p[1] - nv[1] * o); ctx.lineTo(p[0] + nv[0] * o, p[1] + nv[1] * o); ctx.stroke();
+  }
+  // the album's branch: out of its CD and through its tracks, with soft bends
+  if (albumOpen >= 0 && trackEls[albumOpen]) {
+    const q = cdAt(albumOpen), br = branchOf(albumOpen, q[0], q[1], cur.cd / 2, trackEls[albumOpen].childElementCount);
+    let prev = [q[0] + br.dir * (cur.cd / 2), q[1]];
+    ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(prev[0], prev[1]);
+    for (const p of br.pts) { const mx = (prev[0] + p[0]) / 2; ctx.bezierCurveTo(mx, prev[1], mx, p[1], p[0], p[1]); prev = p; }
+    ctx.stroke();
   }
 }
-// (on a phone the staff, like the works on it, fades out under the row of the tabs, the player and the filter; the
-// canvas holds only the record when this runs, so only the record is wiped; as the record is left it lets go)
-function veilCurrent(lr) {
-  if (!cur || cur.veil == null || recordEl.classList.contains('list')) return;
-  const y = cur.veil - ease((lr - 0.91) / 0.09) * H, f = 28 * PZ; if (y <= 0) return;
+// (the staff, like the works on it, fades out under the tabs and the filter; the canvas holds only the record when
+// this runs, so only the record is wiped)
+function veilCurrent() {
+  if (!cur || recordEl.classList.contains('list')) return;
+  const y = cur.veil, f = 28 * PZ; if (y <= 0) return;
   const g = ctx.createLinearGradient(0, y, 0, y + f); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.save(); ctx.globalCompositeOperation = 'destination-out';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, y); ctx.fillStyle = g; ctx.fillRect(0, y, W, f);
+  if (NARROW) { const yb = cardTopNow() - 4, g2 = ctx.createLinearGradient(0, yb - f, 0, yb); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)'); ctx.fillStyle = g2; ctx.fillRect(0, yb - f, W, f); ctx.fillStyle = '#000'; ctx.fillRect(0, yb, W, H - yb); }
   ctx.restore();
 }
-// Done: the groove, now where the record is, gives way to the record itself as it goes into the phone (sc: how
-// much the record has shrunk, cx/cy: its centre)
-let grooveSpin = 0;
-function drawGroove(ld, sc, cx, cy) {
-  if (!cur) return;
-  cur.cx = cx; cur.cy = cy; cur.Rf = (closingR() / shrink(HEAD - CEND)) * sc;
-  cur.camZ = CEND; cur.merge = 1; cur.far = 40; cur.fade = 0; cur.zMax = 1e9;
-  cur.roll = cur.focus - ((CEND + VIEW) / DZ) * TURN + grooveSpin;
-  drawCurrent(1, 1 - ease((ld - 0.06) / 0.22));
+// Done and the epilogue: the record of every story seen whole, each work's cover a small disc on its groove, the first
+// at the rim and the last inside, and in the middle, inside the ring, the seat left empty (#jy-frame) for the
+// visitor's story. The covers are read once the record ends (62-stage-loop), each cut round once; until one has come,
+// its disc is a pale one.
+// (on a phone the ring is larger than the record the dive ended on, which opens out to it: the room under it is the
+// letter's)
+const ringR = () => (NARROW ? Math.min(W * 0.44, H * 0.27) : closingR()), seatR = () => clamp(ringR() * 0.36, 44, 104);
+let ringGeo = null, ringLoading = false;
+const ringDiscs = items.map(() => null);
+function loadRing() {
+  if (ringLoading) return; ringLoading = true;
+  items.forEach((li, i) => {
+    const im0 = li.querySelector('.jy-vy img'), src = im0 && im0.getAttribute('src'); if (!src) return;
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { const c = document.createElement('canvas'), x = c.getContext('2d'), s = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = 96; x.beginPath(); x.arc(48, 48, 48, 0, Math.PI * 2); x.clip(); x.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 96, 96); ringDiscs[i] = c; };
+    im.src = src;
+  });
 }
-// Epilogue: the line comes back out from under the record in the phone and runs to the inquiry, lies along the
-// first line to write on, and waits at its start, blinking, for the visitor to write the next line
+// (the groove from the rim to just outside the seat, as many turns as leave the discs a little room between them,
+// the discs spread evenly along it; worked out again only when the screen changes)
+function ringAt() {
+  const key = `${W}x${H}`; if (ringGeo && ringGeo.key === key) return ringGeo;
+  const RR = ringR(), rIn = seatR() + Math.max(14, RR * 0.08), rOut = RR - 4, b = Math.max(10, rOut - rIn), ra = (rOut + rIn) / 2;
+  const d = clamp(b / Math.sqrt((b * N) / (2 * Math.PI * ra)) / 1.25, 14, 52), T = Math.max(1.2, b / (1.3 * d)), th = T * Math.PI * 2;
+  const pts = [], L = [0];
+  for (let k = 0; k <= 720; k++) { const a = (k / 720) * th, r = rOut - (b * a) / th; pts.push([r, a]); if (k) { const [r0, a0] = pts[k - 1]; L.push(L[k - 1] + Math.hypot(r * Math.cos(a) - r0 * Math.cos(a0), r * Math.sin(a) - r0 * Math.sin(a0))); } }
+  const len = L[720], at = (l) => { let k = 1; while (k < 720 && L[k] < l) k++; const f = (l - L[k - 1]) / (L[k] - L[k - 1] || 1); return [lerp(pts[k - 1][0], pts[k][0], f), lerp(pts[k - 1][1], pts[k][1], f)]; };
+  const discs = items.map((_, i) => at((len * (i + 0.5)) / N));
+  return (ringGeo = { key, d, pts, L, len, discs });
+}
+// (show: how far along the ring the works have come, 0 to 1; groove: how far the groove itself is drawn, which runs
+// ahead of them as the staff gives way to it, darker while it is still empty; A: the whole ring's strength)
+function drawRing(show, cx, cy, A, groove = show) {
+  if (A <= 0.01 || (show <= 0 && groove <= 0)) return;
+  const g = ringAt(), C = html.classList.contains('jy-ink') ? '244,244,252' : INK, a0 = -Math.PI / 2, P = ([r, a]) => [cx + r * Math.cos(a + a0), cy + r * Math.sin(a + a0)];
+  ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${C},${((0.2 + 0.45 * (1 - show)) * A).toFixed(3)})`; ctx.beginPath();
+  for (let k = 0; k <= 720 && g.L[k] <= g.len * Math.max(show, groove); k += 4) { const q = P(g.pts[k]); if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  ctx.stroke();
+  for (let i = 0; i < N; i++) {
+    const k = clamp((show - (i / N) * 0.9) / 0.1); if (k <= 0) break;
+    const q = P(g.discs[i]), r = (g.d / 2) * (0.7 + 0.3 * ease(k)), a = A * k, disc = ringDiscs[i];
+    ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2);
+    if (disc) { ctx.globalAlpha = a; ctx.drawImage(disc, q[0] - r, q[1] - r, r * 2, r * 2); ctx.globalAlpha = 1; } else { ctx.fillStyle = `rgba(${C},${(0.1 * a).toFixed(3)})`; ctx.fill(); }
+    ctx.strokeStyle = `rgba(${C},${(0.5 * a).toFixed(3)})`; ctx.stroke();
+    // (each a CD: its hole is the ground itself)
+    ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(2, r * 0.16), 0, Math.PI * 2); cutOut(a);
+  }
+}
+// Epilogue: the line comes back out of the empty seat and runs to the inquiry, lies along the first line to write on,
+// and waits at its start, blinking, for the visitor to write the next line
 function drawTrail(le, A) {
-  // (on a phone the phone leaves before the form shows, so the line sets out sooner, while it is still there)
+  // (on a phone the record leaves before the form shows, so the line sets out sooner, while it is still there)
   const pr = ease((le - (NARROW ? 0.16 : 0.33)) / 0.2); if (pr <= 0) return;
   // (in the paper's ink, light on the inquiry's Ink)
   const C = html.classList.contains('jy-ink') ? '244,244,252' : INK;
@@ -249,12 +246,12 @@ function drawTrail(le, A) {
   const P0 = [fr.left + fr.width / 2, fr.top + fr.height / 2], P2 = field ? [r.right, r.bottom - 0.5] : [r.left + 22, r.top - 5], P3 = field ? [r.left, r.bottom - 0.5] : P2;
   const pts = []; let cut = 0;
   if (field) {
-    // a curve out from under the phone to the end of the field's line, then along it to where writing starts
+    // a curve out of the seat, across the ring, to the end of the field's line, then along it to where writing starts
     const c1 = [lerp(P0[0], P2[0], 0.25), P0[1] + H * 0.26], c2 = [P2[0] + Math.min(170, W * 0.12), P2[1] + 36];
     for (let i = 0; i <= 60; i++) { const t = i / 60, a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; pts.push([a * P0[0] + b * c1[0] + c * c2[0] + d * P2[0], a * P0[1] + b * c1[1] + c * c2[1] + d * P2[1]]); }
     for (let i = 1; i <= 30; i++) pts.push([lerp(P2[0], P3[0], i / 30), P2[1]]);
   } else {
-    // on a phone, where the form opens from a button: out sideways to the margin while the phone is still there
+    // on a phone, where the form opens from a button: out sideways to the margin while the record is still there
     // (that stretch goes as the words come), down the margin clear of the words, and onto the button
     const X = 12;
     for (let i = 0; i <= 24; i++) pts.push([lerp(P0[0], X, i / 24), P0[1]]);
@@ -278,10 +275,12 @@ function drawTrail(le, A) {
   const al = pr < 1 ? 1 : writing ? 0 : reduce ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(T * 4));
   if (al > 0) { ctx.fillStyle = `rgba(${C},${al * A})`; ctx.beginPath(); ctx.arc(tip[0], tip[1], 3.5, 0, Math.PI * 2); ctx.fill(); }
 }
-function showReadout(i) {
+// (quiet: the first work's facts, filled in before the record opens so the card has its height; its sound is not
+// fetched until the record opens)
+function showReadout(i, quiet) {
   cardTop = null;
   const w = bySlug[items[i].dataset.slug];
-  if (multi(w)) stemFetch(w);
+  if (multi(w) && !quiet) stemFetch(w);
   items.forEach((li, j) => li.classList.toggle('cur', j === i));
   $('#jy-ro-i').textContent = String(i + 1).padStart(2, '0');
   $('#jy-ro-c').textContent = w.tracks && w.tracks.length > 1 ? ` · ${w.tracks.length}${LANG === 'en' ? ' ' : ''}${COPY.songs}` : '';

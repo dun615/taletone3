@@ -69,19 +69,20 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `24-profile`, `26-chapter-menu`, `28-filters` | The profile sheet, the chapter list (and the language switch, which keeps the chapter, the open work or profile and the place in the story; 90-start takes it up), the discography's filters. |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
 | `32-shelf-and-go` | Sound Engineering and ETC cards; `go()`, moving to a chapter from any link. |
-| `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, dark, points, drawn in), shared state, phone sheets. |
+| `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, the room gives way to the paper, points of ink gather into the land, the glass clears to the land itself), shared state, phone sheets. |
 | `47-stage-phone-tilt` | The phone's back in 2.5D: the card tilts toward the pointer (no light laid over the drawing); layers in its frame's colour between the faces give it depth. |
-| `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. |
-| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world), and on a phone a way past the story straight to the discography (on a wide screen the chapter list is that way). |
+| `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. Scenes are kept short (under 4 seconds); one of 3.5 seconds or more can be skipped. |
+| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world). The way past the story is the chapter list (numbered in the top bar; on a phone under the chapter's name). |
 | `50-stage-clock` | The lock screen's clock (the visitor's own time). |
 | `51-stage-loops` | The worlds as backgrounds that run by themselves: each chapter's round (`LOOPS`), the ways between them (`WAY`), and where the pen is for a scroll position (`penFor`, `zoneOf`). |
-| `52-stage-world` | The world in depth: the line's path, the camera (`rig`), building the world. |
-| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: on a wide screen as wide as its cards, all one width), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
+| `52-stage-world` | The world in depth: the line's path, the camera (`rig`), building the world (all three worlds are drawn in ink on the paper). |
+| `53-stage-bend` | The pointer and the land's lines: lines near a mouse or a pen give way round it and spring back (`bendQ`, only while the land is drawn; not for touch). |
+| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: no box, only the paper under the words, fading at its edges; on a wide screen as wide as its cards, all one width; the case is read within the approach, under its name), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
 | `55-stage-forming` | How a thing comes into being as the line comes (`formAt`): scattered points ahead, gathering into its outline, the outline drawn, then filled and coloured as the pen reaches it. |
-| `56-stage-scenery` | Drawing the land and sky, the sea, space, and the line; each thing through `formAt`, the sky's colour spreading in over the first stretch. |
+| `56-stage-scenery` | Drawing the worlds in ink on the paper (outlines over the paper's own grain, no fills; a thing in front is cut out of the drawing): the land, the sea (the CD light seeping into the line and lighting the jellyfish it threads), space (the music's stars in the colours of the works' covers, `readCovers`), and the line; each thing through `formAt`. |
 | `58-stage-phone-passage` | The phone between worlds, on a way on, while the world keeps running: it comes along the line and stops; its screen (the next world's start) grows to fill the view (`passP`, `phoneIn`, `nextWorld`); and `drawWorld`. |
-| `60-stage-record` | The record: the staff as a 3D current with every work, album tracks on a cord, the card. |
-| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; resize; `stage`, the stage's interface. |
+| `60-stage-record` | The record: one staff in a slow S down the screen (the deep-sea site's current, made the staff), every work's CD on it in turn on either side and named beside it, the one at the reading head grown with its card; an album in focus lets its tracks out on a branch to the side (on a phone, chips in its card); at the end the staff gives way to the groove of the record seen whole, every work's cover a disc on it round the seat left empty for the visitor's story (`drawRing`, `#jy-frame`), and the line from that seat to the inquiry (`drawTrail`). |
+| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (the ground turns to Ink only at the inquiry; while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; resize; `stage`, the stage's interface. |
 | `90-start` | Where the visitor came in (route, `?work=`). |
 
 The timeline is in scroll units `u` (`CH` in `00-base`): `pro 0–1, tale 1–3.6, tone 3.6–6.2, case 6.2–8.8,
@@ -94,14 +95,15 @@ world. In the music chapter the pen follows the scroll again (`penAt`, `uOfPen`)
 ## The styles, part by part (`src/journey/css/`)
 
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, header),
-`10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage`,
+`10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage` (the stage; its chapters numbered in the top bar, the progress line; the empty seat; the record's CDs and their names on the staff),
 `40-stage-pieces` (first screen, the phone, player, case), `50-stage-narrow` (phones and upright screens),
-`60-record-tabs` (shelf, history, detail credits), `70-chat-room`, `80-tablet` (an upright tablet, shown to a room), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
+`60-record-tabs` (shelf, history, detail credits), `70-chat-room` (the paper under a chapter's words), `80-tablet` (an upright tablet, shown to a room), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
 
 The design system (TALETONE's, its source the design system artifact) in short: the face is the phone (its back is
-the designer's drawing); Paper is the ground, ink the words; Ink for the moment of going in, the dark worlds and the
-inquiry (its form in the Ink theme's colours); the CD light (`--tt-holo`) is the one accent, only inside a clear shape;
-a work's colours stay inside the phone's screen and on its CD; the CD only in the discography; no shadows; square
+the designer's drawing); Paper is the ground, ink the words, and every world is an ink drawing on the paper; Ink only
+for the inquiry (its form in the Ink theme's colours); the CD light (`--tt-holo`) is the one accent, only inside a clear
+shape or seeping into the line in the sea; a work's colours stay inside the phone's screen, on its CD, in the music's
+stars and on the record's ring at the end; the CD only in the discography and that ring; no shadows; square
 cards, rounded message bubbles, pill controls, round CDs (the case's request shows its sender's face; the pieces'
 grounds, corners and heights are one set, written down in `00-base`); TALETONE Latin
 for Latin letters and digits with the three rounded faces, in weights matched by stroke; one lockup (one line).

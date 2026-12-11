@@ -8,9 +8,9 @@
    first song, the inquiry. A scroll back against a scene stops it where it is, and the page is the visitor's again.
    [from, to, ms, , steps] in story units; steps are [where, ms to get there]. */
 const FLIP = [0.02, 0.30, 900];   // the phone turns over: a message on its lock screen
-// entering: the film breaks up and goes out and the room goes dark; points gather into the land in the screen; it
-// lights up and the visitor is drawn in, to the about (beats: the dark, the land formed, inside)
-const ENTER = [0.33, CH.tale[0] + READ0, 0, 0, [[0.45, 1500], [0.7, 2000], [1, 1500], [CH.tale[0] + READ0, 700]]];
+// entering: the film breaks up and goes out and the room gives way to the paper; points of ink gather into the land in the screen; it
+// lights up and the visitor is drawn in, to the about (beats: the paper, the land formed, inside)
+const ENTER = [0.33, CH.tale[0] + READ0, 0, 0, [[0.45, 1000], [0.7, 1500], [1, 1000], [CH.tale[0] + READ0, 400]]];
 // the record found, at the end of the stars
 const FOUND = uOfPen(PEN.music[1] - 0.75);
 // the scenes a scroll plays (each chapter's way on is played by its button instead: wayScene)
@@ -18,20 +18,20 @@ function scenes() {
   return [
     FLIP, ENTER,
     // the line splits in five and draws the staff: the first song
-    [FOUND, CH.record[0] + 0.4, 1700],
+    [FOUND, CH.record[0] + 0.4, 1200],
     // past the last song, all the way into the inquiry in one go, slowing (never stopping) on each of the words
     // between: the staff becomes the record's groove and the record goes into the phone (the letter), the empty seat,
     // and the line out to the form
-    [CH.done[0] - 0.3, CH.epi[0] + 0.55, 0, 0, [[CH.done[0] + 0.65, 2300], [CH.epi[0] + 0.18, 1000], [CH.epi[0] + 0.55, 1900]]],
+    [CH.done[0] - 0.3, CH.epi[0] + 0.55, 0, 0, [[CH.done[0] + 0.65, 1700], [CH.epi[0] + 0.18, 700], [CH.epi[0] + 0.55, 1400]]],
   ];
 }
 // a chapter's way on, in two calm beats while its world keeps running: a phone comes along the line and stops in the
 // middle; the line goes into its middle and its screen, the next world, grows to fill the view. The case's: along
 // the stars to the record (found), and the staff's first song.
 function wayScene(k) {
-  if (k === 'tale') return [readEnd('tale'), CH.tone[0] + READ0, 0, 0, [[uAtS('tale', PH_HOLD), 1500], [CH.tone[0] + READ0, 1700]]];
-  if (k === 'tone') return [readEnd('tone'), CH.case[0] + READ0, 0, 0, [[uAtS('tone', PH_HOLD), 1500], [CH.case[0] + READ0, 1700]]];
-  return [readEnd('case'), CH.record[0] + 0.4, 0, 0, [[CH.music[0], 1400], [FOUND, 2200], [CH.record[0] + 0.4, 1800]]];
+  if (k === 'tale') return [readEnd('tale'), CH.tone[0] + READ0, 0, 0, [[uAtS('tale', PH_HOLD), 1200], [CH.tone[0] + READ0, 1400]]];
+  if (k === 'tone') return [readEnd('tone'), CH.case[0] + READ0, 0, 0, [[uAtS('tone', PH_HOLD), 1200], [CH.case[0] + READ0, 1400]]];
+  return [readEnd('case'), CH.record[0] + 0.4, 0, 0, [[CH.music[0], 1000], [FOUND, 1700], [CH.record[0] + 0.4, 1200]]];
 }
 let auto = null, hold = null, lastU = 0, inputAt = 0;
 // (a gesture: one flick of the wheel or the trackpad, one touch, one key press. Where the story has stopped (the
@@ -65,14 +65,14 @@ function runPath(pts) { // pts: [[ms from the start, u], ...], the first [0, whe
     return (w1 + w2) / (w1 / a + w2 / b);
   });
   auto = { pts, h, m, t0: performance.now(), end: reduce ? 0 : pts[n][0] }; cue(false);
-  skipOn(auto.end >= 4000);
+  skipOn(auto.end >= 3500);
 }
 // a long scene (going in, the way to the record, the way to the inquiry) can be skipped: it runs to its end at once
 const skipBtn = $('#jy-skipscene');
-function skipOn(v) { html.classList.toggle('jy-skipping', v); skipBtn.classList.toggle('on', v); skipBtn.tabIndex = v ? 0 : -1; skipBtn.setAttribute('aria-hidden', String(!v)); }
+function skipOn(v) { skipBtn.classList.toggle('on', v); skipBtn.tabIndex = v ? 0 : -1; skipBtn.setAttribute('aria-hidden', String(!v)); }
 function skipScene() { if (!auto || auto.end < 600) return; const to = auto.pts[auto.pts.length - 1][1]; runPath([[0, sceneU == null ? U() : sceneU], [320, to]]); }
 skipBtn.addEventListener('click', skipScene);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && auto && auto.end >= 4000) { e.preventDefault(); skipScene(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && auto && auto.end >= 3500) { e.preventDefault(); skipScene(); } });
 function sceneAt(a, t) {
   if (t >= a.end) return a.pts[a.pts.length - 1][1];
   let k = 0; while (k < a.h.length - 1 && t > a.pts[k + 1][0]) k++;

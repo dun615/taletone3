@@ -27,7 +27,7 @@
 /* messages rise into place: where the next thing to read will be (the letter and the empty seat in the inquiry's
    column, the record found where the work's card comes; on a phone all at the bottom, as the card) */
 .jy-stage-mode .jy-voice{display:contents}
-.jy-stage-mode .jy-say{position:absolute;left:calc(max(180px,13vw) + 4px);bottom:14%;max-width:min(540px,58vw);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--tt-spring);pointer-events:none}
+.jy-stage-mode .jy-say{position:absolute;left:calc(max(180px,13vw) + 4px);bottom:14%;max-width:min(540px,58vw);opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s var(--tt-ease-out);pointer-events:none}
 .jy-stage-mode .jy-say.on{opacity:1;transform:none}
 /* the letter and the empty seat are one thread: when the second arrives in the same place, the first moves up over it
    (one face for the thread, beside the last) */
@@ -45,26 +45,30 @@ html:not(.jy-narrow).jy-stage-mode #jy-found .jy-bub{flex:1;min-width:0}
 .jy-eq i{width:3px;height:16px;border-radius:0;transform-origin:50% 100%;background:var(--tt-on-ink);animation:jy-eq .8s ease-in-out infinite alternate}
 .jy-eq i+i{background:var(--tt-on-ink-muted);animation-delay:.35s}
 
-/* the phone held again, the record inside it */
-.jy-stage-mode .jy-frame{display:block;pointer-events:none;position:absolute;left:50%;top:50%;width:234px;height:416px;margin:-208px 0 0 -117px;border-radius:var(--tt-phone-r);padding:8px;background:var(--tt-phone-body);border:var(--tt-phone-line) solid var(--tt-phone-frame);transform-origin:50% 50%;opacity:0;transition:left .9s var(--tt-spring),top .9s var(--tt-spring)}
-.jy-scr{position:relative;width:100%;height:100%;border-radius:14px;background:var(--tt-canvas);display:grid;place-items:center;transition:background .6s}
-.jy-stage.ink .jy-scr{background:var(--tt-ink)}
-/* the screen the inquiry is written on: a sheet before its story, where the line from the form ends (an ink dot) and
-   the project's name, as the visitor writes it, appears under it */
-.jy-rec{position:relative;width:192px;min-height:192px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+/* the seat left empty inside the record's ring (the ring of every work is drawn round it, 60-stage-record): a dashed
+   circle, the line from the inquiry ends in it (an ink dot) and the project's name, as the visitor writes it, appears
+   under the dot; set in its place and size by the loop (62-stage-loop) */
+.jy-stage-mode .jy-frame{display:block;pointer-events:none;position:absolute;left:0;top:0;width:192px;height:192px;margin:-96px 0 0 -96px;border-radius:50%;border:1.5px dashed var(--tt-ink);transform-origin:50% 50%;opacity:0;transition:border-color .6s}
+.jy-stage.ink .jy-frame{border-color:var(--tt-on-ink)}
+.jy-scr{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center}
+.jy-rec{position:relative;box-sizing:border-box;width:100%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .jy-rec-label{max-width:100%;color:var(--tt-ink);text-align:center;font-size:var(--tt-fs-ui);line-height:1.5;font-weight:700;letter-spacing:var(--tt-track-title);word-break:keep-all;overflow-wrap:anywhere}
-.jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:width .6s var(--tt-spring),height .6s var(--tt-spring)}
-.jy-rec.lit .jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:width .6s var(--tt-spring),height .6s var(--tt-spring)}
+.jy-core{width:12px;height:12px;border-radius:50%;background:var(--tt-ink);transition:background .6s}
+.jy-stage.ink .jy-rec-label{color:var(--tt-on-ink)}
+.jy-stage.ink .jy-core{background:var(--tt-on-ink)}
+/* (once the story is sent, the seat is taken: its circle drawn whole) */
+.jy-stage-mode .jy-frame:has(.jy-rec.lit){border-style:solid}
 
 /* the record of every story */
-.jy-stage-mode .jy-hint{position:absolute;left:max(48px,6vw);bottom:calc(14% - 40px);opacity:0;transition:opacity .5s}
+/* (under the work's card, clear of the staff and the names on it) */
+.jy-stage-mode .jy-hint{position:absolute;right:calc(max(20px,env(safe-area-inset-right,0px)) + 132px);width:min(360px,28vw);bottom:calc(14% - 40px);opacity:0;transition:opacity .5s}
 .jy-stage-mode .jy-hint.on{opacity:1}
 
 .jy-stage-mode .jy-filters.on.open{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .3s,transform .4s var(--tt-ease-out)}
 .jy-stage-mode .jy-record{position:absolute;inset:0;pointer-events:none}
 .jy-stage-mode .jy-record.on .jy-sw{pointer-events:auto}
 .jy-stage-mode .jy-record.list.on .jy-spiral{pointer-events:auto}
-/* the current: works sit on a swirl drawn on the canvas; journey.js places and scales each one */
+/* the record: works sit on a staff drawn on the canvas, each named beside its CD; journey.js places and scales each one */
 .jy-stage-mode .jy-spiral{position:absolute;left:0;top:0;width:0;height:0;display:block;opacity:0}
 /* (the record's CDs are not drawn, so their covers are not fetched, until the story comes near the record: the
    chapter before it, or an address that opens there; 62-stage-loop) */
@@ -72,7 +76,11 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-stage-mode .jy-sw{position:absolute;left:0;top:0;width:var(--s,150px);height:var(--s,150px);margin:calc(var(--s,150px) / -2) 0 0 calc(var(--s,150px) / -2);will-change:transform,opacity;transition:filter .4s}
 .jy-stage-mode .jy-sw-btn{width:100%;height:100%;padding:0;border-radius:50%;transition:transform .16s var(--tt-ease-out)}
 .jy-stage-mode .jy-sw-btn .jy-vy{width:100%;height:100%}
-.jy-stage-mode .jy-sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* (the name beside the CD, on the outer side of the staff (.l: to its left), at its own size however large the CD is) */
+.jy-stage-mode .jy-sw-t{position:absolute;left:calc(100% + 14px);top:50%;width:max-content;max-width:min(220px,var(--lw,220px));transform:translateY(-50%) scale(calc(var(--pz,1) / var(--k,1)));transform-origin:0 50%;pointer-events:none;line-height:1.35;transition:opacity .2s}
+.jy-stage-mode .jy-record:not(.list) .jy-sw.nl .jy-sw-t,.jy-stage-mode .jy-record:not(.list) .jy-spiral.br .jy-sw:not(.cur) .jy-sw-t{opacity:0}
+.jy-stage-mode .jy-sw.l .jy-sw-t{left:auto;right:calc(100% + 14px);transform-origin:100% 50%;text-align:right}
+.jy-stage-mode .jy-sw-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:var(--tt-fs-body)}
 .jy-stage-mode .jy-sw.cur .jy-sw-btn{outline:2px solid var(--tt-ink);outline-offset:3px}
 /* the CD's glow (the design system's CD): the cover's own colours, raised (saturation 1.35, lighter) and blurred, just
    past the rim of the CD in focus (103% of it, blurred 4% of its width, at half strength), never inside the hub; the
@@ -89,10 +97,12 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 @media (max-height:720px){.jy-stage-mode .jy-record:not(.list) .jy-sw.pin:not(.cur) .jy-pin{opacity:0}}
 /* (and the work's card sits a little lower, clear of the filters above it) */
 @media (max-height:720px){html:not(.jy-narrow).jy-stage-mode .jy-readout{top:calc(50% + 30px)}}
+/* (on a very short screen, a phone held on its side, the card keeps under the tabs and scrolls within itself) */
+@media (max-height:520px){html:not(.jy-narrow).jy-stage-mode .jy-readout{top:calc(50% + 36px);max-height:calc(100% - 132px);overflow:auto;padding:14px 18px}html:not(.jy-narrow).jy-stage-mode .jy-ro-t{margin-top:6px;font-size:20px}html:not(.jy-narrow).jy-stage-mode .jy-ro-btns{margin-top:12px}html:not(.jy-narrow).jy-stage-mode .jy-hint{display:none}}
 .jy-tracks{display:none}
 .jy-stage-mode .jy-tracks{display:block;position:absolute;inset:0;pointer-events:none}
 .jy-trks{position:absolute;inset:0;pointer-events:none}
-.jy-trk{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;border-radius:50%;background:var(--tt-canvas);cursor:pointer;opacity:0;scale:.4;transition:opacity .35s,scale .6s var(--tt-spring)}
+.jy-trk{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;border-radius:50%;background:var(--tt-canvas);cursor:pointer;opacity:0;scale:.4;transition:opacity .35s,scale .6s var(--tt-spring)}
 .jy-trks.on .jy-trk{opacity:1;scale:1;pointer-events:auto}
 .jy-trk .jy-vy{width:100%;height:100%}
 .jy-trk i{position:absolute;left:-6px;top:-6px;padding:3px 6px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font:700 var(--tt-fs-label)/1 var(--tt-display);font-style:normal;letter-spacing:var(--tt-track-label)}
@@ -101,12 +111,12 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-trk[aria-pressed="true"]{outline:2px solid var(--tt-ink);outline-offset:3px}
 .jy-trk:disabled{cursor:default}
 .jy-trks.on .jy-trk:disabled{opacity:.4}
-.jy-stage-mode .jy-readout{display:flex;flex-direction:column;position:absolute;z-index:1200;right:calc(max(20px,env(safe-area-inset-right,0px)) + 132px);top:50%;width:min(360px,28vw);padding:20px 22px;border-radius:0;background:rgba(254,254,254,.94);transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .5s,transform .7s var(--tt-spring);line-height:1.5}
+.jy-stage-mode .jy-readout{display:flex;flex-direction:column;position:absolute;z-index:1200;right:calc(max(20px,env(safe-area-inset-right,0px)) + 132px);top:50%;width:min(360px,28vw);padding:20px 22px;border-radius:0;background:rgba(254,254,254,.94);transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--tt-ease-out);line-height:1.5}
 .jy-stage-mode .jy-readout.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
 .jy-ro-n{margin:0;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted)}
 .jy-ro-t{margin:12px 0 0;font-size:clamp(20px,2.2vw,32px);font-weight:700;line-height:1.25;letter-spacing:var(--tt-track-title)}
 .jy-ro-a{margin:8px 0 0;font-size:var(--tt-fs-body)}
-.jy-ro-m{margin:6px 0 0;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
+.jy-ro-m{margin:6px 0 0;font-size:var(--tt-fs-body);line-height:1.5;color:var(--tt-ink-muted)}
 .jy-ro-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .jy-ro-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
 .jy-ro-nav .jy-btn{margin-left:auto;height:40px;font-size:var(--tt-fs-ui)}
@@ -115,7 +125,7 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-stage-mode .jy-record.list .jy-sw{position:static;width:auto;height:auto;margin:0;transform:none!important}
 .jy-stage-mode .jy-record.list .jy-sw-btn{height:auto;padding:6px;border-radius:0;transform:none}
 .jy-stage-mode .jy-record.list .jy-sw-btn .jy-vy{width:48px;height:48px}
-.jy-stage-mode .jy-record.list .jy-sw-t{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.jy-stage-mode .jy-record.list .jy-sw-t{position:static;width:auto;max-width:none;transform:none;text-align:left}
 
 /* the Epilogue */
 .jy-stage-mode .jy-contact{position:absolute;left:max(180px,13vw);top:50%;transform:translateY(-50%);width:min(460px,calc(100% - 48px));max-height:calc(100% - 120px);overflow:auto;padding:4px;opacity:0;pointer-events:none;transition:opacity .5s}
@@ -148,17 +158,27 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 
 /* chapters, always in reach: business visitors jump straight to the music */
 .jy-rail{display:none}
-.jy-stage-mode .jy-rail{display:block;position:fixed;z-index:55;left:max(20px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
-.jy-rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.jy-rail a{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:10px;min-height:36px;padding:0 12px 0 4px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);transition:color .25s;letter-spacing:var(--tt-track-small)}
+/* the chapters, in the top bar between the name and the languages, on the same pill as the languages: numbered as
+   the keys that go to them (1 to 5), the one being read in ink and underlined; the profile after them. Under the bar,
+   along the top edge, a hairline shows how far into the whole story the visitor is (.jy-mprog). */
+.jy-stage-mode .jy-rail{display:block;position:fixed;z-index:61;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%)}
+.jy-rail ol{list-style:none;margin:0;padding:3px;display:flex;align-items:center;gap:2px;counter-reset:jy-ch;border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade);transition:background .3s}
+.jy-rail li{counter-increment:jy-ch}
+.jy-rail a{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);white-space:nowrap;transition:color .25s;letter-spacing:var(--tt-track-small)}
+.jy-rail a::before{content:counter(jy-ch,decimal-leading-zero);font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:400;letter-spacing:var(--tt-track-label)}
+.jy-rail a i{display:none}
+.jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
+.jy-rail a[aria-current] span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.jy-rail li.jy-rail-pf{counter-increment:none;margin-left:2px;padding-left:2px;border-left:1px solid var(--tt-canvas-shade)}
+.jy-rail-pf a::before{content:none}
+/* (where the chapters in the middle would reach the wordmark or the languages, the top bar keeps the symbol alone, as
+   on a phone, and the chapters draw closer together) */
+@media (max-width:1100px){html:not(.jy-narrow).jy-stage-mode .jy-wm{display:none}}
+@media (max-width:900px){.jy-rail a{padding:0 8px}}
 .jy-stage-mode.jy-scene .jy-rail{opacity:0;transition:opacity .4s var(--tt-ease-out)}
 .jy-stage-mode.jy-scene .jy-rail:hover,.jy-stage-mode.jy-scene .jy-rail:focus-within{opacity:1}
-.jy-rail-pf{margin-top:4px;padding-top:4px;border-top:1px solid rgba(159,161,166,.3)}
-.jy-rail a i{display:block;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:transform .5s var(--tt-spring),background .25s}
-.jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
-.jy-rail a[aria-current] i{background:currentColor;transform:scale(1.25)}
+.jy-ink .jy-rail ol{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
 .jy-ink .jy-rail a{color:var(--tt-on-ink-muted)}
 .jy-ink .jy-rail a:hover,.jy-ink .jy-rail a[aria-current]{color:var(--tt-on-ink)}
-/* a quiet backing, so the chapters stay readable over any sky, sea or night */
-.jy-stage-mode .jy-rail ol{padding:6px 2px;border-radius:0;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade);transition:background .3s}
-.jy-ink .jy-rail ol{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
+.jy-ink .jy-rail li.jy-rail-pf{border-left-color:rgba(254,254,254,.16)}
+.jy-stage-mode:not(.jy-narrow) .jy-mprog{display:block;position:fixed;left:0;right:0;top:0;height:2px;background:rgba(159,161,166,.22);pointer-events:none}
