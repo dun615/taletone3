@@ -1,0 +1,58 @@
+/* A phone held on its side (the wide layout under 900px across, or under 520px high; 62-stage-loop): the wide layout
+   made to fit it. The chapters keep beside the mark (without their numbers where even that is too narrow), the
+   inquiry keeps to the left half so the record seen whole has room beside it (contactRight, 60-stage-record), the
+   work's card and the words found before it are wide enough for their words, and on a short screen the first
+   screen's words come under the top bar, and the work's card keeps to the room under the tabs (--veil, the tabs' foot,
+   from buildCurrent in 60-stage-record), wider, beside the work in focus, with the filter at the left edge out of
+   its way. */
+@media (max-width:899px){
+  html:not(.jy-narrow).jy-stage-mode .jy-rail{left:calc(68px + env(safe-area-inset-left,0px));transform:none}
+  html:not(.jy-narrow).jy-stage-mode .jy-contact{left:max(24px,calc(env(safe-area-inset-left,0px) + 16px));width:min(460px,calc(50vw - 24px))}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout,html:not(.jy-narrow).jy-stage-mode #jy-found{width:clamp(250px,38vw,360px)}
+}
+@media (max-width:719px){
+  html:not(.jy-narrow) .jy-rail a{padding:0 7px}
+  html:not(.jy-narrow) .jy-rail a span::before{display:none}
+}
+@media (max-height:520px){
+  html:not(.jy-narrow).jy-stage-mode .jy-lead{top:calc(50% + 26px);gap:10px;width:min(500px,44vw)}
+  html:not(.jy-narrow).jy-stage-mode .jy-lead .jy-tagline{font-size:clamp(24px,3.4vw,32px)}
+  html:not(.jy-narrow).jy-stage-mode .jy-contact{top:calc(50% + 24px);max-height:calc(100% - 84px)}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout{right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));width:clamp(260px,44vw,420px);top:calc((100% + var(--veil,120px) - 12px) / 2);max-height:calc(100% - var(--veil,120px) - 12px)}
+  html:not(.jy-narrow).jy-stage-mode .jy-fbtn,html:not(.jy-narrow).jy-stage-mode .jy-filters{left:max(24px,calc(env(safe-area-inset-left,0px) + 16px))}
+  html:not(.jy-narrow).jy-stage-mode .jy-fbtn{transform:translate(0,-8px)}
+  html:not(.jy-narrow).jy-stage-mode .jy-filters{transform:translate(0,-10px);max-height:calc(100% - 172px);overflow:auto;overscroll-behavior:contain}
+  html:not(.jy-narrow).jy-stage-mode .jy-fbtn.on,html:not(.jy-narrow).jy-stage-mode .jy-filters.on.open{transform:none}
+}
+/* (a short screen, as a phone on its side: the work's card keeps its name, who made it and what we did, and its
+   buttons, closer together, the featured badge beside the languages; where it is in the record shows on the staff,
+   its album and date in its details) */
+@media (max-height:440px){
+  html:not(.jy-narrow).jy-stage-mode .jy-readout{flex-flow:row wrap;align-items:center;column-gap:6px;padding:12px 16px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>*{flex:1 0 100%}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-n,html:not(.jy-narrow).jy-stage-mode .jy-ro-m{display:none}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-t{margin-top:0;font-size:18px}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-a{margin-top:2px}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-a,html:not(.jy-narrow).jy-stage-mode .jy-ro-r{font-size:var(--tt-fs-ui)}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-r{margin-top:4px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-pin{order:1;flex:0 0 auto;align-self:center;margin:8px 0 0}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-vers{order:2;flex:0 1 auto;margin-top:8px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-trk{order:3}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-btns{order:4;flex:0 0 auto;margin-top:8px;gap:6px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-nav{order:5;flex:1 0 auto;margin-top:6px;gap:6px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout .jy-vchip{height:30px;min-width:38px;padding:0 10px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout .jy-btn{height:40px;padding:0 14px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout .jy-round{width:40px;height:40px}
+}
+/* (shorter still: the featured badge shows over the work's CD on the staff, so the card leaves it out) */
+@media (max-height:340px){
+  html:not(.jy-narrow).jy-stage-mode .jy-readout{padding:8px 14px;top:calc((100% + var(--veil,120px) - 8px) / 2);max-height:calc(100% - var(--veil,120px) - 8px)}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-pin{display:none}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout .jy-btn{height:38px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout .jy-round{width:38px;height:38px}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-t{font-size:17px}
+  html:not(.jy-narrow).jy-stage-mode .jy-ro-r{margin-top:2px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-vers{margin-top:6px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-btns{margin-top:6px}
+  html:not(.jy-narrow).jy-stage-mode .jy-readout>.jy-ro-nav{margin-top:4px}
+}

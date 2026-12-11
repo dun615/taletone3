@@ -20,8 +20,9 @@ src/journey/css/*.css ─► (joined in file-name order) ─► assets/journey/j
 ```
 
 In the browser a page is its HTML (every chapter, every work, readable without script), its data script and
-`journey.js`. A tiny script in the head sets `jy-stage-mode` (and `jy-narrow` on phones and upright screens)
-before the first paint; `journey.js` then plays the chapters on a fixed canvas as the visitor scrolls.
+`journey.js`. A tiny script in the head sets `jy-stage-mode` (and `jy-narrow` on phones and upright screens, but not
+on a phone held on its side: under 761 across or taller than wide, unless more than 1.3 times as wide as high and under
+520 high; the same rule as `NARROW` in `62-stage-loop`) before the first paint; `journey.js` then plays the chapters on a fixed canvas as the visitor scrolls.
 
 Generated files (the route pages, `assets/journey/`, `sitemap.xml`, the redirect pages, `link/`) are not in Git. The deploy
 builds them; locally, `npm run build`.
@@ -70,6 +71,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
 | `32-shelf-and-go` | Sound Engineering and ETC cards; `go()`, moving to a chapter from any link. |
 | `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, the room gives way to the paper, points of ink gather into the land, the glass clears to the land itself), shared state, phone sheets. |
+| `41-stage-pencil` | The pencil: every line on the stage's canvas drawn by hand, as a doodle is drawn (a smooth turbulent field displaces each line, re-drawn 8 times a second, still with reduced motion), in a pencil's grain (a few cached grain patterns, one per colour). It wraps the canvas's own path and stroke calls, so the worlds' drawing code is unchanged. |
 | `47-stage-phone-tilt` | The phone's back in 2.5D: the card tilts toward the pointer (no light laid over the drawing); layers in its frame's colour between the faces give it depth. |
 | `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. Scenes are kept short (under 4 seconds); one of 3.5 seconds or more can be skipped. |
 | `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world). The way past the story is the chapter list (numbered in the top bar; on a phone under the chapter's name). |
@@ -81,9 +83,9 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `55-stage-forming` | How a thing comes into being as the line comes (`formAt`): scattered points ahead, gathering into its outline, the outline drawn, then filled and coloured as the pen reaches it. |
 | `56-stage-scenery` | Drawing the worlds in ink on the paper (outlines over the paper's own grain, no fills; a thing in front is cut out of the drawing): the land, the sea (the CD light seeping into the line and lighting the jellyfish it threads), space (the stars of the case), and the line; each thing through `formAt`. |
 | `58-stage-phone-passage` | The phone between worlds, on a way on, while the world keeps running: it comes along the line and stops; its screen (the next world's start) grows to fill the view (`passP`, `phoneIn`, `nextWorld`); and `drawWorld`. |
-| `60-stage-record` | The record: one staff in a slow S down the screen (the deep-sea site's current, made the staff), every work's CD on it in turn on either side and named beside it, the one at the reading head grown with its card; an album in focus lets its tracks out on a branch to the side (on a phone, chips in its card); the staff's head comes in from the side or straight from above, whichever the line from the last star bends into least (`headOfStaff`); at the end the staff gives way to the groove of the record seen whole, every work's cover a disc on it round the seat left empty for the visitor's story (`drawRing`, `#jy-frame`), and the line from that seat to the inquiry (`drawTrail`). |
+| `60-stage-record` | The record: one staff in a slow S down the screen (the deep-sea site's current, made the staff), every work's CD on it in turn on either side and named beside it, the one at the reading head grown with its card; an album in focus lets its tracks out on a branch to the side (on a phone, chips in its card); the staff's head comes in from the side or straight from above, whichever the line from the last star bends into least (`headOfStaff`); on a phone the work in focus rests just above its card, as large as the room lets it (`restOnCard`), on a short wide screen as large as the room under the tabs, whose foot it gives the card (`--veil`); at the end the staff gives way to the groove of the record seen whole, every work's cover a disc on it round the seat left empty for the visitor's story (`drawRing`, `#jy-frame`), and the line from that seat to the inquiry (`drawTrail`); on a wide screen the record seen whole keeps beside the inquiry as it is laid out (`contactRight`). |
 | `61-stage-record-touch` | The record by touch: one swipe is one work (as the card's arrows), only past the first or the last work does a swipe scroll out of the record; a scroll that stops between two works comes to rest on the nearest one. |
-| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (the ground turns to Ink only at the inquiry; while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; resize; `stage`, the stage's interface. |
+| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (the ground turns to Ink only at the inquiry; while a chapter's words are read its world all but stops, `worldRate`, and is drawn at half the frames); the address following the chapter; while a room is read the stage dims under a blurred veil of ink (`jy-dim`, the top bar on the dark ground); resize (`NARROW`: a phone on its side gets the wide layout); `stage`, the stage's interface. |
 | `90-start` | Where the visitor came in (route, `?work=`). |
 
 The timeline is in scroll units `u` (`CH` in `00-base`): `pro 0–1, tale 1–3.6, tone 3.6–6.2, case 6.2–8.8,
@@ -99,7 +101,7 @@ the one curve into the head of the staff.
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, header),
 `10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage` (the stage; its chapters numbered in the top bar, the progress line; the empty seat; the record's CDs and their names on the staff),
 `40-stage-pieces` (first screen, the phone, player, case), `50-stage-narrow` (phones and upright screens),
-`60-record-tabs` (shelf, history, detail credits), `70-chat-room` (the paper under a chapter's words), `80-tablet` (an upright tablet, shown to a room), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
+`60-record-tabs` (shelf, history, detail credits), `70-chat-room` (the paper under a chapter's words; the blurred veil of ink behind a room, `.jy-dimmer`), `80-tablet` (an upright tablet, shown to a room), `82-phone-sideways` (a phone on its side: the wide layout fitted to it, the work's card under the tabs), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
 
 The design system (TALETONE's, its source the design system artifact) in short: the face is the phone (its back is
 the designer's drawing); Paper is the ground, ink the words, and every world is an ink drawing on the paper; Ink only

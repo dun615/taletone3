@@ -28,7 +28,8 @@ function roomBox() {
   // a phone: the lower part, so the world stays in view above it, leaving the bottom edge to the way to the works
   if (NARROW) return { x: 8, w: W - 16, top: H * 0.32, bottom: H - 60, head: 58, foot: 4 };
   // (a narrow window keeps a reading width: names and roles are not broken letter by letter)
-  const w = Math.min(620 * PZ, Math.max(W * 0.42, Math.min(380, W * 0.5))); return { x: Math.min(W * 0.54, W - w - 32), w, top: H * 0.1, bottom: H * 0.9, head: 66 * PZ, foot: 6 };
+  // (and on a short screen, as a phone on its side, its head keeps below the top bar)
+  const w = Math.min(620 * PZ, Math.max(W * 0.42, Math.min(380, W * 0.5))); return { x: Math.min(W * 0.54, W - w - 32), w, top: Math.max(H * 0.1, 70), bottom: H * 0.9, head: 66 * PZ, foot: 6 };
 }
 // (a style is written only when it changes: twelve messages, several values each, every frame, would otherwise make the
 // browser look at them all again each frame)

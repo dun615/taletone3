@@ -165,12 +165,15 @@ html.jy-stage-mode:not(.jy-near-record) .jy-spiral{content-visibility:hidden}
 .jy-rail ol{list-style:none;margin:0;padding:3px;display:flex;align-items:center;gap:2px;counter-reset:jy-ch;border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade);transition:background .3s}
 .jy-rail li{counter-increment:jy-ch}
 .jy-rail a{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:var(--tt-fs-caption);font-weight:700;color:var(--tt-ink-muted);white-space:nowrap;transition:color .25s;letter-spacing:var(--tt-track-small)}
-.jy-rail a::before{content:counter(jy-ch,decimal-leading-zero);font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:400;letter-spacing:var(--tt-track-label)}
+/* (the number sits in its name's line, on the same baseline, so it reads level with the name in every language; as an
+   inline block it keeps out of the current chapter's underline) */
+.jy-rail a span::before{content:counter(jy-ch,decimal-leading-zero);display:inline-block;margin-right:7px;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:400;letter-spacing:var(--tt-track-label)}
 .jy-rail a i{display:none}
 .jy-rail a:hover,.jy-rail a[aria-current]{color:var(--tt-ink)}
 .jy-rail a[aria-current] span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .jy-rail li.jy-rail-pf{counter-increment:none;margin-left:2px;padding-left:2px;border-left:1px solid var(--tt-canvas-shade)}
-.jy-rail-pf a::before{content:none}
+.jy-rail-pf a span::before{content:none}
+:lang(ja) .jy-rail a span::before{transform:translateY(-.07em)}
 /* (where the chapters in the middle would reach the wordmark or the languages, the top bar keeps the symbol alone, as
    on a phone, and the chapters draw closer together) */
 @media (max-width:1100px){html:not(.jy-narrow).jy-stage-mode .jy-wm{display:none}}

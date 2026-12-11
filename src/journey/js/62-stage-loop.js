@@ -69,9 +69,11 @@ function frameLoop(now) {
   else if (spiral.style.opacity !== '0') { spiral.style.opacity = '0'; Object.values(trackEls).forEach((box) => box.classList.remove('on')); albumOpen = -1; }
   // Done: out of the current, the record of every story seen whole
   // (the ground turns to Ink once, at the inquiry: every world before it is drawn on the paper)
-  const ink = le > 0;
-  stageEl.classList.toggle('ink', ink); html.classList.toggle('jy-ink', ink);
-  for (const im of markImgs) { const src = ink ? im.dataset.paper : im.dataset.ink; if (im.dataset.on !== src) { im.dataset.on = src; im.src = src; } }
+  // (and while a room is read its world steps back under a veil of ink (70-chat-room): the top bar and the way on are
+  // then on a dark ground too, as at the inquiry)
+  const ink = le > 0, dim = roomEl.classList.contains('on'), dark = ink || dim;
+  stageEl.classList.toggle('ink', ink); html.classList.toggle('jy-ink', dark); html.classList.toggle('jy-dim', dim);
+  for (const im of markImgs) { const src = dark ? im.dataset.paper : im.dataset.ink; if (im.dataset.on !== src) { im.dataset.on = src; im.src = src; } }
   // the letter stays while the empty seat is said under it, as one thread; both give way to the inquiry
   const both = le > 0.05 && le < 0.3;
   on(letterEl, (ld > 0.1 && le <= 0) || (le > 0 && le < 0.3)); on(emptyEl, both);
@@ -106,7 +108,9 @@ function frameLoop(now) {
 }
 function resize() {
   const keep = steadyU, first = !W;
-  W = innerWidth; H = innerHeight; NARROW = W < 761 || H > W * 1.05; HZ = NARROW ? 0.38 : 0.46;
+  // (a phone held on its side is laid out as a wide screen: the narrow layout's card under the work would leave the
+  // record no room at that height)
+  W = innerWidth; H = innerHeight; NARROW = (W < 761 || H > W * 1.05) && !(W > H * 1.3 && H < 520); HZ = NARROW ? 0.38 : 0.46;
   html.classList.toggle('jy-narrow', NARROW);
   PHONE = NARROW && W < 700; PZ = PHONE ? clamp(W / 390, 0.8, 1.1) : NARROW ? 1 : clamp(Math.min(W / 1680, H / 980), 1, 2.4);
   html.classList.toggle('jy-phone', PHONE); html.classList.toggle('jy-big', !NARROW && PZ > 1); html.style.setProperty('--pz', PZ.toFixed(3));

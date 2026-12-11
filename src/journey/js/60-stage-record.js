@@ -17,29 +17,41 @@ let cur = null, recK = 0, recShown = -1, trackEls = {}, albumOpen = -1;
 const recX = () => (W < 1200 ? 0.27 : W < 1360 ? 0.3 : 0.34);
 const cxAt = () => (NARROW ? W / 2 : W * recX());
 // (where the record goes when it is seen whole at the end, and how big: on a wide screen beside the inquiry's column
-// (its right edge: contactRight), where it stays through the inquiry; on a phone in the middle)
-const contactRight = () => Math.max(180, W * 0.13) + Math.min(460, W - 48);
+// (its right edge: contactRight, as it is laid out, read again when the screen changes), where it stays through the
+// inquiry; on a phone in the middle)
+let contactR = null;
+const contactRight = () => contactR == null ? (contactR = contactEl.getBoundingClientRect().right || Math.max(180, W * 0.13) + Math.min(460, W - 48)) : contactR;
 const closingX = () => (NARROW ? W / 2 : Math.max(W * 0.72, (contactRight() + W) / 2));
 const closingR = () => (NARROW ? Math.min(W, H) * 0.34 : Math.min(Math.min(W, H) * 0.34, W - closingX() - 24));
 // a CD's hub and hole read from 160px across (the design system's CD); on a large phone it grows with the layout
 const CD_READ = 165, cdRead = () => CD_READ * Math.max(1, PZ);
 // (the top of the work's card on a phone, read again only when the card's words change or the screen does)
 let cardTop = null;
+// (on a phone the work in focus rests just above its card, as large as the room between the filter and the card lets
+// it be (a short phone's is smaller), up to the size its hub reads at)
+function restOnCard() {
+  const top = cardTopNow(); cur.cd = Math.min(cdRead(), Math.max(cur.size * 1.3, (top - cur.veil - 46 * PZ) / 0.9));
+  cur.push = (cur.cd - cur.size) / 2 + 10; cur.fy = top - 18 * PZ - cur.cd / 2;
+}
 const cardTopNow = () => { if (cardTop == null) { cardTop = readout.getBoundingClientRect().top || H - 212; if (cur && NARROW) headOfStaff(); } return cardTop; };
 // (and again whenever the card changes height: its Play becoming Pause can take another row)
 if (window.ResizeObserver) new ResizeObserver(() => { cardTop = null; if (cur) cardTopNow(); }).observe(readout);
 function buildCurrent() {
   const TAB = NARROW && W >= 700;
   const size = TAB ? clamp(W * 0.17, 90, 150) : NARROW ? clamp(W * 0.2, 60, 88) : clamp(H * 0.13, 88, 120 * PZ);
-  cardTop = null;
+  cardTop = null; contactR = null;
   // (the staff keeps below the tabs and the filter; on a phone or a tablet it rests the work in focus just above its card)
   const veil = Math.max(tabsEl.getBoundingClientRect().bottom || 0, fbtn.getBoundingClientRect().bottom || 0, NARROW ? (106 + 52) * PZ : 96) + 12 * PZ;
   cur = { size, cd: cdRead(), veil, cx: cxAt(), step: size * (NARROW ? 1.42 : 1.3), gap: clamp(size * 0.1, 6, 13), amp: NARROW ? W * 0.06 : Math.min(W * 0.06, 90), fade: 1, drawn: 1e9, k: 0 };
   cur.push = (cur.cd - size) / 2 + 10;
   // (how far right the names and an album's tracks may reach: the screen's edge, or on a wide screen the card's)
   cur.edge = NARROW ? W - 10 : Math.min(W - 10, (readout.getBoundingClientRect().left || W) - 16);
-  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs)
-  cur.fy = NARROW ? cardTopNow() - 18 * PZ - cur.cd / 2 : Math.max(H * 0.5, veil + cur.cd / 2 + 16);
+  // (on a wide screen the middle, or lower where the screen is short, so the work in focus keeps clear of the tabs; on a
+  // screen as short as a phone on its side it is as large as the room under the tabs lets it be, and the card keeps
+  // to that room too: --veil, 82-phone-sideways)
+  if (NARROW) restOnCard();
+  else { cur.cd = Math.min(cdRead(), Math.max(size * 1.3, H - veil - 30)); cur.push = (cur.cd - size) / 2 + 10; cur.fy = Math.min(Math.max(H * 0.5, veil + cur.cd / 2 + 16), H - cur.cd / 2 - 18); }
+  readout.style.setProperty('--veil', ((tabsEl.offsetTop + tabsEl.offsetHeight) || 112) + 8 + 'px');
   spiral.style.setProperty('--s', size + 'px');
   headOfStaff();
 }
@@ -47,7 +59,7 @@ function buildCurrent() {
 // the way the staff's head runs (tail, 52-stage-world). On a phone it follows the card, which the first work's facts
 // fill before the record opens (showReadout from 62-stage-loop), so the line and the staff meet.
 function headOfStaff() {
-  const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
+  const k0 = cur.k, fy0 = cur.fy; cur.k = 0; if (NARROW) restOnCard();
   // (the head comes in from one side or the other, turning down a quarter round, or straight from above: whichever
   // way the line from the last star, and the head itself, bend least sharply)
   let best = null;
@@ -113,7 +125,7 @@ function branchOf(i, x, y, R, n) {
 function placeCurrent(lr) {
   const k = recK, out = ease((lr - 0.91) / 0.09);
   cur.k = k; cur.fade = 1 - out;
-  if (NARROW) cur.fy = cardTopNow() - 18 * PZ - cur.cd / 2;
+  if (NARROW) restOnCard();
   // the pen draws the staff on from its head as the record opens; a work shows once its part of the staff is drawn
   cur.drawn = lerp(HEAD, k + (H - cur.fy) / cur.step + 1, ease(lr / 0.1));
   const list = recordEl.classList.contains('list');
