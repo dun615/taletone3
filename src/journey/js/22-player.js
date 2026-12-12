@@ -1,9 +1,9 @@
-/* ---------------- the player: what is playing, from anywhere ---------------- */
+/* ---------------- the player: what is playing, from anywhere; when a song ends, the next one ---------------- */
 const np = $('#jy-np'), npPlay = $('#jy-np-play');
 const shownWork = () => (nowSlug ? bySlug[nowSlug] : null);
 function syncPlayer() {
   const w = shownWork();
-  np.hidden = !w; html.classList.toggle('jy-np-on', !!w); // (the bar takes the name's place beside the mark)
+  np.hidden = !w;
   if (!w) return;
   const p = !audio.paused && nowSlug === w.slug;
   { const t = nowSlug === w.slug && nowTrack != null && w.tracks[nowTrack] ? w.tracks[nowTrack] : null, d = $('#jy-npd'); d.style.backgroundImage = `url(${ASSET}${(t && t.thumb) || w.thumb})`; d.style.setProperty('--z', (t && t.cdZoom) || w.cdZoom || 1); }
@@ -16,3 +16,12 @@ function syncPlayer() {
 listeners.add(syncPlayer);
 npPlay.addEventListener('click', () => { const w = shownWork(); if (!w) return; if (!audio.paused && nowSlug === w.slug) pause(); else play(w, nowSlug === w.slug && nowTrack != null ? nowTrack : undefined); });
 $('#jy-np-open').addEventListener('click', (e) => { const w = shownWork(); if (w) openStory(w.slug, e.currentTarget); });
+// a song that ends hands over to the next: an album's next track, then the next work in the record (newest after the
+// featured three) that has a sound of its own
+audio.addEventListener('ended', () => {
+  const w = bySlug[nowSlug]; if (!w) return;
+  if (nowTrack != null && w.tracks) for (let j = nowTrack + 1; j < w.tracks.length; j++) if (w.tracks[j].audio) { play(w, j); return; }
+  const order = $$('#jy-works .jy-wk').map((li) => li.dataset.slug), i0 = order.indexOf(w.slug);
+  if (i0 < 0) return;
+  for (let i = i0 + 1; i < order.length; i++) { const x = bySlug[order[i]]; if (x && sourceOf(x)) { play(x); return; } }
+});

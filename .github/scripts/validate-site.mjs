@@ -19,7 +19,7 @@ const duplicateIds = (html) => { const seen = new Set(), dup = new Set(); for (c
 const BASE = 'https://taletone.net';
 const languages = [{ key: 'kr', prefix: '', html: 'ko' }, { key: 'en', prefix: 'en/', html: 'en' }, { key: 'jp', prefix: 'ja/', html: 'ja' }];
 const routes = ['', 'approach/', 'about/', 'discography/', 'contact/'];
-const CHAPTERS = ['pro', 'tale', 'tone', 'case', 'music', 'done', 'record', 'epi'];
+const CHAPTERS = ['pro', 'tale', 'tone', 'case', 'record', 'epi'];
 
 // generated files are current
 try { execFileSync(process.execPath, ['scripts/build.mjs', '--check'], { cwd: root, stdio: 'pipe' }); }
@@ -47,7 +47,7 @@ for (const lang of languages) for (const route of routes) {
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   try { JSON.parse(ld ? ld[1] : ''); } catch { assert(false, `${file}: structured data is not valid JSON`); }
   for (const ch of CHAPTERS) assert(html.includes(`data-ch="${ch}"`), `${file}: chapter ${ch} missing`);
-  assert((html.match(/class="jy-sw(?: pin)?"/g) || []).length === works.length, `${file}: the record must list every work`);
+  assert((html.match(/class="jy-wk(?: pin)?"/g) || []).length === works.length, `${file}: the record must list every work`);
   assert(duplicateIds(html).length === 0, `${file}: duplicate ids ${duplicateIds(html).join(', ')}`);
   assert(html.includes(`journey.css?v=${hash(assetsCss)}`) && html.includes(`journey.js?v=${hash(assetsJs)}`), `${file}: journey asset versions are not their content hashes`);
   assert(html.length < 160_000, `${file}: document ${html.length} bytes > 160000`);

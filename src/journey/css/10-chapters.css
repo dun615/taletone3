@@ -1,0 +1,61 @@
+/* The chapters: the document's grid (a margin on the left where the line runs and each chapter's number and name
+   stay while it is read, the words to its right), each chapter's opening (light at the edge of the frame, the line
+   close to the lens, the name coming into focus, the first sentence said as a subtitle at the foot of the frame), and
+   the start: a title sequence in the dark, then the daybreak. With script the openings come into focus as they come
+   into view (.in, 40-chapters); without it everything is simply there. */
+:root{--jy-lane:max(240px,27vw);--jy-pad:72px;--jy-night:#0a1020;--jy-label:#3b4fb8;
+  /* a heading's colour edges, faintly, as a lens leaves them */
+  --jy-fringe:-.7px 0 rgba(59,79,184,.34),.7px 0 rgba(176,132,255,.30)}
+html{scroll-padding-top:var(--jy-top)}
+.jy,.jy-foot{position:relative;z-index:2}
+.jy-sec{display:grid;grid-template-columns:var(--jy-lane) minmax(0,1fr)}
+.jy-mg{padding-right:52px;text-align:right}
+.jy-ct{padding-left:var(--jy-pad);padding-right:var(--jy-gut);min-width:0;max-width:calc(var(--jy-pad) + 880px)}
+
+/* a chapter's opening */
+.jy-opener{position:relative;border-top:1px solid var(--tt-canvas-shade);min-height:82vh;overflow-x:clip}
+.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:14vh 24vh}
+.jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7vw,120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe);transform-origin:0 50%;
+  transition:filter 1.4s var(--tt-ease-out),opacity 1.2s var(--tt-ease-out),transform 1.8s var(--tt-ease-out),text-shadow 1.8s var(--tt-ease-out)}
+:lang(en) .jy-ctl,:lang(ja) .jy-ctl{letter-spacing:-.01em}
+/* its name comes into focus, as a lens finds it; its colour edges stay, faintly */
+.jy-js .jy-chap:not(.in) .jy-ctl{filter:blur(16px);opacity:0;transform:scale(1.04);text-shadow:-7px 0 rgba(59,79,184,.5),7px 0 rgba(176,132,255,.45)}
+/* its first sentence, said as a subtitle at the foot of the frame */
+.jy-subt{position:absolute;left:0;right:0;bottom:8vh;z-index:1;padding:0 var(--jy-gut);text-align:center;font-size:clamp(18px,1.55vw,24px);line-height:1.75;letter-spacing:-.005em;transition:opacity 1.2s .8s,filter 1.2s .8s}
+.jy-js .jy-chap:not(.in) .jy-subt{opacity:0;filter:blur(6px)}
+/* light coming in at the edge of the frame, in the colours of the CD light */
+.jy-leak{position:absolute;inset:0;pointer-events:none}
+.jy-leak::before{content:"";position:absolute;width:68vw;height:68vw;right:-26vw;top:-30vw;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(205,220,255,.95),rgba(242,219,255,.55) 46%,rgba(255,251,238,.22) 72%,transparent);
+  opacity:.9;transition:opacity 2.4s ease,transform 3.4s var(--tt-ease-out)}
+.jy-js .jy-chap:not(.in) .jy-leak::before{opacity:0;transform:translate(8vw,-6vw) scale(.86)}
+.jy-chap[data-n="3"] .jy-leak::before{right:auto;left:-34vw;top:auto;bottom:-36vw;background:radial-gradient(closest-side,rgba(252,234,255,.95),rgba(217,219,255,.6) 48%,transparent)}
+.jy-chap[data-n="4"] .jy-leak::before{top:-24vw;right:-30vw;background:radial-gradient(closest-side,rgba(205,231,255,.95),rgba(255,251,238,.5) 50%,transparent)}
+.jy-chap[data-n="5"] .jy-leak::before{top:-12vw;background:radial-gradient(closest-side,rgba(237,227,255,.95),rgba(208,199,255,.5) 50%,transparent)}
+/* the same line, passing close to the lens: large, soft (strokes laid over one another), faster than the page */
+.jy-fg{position:absolute;left:0;top:-12%;width:100%;height:124%;z-index:3;pointer-events:none;will-change:transform}
+.jy-fg path{fill:none;stroke-width:calc(var(--w) * 1px);stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* the chapter's number and name in the margin, kept while it is read */
+.jy-no{position:sticky;top:calc(var(--jy-top) + 44px)}
+.jy-no b{display:block;font-family:var(--tt-display);font-weight:100;font-size:44px;line-height:1;letter-spacing:-.02em}
+.jy-no span{display:block;margin-top:10px;font-size:var(--tt-fs-caption);letter-spacing:.16em;color:var(--tt-ink-muted)}
+.jy-body .jy-ct{padding-block:2vh 18vh}
+
+/* 01 the start: a title sequence in the dark. The line comes down, the name comes into focus, the letter is said */
+#home .jy-opener{border-top:0;min-height:100svh;color:var(--tt-on-ink)}
+#home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 22vh}
+.jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px;transition:opacity 1.4s .6s}
+.jy-js #home:not(.in) .jy-eyebrow{opacity:0}
+.jy-tagline{font-size:clamp(40px,5.6vw,92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
+#home .jy-ctl{--jy-fringe:-1px 0 rgba(125,140,255,.6),1px 0 rgba(224,179,255,.45);transition-delay:1.1s}
+#home .jy-subt{color:var(--tt-on-ink);text-shadow:0 1px 16px rgba(0,0,0,.7);transition-delay:2.5s}
+#home .jy-leak::before{right:-30vw;top:-36vw;opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
+.jy-dawn{position:relative;height:48vh;overflow:hidden}
+/* the night and the daybreak are the page's own ground with script (under the line, 40-line-and-film); without it
+   the start and the dawn carry them */
+html:not(.jy-js) #home{background:radial-gradient(ellipse 70% 62% at 66% 40%,#1e2848 0%,#141c30 44%,var(--jy-night) 100%)}
+html:not(.jy-js) .jy-dawn{background:linear-gradient(180deg,var(--jy-night) 0%,#1a2146 18%,#3d4383 36%,#8a87c9 54%,#cbc7f1 70%,#ece9ff 84%,var(--tt-canvas) 100%)}
+.jy-specks{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity 3s .4s}
+.jy-js #home:not(.in) .jy-specks{opacity:0}
+#intro .jy-opener{border-top:0}
+.jy-js #home:not(.in) .jy-leak::before{opacity:0}

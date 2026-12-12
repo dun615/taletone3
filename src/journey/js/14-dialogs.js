@@ -1,5 +1,6 @@
 /* ---------------- dialogs: focus stays inside, Esc closes, focus returns ---------------- */
-const outside = () => [$('.jy-top'), $('#journey'), $('#about'), $('.jy-skip')].filter(Boolean);
+// (what a dialog makes inert while it is open: the bar, the journey and its line, the footer, the skip link)
+const outside = () => [$('.jy-top'), $('#journey'), $('.jy-foot'), $('.jy-skip')].filter(Boolean);
 function trap(box, closeFn) {
   const handler = (e) => {
     if (e.key === 'Escape') { e.preventDefault(); closeFn(); return; }
@@ -12,6 +13,12 @@ function trap(box, closeFn) {
   };
   document.addEventListener('keydown', handler);
   return () => document.removeEventListener('keydown', handler);
+}
+// while a dialog is open the page under it holds still (and its address is the dialog's, not the chapter's)
+const openDialogs = new Set();
+function holdPage(name, on) {
+  if (on) openDialogs.add(name); else openDialogs.delete(name);
+  html.classList.toggle('jy-held', openDialogs.size > 0);
 }
 // the address bar says what is open (a work's page, the profile), so the link a visitor copies opens the same thing
 const setUrl = (path) => { try { history.replaceState(null, '', path); } catch (_) {} };

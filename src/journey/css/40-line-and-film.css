@@ -1,0 +1,40 @@
+/* The line and the film: the pencil line down the page (#jy-thread under the words, #jy-near over them where it
+   passes close to the lens, the grooves turning round the first ring), the night and the daybreak under it all
+   (#jy-ground), and the film over everything (a lens edge, a dark edge, a grain); specks of light in the night. The
+   script draws and sizes them (50-pencil, 52-line, 42-film); without it they are not there and the chapters carry the
+   night themselves (10-chapters). */
+.jy-line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#jy-thread{z-index:1}
+#jy-near{z-index:3}
+#jy-thread text{font-family:var(--tt-display);font-weight:700;letter-spacing:.04em}
+.jy-grooves{position:absolute;z-index:1;pointer-events:none;overflow:visible;animation:jy-turn 120s linear infinite;will-change:transform}
+@keyframes jy-turn{to{transform:rotate(360deg)}}
+
+/* the night the page opens in, and its daybreak (heights set from the start and the dawn: 42-film) */
+.jy-ground{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none}
+.jy-night{height:100svh;background:radial-gradient(ellipse 70% 62% at 66% 40%,#1e2848 0%,#141c30 44%,var(--jy-night) 100%)}
+.jy-break{height:48vh;background:linear-gradient(180deg,var(--jy-night) 0%,#1a2146 18%,#3d4383 36%,#8a87c9 54%,#cbc7f1 70%,#ece9ff 84%,var(--tt-canvas) 100%)}
+html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,html:not(.jy-js) .jy-grooves{display:none}
+
+/* the film: a lens edge in the CD light on paper, a dark edge in the night, a grain over both (opacities: 42-film) */
+.jy-film{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.jy-film i{position:absolute;inset:0}
+.jy-vp{background:radial-gradient(ellipse 120% 100% at 50% 46%,transparent 56%,rgba(205,200,255,.34) 84%,rgba(128,122,206,.30) 100%);opacity:0}
+.jy-vd{background:radial-gradient(ellipse 110% 96% at 50% 44%,transparent 46%,rgba(2,4,12,.55) 100%)}
+.jy-film .jy-gr{inset:-120px;opacity:.06;animation:jy-grain .8s steps(4) infinite}
+@keyframes jy-grain{0%{transform:translate(0,0)}25%{transform:translate(-41px,23px)}50%{transform:translate(19px,-37px)}75%{transform:translate(-13px,31px)}100%{transform:translate(0,0)}}
+
+/* specks of light in the night, out of focus (placed by the page: journey-page) */
+.jy-bk{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(205,220,255,.55),rgba(205,220,255,.18) 60%,transparent);animation:jy-float 14s ease-in-out infinite alternate}
+@keyframes jy-float{to{transform:translate3d(0,-26px,0)}}
+
+/* past the daybreak the night's moving things stop (the grain holds still on paper) */
+.jy-past .jy-film .jy-gr,.jy-past .jy-bk{animation-play-state:paused}
+.jy-past .jy-grooves{animation-play-state:paused;visibility:hidden}
+
+/* asked for less motion: nothing moves by itself, nothing comes into focus, the close line is not drawn */
+@media (prefers-reduced-motion:reduce){
+  .jy-grooves,.jy-film .jy-gr,.jy-bk{animation:none}
+  .jy-ctl,.jy-subt,.jy-leak::before,.jy-eyebrow,.jy-specks,.jy-ccover,.jy-scene::after,.jy-scene img,.jy-work img,.jy-sbg{transition:none}
+  .jy-fg{display:none}
+}

@@ -1,6 +1,5 @@
-// Sound Engineering and ETC as cards on a shelf over the record, and go(): moving to a chapter from any link.
-/* ---------------- moving between scenes ---------------- */
-/* ---- Sound Engineering and ETC: the other work, as cards on a shelf over the record ----
+// Sound Engineering and ETC as cards on a shelf over the page, and go(): moving to a chapter from any link.
+/* ---- Sound Engineering and ETC: the other work, as cards on a shelf (opened from under the record's list) ----
    Each card is a video (its thumbnail turns into the player) or, without a video, the song's own audio. Sound
    Engineering can be narrowed by role (every chosen role must be credited); both show 12 more at a time. */
 const shelf = $('#jy-shelf'), cards = $('#jy-cards'), moreBtn = $('#jy-more'), shelfRoles = new Set();
@@ -56,27 +55,30 @@ function openShelf(key, from) {
   shelfG = g; shelfShown = 12; shelfRoles.clear(); if (!was) shelfReturn = from || document.activeElement;
   $('#jy-shelf-h').textContent = COPY.tabs[key]; $('#jy-shelf-n').textContent = g.note;
   renderShelf(); shelf.hidden = false; shelf.scrollTop = 0; requestAnimationFrame(() => shelf.classList.add('open'));
-  $$('.jy-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
-  if (!was) stage.hold(true);
-  if (from) from.focus({ preventScroll: true });
+  if (!was) { outside().forEach((el) => { el.inert = true; }); holdPage('shelf', true); }
+  $('#jy-shelf-x').focus({ preventScroll: true });
 }
 function closeShelf() {
   if (shelf.hidden) return;
   $$('#jy-shelf .jy-embed').forEach(unEmbed); $$('#jy-shelf audio').forEach((a) => a.pause());
   shelf.classList.remove('open'); shelf.hidden = true; shelfG = null;
-  $$('.jy-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === 'songs')));
-  stage.hold(false);
+  outside().forEach((el) => { el.inert = false; }); holdPage('shelf', false);
   if (shelfReturn && shelfReturn.focus) shelfReturn.focus({ preventScroll: true });
 }
-$$('.jy-tab').forEach((t) => t.addEventListener('click', () => (t.dataset.tab === 'songs' ? closeShelf() : openShelf(t.dataset.tab, t))));
+$$('[data-shelf]').forEach((b) => b.addEventListener('click', () => openShelf(b.dataset.shelf, b)));
+// (the plain lists of the same work are for a page without script; with the shelf they are never shown, so they go)
+$$('.jy-extra').forEach((el) => el.remove());
 $('#jy-shelf-x').addEventListener('click', closeShelf);
 moreBtn.addEventListener('click', () => { shelfShown += 12; renderShelf(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !shelf.hidden && story.hidden && !profile.classList.contains('open')) closeShelf(); });
 // the history: the profile's full credits, by year
 $$('[data-history]').forEach((b) => b.addEventListener('click', () => { openProfile(b); const d = $('.jy-p-all'); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }), 350); } }));
 
+// to a chapter: the page goes there and the address is the chapter's
 function go(where, from) {
   if (where === 'profile') { openProfile(from); return; }
   closeShelf();
-  stage.go(where);
+  if (!ROUTE_OF[where]) return;
+  setUrl(BASE + ROUTE_OF[where]);
+  goTo(where, true);
 }

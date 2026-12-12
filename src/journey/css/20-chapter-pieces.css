@@ -1,0 +1,121 @@
+/* What each chapter holds: the about (the person and the facts), the approach (three steps, then the real case), the
+   record (the featured three as scenes, every other work as a row, the other work and the history under them), the
+   inquiry (the form) and the footer. */
+
+/* 02 about */
+.jy-sub{font-size:clamp(18px,1.4vw,22px);color:var(--tt-ink-muted);line-height:1.75}
+.jy-who{margin-top:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.jy-who b{font-size:var(--tt-fs-title);letter-spacing:var(--tt-track-title)}
+.jy-who span{font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
+.jy-facts{margin-top:28px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px 28px;border-top:1px solid var(--tt-canvas-shade);padding-top:32px;font-size:var(--tt-fs-body);line-height:1.75}
+.jy-facts dt{color:var(--tt-ink-muted);font-size:var(--tt-fs-caption);letter-spacing:var(--tt-track-small);padding-top:3px;line-height:1.6}
+.jy-partners{display:grid;gap:6px}
+.jy-partners small{color:var(--tt-ink-muted);font-size:var(--tt-fs-ui);margin-left:8px}
+.jy-clients{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;padding-top:4px}
+.jy-clients img{height:22px;width:auto;filter:grayscale(1) brightness(.2)}
+#intro .jy-acts{margin-top:36px}
+
+/* 03 how it is made */
+.jy-step{min-height:30vh;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--tt-canvas-shade);padding-block:5vh}
+.jy-step:first-child{border-top:0}
+.jy-step-n{font-family:var(--tt-display);font-weight:100;font-size:56px;line-height:1;align-self:start;padding-top:6px}
+.jy-step-l{font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
+.jy-step h3{font-size:clamp(22px,1.9vw,30px);margin:12px 0;letter-spacing:var(--tt-track-title);line-height:1.4}
+.jy-step p{font-size:17px;line-height:1.8;color:var(--tt-ink-muted);max-width:540px}
+
+/* the real case, at the end of how it is made */
+.jy-case{margin-top:12vh;padding-top:9vh;border-top:1px solid var(--tt-canvas-shade)}
+.jy-eye{font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
+:lang(ko) .jy-eye,:lang(ja) .jy-eye{letter-spacing:.12em}
+.jy-case h3{font-size:clamp(28px,2.8vw,42px);letter-spacing:var(--tt-track-head);margin:14px 0 44px;line-height:1.3}
+.jy-cgrid{display:grid;grid-template-columns:min(272px,32%) minmax(0,1fr);gap:48px;align-items:start}
+/* a cover with its own colour glowing under it (--glow, from the cover: 44-scenes); it comes up from over-bright */
+.jy-ccover{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;border-radius:6px;background:var(--tt-canvas-shade);box-shadow:0 30px 70px -24px var(--glow,rgba(20,28,48,.5));transition:filter 1.6s var(--tt-ease-out)}
+.jy-js .jy-case:not(.in) .jy-ccover{filter:brightness(1.75) saturate(.55) blur(3px)}
+.jy-csteps>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--tt-canvas-shade)}
+.jy-csteps>div:first-child{border-top:0;padding-top:0}
+.jy-csteps dt{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small);padding-top:5px}
+.jy-csteps dd{font-size:18px;line-height:1.7}
+.jy-csteps .jy-ans dt{color:var(--jy-label)}
+.jy-csteps .jy-ans dd{font-weight:700}
+.jy-lesson{margin-top:28px;font-size:var(--tt-fs-body);line-height:1.85;color:var(--tt-ink-muted);padding-left:18px;border-left:2px solid var(--jy-label)}
+.jy-case .jy-btn{margin-top:30px;height:46px;padding:0 24px;font-size:15px}
+
+/* 04 the works: the featured three as scenes (the cover in front of its own light, coming up from over-bright), then
+   the rest, newest first */
+.jy-works{list-style:none;margin:0;padding:0}
+.jy-scene{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;align-items:center;padding:40px;margin:0 0 26px;border-radius:8px;overflow:hidden;isolation:isolate;text-decoration:none}
+.jy-sbg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.jy-sbg.ready{opacity:1}
+.jy-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(254,254,254,.06) 16%,rgba(254,254,254,.74) 36%,rgba(254,254,254,.86) 62%),radial-gradient(ellipse 85% 95% at 26% 50%,transparent 46%,rgba(20,28,48,.16))}
+.jy-scene::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--tt-canvas);opacity:0;transition:opacity 2s var(--tt-ease-out)}
+.jy-js .jy-wk:not(.in) .jy-scene::after{opacity:.72}
+.jy-scene img{width:240px;height:240px;object-fit:cover;display:block;border-radius:6px;background:var(--tt-canvas-shade);box-shadow:0 26px 56px -22px var(--glow,rgba(20,28,48,.5));transition:filter 1.6s var(--tt-ease-out)}
+.jy-js .jy-wk:not(.in) .jy-scene img{filter:brightness(1.75) saturate(.55) blur(3px)}
+.jy-wtx{display:flex;flex-direction:column;min-width:0}
+.jy-pl{font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.2em;color:var(--jy-label);margin-bottom:12px}
+:lang(ko) .jy-pl,:lang(ja) .jy-pl{font-family:var(--tt-sans);letter-spacing:.12em}
+.jy-wt{font-weight:700;line-height:1.35;letter-spacing:var(--tt-track-title)}
+.jy-wa{color:var(--tt-ink-muted)}
+.jy-wd{font-family:var(--tt-display);color:var(--tt-hair-shadow);letter-spacing:.08em}
+.jy-scene .jy-wt{font-size:clamp(22px,2vw,30px);text-shadow:var(--jy-fringe)}
+.jy-scene .jy-wa{font-size:15px;color:#3d4250;margin-top:8px}
+.jy-scene .jy-wd{font-size:var(--tt-fs-caption);color:#3d4250;margin-top:14px}
+.jy-wk.pin+.jy-wk:not(.pin){margin-top:40px}
+.jy-work{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:18px 0;text-decoration:none}
+.jy-work img{width:120px;height:120px;object-fit:cover;display:block;border-radius:4px;background:var(--tt-canvas-shade);box-shadow:0 12px 28px -16px rgba(20,28,48,.45);transition:filter 1.2s var(--tt-ease-out)}
+.jy-js .jy-wk:not(.in) .jy-work img{filter:brightness(1.5) saturate(.6)}
+.jy-work .jy-wt{font-size:var(--tt-fs-title)}
+.jy-work .jy-wa{font-size:15px;margin-top:6px}
+.jy-work .jy-wd{font-size:var(--tt-fs-caption);margin-top:12px}
+@media (hover:hover) and (pointer:fine){.jy-work:hover .jy-wt,.jy-scene:hover .jy-wt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+.jy-morebtn{margin-top:44px;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--tt-ink);background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.jy-morebtn span{color:var(--tt-ink-muted);font-weight:400}
+/* under the list: how many songs, the other work (Sound Engineering, ETC) and the history */
+.jy-others{margin-top:56px;padding-top:28px;border-top:1px solid var(--tt-canvas-shade);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.jy-others-n{margin-right:auto;font-weight:700}
+.jy-others-n small{margin-left:6px;font-weight:400;color:var(--tt-ink-muted);font-size:var(--tt-fs-ui)}
+html:not(.jy-js) .jy-others button{display:none}
+/* the other work as plain lists, for a page without script */
+.jy-extra{margin-top:24px;font-size:var(--tt-fs-ui)}
+.jy-extra summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.jy-extra ul{margin:8px 0 0;padding-left:18px}
+.jy-js .jy-extra{display:none}
+
+/* 05 the inquiry: the line has come as far as today */
+.jy-now{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.2em;color:var(--jy-label);margin-bottom:22px}
+:lang(ko) .jy-now,:lang(ja) .jy-now{letter-spacing:.12em}
+.jy-form{border:1px solid var(--tt-canvas-shade);border-radius:22px;padding:36px;display:grid;gap:22px;max-width:680px;background:var(--tt-canvas);box-shadow:0 30px 60px -44px rgba(20,28,48,.45)}
+.jy-form h3{font-size:19px;letter-spacing:var(--tt-track-title)}
+.jy-field{display:grid;gap:9px;min-width:0;margin:0;padding:0;border:0}
+.jy-field label,.jy-field legend{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);padding:0;margin-bottom:9px;letter-spacing:var(--tt-track-small)}
+.jy-field label{margin-bottom:0}
+.jy-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.jy-field input,.jy-field textarea{width:100%;min-width:0;font:inherit;font-size:var(--tt-fs-body);line-height:1.5;padding:14px 16px;border:1px solid var(--tt-canvas-shade);border-radius:12px;background:#fff;color:var(--tt-ink)}
+.jy-field input::placeholder,.jy-field textarea::placeholder{color:var(--tt-hair-shadow);opacity:1}
+.jy-field input:focus,.jy-field textarea:focus{outline:2px solid var(--tt-focus);outline-offset:1px;border-color:var(--tt-ink)}
+.jy-field textarea{min-height:120px;resize:vertical}
+.jy-field [aria-invalid="true"]{border-color:var(--tt-status-error);box-shadow:inset 0 0 0 1px var(--tt-status-error)}
+.jy-ferr{font-size:var(--tt-fs-caption);line-height:1.6;color:var(--tt-status-error);letter-spacing:var(--tt-track-small)}
+.jy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.jy-chip{position:relative;display:inline-flex;cursor:pointer}
+.jy-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.jy-chip span{display:inline-flex;align-items:center;height:38px;padding:0 16px;border:1px solid var(--tt-canvas-shade);border-radius:999px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);transition:border-color .2s,color .2s,background .2s}
+.jy-chip input:checked+span{border-color:var(--tt-ink);background:var(--tt-ink);color:var(--tt-on-ink);font-weight:700}
+.jy-chip input:focus-visible+span{outline:2px solid var(--tt-focus);outline-offset:3px}
+.jy-form-note{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);line-height:1.75}
+.jy-sendrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.jy-send{height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-weight:700;font-size:15px;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-send:disabled{background:var(--tt-canvas-shade);color:var(--tt-ink-muted);cursor:default;transform:none}
+.jy-mail{display:inline-flex;align-items:center;min-height:44px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-underline-offset:3px}
+.jy-note{min-height:1.6em;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
+.jy-note:empty{display:none}
+.jy-note.err{color:var(--tt-status-error)}
+.jy-note.ok{color:var(--tt-status-success)}
+.jy-rewind{justify-self:start;height:44px;padding:0 18px 0 14px;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+
+/* the footer */
+.jy-foot{border-top:1px solid var(--tt-canvas-shade);padding-block:56px 96px;background:var(--tt-canvas)}
+.jy-foot .jy-ct{display:grid;gap:14px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);line-height:1.7}
+.jy-foot-logo{height:14px;width:auto;display:block;margin-bottom:8px}
+.jy-foot a{text-underline-offset:3px}

@@ -1,7 +1,9 @@
 # How the site is built
 
-taletone.net is one story told in a phone: the visitor goes through a land, a sea and space, a chapter at a time,
-to the record of every work, and ends at the inquiry. It is a static site: `scripts/build.mjs` turns data and sources into
+taletone.net is one page read from top to bottom, with one pencil line running down it: it comes down out of the
+night at the start, passes through the daybreak onto paper, goes through the five chapters (start, about, approach
+with a real case, the record of every work, the inquiry), meets each work as its story comes to it, and ends, its
+end curled, at the inquiry. It is a static site: `scripts/build.mjs` turns data and sources into
 plain files, and GitHub Pages serves them. There is no framework, no bundler and no runtime dependency.
 
 Read this first, then the file you need. Every source file starts with a comment saying what it is for.
@@ -15,14 +17,16 @@ assets/data/site-content.json ────────────────�
                                                           └─► scripts/journey-page.mjs ─► the HTML of each page
 assets/data/seo-content.json ─► scripts/build.mjs ─► titles, canonical, hreflang, social cards, sitemap.xml, redirects
 assets/data/links.json ─► scripts/link-page.mjs ─► link/index.html    the business card's QR page (/link)
-src/journey/js/*.js  ─► (joined in file-name order) ─► assets/journey/journey.js    the stage, played by scroll
+src/journey/js/*.js  ─► (joined in file-name order) ─► assets/journey/journey.js    the line, drawn as the page is read
 src/journey/css/*.css ─► (joined in file-name order) ─► assets/journey/journey.css
 ```
 
 In the browser a page is its HTML (every chapter, every work, readable without script), its data script and
-`journey.js`. A tiny script in the head sets `jy-stage-mode` (and `jy-narrow` on phones and upright screens, but not
-on a phone held on its side: under 761 across or taller than wide, unless more than 1.3 times as wide as high and under
-520 high; the same rule as `NARROW` in `62-stage-loop`) before the first paint; `journey.js` then plays the chapters on a fixed canvas as the visitor scrolls.
+`journey.js`. Every route is the same whole page; it opens at its own chapter (`/about/` at the about) and its one
+`h1` is that chapter's name (the start's is the tagline). A tiny script in the head sets `jy-js` before the first
+paint; the styles keep anything that comes into focus as it is reached behind `.jy-js`, so without script the page is
+simply all there. `journey.js` then draws the line in SVG for the page as laid out, and shows it as it is reached.
+A phone is anything up to 760px across (`narrowNow()` in `00-base`, `50-phone.css`).
 
 Generated files (the route pages, `assets/journey/`, `sitemap.xml`, the redirect pages, `link/`) are not in Git. The deploy
 builds them; locally, `npm run build`.
@@ -47,11 +51,11 @@ builds them; locally, `npm run build`.
 | `src/journey/js/` | The page's script, in parts (below). |
 | `src/journey/css/` | The page's styles, in parts (below). |
 | `assets/works/` | Covers (`*-1024.webp`, small `*-w320.webp`) and sounds (`*.mp3`). |
-| `assets/phone/phone-back.webp` | The back of the phone, TALETONE's face: the character designer's drawing, cut to its outline (984 × 1747 at full size: a 100px corner, a 10px `#3c4968` frame), shown as it is. The page's phone (its front, its sides, the phones on the canvas) takes the same outline (`--tt-phone-*` in `00-base.css`). |
-| `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one, in the top bar alone), `-ink` on Paper and `-paper` on Ink. The name is never set in type. In a conversation (the avatars, the chat room) the mark is ink on a circle of the CD light, the profile picture's form. |
-| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c: subsets, `LICENSES.txt`), app icons, link previews, the lock screen's film. |
+| `assets/phone/phone-back.webp` | The back of the phone, the character designer's drawing (984 × 1747). The page no longer shows a phone; the file is kept. |
+| `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one: in the top bar, `-paper` while the bar is over the night and `-ink` on paper, and once at the foot of the page). The name is never set in type. In the profile the mark is ink on a circle of the CD light, the profile picture's form. |
+| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c: subsets, `LICENSES.txt`), app icons, link previews, the old lock screen's film (no longer shown; kept). |
 | `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules). |
-| `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens, the whole story scrolled, a record played, the inquiry; load budgets. |
+| `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens (it opens at its chapter, the line is drawn), the whole page scrolled, a work's story opened and its record played, the inquiry; load budgets. |
 | `.github/workflows/` | `site-validation.yml` on every push; `deploy.yml` on `main`: build, check, publish. |
 | `tests/` | `npm test`: the works rules (each case a mistake that once happened), the pages, the redirects, the deploy stage. |
 
@@ -62,56 +66,39 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 
 | Part | What it does |
 |---|---|
-| `00-base` | The data, the timeline (`CH`, `TOTAL`), the things in each world (`OBJ`, `SET`), the pen's path (`PEN`), helpers. |
+| `00-base` | The data the page carries, the five chapters (`CHAPTERS`, `ROUTE_OF`), helpers (`narrowNow`, `topOf`, `clamp`, `lerp`). |
 | `10-audio` | One sound at a time; volume. A multilingual single plays all its language versions at once (decoded, started together to the sample) with only the chosen one heard, so switching language never breaks the song; `audio` is the one face the rest of the page reads. |
-| `14-dialogs` | Focus stays inside a dialog; Esc closes; focus returns. |
-| `20-detail` | A work opened: video or cover, facts, credits, versions, tracks, covers. |
-| `22-player` | The player that follows what is playing. |
-| `24-profile`, `26-chapter-menu`, `28-filters` | The profile sheet, the chapter list (and the language switch, which keeps the chapter, the open work or profile and the place in the story; 90-start takes it up), the discography's filters. |
+| `14-dialogs` | Focus stays inside a dialog; Esc closes; focus returns. While a dialog is open the page under it is inert (`outside()`) and holds still (`holdPage`, `html.jy-held`). |
+| `20-detail` | A work opened (the story dialog): video or cover, facts, credits, versions, tracks, covers. Any `a[data-open]` on the page opens it; the link stays a real link to `/discography/?work=slug`. |
+| `22-player` | The player bar that follows what is playing; when a song ends, the album's next track, then the next work in the record. |
+| `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
+| `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
-| `32-shelf-and-go` | Sound Engineering and ETC cards; `go()`, moving to a chapter from any link. |
-| `40-stage-setup` … `46-stage-phone-ui` | The stage's canvas and scroll track, the entry (`ENTER`: glitch, the room gives way to the paper, points of ink gather into the land, the glass clears to the land itself), shared state, phone sheets. |
-| `41-stage-pencil` | The pencil: every line on the stage's canvas drawn by hand, as a doodle is drawn (a smooth turbulent field displaces each line, re-drawn 8 times a second, still with reduced motion), in a pencil's grain (a few cached grain patterns, one per colour). It wraps the canvas's own path and stroke calls, so the worlds' drawing code is unchanged. |
-| `47-stage-phone-tilt` | The phone's back in 2.5D: the card tilts toward the pointer (no light laid over the drawing); layers in its frame's colour between the faces give it depth. |
-| `48-stage-scenes` | How the story moves: scenes that play by themselves to their end (`scenes()` when scrolled into, `wayScene(k)` from a chapter's button; with steps, nothing stops one midway); a scroll stops at a chapter's words' end (a new one from there goes on, as the button; at the turned-over lock screen a new one goes in); a scroll back stops a scene where it is; input. Scenes are kept short (under 4 seconds); one of 3.5 seconds or more can be skipped. |
-| `49-stage-ways-on` | The story's ways on: under each chapter's words a question and a button (the way into the next world). The way past the story is the chapter list (numbered in the top bar; on a phone under the chapter's name). |
-| `50-stage-clock` | The lock screen's clock (the visitor's own time). |
-| `51-stage-loops` | The worlds as backgrounds that run by themselves: each chapter's round (`LOOPS`), the ways between them (`WAY`), and where the pen is for a scroll position (`penFor`, `zoneOf`). |
-| `52-stage-world` | The world in depth: the line's path, the camera (`rig`; `V` sets the world's middle where `59-stage-spread` turns it, `lensX`, `lensY`), building the world (all three worlds are drawn in ink on the paper). Past the case's last star the camera slows to a stop and the line runs on in one curve on that still screen into the head of the staff (`tailAt`, `tailCurve`). |
-| `53-stage-bend` | The pointer and the land's lines: lines near a mouse or a pen give way round it and spring back (`bendQ`, only while the land is drawn; not for touch). |
-| `54-stage-conversation` | The words of the about, the philosophy and the case (`ANCHORS`): a chapter's all at once under its name (the room: no box, only the paper under the words, fading at its edges; on a wide screen as wide as its cards, all one width; the case is read within the approach, under its name), moved through the reading spot by scrolling when they do not all fit (`readLen`). |
-| `55-stage-forming` | How a thing comes into being as the line comes (`formAt`): scattered points ahead, gathering into its outline, the outline drawn, then filled and coloured as the pen reaches it. |
-| `56-stage-scenery` | Drawing the worlds in ink on the paper (outlines over the paper's own grain, no fills; a thing in front is cut out of the drawing): the land, the sea (the CD light seeping into the line and lighting the jellyfish it threads), space (the stars of the case), and the line (`drawLine`, drawn as the thread: `57-stage-thread`); each thing through `formAt`. |
-| `57-stage-thread` | The line drawn as a thread is filmed: a hair far off, close by a ribbon with two faces that turns over as it goes (the back paler, edged, a crease where it turns; `drawRibbon`); tied in a loop at two places in each world's round (`KNOTS`, `knotted`: the line, its tip and the phone's way in all go round them); graphite flakes off its head as it runs and turns (`shed`, `drawFlakes`); round a room's words and the way on, a thread drawn in from the pen in the world beside them (on a phone from above, onto the top) and run off as the words close, light on the sheet of ink and in ink over the paper (`drawLasso`, `#jy-lasso`, a canvas only as large as its way); and, as the visitor goes into a phone's glass, one wide ribbon sweeping across in front so the cut is made behind it (`passOver`). No flakes, no turning and no drawing-in with reduced motion. |
-| `58-stage-phone-passage` | The phone between worlds, on a way on, while the world keeps running: it comes along the line and stops; its screen (the next world's start) grows to fill the view (`passP`, `phoneIn`, `nextWorld`), the thread sweeping across in front as it does (`passOver`); and `drawWorld`. |
-| `59-stage-spread` | The spread: while a chapter's words are read they lie on a sheet of ink beside the world, at the side on a wide screen and from below on a phone (`placeSheet` moves `.jy-dimmer` to the room), and the world's middle is turned to the free part of the screen (`lensX`, `lensY`), so each world is seen in full with its words; it glides there and back (at once with reduced motion). |
-| `60-stage-record` | The record: one staff in a slow S down the screen (the deep-sea site's current, made the staff), every work's CD on it in turn on either side and named beside it, the one at the reading head grown with its card; an album in focus lets its tracks out on a branch to the side (on a phone, chips in its card); the staff's head comes in from the side or straight from above, whichever the line from the last star bends into least (`headOfStaff`); on a phone the work in focus rests just above its card, as large as the room lets it (`restOnCard`), on a short wide screen as large as the room under the tabs, whose foot it gives the card (`--veil`); at the end the staff gives way to the groove of the record seen whole, every work's cover a disc on it round the seat left empty for the visitor's story (`drawRing`, `#jy-frame`), and the line from that seat to the inquiry, tied once round where it reaches it (`drawTrail`); on a wide screen the record seen whole keeps beside the inquiry as it is laid out (`contactRight`). |
-| `61-stage-record-touch` | The record by touch: one swipe is one work (as the card's arrows), only past the first or the last work does a swipe scroll out of the record; a scroll that stops between two works comes to rest on the nearest one. |
-| `62-stage-loop` | The frame loop: what each frame draws for the scroll position (the ground turns to Ink only at the inquiry; while a chapter's words are read its world goes on beside them at a quarter of its pace, `worldRate`, and is drawn at half the frames); the address following the chapter; while a room is read its words lie on a sheet of ink (`jy-dim`, `59-stage-spread`; the top bar stays on the paper); resize (`NARROW`: a phone on its side gets the wide layout); `stage`, the stage's interface. |
-| `90-start` | Where the visitor came in (route, `?work=`). |
-
-The timeline is in scroll units `u` (`CH` in `00-base`): `pro 0–1, tale 1–3.6, tone 3.6–6.2, case 6.2–8.8,
-music 8.8–9.6, record 9.6–13.6, done 13.6–14.5, epi 14.5–15.5`. Each story chapter (tale, tone, case) is its
-words (as long as they need to scroll through the reading spot) and then its way on into the next world. The world
-behind the words runs by itself (`51-stage-loops`): the camera follows a pen along the line at depth `z`, round and
-round a stretch of each world; on a way on the pen goes from where its round was, through a phone, into the next
-world. In the music chapter the pen follows the scroll again (`penAt`, `uOfPen`): from the case's last star it draws
-the one curve into the head of the staff.
+| `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
+| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time, and each chapter, work and the case coming into focus as it comes into view (`.in`); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
+| `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
+| `44-scenes` | The featured works as scenes (each cover in front of its own light, drawn small and soft once on a canvas) and each cover's colour (`onColour`). |
+| `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
+| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps and the case, round each shown work where its line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
+| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then is there as far as the screen goes; the works' lines are drawn as they are reached. |
+| `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
 
 ## The styles, part by part (`src/journey/css/`)
 
-Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, header),
-`10-column` (the readable column without script; the CD; the form), `20-panels` (profile, detail), `30-stage` (the stage; its chapters numbered in the top bar, the progress line; the empty seat; the record's CDs and their names on the staff),
-`40-stage-pieces` (first screen, the phone, player, case), `50-stage-narrow` (phones and upright screens),
-`60-record-tabs` (shelf, history, detail credits), `70-chat-room` (the paper under a chapter's words; the sheet of ink a room's words lie on, dimmed and blurred with a soft edge, beside the world, `.jy-dimmer`; the room's thread over it, `.jy-lasso`), `80-tablet` (an upright tablet, shown to a room), `82-phone-sideways` (a phone on its side: the wide layout fitted to it, the work's card under the tabs), `85-big-screen` (a monitor larger than 1680 by 980: the controls take the screen's scale, `--pz`).
+Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, the
+shared pieces, the bar), `10-chapters` (the page's grid, each chapter's opening, the start and the daybreak),
+`20-chapter-pieces` (what each chapter holds: about, the steps, the case, the works, the inquiry's form, the footer),
+`30-panels` (the profile, a work's story, the player, the shelf), `40-line-and-film` (the line's layers, the night,
+the film, the specks, reduced motion), `50-phone` (up to 760px across).
 
-The design system (TALETONE's, its source the design system artifact) in short: the face is the phone (its back is
-the designer's drawing); Paper is the ground, ink the words, and every world is an ink drawing on the paper; Ink only
-for the inquiry (its form in the Ink theme's colours); the CD light (`--tt-holo`) is the one accent, only inside a clear
-shape or seeping into the line in the sea; a work's colours stay inside the phone's screen, on its CD and on the record's ring at the end; the CD only in the discography and that ring; no shadows; square
-cards, rounded message bubbles, pill controls, round CDs (the case's request shows its sender's face; the pieces'
-grounds, corners and heights are one set, written down in `00-base`); TALETONE Latin
-for Latin letters and digits with the three rounded faces, in weights matched by stroke; one lockup (one line).
+The design system (TALETONE's, its source the design system artifact) in short, as this page uses it: Paper is the
+ground and ink the words; the page opens in Ink's night and comes onto paper at the daybreak; the CD light
+(`--tt-holo` and its colours) is the one accent, in the line's light, the light at a chapter's edge and the lens's
+edge; a work's colours stay in its cover, its light and its run of the line; pill controls; TALETONE Latin for Latin
+letters and digits with the three rounded faces, in weights matched by stroke (Korean extra bold only for a chapter's
+name, the largest heading on its screen); one lockup (one line). Where the page departs from the system's pieces, it
+is the approved draft's look: the covers and the form carry soft shadows (a cover's in its own colour), and the
+covers, the featured scenes and the form have rounded corners.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
@@ -119,8 +106,8 @@ Four visitors the page is kept fit for: one looking for someone to commission (t
 work's page and the profile), one passing the site on (each chapter has its own address, which follows the chapter read; a work's page and the
 profile have their own address,
 `/discography/?work=slug` and `/about/?profile`, set while they are open, and a button that copies it), a listener
-(a song that ends hands over to the next work the filter lights), and one presenting on a shared screen (keys 1 to 5
-go to the chapters, left and right step through the works, a long scene shows a skip button and ends on Escape).
+(a song that ends hands over to the next work in the record), and one presenting on a shared screen (keys 1 to 5
+go to the chapters).
 
 ## Common changes
 
@@ -129,7 +116,7 @@ go to the chapters, left and right step through the works, a long scene shows a 
 | Add or fix a work or a track | `works-data.json` (the fields in `works-model.mjs`) | `npm run audit`, `npm run check` |
 | Change words | `site-content.json` (`journey`, and its `translations`) | `npm run check` |
 | Change a title or description for search | `seo-content.json` | `npm run check` |
-| Change how a scene plays or looks | the part in `src/journey/js/` named for it | `npm run check` and the runtime check |
+| Change how the line or a chapter moves or looks | the part in `src/journey/js/` named for it | `npm run check` and the runtime check |
 | Change a style | the part in `src/journey/css/` named for it | `npm run check` |
 | Add a field to works | `WORK_KEYS` / `TRACK_KEYS` and `mediaOf` in `works-model.mjs` first | `npm test` |
 
