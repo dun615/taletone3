@@ -5,10 +5,14 @@
 // thumbnail or a sound lives. Before deciding that a file is missing, run `npm run audit`: it prints what every
 // work and track resolves to.
 //
-//   kind 'single'        one song: audio (or a YouTube video), no tracks
-//   kind 'multilingual'  one song in several languages: versions [{ language, audio }], no tracks
-//   kind 'album'         tracks, each with its own image, thumb and audio (or a YouTube video); the album itself
-//                        has no audio of its own (it plays its title track, titleTrackIndex)
+//   kind 'single'        one song: its YouTube video, no tracks
+//   kind 'multilingual'  one song in several languages: versions [{ language, youtube, credits? }], no tracks; a
+//                        version has credits only where they are its own (they then stand for the work's)
+//   kind 'album'         tracks, each with its own image, thumb and YouTube video; the album shows its title track
+//                        first (titleTrackIndex)
+//
+// The site plays videos only. A work with no video at all keeps its own sound (`audio`, played from its detail);
+// a work or a track with a video has no audio.
 //
 // A work's titles: `title` is its official title where it was made, `origin` is where that is ('kr', 'en', 'jp' or
 // 'zh', the content keys), and `titles` holds its titles in the other languages ({ kr, en, jp, zh } but its own): an official
@@ -24,9 +28,9 @@
 
 export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',
   'fit', 'posX', 'posY', 'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
-  'translations', 'roles', 'field', 'pinned', 'officialCovers', 'origin', 'titles', 'cdZoom', 'byline'];
-export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'audio', 'fit', 'posX',
-  'posY', 'versions', 'youtube', 'translations', 'roles', 'titles', 'cdZoom'];
+  'translations', 'roles', 'pinned', 'officialCovers', 'origin', 'titles', 'byline'];
+export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'fit', 'posX',
+  'posY', 'versions', 'youtube', 'translations', 'roles', 'titles'];
 export const KINDS = ['single', 'multilingual', 'album'];
 export const LANGS = ['kr', 'en', 'jp', 'zh'];
 export const BYLINES = ['founder', 'company'];
@@ -65,11 +69,7 @@ export function mediaPaths(work) {
   const out = [];
   const add = (where, p) => { if (p && !/^https?:/.test(p)) out.push([where, p]); };
   for (const k of ['image', 'thumb', 'audio']) add(`${work.slug}.${k}`, work[k]);
-  (work.versions || []).forEach((v, i) => add(`${work.slug}.versions[${i}].audio`, v.audio));
-  (work.tracks || []).forEach((t, i) => {
-    for (const k of ['image', 'thumb', 'audio']) add(`${work.slug}.tracks[${i}].${k}`, t[k]);
-    (t.versions || []).forEach((v, j) => add(`${work.slug}.tracks[${i}].versions[${j}].audio`, v.audio));
-  });
+  (work.tracks || []).forEach((t, i) => { for (const k of ['image', 'thumb']) add(`${work.slug}.tracks[${i}].${k}`, t[k]); });
   return out;
 }
 
@@ -103,28 +103,27 @@ export function checkWorks(works, exists) {
     if (!w.image || !w.thumb) err(`${name}: needs image and thumb (the small cover, *-w320.webp)`);
     if (!LANGS.includes(w.origin)) err(`${name}: origin must be where it was made (${LANGS.join(', ')})`);
     if (!BYLINES.includes(w.byline)) err(`${name}: byline must say who made it: 'founder' (released before ${FOUNDED}) or 'company' (after)`);
-    // (cdZoom: how much larger the cover is drawn on its CD, for a cover with a frame or a plain border at its edge)
-    for (const it of [w, ...(w.tracks || [])]) if (it.cdZoom != null && !(typeof it.cdZoom === 'number' && it.cdZoom >= 1 && it.cdZoom <= 1.5)) err(`${name}: cdZoom must be a number from 1 to 1.5`);
     checkTitles(w, name, err, w.origin);
     for (const [where, p] of mediaPaths(w)) if (!exists(p)) err(`${where}: file ${p} does not exist`);
     const tracks = w.tracks || [];
     if (w.kind === 'album') {
       if (tracks.length < 2) err(`${name}: an album needs at least two tracks`);
-      // the album plays its tracks: a sound at the album level hides a track's own (SilverLine once played Cloudnine)
-      if (w.audio) err(`${name}: an album has no audio of its own; put ${w.audio} on its track`);
+      if (w.audio) err(`${name}: an album has no audio of its own; its tracks have their videos`);
       if (!(Number.isInteger(w.titleTrackIndex) && w.titleTrackIndex >= 0 && w.titleTrackIndex < tracks.length)) err(`${name}: titleTrackIndex must point at one of its ${tracks.length} tracks`);
       tracks.forEach((t, i) => {
         const tn = `${name} · ${i + 1}. ${t.title || '?'}`;
         for (const k of Object.keys(t)) if (!TRACK_KEYS.includes(k)) err(`${tn}: unknown field "${k}"`);
         if (!t.image) err(`${tn}: needs its own image`);
         if (!t.thumb) err(`${tn}: needs its own thumb (*-w320.webp)`);
-        if (!t.audio && !ytId(t.youtube)) err(`${tn}: needs audio or a YouTube video`);
+        if (!ytId(t.youtube)) err(`${tn}: needs its YouTube video`);
         checkTitles(t, tn, err, w.origin);
       });
     } else {
       if (tracks.length) err(`${name}: only an album has tracks (kind is ${w.kind})`);
       if (w.kind === 'multilingual' && (w.versions || []).length < 2) err(`${name}: a multilingual work needs at least two versions`);
-      if (!w.audio && !(w.versions || []).some((v) => v.audio) && !ytId(w.youtube)) err(`${name}: needs audio, versions or a YouTube video`);
+      (w.versions || []).forEach((v, i) => { if (!ytId(v.youtube)) err(`${name} · versions[${i}] (${v.language || '?'}): needs its YouTube video`); });
+      if (!ytId(w.youtube) && !w.audio) err(`${name}: needs a YouTube video (or, with no video at all, its audio)`);
+      if (ytId(w.youtube) && w.audio) err(`${name}: has a video, so its audio is not used; remove ${w.audio}`);
     }
     if (w.thumb && w.thumb === w.image) warn(`${name}: thumb is the full image; make a *-w320.webp`);
   }

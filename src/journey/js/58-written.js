@@ -8,7 +8,7 @@
    piece stays. With reduced motion everything is simply there. */
 // (the same list is in 40-line-and-film.css, which keeps these waiting from the first paint)
 const WRITTEN = ['.jy-leak', '#home .jy-specks', '.jy-eyebrow', '.jy-ctl', '.jy-subt:not(.jy-subt-s)', '.jy-subt-s span',
-  '.jy-sub', '.jy-who', '.jy-facts > dt', '.jy-facts > dd', '.jy-acts',
+  '.jy-sub', '.jy-who', '.jy-facts > dt', '.jy-facts > dd', '.jy-chap .jy-acts',
   '.jy-step', '.jy-case .jy-eye', '.jy-case h3', '.jy-ccover', '.jy-csteps > div', '.jy-lesson', '.jy-case .jy-btn',
   '.jy-tabs', '.jy-wk', '.jy-morebtn', '.jy-form'].join(',');
 // how long after the one before a piece written together with it starts (ms): the letter is read a sentence at a

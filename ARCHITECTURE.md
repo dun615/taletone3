@@ -35,7 +35,7 @@ builds them; locally, `npm run build`.
 
 | Path | What it is |
 |---|---|
-| `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, audio, video. |
+| `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, video (only a work with no video at all has its own `audio`). |
 | `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp` / `.zh`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (the role names of Korean credits in English, Japanese and Chinese; `creditsIn` in `scripts/journey-data.mjs`), `artistWords` (the events and games named in the other work's artist lines, in English, Japanese and Chinese; `artistIn`). |
 | `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
@@ -47,15 +47,14 @@ builds them; locally, `npm run build`.
 | `scripts/audit-works.mjs` | `npm run audit`: each album track by track, problems, unused files. |
 | `scripts/stage-site.mjs` | The deploy's stage: copies only the public entry points (its `PUBLIC` list) into the folder Pages serves. |
 | `scripts/font-coverage.mjs` | The Hangul, Japanese and Chinese characters the pages can show: what the font subsets must hold (`tests/fonts.test.mjs`). |
-| `scripts/measure-loudness.mjs`, `optimize-assets.mjs`, `subset-fonts.py` | Run by hand: each record's gain (`loudness` in `works-data.json`), WebP images (needs `npm install`), the faces' subsets (and their record, `scripts/font-subsets.json`). |
+| `scripts/optimize-assets.mjs`, `subset-fonts.py` | Run by hand: WebP images (needs `npm install`), the faces' subsets (and their record, `scripts/font-subsets.json`). |
 | `src/journey/js/` | The page's script, in parts (below). |
 | `src/journey/css/` | The page's styles, in parts (below). |
 | `assets/works/` | Covers (`*-1024.webp`, small `*-w320.webp`) and sounds (`*.mp3`). |
-| `assets/phone/phone-back.webp` | The back of the phone, the character designer's drawing (984 × 1747). The page no longer shows a phone; the file is kept. |
 | `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one: in the top bar, `-paper` while the bar is over the night and `-ink` on paper, and once at the foot of the page). The name is never set in type. In the profile the mark is ink on a circle of the CD light, the profile picture's form. |
-| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c, Chiron GoRound TC: subsets, `LICENSES.txt`), app icons, link previews, the old lock screen's film (no longer shown; kept). |
-| `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules). |
-| `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens (it opens at its chapter, the line is drawn), the whole page scrolled, a work's story opened and its record played, the inquiry; load budgets. |
+| `assets/fonts/`, `assets/icons/`, `assets/social/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c, Chiron GoRound TC: subsets, `LICENSES.txt`), app icons, link previews. |
+| `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules; every `journey` word translated, and none that nothing shows any more). |
+| `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens (it opens at its chapter, the line is drawn), the whole page scrolled, a work's story opened and its video turned into the player, the work with no video played, the inquiry; load budgets. |
 | `.github/workflows/` | `site-validation.yml` on every push; `deploy.yml` on `main`: build, check, publish. |
 | `tests/` | `npm test`: the works rules (each case a mistake that once happened), the pages, the redirects, the deploy stage. |
 
@@ -67,10 +66,10 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | Part | What it does |
 |---|---|
 | `00-base` | The data the page carries, the five chapters (`CHAPTERS`, `ROUTE_OF`), helpers (`narrowNow`, `topOf`, `clamp`, `lerp`). |
-| `10-audio` | One sound at a time; volume. A multilingual single plays all its language versions at once (decoded, started together to the sample) with only the chosen one heard, so switching language never breaks the song; `audio` is the one face the rest of the page reads. |
+| `10-sound` | One sound at a time (a video playing in place, an audio element playing; a hidden page is quiet), and a YouTube video turned into its player in place (`embed`, `unEmbed`). The site plays videos; only a work with no video at all has its own sound. |
 | `14-dialogs` | Focus stays inside a dialog; Esc closes; focus returns. While a dialog is open the page under it is inert (`outside()`) and holds still (`holdPage`, `html.jy-held`). |
-| `20-detail` | A work opened (the story dialog): video or cover, facts, credits, versions, tracks, covers. Any `a[data-open]` on the page opens it; the link stays a real link to `/discography/?work=slug`. |
-| `22-player` | The player bar that follows what is playing; when a song ends, the album's next track, then the next work in the record. |
+| `20-detail` | A work opened (the story dialog): its video on the stage, as wide as the dialog, then the work, its actions and facts on the left and its credits and covers on the right; a language version or an album's track chosen changes the video and the credits. Any `a[data-open]` on the page opens it; the link stays a real link to `/discography/?work=slug`. |
+| `22-stage` | The detail's 16:9 stage: the chosen video's still with a play button that turns it into the player (choosing another video while one plays plays the new one); a work with no video, its cover and the same button for its own sound, with a line along the foot for how far it has played. |
 | `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
@@ -80,7 +79,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
 | `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring, drawn round when the line reaches it), through the approach's three steps, round the case's cover, and to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
-| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then its end goes with the reader, a little above the foot of the screen (to its own end at the foot of the page; on the first screen all the way down, so a page opened at a chapter is whole before it is scrolled); the works' lines are drawn as it reaches them. Where its end has come to is handed on (`onTip`). |
+| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself from the first frame (1.6 s, quick at first: the first ring is reached at once, its record's grooves come up brighter once and settle, and the start's words are written out from the ring like every chapter's name), then its end goes with the reader, a little above the foot of the screen (to its own end at the foot of the page; on the first screen all the way down, so a page opened at a chapter is whole before it is scrolled); the works' lines are drawn as it reaches them. Where its end has come to is handed on (`onTip`). |
 | `56-line-tie` | The line at the inquiry once a story is sent (`tieLine`, `untieLine`): its curled end runs on down the margin to the sentence that says so and goes once round it, taking on the CD light as the loop closes; 900ms on the page's ease-out (with reduced motion it fades in), drawn again with the line, taken away by "listen again from the start". |
 | `58-written` | Each chapter written in where the line's end reaches it, in the order it is read: the light at the frame's edge, the chapter's ring drawn round (52-line) and its name written out from it, the subtitle, then what the chapter holds at its own pace (the introduction line after line, the steps with the lines that meet them, the case in its order, the covers along a row, the letter a sentence at a time, the form). What it passed out of sight is simply there; once written it stays; the keyboard's focus writes a piece at once. The list of pieces is also in `40-line-and-film.css`, which keeps them waiting from the first paint (and shows them after 4s if the script never runs). |
 | `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
@@ -90,7 +89,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, the
 shared pieces, the bar), `10-chapters` (the page's grid, each chapter's opening, the start and the daybreak),
 `20-chapter-pieces` (what each chapter holds: about, the steps, the case, the record's gallery, the inquiry's form, the footer),
-`30-panels` (the profile, a work's story, the player, the shelf), `40-line-and-film` (the line's layers, the night,
+`30-panels` (the profile, a work's story, the shelf), `40-line-and-film` (the line's layers, the night,
 the film, the specks, what the line has not reached yet, reduced motion), `50-phone` (up to 760px across).
 
 Three widths: a phone (up to 760px, `50-phone`, one column with the line at 24px), a tablet (761 to 1099px, the end of
@@ -101,8 +100,7 @@ many lines it takes in a language it never runs into the name. Sizes keep to the
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the
 lockup and tagline and the mail address (the chapters are listed only in the bar), and at its very foot the business's registration (`footerMeta.business`:
 name, representative and number as registered, labelled in the page's language by `businessLabels`). Motion stays where it says something: the bar's
-list opens out of its button and the player rises from the screen's bottom edge (both under 300ms, a fade alone with
-reduced motion); everything else that moves belongs to the line and the film.
+list opens out of its button (under 300ms, a fade alone with reduced motion); everything else that moves belongs to the line and the film.
 
 The design system (TALETONE's, its source the design system artifact) in short, as this page uses it: Paper is the
 ground and ink the words; the page opens in Ink's night and comes onto paper at the daybreak; the CD light

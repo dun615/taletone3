@@ -21,10 +21,10 @@ if (warnings.length) console.log(`${warnings.length} warning(s):\n- ${warnings.j
 for (const w of works) {
   if (w.kind !== 'album' && !all) continue;
   const m = mediaOf(w);
-  console.log(`${w.slug} [${w.kind}]  image ${short(m.image)} · thumb ${short(m.thumb)} · audio ${short(m.audio || (w.versions || []).map((v) => v.language).join('/'))}${m.yt ? ' · video' : ''}`);
+  console.log(`${w.slug} [${w.kind}]  image ${short(m.image)} · thumb ${short(m.thumb)}${m.yt ? ' · video' : ''}${(w.versions || []).length ? ` (${w.versions.map((v) => v.language).join('/')})` : ''}${m.audio ? ` · audio ${short(m.audio)}` : ''}`);
   (w.tracks || []).forEach((t, i) => {
     const tm = mediaOf(t);
-    console.log(`  ${String(i + 1).padStart(2)}${i === w.titleTrackIndex ? '*' : ' '} ${String(t.title).slice(0, 26).padEnd(26)} image ${short(tm.image)} · thumb ${short(tm.thumb)} · audio ${short(tm.audio)}${tm.yt ? ' · video' : ''}`);
+    console.log(`  ${String(i + 1).padStart(2)}${i === w.titleTrackIndex ? '*' : ' '} ${String(t.title).slice(0, 26).padEnd(26)} image ${short(tm.image)} · thumb ${short(tm.thumb)}${tm.yt ? ' · video' : ' · no video'}`);
   });
 }
 

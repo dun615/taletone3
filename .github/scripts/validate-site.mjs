@@ -3,7 +3,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { checkTitledItems, checkWorks } from '../../scripts/works-model.mjs';
 import path from 'node:path';
 
@@ -85,10 +85,14 @@ const model = checkWorks(works, (p) => existsSync(path.join(root, p)));
 for (const key of ['mixWorks', 'bgmWorks']) for (const e of checkTitledItems((site[key] || {}).items || [], key)) errors.push(e);
 for (const e of model.errors) assert(false, e);
 for (const w of model.warnings) console.warn(`warning: ${w}`);
-// every word of the story in every language (only the brand and the English chapter labels are the same in all)
-const SAME_IN_ALL = ['notifyFrom', 'chapterLabels'];
-for (const lang of ['en', 'jp', 'zh']) for (const key of Object.keys(site.journey)) if (key !== 'translations' && !SAME_IN_ALL.includes(key)) assert(site.journey.translations[lang][key] !== undefined, `journey.${key} has no ${lang} translation`);
-for (const f of ['assets/video/lockscreen.mp4', 'assets/video/lockscreen.jpg', ...['taletone-latin-100', 'taletone-latin-400', 'taletone-latin-700', 'taletone-latin-ko-100', 'taletone-latin-ko-400', 'taletone-latin-ko-700', 'manjari-100', 'manjari-400', 'manjari-700', 'nanum-square-round-300', 'nanum-square-round-400', 'nanum-square-round-700', 'nanum-square-round-800', 'mplus-rounded-300', 'mplus-rounded-400', 'mplus-rounded-500', 'chiron-goround-300', 'chiron-goround-400', 'chiron-goround-700'].map((f) => `assets/fonts/${f}.woff2`), 'assets/social/og-image.jpg', 'assets/social/og-image-en.jpg', 'assets/social/og-image-ja.jpg', 'assets/social/og-image-zh.jpg', 'CNAME', '404.html']) assert(await exists(f), `${f} missing`);
+// every word of the story in every language, and none the site no longer shows (read by the page or its script)
+const readers = (await Promise.all(['scripts/journey-page.mjs', 'scripts/journey-data.mjs', ...readdirSync(path.join(root, 'src/journey/js')).map((f) => `src/journey/js/${f}`)].map((f) => readFile(path.join(root, f), 'utf8')))).join('\n');
+for (const key of Object.keys(site.journey)) if (key !== 'translations') {
+  assert(new RegExp(`\\b(?:c|j|COPY)\\.${key}\\b`).test(readers), `journey.${key} is not shown anywhere any more: remove it (and its translations)`);
+  for (const lang of ['en', 'jp', 'zh']) assert(site.journey.translations[lang][key] !== undefined, `journey.${key} has no ${lang} translation`);
+}
+for (const lang of ['en', 'jp', 'zh']) for (const key of Object.keys(site.journey.translations[lang])) assert(key in site.journey, `journey.translations.${lang}.${key} has no Korean original`);
+for (const f of [...['taletone-latin-100', 'taletone-latin-400', 'taletone-latin-700', 'taletone-latin-ko-100', 'taletone-latin-ko-400', 'taletone-latin-ko-700', 'manjari-100', 'manjari-400', 'manjari-700', 'nanum-square-round-300', 'nanum-square-round-400', 'nanum-square-round-700', 'nanum-square-round-800', 'mplus-rounded-300', 'mplus-rounded-400', 'mplus-rounded-500', 'chiron-goround-300', 'chiron-goround-400', 'chiron-goround-700'].map((f) => `assets/fonts/${f}.woff2`), 'assets/social/og-image.jpg', 'assets/social/og-image-en.jpg', 'assets/social/og-image-ja.jpg', 'assets/social/og-image-zh.jpg', 'CNAME', '404.html']) assert(await exists(f), `${f} missing`);
 
 if (errors.length) {
   console.error(`Site validation failed:\n- ${errors.join('\n- ')}`);
