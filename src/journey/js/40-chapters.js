@@ -43,20 +43,23 @@ addEventListener('resize', () => {
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
-// the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
-// dozen fills whole rows of the gallery, two or four across; without script every work is in it)
+// the works: the featured three and as many more as fill twelve squares at first, then twelve squares more each time
+// "more" is pressed (a featured work is four squares, an album two or four, a single one; twelve fill whole rows of
+// the gallery, two or four across; without script every work is in it)
 const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
-let worksShown = 15;
+const squaresOf = (li) => (li.classList.contains('pin') || li.classList.contains('big') ? 4 : li.classList.contains('alb') ? 2 : 1);
+let squaresShown = 24, worksShown = 0;
 function showWorks() {
-  workRows.forEach((li, i) => { li.hidden = i >= worksShown; });
+  let n = 0; worksShown = 0;
+  workRows.forEach((li) => { const on = n < squaresShown; if (on) { n += squaresOf(li); worksShown++; } li.hidden = !on; });
   const rest = workRows.length - worksShown;
   moreWorks.hidden = rest <= 0; $('span', moreWorks).textContent = rest > 0 ? rest : '';
 }
 moreWorks.addEventListener('click', () => {
   const next = workRows[worksShown];
-  worksShown += 12; showWorks(); relayout();
+  squaresShown += 12; showWorks(); relayout();
   // (the first of the newly shown takes the focus, so a keyboard goes on from where the list went on)
-  if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
+  if (next) { const el = $('a', next); if (el) el.focus({ preventScroll: true }); }
 });
 showWorks();
 

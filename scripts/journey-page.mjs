@@ -140,7 +140,20 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // order, then every other work small, newest first (the script shows them a dozen at a time). Above it, one line: the
   // songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a shelf) and the history.
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a></li>`).join('\n');
+  // a work in the gallery: the featured three as large squares; an album as a card two squares wide, its cover (with its
+  // format, title and artist always on it) and its tracks beside it, the first four at the right and the rest in two
+  // columns under both, each a link that opens the album at that track; a multilingual single's square names its
+  // languages (KR · JP); every other single one square
+  const trackLink = (w, t, i) => `<li><a href="${workHref(w)}&amp;track=${i + 1}" data-open="${esc(w.slug)}" data-track="${i}"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(t.title)}</span></a></li>`;
+  const workItem = (w) => {
+    const album = !w.pinned && w.kind === 'album' && w.tracks.length > 1, langs = !w.pinned && w.versions.length > 1 ? w.versions.map((v) => v.language) : [];
+    const cls = w.pinned ? ' pin' : album ? ` alb${w.tracks.length > 4 ? ' big' : ''}` : '';
+    const lead = w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : album && w.format ? `<span class="jy-pl">${esc(w.format)}</span>` : '';
+    const tile = `<a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}">${langs.length ? `<span class="jy-wl">${langs.map(esc).join(' · ')}</span>` : ''}<span class="jy-wtx">${lead}${workText(w)}</span></a>`;
+    const tracks = album ? `<div class="jy-wal"><p class="jy-wah">${esc(c.tracks)} <small>${w.tracks.length}</small></p><ol>${w.tracks.slice(0, 4).map((t, i) => trackLink(w, t, i)).join('')}</ol></div>${w.tracks.length > 4 ? `<ol class="jy-wal2" start="5">${w.tracks.slice(4).map((t, i) => trackLink(w, t, i + 4)).join('')}</ol>` : ''}` : '';
+    return `<li class="jy-wk${cls}" data-slug="${esc(w.slug)}">${tile}${tracks}</li>`;
+  };
+  const workList = works.map(workItem).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
   const units = c.tabUnits || {};
   const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>

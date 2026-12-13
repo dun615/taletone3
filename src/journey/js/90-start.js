@@ -19,7 +19,7 @@ if (first !== 'pro' || cameAt) {
   onLayout.push(() => { if (!moved) goTo(first, false, cameAt); });
 } else scrollTo(0, 0);
 introTick();
-if (want && bySlug[want]) setTimeout(() => openStory(want), 300);
+if (want && bySlug[want]) setTimeout(() => openStory(want, null, (Number(params.get('track')) || 0) - 1), 300);
 if (params.has('profile')) setTimeout(() => openProfile(), 300);
 // (from here on the address follows the chapter read: 40-chapters)
 requestAnimationFrame(() => { followUrl = true; askFrame(); });
