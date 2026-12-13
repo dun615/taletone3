@@ -36,14 +36,14 @@ function storyView(w, play) {
 }
 let storyUrl = null;
 const workUrl = (w) => `${BASE}/discography/?work=${encodeURIComponent(w.slug)}`;
-function openStory(slug, from, track) {
+function openStory(slug, from) {
   const w = bySlug[slug];
   if (!w) return;
   storyWork = w; storyReturn = from || document.activeElement;
   if (story.hidden) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
   setUrl(workUrl(w)); document.title = `${w.title} · TALETONE MUSIC`;
   story.dataset.slug = w.slug;
-  stageQuiet(); shown.track = isAlbum(w) && track >= 0 && track < w.tracks.length ? track : w.titleTrack || 0; shown.lang = null;
+  stageQuiet(); shown.track = w.titleTrack || 0; shown.lang = null;
   $('#jy-s-fmt').textContent = [w.format, (w.date || '').slice(0, 4)].filter(Boolean).join(' · ');
   $('#jy-s-title').textContent = w.title;
   $('#jy-s-meta').textContent = w.artist || '';
@@ -114,5 +114,5 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open]');
   if (!b || story.contains(b) || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
   e.preventDefault();
-  openStory(b.dataset.open, b, b.dataset.track ? Number(b.dataset.track) : -1);
+  openStory(b.dataset.open, b);
 });

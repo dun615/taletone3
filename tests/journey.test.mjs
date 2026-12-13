@@ -21,9 +21,9 @@ test('the site is the journey: indexed, every chapter and every work in the docu
     assert.ok(html.includes('content="index, follow"') && !html.includes('noindex'), `${prefix}${route}: the site must be indexed`);
     assert.ok(html.includes(`<link rel="canonical" href="https://taletone.net/${prefix}${route}">`), `${prefix}${route}: canonical`);
     for (const ch of ['pro', 'tale', 'tone', 'case', 'record', 'epi']) assert.ok(html.includes(`data-ch="${ch}"`), `${prefix}${route}: chapter ${ch} missing`);
-    assert.equal((html.match(/class="jy-wk(?: pin| alb)?"/g) || []).length, works.length, `${prefix}${route}: the record must list every work`);
+    assert.equal((html.match(/class="jy-wk(?: pin)?"/g) || []).length, works.length, `${prefix}${route}: the record must list every work`);
     // the featured works (pinned 1, 2, 3) open the record, in their order, marked as featured
-    const first = [...html.matchAll(/<li class="jy-wk( pin)?(?: alb)?"[^>]*data-slug="([^"]+)"/g)].slice(0, 4).map((m) => [m[2], !!m[1]]);
+    const first = [...html.matchAll(/<li class="jy-wk( pin)?"[^>]*data-slug="([^"]+)"/g)].slice(0, 4).map((m) => [m[2], !!m[1]]);
     const pinned = works.filter((w) => w.pinned).sort((a, b) => a.pinned - b.pinned).map((w) => w.slug);
     assert.deepEqual(first.slice(0, pinned.length), pinned.map((s) => [s, true]), `${prefix}${route}: the featured works must come first, in order`);
     assert.equal(first[pinned.length] && first[pinned.length][1], false, `${prefix}${route}: only the featured works are marked`);
