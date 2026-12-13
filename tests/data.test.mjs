@@ -98,3 +98,17 @@ test('a work made elsewhere keeps the name a language commonly calls it by (逆�
   assert.ok(checkTitledItems([{ title: 'X', origin: 'kr', titleEn: 'Y' }], 'mixWorks').some((e) => e.includes('titleEn is retired')));
   assert.ok(checkTitledItems([{ title: 'X', origin: 'kr', titles: { kr: 'Y' } }], 'mixWorks').some((e) => e.includes('titles.kr')));
 });
+
+test('credits say each role in the page\'s language, whichever way a description wrote it, and keep the names as written', async () => {
+  const { journeyWorks } = await import('../scripts/journey-data.mjs');
+  const site = JSON.parse(readFileSync(path.join(root, 'assets/data/site-content.json'), 'utf8'));
+  const credits = ['1. SilverLine', '작곡 : 홍길동', 'Vocal Played by Seine', 'Drums Designed by N4ML', 'Mix / Mastering : N4ML',
+    'Compose & Arrange. N4ML', '(IP) Executive Producer 강지 (STELLIVE)', 'Produced by', '© N4ML.'].join('\n');
+  const work = { slug: 'x', kind: 'single', title: 'X', origin: 'kr', byline: 'company', credits };
+  const say = (lang) => journeyWorks({ works: [work] }, lang, site.creditRoles, site.creditRoleAliases)[0].credits.split('\n');
+  assert.deepEqual(say('kr'), ['1. SilverLine', '작곡 : 홍길동', '노래 : Seine', '드럼 프로그래밍 : N4ML', '믹싱 / 마스터링 : N4ML',
+    '작편곡 : N4ML', '(IP) 총괄 프로듀서 : 강지 (STELLIVE)', 'Produced by', '© N4ML.']);
+  assert.deepEqual(say('en').slice(1, 5), ['Composition: 홍길동', 'Vocals: Seine', 'Drum programming: N4ML', 'Mixing / Mastering: N4ML']);
+  assert.deepEqual(say('jp').slice(1, 3), ['作曲：홍길동', '歌：Seine']);
+  for (const [k, v] of Object.entries(site.creditRoleAliases)) assert.ok(site.creditRoles[v], `${k} names a role creditRoles has (${v})`);
+});

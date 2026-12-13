@@ -2298,7 +2298,350 @@
       "en": "Design",
       "jp": "デザイン",
       "zh": "设计"
+    },
+    "프로듀서": {
+      "en": "Producer",
+      "jp": "プロデューサー",
+      "zh": "制作人"
+    },
+    "음악 프로듀싱": {
+      "en": "Music production",
+      "jp": "音楽プロデュース",
+      "zh": "音乐制作"
+    },
+    "총괄 디렉터": {
+      "en": "Executive director",
+      "jp": "総合ディレクター",
+      "zh": "总监"
+    },
+    "총괄 디렉팅": {
+      "en": "Executive direction",
+      "jp": "総合ディレクション",
+      "zh": "总监制"
+    },
+    "크리에이티브 디렉팅": {
+      "en": "Creative direction",
+      "jp": "クリエイティブディレクション",
+      "zh": "创意指导"
+    },
+    "감독": {
+      "en": "Director",
+      "jp": "監督",
+      "zh": "导演"
+    },
+    "프로젝트 매니저": {
+      "en": "Project manager",
+      "jp": "プロジェクトマネージャー",
+      "zh": "项目经理"
+    },
+    "보컬 녹음": {
+      "en": "Vocal recording",
+      "jp": "ボーカルレコーディング",
+      "zh": "人声录音"
+    },
+    "보컬·코러스 가이드": {
+      "en": "Vocal & chorus guide",
+      "jp": "ボーカル・コーラスガイド",
+      "zh": "导唱与和声导唱"
+    },
+    "백 보컬": {
+      "en": "Backing vocals",
+      "jp": "バックボーカル",
+      "zh": "伴唱"
+    },
+    "공식 보컬": {
+      "en": "Official vocalists",
+      "jp": "公式ボーカル",
+      "zh": "官方演唱"
+    },
+    "피처링": {
+      "en": "Featuring",
+      "jp": "フィーチャリング",
+      "zh": "特邀"
+    },
+    "아티스트": {
+      "en": "Artist",
+      "jp": "アーティスト",
+      "zh": "艺人"
+    },
+    "곡명": {
+      "en": "Title",
+      "jp": "曲名",
+      "zh": "曲名"
+    },
+    "랩 가사": {
+      "en": "Rap lyrics",
+      "jp": "ラップ詞",
+      "zh": "说唱作词"
+    },
+    "일본어 가사 번안": {
+      "en": "Japanese lyrics adaptation",
+      "jp": "日本語詞",
+      "zh": "日语歌词改编"
+    },
+    "영어 가사 감수": {
+      "en": "English lyrics review",
+      "jp": "英語詞監修",
+      "zh": "英语歌词审校"
+    },
+    "일본어 가사 감수": {
+      "en": "Japanese lyrics review",
+      "jp": "日本語詞監修",
+      "zh": "日语歌词审校"
+    },
+    "기타 편곡": {
+      "en": "Guitar arrangement",
+      "jp": "ギターアレンジ",
+      "zh": "吉他编曲"
+    },
+    "기타 솔로": {
+      "en": "Guitar solo",
+      "jp": "ギターソロ",
+      "zh": "吉他独奏"
+    },
+    "하모니카 연주": {
+      "en": "Harmonica",
+      "jp": "ハーモニカ",
+      "zh": "口琴"
+    },
+    "신디사이저 프로그래밍": {
+      "en": "Synth programming",
+      "jp": "シンセプログラミング",
+      "zh": "合成器编程"
+    },
+    "스트링 프로그래밍": {
+      "en": "String programming",
+      "jp": "ストリングスプログラミング",
+      "zh": "弦乐编程"
+    },
+    "캐릭터 디자인": {
+      "en": "Character design",
+      "jp": "キャラクターデザイン",
+      "zh": "角色设计"
+    },
+    "스토리보드": {
+      "en": "Storyboard",
+      "jp": "絵コンテ",
+      "zh": "分镜"
+    },
+    "애니메이션": {
+      "en": "Animation",
+      "jp": "アニメーション",
+      "zh": "动画"
+    },
+    "SD 애니메이션": {
+      "en": "SD animation",
+      "jp": "SDアニメーション",
+      "zh": "SD动画"
+    },
+    "일러스트 어시스턴트": {
+      "en": "Illustration assistant",
+      "jp": "イラストアシスタント",
+      "zh": "插画助理"
+    },
+    "아트워크": {
+      "en": "Artwork",
+      "jp": "アートワーク",
+      "zh": "美术设计"
+    },
+    "앨범 커버 디자인": {
+      "en": "Album cover design",
+      "jp": "ジャケットデザイン",
+      "zh": "专辑封面设计"
+    },
+    "사진": {
+      "en": "Photography",
+      "jp": "写真",
+      "zh": "摄影"
+    },
+    "뮤직비디오": {
+      "en": "Music video",
+      "jp": "MV",
+      "zh": "MV"
+    },
+    "뮤직비디오 감독": {
+      "en": "Music video director",
+      "jp": "MV監督",
+      "zh": "MV导演"
+    },
+    "PV": {
+      "en": "PV",
+      "jp": "PV",
+      "zh": "PV"
+    },
+    "편집": {
+      "en": "Editing",
+      "jp": "編集",
+      "zh": "剪辑"
+    },
+    "매니지먼트 디렉터": {
+      "en": "Management director",
+      "jp": "マネジメントディレクター",
+      "zh": "经纪总监"
+    },
+    "아티스트 매니지먼트": {
+      "en": "Artist management",
+      "jp": "アーティストマネジメント",
+      "zh": "艺人经纪"
+    },
+    "아티스트 프로듀싱": {
+      "en": "Artist production",
+      "jp": "アーティストプロデュース",
+      "zh": "艺人制作"
+    },
+    "비주얼 콘텐츠": {
+      "en": "Visual content",
+      "jp": "ビジュアルコンテンツ",
+      "zh": "视觉内容"
+    },
+    "총괄 기획": {
+      "en": "Executive planning",
+      "jp": "総合企画",
+      "zh": "总策划"
+    },
+    "음악 감독": {
+      "en": "Music supervisor",
+      "jp": "音楽監修",
+      "zh": "音乐总监"
+    },
+    "크리에이티브 디렉터": {
+      "en": "Creative director",
+      "jp": "クリエイティブディレクター",
+      "zh": "创意总监"
     }
+  },
+  "creditRoleAliases": {
+    "Lyrics": "작사",
+    "Lyrics Written": "작사",
+    "Rap Lyrics": "랩 가사",
+    "作詞": "작사",
+    "Composed": "작곡",
+    "Compose": "작곡",
+    "Composition": "작곡",
+    "Music Composed": "작곡",
+    "作曲": "작곡",
+    "Arranged": "편곡",
+    "Arrange": "편곡",
+    "Arrangement": "편곡",
+    "Music Arranged": "편곡",
+    "編曲": "편곡",
+    "Compose & Arrange": "작편곡",
+    "Composition & Arrangement": "작편곡",
+    "Music Written": "음악",
+    "Music": "음악",
+    "Song": "노래",
+    "Vocal": "노래",
+    "Vocals": "노래",
+    "Vocalist": "노래",
+    "Vocal Played": "노래",
+    "Vocal Performed": "노래",
+    "歌": "노래",
+    "Official Vocalist": "공식 보컬",
+    "Featuring": "피처링",
+    "Artist": "아티스트",
+    "Song Title": "곡명",
+    "Background Vocal": "백 보컬",
+    "Chorus": "코러스",
+    "Vocal Chorus Designed": "화음 제작",
+    "Chorus Designed": "화음 제작",
+    "Chorus Design": "화음 제작",
+    "Chorus Arrangement": "화음 제작",
+    "Guide": "가이드",
+    "Vocal Guided": "보컬 가이드",
+    "Vocal & Chorus Guide": "보컬·코러스 가이드",
+    "Vocal Edited": "보컬 편집",
+    "Vocal Edit": "보컬 편집",
+    "Vocal Directed": "보컬 디렉팅",
+    "Vocal Direction": "보컬 디렉팅",
+    "Vocal Directing": "보컬 디렉팅",
+    "Vocal Coached": "보컬 코칭",
+    "Vocal Tune": "보컬 튠",
+    "Tuned": "보컬 튠",
+    "Mixed": "믹싱",
+    "Mix": "믹싱",
+    "Mixing": "믹싱",
+    "Audio Mixed": "믹싱",
+    "Audio Mix": "믹싱",
+    "Mastered": "마스터링",
+    "Master": "마스터링",
+    "Mastering": "마스터링",
+    "Audio Mastered": "마스터링",
+    "Recorded": "녹음",
+    "Recording": "녹음",
+    "Vocal Recorded": "보컬 녹음",
+    "Record Operated": "녹음 오퍼레이팅",
+    "Recording Operated": "녹음 오퍼레이팅",
+    "Record Operating": "녹음 오퍼레이팅",
+    "Planned": "기획",
+    "Invested": "투자",
+    "Project Management": "프로젝트 매니지먼트",
+    "Project Managed": "프로젝트 매니지먼트",
+    "Project Manager": "프로젝트 매니저",
+    "Executive Produced": "총괄 프로듀싱",
+    "Executive Producer": "총괄 프로듀서",
+    "Producer": "프로듀서",
+    "Produced": "프로듀싱",
+    "Music Produced": "음악 프로듀싱",
+    "Executive Directed": "총괄 디렉팅",
+    "Executive Director": "총괄 디렉터",
+    "Creative Directed": "크리에이티브 디렉팅",
+    "Director": "감독",
+    "Directed": "감독",
+    "Management Director": "매니지먼트 디렉터",
+    "Artist Management": "아티스트 매니지먼트",
+    "Artist Production": "아티스트 프로듀싱",
+    "Visual Contents": "비주얼 콘텐츠",
+    "Piano": "피아노 연주",
+    "Piano Played": "피아노 연주",
+    "Keyboard": "건반 연주",
+    "Guitar": "기타 연주",
+    "Guitar Played": "기타 연주",
+    "Guitar Arranged": "기타 편곡",
+    "Guitar Solo": "기타 솔로",
+    "Acoustic Guitar": "어쿠스틱 기타 연주",
+    "Acoustic Guitar Played": "어쿠스틱 기타 연주",
+    "Electric Guitar": "일렉트릭 기타 연주",
+    "Electric Guitar Played": "일렉트릭 기타 연주",
+    "Bass": "베이스 연주",
+    "Bass Played": "베이스 연주",
+    "Bass Guitar": "베이스 기타 연주",
+    "Bass Guitar Played": "베이스 기타 연주",
+    "Harmonica Played": "하모니카 연주",
+    "Synth": "신디사이저 연주",
+    "Synthesizers": "신디사이저 연주",
+    "Strings": "스트링",
+    "Drum": "드럼",
+    "Drum Designed": "드럼 프로그래밍",
+    "Drums Designed": "드럼 프로그래밍",
+    "Drum Programming": "드럼 프로그래밍",
+    "Drum Programmed": "드럼 프로그래밍",
+    "Bass Designed": "베이스 프로그래밍",
+    "Synth Designed": "신디사이저 프로그래밍",
+    "Strings Designed": "스트링 프로그래밍",
+    "JP Lyrics Adaptation": "일본어 가사 번안",
+    "EN Lyrics Inspection": "영어 가사 감수",
+    "JP Lyrics Inspection": "일본어 가사 감수",
+    "Illustration": "일러스트",
+    "Illustrated": "일러스트",
+    "Illust": "일러스트",
+    "絵": "그림",
+    "Illustration Assistant": "일러스트 어시스턴트",
+    "Artworks": "아트워크",
+    "Album Cover Designed": "앨범 커버 디자인",
+    "Character Designed": "캐릭터 디자인",
+    "Storyboard Written": "스토리보드",
+    "Animated": "애니메이션",
+    "Animation Director": "애니메이션 감독",
+    "SD Animation": "SD 애니메이션",
+    "Photography": "사진",
+    "MV": "뮤직비디오",
+    "Music Video Directed": "뮤직비디오 감독",
+    "Video Edit": "영상 편집",
+    "Video Edited": "영상 편집",
+    "Edited": "편집",
+    "Executive Planner": "총괄 기획",
+    "Music Supervisor": "음악 감독",
+    "Creative Director": "크리에이티브 디렉터"
   },
   "artistWords": {
     "2020 아인세 창작음악제 대상": {

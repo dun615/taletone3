@@ -12,17 +12,44 @@ export const merge = (base, lang) => {
 // Each work localized, with only the fields the page and its script use; where its media are found is decided in
 // scripts/works-model.mjs, the same rules the site check and `npm run audit` use.
 
-// A work's credits in another language: the role names its Korean credits use (site-content.json creditRoles) are said
-// in that language; the people's names and every line it does not know stay as written.
-function creditsIn(text, lang, roles) {
-  if (lang === 'kr' || !roles) return text;
-  const say = (t) => (roles[t.trim()] || {})[lang];
+// A work's credits in the page's language. A line that names its roles (the Korean "역할 : 이름", or the forms the
+// videos' descriptions use: "Role: Name", "Role - Name", "Role by Name", "Role. Name", in English or Japanese) is said
+// "role : names" in the page's language: site-content.json creditRoles holds each role by its Korean name with its
+// en, jp and zh, creditRoleAliases every other spelling of it (the English and Japanese ones, and the Konglish of some
+// descriptions such as "Vocal Played by" or "Drums Designed by"). The people's names stay as written; a line whose
+// roles are not all known (a track's number and title, a contest, a copyright) stays as it is.
+const ROLE_SAYS = { kr: ' : ', en: ': ', jp: '：', zh: '：' };
+const ROLE_AND = { kr: ', ', en: ', ', jp: '・', zh: '、' };
+const roleKey = (t) => t.trim().replace(/\s+/g, ' ').toLowerCase();
+function creditsIn(text, lang, roles, aliases = {}) {
+  if (!roles) return String(text);
+  const known = new Map();
+  for (const k of Object.keys(roles)) known.set(roleKey(k), k);
+  for (const [a, k] of Object.entries(aliases)) if (roles[k]) known.set(roleKey(a), k);
+  const say = (k) => (lang === 'kr' ? k : roles[k][lang]);
+  // the roles of a line in the page's language, or nothing when one of them is not known ("Mix / Mastering",
+  // "작곡, 편곡", "Composition & Arrangement & Audio Mix": each part on its own; "Storyboard Written by : …")
+  const rolesIn = (label) => {
+    label = label.replace(/\s+by$/i, '').trim();
+    if (!label || label.length > 60) return '';
+    const whole = known.get(roleKey(label));
+    if (whole) return say(whole);
+    const parts = label.split(/(\s*\/\s*|\s*[,·・&]\s*|\s+및\s+|\s+and\s+)/i);
+    const out = parts.map((t, i) => (i % 2 ? (/\//.test(t) ? ' / ' : ROLE_AND[lang]) : known.has(roleKey(t)) ? say(known.get(roleKey(t))) : null));
+    return out.includes(null) ? '' : out.join('');
+  };
+  const forms = [/^(\s*)(.+?)(?:\s*[:：]+\s*|\s+-\s+)(.+)$/, /^(\s*)(.+?)\s+by\s+(.+)$/i, /^(\s*)([^\d.][^.]*?)\.\s+(.+)$/];
+  // (and "Role Name" with nothing between, as some credits write it, after a heading in brackets such as "(Music)":
+  // the longest role the line starts with)
+  const spellings = [...known.keys()].sort((a, b) => b.length - a.length);
   return String(text).split('\n').map((line) => {
-    const m = line.match(/^(\s*)(.+?)(\s*[:：]\s*|\s+-\s+)(.*)$/);
-    if (!m) return line;
-    const parts = m[2].split(/(\s*[,/·]\s*|\s+및\s+)/);
-    if (!parts.every((t, i) => i % 2 || say(t))) return line;
-    return m[1] + parts.map((t, i) => (i % 2 ? (/및/.test(t) ? ({ jp: '・', zh: '、' }[lang] || ' & ') : (lang === 'jp' || lang === 'zh') && /,/.test(t) ? '、' : t) : say(t))).join('') + m[3] + m[4];
+    for (const f of forms) {
+      const m = line.match(f), r = m && rolesIn(m[2]);
+      if (r) return m[1] + r + ROLE_SAYS[lang] + m[3].trim();
+    }
+    const m = line.match(/^(\s*(?:\([^)]*\)\s*)?)(.+)$/), rest = m && m[2].toLowerCase();
+    const k = rest && spellings.find((sp) => rest.startsWith(sp + ' ') && !/^\s*(by\b|$)/.test(rest.slice(sp.length)));
+    return k ? m[1] + say(known.get(k)) + ROLE_SAYS[lang] + m[2].slice(k.length).trim() : line;
   }).join('\n');
 }
 
@@ -37,18 +64,18 @@ function artistIn(text, lang, words = {}) {
   return text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回');
 }
 
-export function journeyWorks(worksData, lang, creditRoles) {
+export function journeyWorks(worksData, lang, creditRoles, roleAliases) {
   const local = (item) => (lang === 'kr' ? item : merge(item, lang));
   // (a work's or a track's title by the works model's rule: official titles only, never a translation)
   const unit = (item, origin) => {
     const u = local(item);
-    return { title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
+    return { title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles, roleAliases), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
   };
   return worksData.works.map((w) => {
     const u = unit(w, w.origin);
     // (a language version is its own video, and its own credits where it has them; versions that share one video are
     // shown once, by the first)
-    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube), credits: v.credits ? creditsIn(String(v.credits), lang, creditRoles) : '' })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
+    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube), credits: v.credits ? creditsIn(String(v.credits), lang, creditRoles, roleAliases) : '' })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
     const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
@@ -114,5 +141,5 @@ export function journeyData(site, worksData, lang, copyKeys) {
   const copy = Object.fromEntries(copyKeys.map((k) => [k, c[k]]));
   const missing = copyKeys.filter((k) => c[k] === undefined);
   if (missing.length) throw new Error(`src/journey/js/ reads COPY.${missing.join(', COPY.')}, which ${lang} copy does not have`);
-  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: journeyWorks(worksData, lang, site.creditRoles), extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
+  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: journeyWorks(worksData, lang, site.creditRoles, site.creditRoleAliases), extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
 }
