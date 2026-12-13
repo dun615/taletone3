@@ -57,7 +57,7 @@ const nearLine = (n) => NEAR[n] ? `<svg class="jy-fg" viewBox="0 0 100 100" pres
 
 export function renderJourney({ lang, route, seoPage, site, worksData, assets, head = '' }) {
   const c = journeyCopy(site, lang.key);
-  const works = journeyWorks(worksData, lang.key, site.creditRoles);
+  const works = journeyWorks(worksData, lang.key, site.creditRoles, site.creditRoleAliases);
   const extras = journeyExtras(site, worksData, lang.key);
   const wm = merge(site.worksMeta || {}, lang.key);
   const home = merge(site.home, lang.key);

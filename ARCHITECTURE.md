@@ -36,7 +36,7 @@ builds them; locally, `npm run build`.
 | Path | What it is |
 |---|---|
 | `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, video (only a work with no video at all has its own `audio`). |
-| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp` / `.zh`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (the role names of Korean credits in English, Japanese and Chinese; `creditsIn` in `scripts/journey-data.mjs`), `artistWords` (the events and games named in the other work's artist lines, in English, Japanese and Chinese; `artistIn`). |
+| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp` / `.zh`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (each credit role by its Korean name, with its English, Japanese and Chinese) and `creditRoleAliases` (every other spelling of a role the credits use, English, Japanese or Konglish such as "Drums Designed by", to its Korean name; the music alone, "음악" or "Music Written", is said 작곡, 편곡, and 작사 too when no line credits the lyrics): `creditsIn` in `scripts/journey-data.mjs` says each credit line "role : names" in the page's language, the names as written, `artistWords` (the events and games named in the other work's artist lines, in English, Japanese and Chinese; `artistIn`). |
 | `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
 | `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
@@ -94,7 +94,12 @@ the film, the specks, what the line has not reached yet, reduced motion), `50-ph
 
 Three widths: a phone (up to 760px, `50-phone`, one column with the line at 24px), a tablet (761 to 1099px, the end of
 `10-chapters`: the lane narrows to 72px so the words keep their width) and a wide screen. Up to 1023px the bar folds
-its five chapters into one button that opens them as a list (`00-base`), so the bar always stays on one line. A
+its five chapters into one button that opens them as a list (`00-base`), so the bar always stays on one line. The
+page is composed for a 16:9 screen: on a wide screen that is wider still (21:9, 32:9; `00-base`, from 1100px across),
+the composition keeps the 16:9 frame the screen's height gives, centred, and only the background (the night, the paper,
+the light, the line's wandering) reaches out to the sides. Sizes that follow the screen's width use `--jy-fw` (one
+hundredth of the frame's width, `1vw` on any other screen), never `vw`; `--jy-side` is the room on each side, which the
+lane, the bar and the shelf add; there a new height lays the page out again (`40-chapters`). A
 chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
 many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the

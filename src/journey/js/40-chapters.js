@@ -32,11 +32,15 @@ let frameAsked = false;
 const askFrame = () => { if (frameAsked) return; frameAsked = true; requestAnimationFrame(() => { frameAsked = false; onFrame.forEach((f) => f()); }); };
 addEventListener('scroll', askFrame, { passive: true });
 // the page's size changes (fonts arrive, more works are shown, the window is made wider): measure and draw again,
-// once it has settled (a phone's bar coming and going changes only the height, and nothing here depends on it)
-let layoutT = 0, lastW = innerWidth;
+// once it has settled (a phone's bar coming and going changes only the height, and nothing here depends on it; on a
+// screen wider than 16:9 the frame is set by the height, so there a new height lays the page out again too)
+let layoutT = 0, lastW = innerWidth, lastH = innerHeight;
+const framed = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
 function relayout() { measureChapters(); onLayout.forEach((f) => f()); askFrame(); }
 const relayoutSoon = () => { clearTimeout(layoutT); layoutT = setTimeout(relayout, 120); };
-addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; relayoutSoon(); } });
+addEventListener('resize', () => {
+  if (innerWidth !== lastW || (framed.matches && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; relayoutSoon(); }
+});
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
 // the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
