@@ -41,7 +41,7 @@
   .jy-ccover{width:180px}
   .jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
   .jy-csteps dd{font-size:var(--tt-fs-body)}
-  .jy-tabs{gap:0 20px;margin-right:calc(-1 * var(--jy-gut));padding-right:var(--jy-gut)}
+  .jy-tabs{gap:0 20px}
   .jy-tab{font-size:var(--tt-fs-body)}
   .jy-wk.pin .jy-wtx{padding:16px 18px}
   .jy-wk.pin .jy-wt{font-size:var(--tt-fs-title)}

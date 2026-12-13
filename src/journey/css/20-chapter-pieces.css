@@ -45,11 +45,11 @@
 .jy-lesson{margin-top:28px;font-size:var(--tt-fs-body);line-height:1.85;color:var(--tt-ink-muted);padding-left:18px;border-left:2px solid var(--jy-label)}
 .jy-case .jy-btn{margin-top:32px}
 
-/* 04 the works: one line above (the songs made here, shown; the other work and the history, opened from it), then a
-   gallery of squares, each cover filling its own: the featured three large (two by two), the rest small, newest first.
-   A small square's name comes up over it when a pointer is on it or it has the focus; a large one's is always there */
-.jy-tabs{display:flex;align-items:baseline;gap:0 28px;margin:0 0 18px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.jy-tabs::-webkit-scrollbar{display:none}
+/* 04 the works: one line above (the songs made here, shown; the other work and the history, opened from it; where a
+   narrow screen has no room it goes on to a next line, so none of them is out of sight), then a gallery of squares,
+   each cover filling its own: the featured three large (two by two), the rest small, newest first. A small square's
+   name comes up over it when a pointer is on it or it has the focus; a large one's is always there */
+.jy-tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 28px;margin:0 0 18px;white-space:nowrap}
 .jy-tab{flex:none;padding:10px 0;border:0;background:none;font:inherit;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-title);cursor:pointer;transition:color .2s}
 .jy-tab small{margin-left:4px;font-size:var(--tt-fs-caption);font-weight:400;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-tab.on{color:var(--tt-ink);font-weight:700;cursor:default}
