@@ -44,7 +44,6 @@
 /* 04 the works: one line above (the songs made here, shown; the other work and the history, opened from it), then a
    gallery of squares, each cover filling its own: the featured three large (two by two), the rest small, newest first.
    A small square's name comes up over it when a pointer is on it or it has the focus; a large one's is always there */
-#discography .jy-body .jy-ct{max-width:none} /* (a gallery: as wide as the screen leaves it, not a line's reading width) */
 .jy-tabs{display:flex;align-items:baseline;gap:0 28px;margin:0 0 18px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .jy-tabs::-webkit-scrollbar{display:none}
 .jy-tab{flex:none;padding:10px 0;border:0;background:none;font:inherit;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-title);cursor:pointer;transition:color .2s}

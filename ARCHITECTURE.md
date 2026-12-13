@@ -100,7 +100,8 @@ name, the largest heading on its screen); one lockup (one line). Where the page 
 is the approved draft's look: the case's cover and the form carry soft shadows (the cover's in its own colour), and
 the covers and the form have rounded corners. The record is a gallery of squares after Teenage Engineering's site:
 each cover fills its square, the featured three are large (two by two), the rest small, newest first, with 3 to 4px
-between them and no shadow.
+between them and no shadow; four across within the page's column (two on a phone), so a wide screen shows the same
+sizes, not larger squares.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
