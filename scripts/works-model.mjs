@@ -26,7 +26,8 @@
 // 'company' (N4ML (TALETONE MUSIC)). A work released near the date can go either way: its byline says which, not
 // the date. The words for each are site-content.json's journey.bylines, the only two the site shows.
 //
-// Its square in the gallery (tileSpan): a featured work is three by three, an album two by two, every other work one.
+// Its square in the gallery (tileSpan): 3 the largest (the featured three, sharing one square), 2 the middle size (an
+// album), 1 every other work; the gallery's styles say how many columns each takes on each screen.
 // An album that should stay small says so itself: `tile: 'small'` (the only value, and only on an album).
 
 export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',

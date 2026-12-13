@@ -1,5 +1,5 @@
 /* ---------------- the chapters: which one is being read (the bar shows it, the address follows it), going to one, the
-   works down to the featured three, then all (each chapter is written in where the line reaches it: 58-written) ----------------
+   works down to the featured square, then all (each chapter is written in where the line reaches it: 58-written) ----------------
    Two lists the later parts add to: onLayout (run when the page's size or content changes: the line is drawn again)
    and onFrame (run once a frame while the page scrolls: what follows the scroll). */
 const onLayout = [], onFrame = [];
@@ -43,23 +43,25 @@ addEventListener('resize', () => {
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
-// the works: at first the gallery down to the foot of the featured three (they and the small squares beside them, in
-// whole rows), then all the rest when "more" is pressed; without script every work is in it. A square is three
-// across (featured), two (an album) or one, and the grid puts each at the first free place from the top (dense), so
-// the works are placed the same way here to find where the featured three end. The grid is six across or three (a
-// narrow column): the place is found again when that changes
-const worksGrid = $('#jy-works'), workRows = $$('.jy-wk', worksGrid), moreWorks = $('#jy-more-works');
-const spanOf = (li) => (li.classList.contains('pin') ? 3 : li.classList.contains('alb') ? 2 : 1);
-let worksOpen = false, worksShown = 0, worksCols = 6;
+// the works: at first the gallery down to the foot of the featured square and at least six other works (on a wide
+// screen the six beside it), in whole rows, then all the rest when "more" is pressed; without script every work is in it. The squares' sizes are
+// read from the grid as it is laid out (five across or two), and placed as the grid places them (each at the first
+// free place from the top: dense) to find where the featured square ends; found again when the columns change
+const worksGrid = $('#jy-works'), workItems = [...worksGrid.children], moreWorks = $('#jy-more-works');
+const spanOf = (el) => {
+  const m = worksGrid.offsetWidth && /span (\d+)/.exec(getComputedStyle(el).gridColumnEnd);
+  return m ? +m[1] : el.classList.contains('jy-feat') ? 3 : el.classList.contains('alb') ? 2 : 1;
+};
+let worksOpen = false, worksShown = 0, worksCols = 5;
 // (the grid's columns as it is laid out now; kept as they were while the record is not shown)
 const colsNow = () => (worksGrid.offsetWidth ? getComputedStyle(worksGrid).gridTemplateColumns.split(' ').length : worksCols);
-// how many of the first works fill the rows down to the foot of the last featured one, leaving no place empty
+// how many of the first squares fill the rows down to the foot of the featured one, with six others at least,
+// leaving no place empty
 function featuredRows(cols) {
-  const taken = [];
-  const lastPin = workRows.reduce((k, li, i) => (li.classList.contains('pin') ? i : k), -1);
+  const taken = [], feat = workItems.findIndex((el) => el.classList.contains('jy-feat'));
   let squares = 0, foot = 0;
-  for (let i = 0; i < workRows.length; i++) {
-    const li = workRows[i], n = Math.min(spanOf(li), cols);
+  for (let i = 0; i < workItems.length; i++) {
+    const n = Math.min(spanOf(workItems[i]), cols);
     let row = 0;
     place: for (let r = 0; ; r++) for (let c = 0; c + n <= cols; c++) {
       let free = true;
@@ -69,26 +71,38 @@ function featuredRows(cols) {
       row = r; break place;
     }
     squares += n * n;
-    if (li.classList.contains('pin')) foot = Math.max(foot, row + n);
-    if (i >= lastPin && taken.length >= foot && squares === taken.length * cols) return i + 1;
+    if (i === feat) foot = row + n;
+    if (i >= feat + 6 && taken.length >= foot && squares === taken.length * cols) return i + 1;
   }
-  return workRows.length;
+  return workItems.length;
 }
 function showWorks() {
   worksCols = colsNow();
-  worksShown = worksOpen ? workRows.length : featuredRows(worksCols);
-  workRows.forEach((li, i) => { li.hidden = i >= worksShown; });
-  const rest = workRows.length - worksShown;
+  worksShown = worksOpen ? workItems.length : featuredRows(worksCols);
+  workItems.forEach((el, i) => { el.hidden = i >= worksShown; });
+  const rest = workItems.length - worksShown;
   moreWorks.hidden = rest <= 0; $('span', moreWorks).textContent = rest > 0 ? rest : '';
 }
 moreWorks.addEventListener('click', () => {
-  const next = workRows[worksShown];
+  const next = workItems[worksShown];
   worksOpen = true; showWorks(); relayout();
   // (the first of the newly shown takes the focus, so a keyboard goes on from where the list went on)
   if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
 });
 showWorks();
 onLayout.push(() => { if (colsNow() !== worksCols) { showWorks(); relayoutSoon(); } });
+// the featured square: its three works side by side, one in view at a time (swiped, or scrolled sideways); its
+// dots say which is in view and go to one when pressed. Nothing moves by itself
+const featStrip = $('#jy-feat-strip'), featDots = $$('.jy-feat-dot');
+if (featStrip) {
+  const markFeat = () => {
+    const k = Math.round(featStrip.scrollLeft / Math.max(1, featStrip.clientWidth));
+    featDots.forEach((d, i) => d.setAttribute('aria-current', i === k ? 'true' : 'false'));
+  };
+  featStrip.addEventListener('scroll', markFeat, { passive: true });
+  featDots.forEach((d, i) => d.addEventListener('click', () => featStrip.scrollTo({ left: i * featStrip.clientWidth, behavior: reduce ? 'auto' : 'smooth' })));
+  markFeat();
+}
 
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {
