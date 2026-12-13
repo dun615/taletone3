@@ -79,32 +79,15 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-wk.pin .jy-wt{font-size:clamp(20px,1.8 * var(--jy-fw),28px);line-height:1.3}
 .jy-wk.pin .jy-wa{margin-top:6px;font-size:var(--tt-fs-ui)}
 .jy-wk.pin .jy-wd{display:block;margin-top:6px;font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.08em;color:rgba(254,254,254,.72)}
-/* an album: a card two squares wide (four when it has more than four tracks), its cover with its format, title and
-   artist always on it, and its tracks on paper beside it (the first four), the rest in two columns under both; a
-   multilingual single names its languages at the top of its square */
-.jy-wk.alb{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--jy-gg)}
-.jy-wk.alb.big{grid-row:span 2;grid-template-rows:auto minmax(0,1fr)}
-.jy-wk.alb .jy-tile::after,.jy-wk.alb .jy-wtx{opacity:1;transform:none}
-.jy-wal,.jy-wal2{min-width:0;margin:0;border:1px solid var(--tt-canvas-shade);border-radius:3px;background:var(--tt-canvas)}
-.jy-wal{display:flex;flex-direction:column;padding:12px 10px 8px}
-.jy-wah{margin:0 6px 6px;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-label);text-transform:uppercase;color:var(--tt-ink-muted)}
-.jy-wah small{margin-left:4px;font-size:inherit;font-weight:400}
-.jy-wal ol,.jy-wal2{list-style:none;padding:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}
-.jy-wal ol{flex:1;margin:0}
-.jy-wal2{grid-column:1/-1;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px}
-.jy-wal ol a,.jy-wal2 a{height:100%;min-height:24px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:0 6px;border-radius:6px;color:var(--tt-ink);text-decoration:none;font-size:var(--tt-fs-caption);line-height:1.35}
-.jy-wal i,.jy-wal2 i{font-style:normal;font-family:var(--tt-display);letter-spacing:.06em;color:var(--tt-ink-muted)}
-.jy-wal span,.jy-wal2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.jy-wal a:hover,.jy-wal2 a:hover{background:rgba(20,28,48,.06)}.jy-wal a:hover span,.jy-wal2 a:hover span{text-decoration:underline;text-underline-offset:3px}}
-.jy-wal a:active,.jy-wal2 a:active{background:rgba(20,28,48,.1)}
-.jy-wl{position:absolute;top:8px;left:8px;z-index:1;padding:3px 8px;border-radius:999px;background:rgba(10,16,32,.62);color:var(--tt-on-ink);font-family:var(--tt-display);font-size:11px;line-height:1.4;letter-spacing:.08em}
+/* an album: one block of squares on a dark ground (its seams read as one sheet), its cover first (two squares wide
+   where that fills the rows) and then each track's own art; the block's shape comes from the page (--aw, --as, --ar
+   across four, --nw, --ns, --nr across two) */
+.jy-wk.alb{grid-column:span var(--aw);grid-row:span var(--ar);display:grid;grid-template-columns:repeat(var(--aw),minmax(0,1fr));gap:var(--jy-gg);border-radius:3px;overflow:hidden;background:var(--tt-ink)}
+.jy-wk.alb>.jy-tile:first-child{grid-column:span var(--as);grid-row:span var(--as)}
+.jy-wk.alb .jy-tile{border-radius:0}
 @container (max-width:519px){
-  .jy-wk.alb .jy-wtx{padding:10px}
-  .jy-wk.alb .jy-wa{display:none}
-  .jy-wal{padding:8px 4px 4px}
-  .jy-wah{margin:0 4px 4px}
-  .jy-wal2{padding:4px}
-  .jy-wal ol a,.jy-wal2 a{gap:6px;padding:0 4px;font-size:12px}
+  .jy-wk.alb{grid-column:span var(--nw);grid-row:span var(--nr);grid-template-columns:repeat(var(--nw),minmax(0,1fr))}
+  .jy-wk.alb>.jy-tile:first-child{grid-column:span var(--ns);grid-row:span var(--ns)}
 }
 .jy-morebtn{margin-top:32px;height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--tt-ink);background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-morebtn span{color:var(--tt-ink-muted);font-weight:400}

@@ -140,18 +140,24 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // order, then every other work small, newest first (the script shows them a dozen at a time). Above it, one line: the
   // songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a shelf) and the history.
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  // a work in the gallery: the featured three as large squares; an album as a card two squares wide, its cover (with its
-  // format, title and artist always on it) and its tracks beside it, the first four at the right and the rest in two
-  // columns under both, each a link that opens the album at that track; a multilingual single's square names its
-  // languages (KR · JP); every other single one square
-  const trackLink = (w, t, i) => `<li><a href="${workHref(w)}&amp;track=${i + 1}" data-open="${esc(w.slug)}" data-track="${i}"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(t.title)}</span></a></li>`;
+  // a work in the gallery, art only in its squares (its words show on hover or focus): the featured three as large
+  // squares; an album as one block of squares on a dark ground, its cover and then each other picture its tracks have
+  // (a picture shared by several tracks, or the cover's own, shown once and opening the first of them); an album whose
+  // tracks all have the cover's picture, and every other work, one square. An album's block fills whole rows of its own: the
+  // widest of four (two on a narrow gallery) down to two squares across, its cover two squares wide where that fills
+  // the rows, else one (squareRows)
+  const squareRows = (n, across) => { for (let w = across; w >= 2; w--) for (const sz of [2, 1]) if (sz <= w && (sz * sz + n) % w === 0) return { w, sz, rows: (sz * sz + n) / w }; return { w: 1, sz: 1, rows: n + 1 }; };
+  const trackTile = (w, t, i) => `<a class="jy-tile" href="${workHref(w)}&amp;track=${i + 1}" data-open="${esc(w.slug)}" data-track="${i}"><img src="/${esc(t.thumb)}" alt="" loading="lazy" decoding="async"><span class="jy-wtx"><span class="jy-wt">${String(i + 1).padStart(2, '0')} ${esc(t.title)}</span></span></a>`;
   const workItem = (w) => {
-    const album = !w.pinned && w.kind === 'album' && w.tracks.length > 1, langs = !w.pinned && w.versions.length > 1 ? w.versions.map((v) => v.language) : [];
-    const cls = w.pinned ? ' pin' : album ? ` alb${w.tracks.length > 4 ? ' big' : ''}` : '';
-    const lead = w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : album && w.format ? `<span class="jy-pl">${esc(w.format)}</span>` : '';
-    const tile = `<a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}">${langs.length ? `<span class="jy-wl">${langs.map(esc).join(' · ')}</span>` : ''}<span class="jy-wtx">${lead}${workText(w)}</span></a>`;
-    const tracks = album ? `<div class="jy-wal"><p class="jy-wah">${esc(c.tracks)} <small>${w.tracks.length}</small></p><ol>${w.tracks.slice(0, 4).map((t, i) => trackLink(w, t, i)).join('')}</ol></div>${w.tracks.length > 4 ? `<ol class="jy-wal2" start="5">${w.tracks.slice(4).map((t, i) => trackLink(w, t, i + 4)).join('')}</ol>` : ''}` : '';
-    return `<li class="jy-wk${cls}" data-slug="${esc(w.slug)}">${tile}${tracks}</li>`;
+    const seen = new Set([w.thumb]), arts = w.pinned || w.kind !== 'album' ? [] : w.tracks.map((t, i) => [t, i]).filter(([t]) => t.thumb && !seen.has(t.thumb) && seen.add(t.thumb));
+    const album = arts.length > 0;
+    const wide = album ? squareRows(arts.length, 4) : null, narrow = album ? squareRows(arts.length, 2) : null;
+    const big = w.pinned || (wide && wide.sz === 2);
+    const lead = w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : '';
+    const tile = `<a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(big ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${lead}${workText(w)}</span></a>`;
+    if (!album) return `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}">${tile}</li>`;
+    const vars = `--aw:${wide.w};--as:${wide.sz};--ar:${wide.rows};--nw:${narrow.w};--ns:${narrow.sz};--nr:${narrow.rows}`;
+    return `<li class="jy-wk alb" data-slug="${esc(w.slug)}" data-squares="${wide.w * wide.rows}" style="${vars}">${tile}${arts.map(([t, i]) => trackTile(w, t, i)).join('')}</li>`;
   };
   const workList = works.map(workItem).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);

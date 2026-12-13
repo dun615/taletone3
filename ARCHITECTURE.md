@@ -74,7 +74,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
-| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two or four across); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
+| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown twelve squares at a time (twenty-four at first, a featured work four squares and an album its block: whole rows of a gallery two or four across); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
 | `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a still grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
 | `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
@@ -118,7 +118,11 @@ have rounded corners. The form itself has no shadow (the system uses none): it i
 canvas-shade hairline. The record is a gallery of squares after Teenage Engineering's site:
 each cover fills its square, the featured three are large (two by two), the rest small, newest first, with 3 to 4px
 between them and no shadow; four across within the page's column (two on a phone), so a wide screen shows the same
-sizes, not larger squares.
+sizes, not larger squares. Its squares hold only art: a work's words show on hover or focus, never as text in a
+square. An album is one block of squares on a dark ground (its seams read as one sheet): its cover, then each other
+picture its tracks have, shown once and opening the album at the first track with it (`?work=slug&track=n`); the
+block fills whole rows of its own (`squareRows` in journey-page.mjs), and an album whose tracks all have the cover's
+picture is one square.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
