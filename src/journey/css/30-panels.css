@@ -43,6 +43,9 @@
 .jy-story{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(254,254,254,.74);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .jy-box{position:relative;display:flex;flex-direction:column;width:min(1040px,100%,max(560px,calc((100vh - 290px) * 16 / 9 + 22px)));width:min(1040px,100%,max(560px,calc((100dvh - 290px) * 16 / 9 + 22px)));max-height:100%;border:1px solid var(--tt-ink);padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out)}
 .jy-story.open .jy-box{transform:none;opacity:1}
+/* a screen wider than 16:9: the dialog laid out as on a 16:9 screen 1150px high, scaled by --jy-z (20-detail); its own
+   lengths and the screen's (vh) are multiplied by the zoom, so the screen's are divided by it first; percentages are not */
+@media (min-aspect-ratio:16/9) and (min-width:1100px){.jy-box{zoom:var(--jy-z,1);width:min(1040px,100%,max(560px,calc((100vh / var(--jy-z,1) - 290px) * 16 / 9 + 22px)))}}
 .jy-in{min-height:0;overflow:auto;overscroll-behavior:contain}
 /* the stage: 16:9; a video's still with its play button, the player in its place once pressed; a work with no video,
    its cover on the paper's shade, the same button for its sound and a line along the foot for how far it has played */
