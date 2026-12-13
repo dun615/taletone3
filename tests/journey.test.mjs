@@ -33,7 +33,7 @@ test('the site is the journey: indexed, every chapter and every work in the docu
     const menu = (html.match(/<nav class="jy-menu"[\s\S]*?<\/nav>/) || [''])[0], foot = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
     const chapterLinks = (part) => (part.match(/<a href="[^"]*" data-go="(?:pro|tale|tone|record|epi)">/g) || []).length;
     assert.equal(chapterLinks(menu), 5, 'the menu lists the five chapters');
-    assert.equal(chapterLinks(foot), 5, 'the footer lists the five chapters');
+    assert.equal(chapterLinks(foot), 0, 'the footer does not list the chapters again: the menu is where they are');
     assert.ok(/name="project" required="required"/.test(html) && /name="reply" type="email" required="required"/.test(html), 'project and email are required');
     assert.ok(!/수면|바닷속|마법의 서|심해/.test(html), `${prefix}${route}: sea or book words in the journey`);
   }
