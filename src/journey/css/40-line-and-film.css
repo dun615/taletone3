@@ -42,16 +42,15 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-leak.jy-on:not(.jy-set){transition:opacity 1.4s ease var(--d,0ms)}
 #home .jy-specks.jy-on:not(.jy-set){transition:opacity 2s ease var(--d,0ms)}
 /* (a chapter's ring is drawn round from the top, where the line comes in; its number is there as the ring closes, and
-   the chapter's name is written out from it, left to right. The start's words come up as the line comes down past
-   them in the dark) */
+   the chapter's name is written out from it, left to right; the start's words the same, from the first ring in the
+   dark) */
 .jy-rmask{stroke-dashoffset:1}
 .jy-ring.jy-on .jy-rmask{stroke-dashoffset:0}
 .jy-ring.jy-on:not(.jy-set) .jy-rmask{transition:stroke-dashoffset .6s var(--tt-ease-out) var(--d,0ms)}
 .jy-ring:not(.jy-on) text{opacity:0}
 .jy-ring.jy-on:not(.jy-set) text{transition:opacity .4s ease calc(var(--d,0ms) + 300ms)}
-.jy-js .jy-chap:not(#home) .jy-ctl:not(.jy-on){clip-path:inset(-.3em 100% -.4em -.3em)}
-.jy-chap:not(#home) .jy-ctl.jy-on:not(.jy-set){clip-path:inset(-.3em -.3em -.4em -.3em);transition:opacity .3s ease calc(var(--d,0ms) + 220ms),clip-path .9s cubic-bezier(.65,0,.35,1) calc(var(--d,0ms) + 220ms)}
-#home .jy-ctl.jy-on:not(.jy-set){transition:opacity 1.2s ease var(--d,0ms)}
+.jy-js .jy-ctl:not(.jy-on){clip-path:inset(-.3em 100% -.4em -.3em)}
+.jy-ctl.jy-on:not(.jy-set){clip-path:inset(-.3em -.3em -.4em -.3em);transition:opacity .3s ease calc(var(--d,0ms) + 220ms),clip-path .9s cubic-bezier(.65,0,.35,1) calc(var(--d,0ms) + 220ms)}
 /* (the letter is read one sentence after another; a cover comes up from over-bright as the line reaches it) */
 .jy-subt-s span.jy-on:not(.jy-set){transition:opacity .9s var(--tt-ease-out) var(--d,0ms),transform .9s var(--tt-ease-out) var(--d,0ms)}
 .jy-ccover.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),filter 1.6s var(--tt-ease-out) var(--d,0ms)}
