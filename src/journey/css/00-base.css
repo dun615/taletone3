@@ -141,6 +141,10 @@ html:not(.jy-js) .jy-top{position:relative}
   .jy-top.jy-dark .jy-mchap{background:transparent;border-color:rgba(254,254,254,.28);color:var(--tt-on-ink)}
   .jy-js .jy-menu{position:absolute;top:calc(100% + 8px);right:max(var(--jy-gut),env(safe-area-inset-right,0px));width:min(320px,calc(100% - 2 * var(--jy-gut)));margin:0;padding:8px 0;border:1px solid var(--tt-canvas-shade);border-radius:20px;background:var(--tt-canvas)}
   .jy-js .jy-menu:not(.open){display:none}
+  /* (it opens out of the button that was pressed; it closes at once) */
+  .jy-js .jy-menu{transform-origin:top right;transition:opacity .15s ease-out,transform .18s var(--tt-ease-out)}
+  @starting-style{.jy-js .jy-menu.open{opacity:0}}
+  @media (prefers-reduced-motion:no-preference){@starting-style{.jy-js .jy-menu.open{transform:translateY(-4px) scale(.97)}}}
   .jy-js .jy-menu ol{flex-direction:column;gap:0}
   .jy-js .jy-menu a{height:48px;padding:0 22px;color:var(--tt-ink-muted);font-size:var(--tt-fs-body)}
   .jy-js .jy-menu a:hover,.jy-js .jy-menu a[aria-current]{color:var(--tt-ink)}

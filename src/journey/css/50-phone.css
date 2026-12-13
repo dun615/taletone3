@@ -7,7 +7,7 @@
   /* the bar (its five already folded into one button, 00-base): smaller, the list as wide as the screen */
   .jy-mark img{height:15px}
   .jy-mchap{height:36px;padding:0 14px;font-size:var(--tt-fs-caption)}
-  .jy-js .jy-menu{top:100%;left:max(var(--jy-gut),env(safe-area-inset-left,0px));width:auto;border-radius:18px}
+  .jy-js .jy-menu{top:100%;left:max(var(--jy-gut),env(safe-area-inset-left,0px));width:auto;border-radius:18px;transform-origin:top center}
   .jy-js .jy-menu a{padding:0 20px}
   .jy-langtog a{min-width:30px}
 

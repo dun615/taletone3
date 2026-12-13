@@ -121,7 +121,10 @@
 .jy-vy::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 12.5%,rgb(254 254 254/.55) 12.5%,rgb(254 254 254/.55) calc(19% - 1px),rgb(20 28 48/.14) calc(19% - 1px),rgb(20 28 48/.14) 19%,transparent 19%,transparent calc(100% - 1px),rgb(20 28 48/.1) calc(100% - 1px))}
 
 /* the player: a bar at the foot of the screen while something plays */
-.jy-np{position:fixed;z-index:58;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 7px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);line-height:1.3;max-width:calc(100vw - 32px)}
+.jy-np{position:fixed;z-index:58;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 7px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);line-height:1.3;max-width:calc(100vw - 32px);transition:opacity .2s ease-out,transform .3s var(--tt-ease-out)}
+/* (it rises from the screen's bottom edge when a song first plays; with reduced motion it only fades in) */
+@starting-style{.jy-np{opacity:0}}
+@media (prefers-reduced-motion:no-preference){@starting-style{.jy-np{transform:translate(-50%,16px)}}}
 .jy-np-play{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 4px 0 0;border:0;border-radius:999px;background:none;color:var(--tt-on-ink);cursor:pointer}
 .jy-np-play svg{flex:none}
 .jy-npd{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--tt-ink-muted) center/calc(var(--z,1) * 100%) no-repeat;-webkit-mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px));mask:radial-gradient(circle closest-side,transparent 12.5%,#000 calc(12.5% + .5px))}

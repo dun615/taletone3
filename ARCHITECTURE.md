@@ -73,7 +73,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `22-player` | The player bar that follows what is playing; when a song ends, the album's next track, then the next work in the record. |
 | `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
-| `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
+| `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
 | `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two or four across), and each chapter, work and the case coming into focus as it comes into view (`.in`); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
 | `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
@@ -81,6 +81,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
 | `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps, round the case's cover, and to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
 | `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then is there as far as the screen goes; the works' lines are drawn as they are reached. |
+| `56-line-tie` | The line at the inquiry once a story is sent (`tieLine`, `untieLine`): its curled end runs on down the margin to the sentence that says so and goes once round it, taking on the CD light as the loop closes; 900ms on the page's ease-out (with reduced motion it fades in), drawn again with the line, taken away by "listen again from the start". |
 | `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
 
 ## The styles, part by part (`src/journey/css/`)
@@ -97,7 +98,9 @@ its five chapters into one button that opens them as a list (`00-base`), so the 
 chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
 many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the
-lockup and tagline, the five chapters and the mail address.
+lockup and tagline, the five chapters and the mail address. Motion stays where it says something: the bar's
+list opens out of its button and the player rises from the screen's bottom edge (both under 300ms, a fade alone with
+reduced motion); everything else that moves belongs to the line and the film.
 
 The design system (TALETONE's, its source the design system artifact) in short, as this page uses it: Paper is the
 ground and ink the words; the page opens in Ink's night and comes onto paper at the daybreak; the CD light

@@ -118,7 +118,9 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-note:empty{display:none}
 .jy-note.err{color:var(--tt-status-error)}
 .jy-note.ok{color:var(--tt-status-success)}
-.jy-rewind{justify-self:start;height:44px;padding:0 18px 0 14px;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+/* (a label longer than the form is wide wraps inside the pill, which grows with it) */
+.jy-rewind{justify-self:start;min-height:44px;padding:10px 18px 10px 14px;text-align:left;line-height:1.35;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.jy-rewind svg{flex:none}
 
 /* the footer: the lockup and the line it stands for, the five chapters, the address to write to */
 .jy-foot{border-top:1px solid var(--tt-canvas-shade);padding-block:64px 96px;background:var(--tt-canvas-hair)}
