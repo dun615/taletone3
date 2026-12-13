@@ -8,7 +8,7 @@ function roleLine(roles, byline) { const who = (COPY.bylines || {})[byline] || '
 // the detail and on the Sound Engineering shelf
 const MAKING = ['produce', 'compose', 'arrange', 'lyrics'];
 const makingLine = (roles, byline) => roleLine((roles || []).filter((r) => MAKING.includes(r)), byline);
-// ---- videos: a YouTube card or stage turns into the player in place ----
+// ---- videos: a YouTube card or the detail's screen turns into the player in place ----
 const ytWatch = (id) => `https://www.youtube.com/watch?v=${id}`;
 function embed(box, id, title) {
   pause(); quietOthers(null);
@@ -96,7 +96,7 @@ function openStory(slug, from) {
   });
   $('#jy-s-covers').hidden = !cov.children.length;
   playBtn.hidden = !sourceOf(w);
-  story.hidden = false;
+  story.hidden = false; holdPage('story', true);
   outside().forEach((el) => { el.inert = true; });
   requestAnimationFrame(() => story.classList.add('open'));
   untrapStory = trap(storyBox, closeStory);
@@ -111,8 +111,7 @@ function closeStory() {
   $$('#jy-story .jy-embed').forEach(unEmbed); $('#jy-s-video').hidden = true; $('#jy-s-video').textContent = '';
   story.classList.remove('open');
   setTimeout(() => { story.hidden = true; }, reduce ? 0 : 250);
-  outside().forEach((el) => { el.inert = false; });
-  stage.syncInert();
+  outside().forEach((el) => { el.inert = false; }); holdPage('story', false);
   if (untrapStory) untrapStory();
   if (storyReturn && storyReturn.focus) storyReturn.focus({ preventScroll: true });
   storyWork = null;
@@ -120,7 +119,7 @@ function closeStory() {
 }
 copyButton($('#jy-s-share'), () => workUrl(storyWork));
 // (from a work to the inquiry: the page closes and the story goes there)
-$('#jy-s-ask').addEventListener('click', (e) => { e.preventDefault(); storyUrl = null; closeStory(); setUrl(BASE + '/contact/'); go('epi'); });
+$('#jy-s-ask').addEventListener('click', (e) => { e.preventDefault(); storyUrl = null; closeStory(); go('epi'); });
 function syncStory() {
   if (!storyWork) return;
   const p = isPlaying(storyWork.slug);
@@ -138,10 +137,11 @@ audio.addEventListener('timeupdate', () => {
 playBtn.addEventListener('click', () => { if (!storyWork) return; if (isPlaying(storyWork.slug)) pause(); else { prog.style.strokeDashoffset = '100'; play(storyWork); } });
 $('#jy-s-close').addEventListener('click', closeStory);
 story.addEventListener('click', (e) => { if (e.target === story) closeStory(); });
+// a work, wherever it is named (its row in the record, the case's button), opens its detail here; the link stays a
+// real link (to the work's own address) for a new tab or a page without script
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open]');
-  if (!b || story.contains(b)) return;
-  // on the stage a record on the staff (or in the list) is picked: its card shows; the detail opens from the card
-  if (b.classList.contains('jy-sw-btn')) { stage.pick(b.dataset.open); return; }
+  if (!b || story.contains(b) || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+  e.preventDefault();
   openStory(b.dataset.open, b);
 });

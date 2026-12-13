@@ -295,7 +295,7 @@ function capturePhase(client, origin) {
         uncachedRequests,
         byType,
         byOrigin,
-        videoRequests: list.filter((request) => /lockscreen\.mp4(?:[?#]|$)/.test(request.url)).length,
+        videoRequests: list.filter((request) => /\.mp4(?:[?#]|$)/i.test(request.url)).length,
         audioRequests: list.filter((request) => /\.mp3(?:[?#]|$)/i.test(request.url)).length,
         audioUrls: list.filter((request) => /\.mp3(?:[?#]|$)/i.test(request.url)).map((request) => request.url),
         sameOriginFailures: list.filter((request) => request.url.startsWith(origin) && (request.failed || request.status >= 400)).map((request) => `${request.status || 0} ${request.url}`),
@@ -342,9 +342,9 @@ async function snapshot(client) {
       longTasks: perf.longTasks || 0,
       longTaskDuration: perf.longTaskDuration || 0,
       domNodes: document.getElementsByTagName('*').length,
-      stage: document.documentElement.classList.contains('jy-stage-mode'),
-      chapter: (document.querySelector('.jy-rail a[aria-current]') || {}).dataset?.go || '',
-      records: document.querySelectorAll('#jy-spiral li').length,
+      line: !!document.querySelector('#jy-thread path'),
+      chapter: (document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go || '',
+      records: document.querySelectorAll('#jy-works li').length,
       overflow: document.documentElement.scrollWidth > innerWidth + 1,
       observerErrors: perf.errors || [],
     };
@@ -420,10 +420,10 @@ async function runCase(chrome, origin, page, viewport) {
 
 // ---- the journey: budgets, routes and the checks run against them ----
 const pages = [
-  // the first chapter: the phone; the lock screen's film loads after the page (4 MB, counted in the cold transfer)
-  { key: 'home', path: '/', coldWaitMs: 6_000, warmWaitMs: 2_500, maxFirstPartyRequests: 60, maxGoogleFontRequests: 4, maxTransferBytes: 7_000_000, maxWarmFirstPartyTransferBytes: 60_000, maxCls: 0.05, maxFcpMs: 2_500, maxLcpMs: 4_500, maxLongTasks: 40, maxDomNodes: 3_000, video: true },
-  // straight into the record: the film is never loaded
-  { key: 'discography', path: '/discography/', coldWaitMs: 4_000, warmWaitMs: 2_000, maxFirstPartyRequests: 70, maxGoogleFontRequests: 4, maxTransferBytes: 4_000_000, maxWarmFirstPartyTransferBytes: 60_000, maxCls: 0.05, maxFcpMs: 2_500, maxLcpMs: 4_500, maxLongTasks: 40, maxDomNodes: 3_000, video: false },
+  // the first chapter: the title sequence in the night, the line coming down
+  { key: 'home', path: '/', coldWaitMs: 6_000, warmWaitMs: 2_500, maxFirstPartyRequests: 60, maxGoogleFontRequests: 4, maxTransferBytes: 4_000_000, maxWarmFirstPartyTransferBytes: 60_000, maxCls: 0.05, maxFcpMs: 2_500, maxLcpMs: 4_500, maxLongTasks: 40, maxDomNodes: 3_000 },
+  // straight into the record
+  { key: 'discography', path: '/discography/', coldWaitMs: 4_000, warmWaitMs: 2_000, maxFirstPartyRequests: 70, maxGoogleFontRequests: 4, maxTransferBytes: 4_000_000, maxWarmFirstPartyTransferBytes: 60_000, maxCls: 0.05, maxFcpMs: 2_500, maxLcpMs: 4_500, maxLongTasks: 40, maxDomNodes: 3_000 },
 ];
 const routes = [['pro', '/'], ['tone', '/approach/'], ['tale', '/about/'], ['record', '/discography/'], ['epi', '/contact/']];
 const languages = [['kr', '', 'ko'], ['en', '/en', 'en'], ['jp', '/ja', 'ja']];
@@ -455,14 +455,14 @@ function validateResult(result) {
   assert(cold.lcp <= page.maxLcpMs, `${key}: cold LCP ${cold.lcp.toFixed(1)}ms is outside budget`);
   assert(cold.longTasks <= page.maxLongTasks, `${key}: cold long tasks ${cold.longTasks} > ${page.maxLongTasks}`);
   assert(cold.domNodes <= page.maxDomNodes, `${key}: DOM nodes ${cold.domNodes} > ${page.maxDomNodes}`);
-  assert(cold.stage && warm.stage, `${key}: the journey's stage did not start`);
+  assert(cold.line && warm.line, `${key}: the line was not drawn`);
   assert(cold.records >= 30, `${key}: the record lists ${cold.records} works`);
   assert(!cold.overflow && !warm.overflow, `${key}: horizontal overflow detected`);
   assert(cold.sameOriginFailures.length === 0 && warm.sameOriginFailures.length === 0, `${key}: same-origin network errors: ${[...cold.sameOriginFailures, ...warm.sameOriginFailures].join(', ')}`);
   assert(cold.runtimeErrors.length === 0 && warm.runtimeErrors.length === 0, `${key}: runtime errors: ${[...cold.runtimeErrors, ...warm.runtimeErrors].join(' | ')}`);
   assert(cold.observerErrors.length === 0 && warm.observerErrors.length === 0, `${key}: window errors: ${[...cold.observerErrors, ...warm.observerErrors].join(' | ')}`);
   assert(cold.audioRequests === 0 && warm.audioRequests === 0, `${key}: MP3 requested before playback`);
-  assert(page.video ? cold.videoRequests >= 1 : cold.videoRequests === 0, `${key}: the lock screen film was ${page.video ? 'not loaded' : 'loaded deep in the story'}`);
+  assert(cold.videoRequests === 0 && warm.videoRequests === 0, `${key}: a film was loaded before anyone asked for it`);
   assert(warm.firstPartyTransferBytes <= page.maxWarmFirstPartyTransferBytes, `${key}: warm first-party transfer ${warm.firstPartyTransferBytes} > ${page.maxWarmFirstPartyTransferBytes}: ${JSON.stringify(warm.firstPartyUncachedRequests.slice(0, 8))}`);
   if (idle) assert(idle.taskDuration <= 2.4, `${key}: idle TaskDuration ${idle.taskDuration.toFixed(3)}s / 3s > 2.4s`);
 }
@@ -477,10 +477,10 @@ async function runFunctionalMatrix(chrome, origin) {
         const key = `${viewport.key}/${lkey}${route}`, capture = capturePhase(client, origin);
         await go(client, `${origin}${prefix}${route}`, 1_600);
         const network = capture.finish();
-        const s = await evaluate(client, `(() => ({ lang: document.documentElement.lang, stage: document.documentElement.classList.contains('jy-stage-mode'), narrow: document.documentElement.classList.contains('jy-narrow'), current: (document.querySelector('.jy-rail a[aria-current]') || {}).dataset?.go || '', chip: (document.getElementById('jy-mchap') || {}).textContent || '', overflow: document.documentElement.scrollWidth > innerWidth + 1, errors: (window.__ttRuntimePerf || {}).errors || [] }))()`);
+        const s = await evaluate(client, `(() => ({ lang: document.documentElement.lang, line: !!document.querySelector('#jy-thread path'), narrow: document.documentElement.clientWidth <= 760, current: (document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go || '', chip: (document.getElementById('jy-mchap') || {}).textContent || '', overflow: document.documentElement.scrollWidth > innerWidth + 1, errors: (window.__ttRuntimePerf || {}).errors || [] }))()`);
         assert(s.lang === htmlLang, `${key}: html lang ${s.lang} != ${htmlLang}`);
-        assert(s.stage, `${key}: the stage did not start`);
-        assert(s.narrow || s.current === chapter, `${key}: opened on chapter ${s.current}, expected ${chapter}`);
+        assert(s.line, `${key}: the line was not drawn`);
+        assert(s.current === chapter, `${key}: opened on chapter ${s.current}, expected ${chapter}`);
         assert(!s.narrow || s.chip.trim().length > 0, `${key}: the chapter chip is empty`);
         assert(!s.overflow, `${key}: horizontal overflow`);
         assert(s.errors.length === 0 && network.runtimeErrors.length === 0, `${key}: errors ${[...s.errors, ...network.runtimeErrors].join(' | ')}`);
@@ -500,11 +500,10 @@ async function runInteractionSmoke(chrome, origin) {
     try {
       const capture = capturePhase(client, origin);
       await go(client, `${origin}/`, 1_500);
-      // (going on stops at each chapter's question and plays its scene; going back is plain scrolling, so the whole story
-      // is crossed from the end back to the start, every frame of it drawn)
+      // (to the end at once, then back to the start a little at a time, so the line is drawn and undrawn frame by frame)
       await evaluate(client, `scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })`);
       await sleep(1_800);
-      const atEnd = await evaluate(client, `document.getElementById('jy-contact')?.classList.contains('on')`);
+      const atEnd = await evaluate(client, `(document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go === 'epi'`);
       const steps = 80;
       for (let i = steps - 1; i >= 0; i--) {
         await evaluate(client, `scrollTo({ top: ${i / steps} * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' })`);
@@ -521,13 +520,21 @@ async function runInteractionSmoke(chrome, origin) {
       assert(typeof sent === 'number' && sent >= 1, `${viewport.key}: an empty inquiry was not refused (${sent})`);
       assert(!net1.requests?.some?.((r) => /web3forms/.test(r.url)), `${viewport.key}: an empty inquiry was sent`);
       assert(net1.sameOriginFailures.length === 0, `${viewport.key}: failed requests in the story: ${net1.sameOriginFailures.join(', ')}`);
-      // a record plays from its card
+      // a record plays: its row opens its story, the story's play button plays it
       const capture2 = capturePhase(client, origin);
       await go(client, `${origin}/discography/`, 2_500);
-      // (a real click, so the browser lets the record sound)
-      const box = await evaluate(client, `(() => { const b = document.getElementById('jy-ro-play'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
-      if (box) for (const type of ['mousePressed', 'mouseReleased']) await client.send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 });
+      // (real clicks, so the browser lets the record sound)
+      const press = async (selector) => {
+        const box = await evaluate(client, `(() => { const b = document.querySelector('${selector}'); if (!b) return null; b.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+        if (box) for (const type of ['mousePressed', 'mouseReleased']) await client.send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 });
+        return !!box;
+      };
+      const opened = await press('#jy-works a[data-open]');
+      await sleep(900);
+      const storyOpen = await evaluate(client, `!document.getElementById('jy-story').hidden`);
+      if (opened && storyOpen) await press('#jy-play');
       await sleep(2_000);
+      assert(storyOpen, `${viewport.key}: a work's row did not open its story`);
       const play = await evaluate(client, `(() => { const a = [...document.querySelectorAll('audio')].find((x) => x.src); return { src: a ? a.src : '', paused: a ? a.paused : true, t: a ? a.currentTime : 0 }; })()`);
       const net2 = capture2.finish();
       assert(net2.audioRequests >= 1, `${viewport.key}: playing a record requested no MP3`);

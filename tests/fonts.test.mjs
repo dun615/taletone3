@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { hangulCharacters, japaneseCharacters } from '../scripts/font-coverage.mjs';
 
 // The fonts are subsets (scripts/subset-fonts.py): every Hangul syllable and every Japanese character the site can show
@@ -18,7 +18,8 @@ test('the font subsets hold every Korean and Japanese character the site uses', 
 // Weights matched by stroke (00-base.css): the styles only ever ask for 100, 400 or 700, and 800 (Korean extra bold) for
 // the one largest heading of a screen.
 test('the styles use only the matched weights', async () => {
-  const css = (await Promise.all(['00-base', '10-column', '20-panels', '30-stage', '40-stage-pieces', '50-stage-narrow', '60-record-tabs', '70-chat-room', '80-tablet'].map((f) => readFile(`src/journey/css/${f}.css`, 'utf8')))).join('\n');
+  const parts = (await readdir('src/journey/css')).filter((f) => f.endsWith('.css')).sort();
+  const css = (await Promise.all(parts.map((f) => readFile(`src/journey/css/${f}`, 'utf8')))).join('\n');
   const rules = css.replace(/@font-face\{[^}]*\}/g, '');
   const weights = new Set([...rules.matchAll(/font-weight:(\w+)/g), ...rules.matchAll(/font:(\d+) /g)].map((m) => m[1]));
   assert.deepEqual([...weights].filter((w) => !['100', '400', '700', '800', 'inherit', 'normal'].includes(w)), []);

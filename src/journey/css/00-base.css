@@ -1,13 +1,12 @@
-/* The base of the page's styles: fonts, colour tokens, shared pieces, the header. The parts in src/journey/css/ are
-   joined in file-name order by scripts/build.mjs, so a later part wins where two overlap; ARCHITECTURE.md maps them.
-   Two layouts from one document:
-   - default: a readable column (no script, search engines): chapters stacked, every message shown;
-   - html.jy-stage-mode (set in the head before the first paint): a fixed stage played by scroll; html.jy-narrow
-     adds the layout for phones and upright screens.
-   The design system (TALETONE's): the face is the phone; Paper is the ground and ink the words (Ink for going in, the
-   dark worlds and the inquiry); the CD light is the one borrowed accent; a work's colours live only inside the phone's
-   screen and on its CD. No shadows: faces are told apart by the canvas's steps and ink lines. Corners: square for photos, covers and cards, pills for tags, chips and buttons,
-   rounded bubbles for messages, circles for CDs and the profile. */
+/* The base of the page's styles: fonts, colour tokens, the shared pieces (buttons, the close button, the profile's
+   picture) and the bar at the top. The parts in src/journey/css/ are joined in file-name order by scripts/build.mjs,
+   so a later part wins where two overlap; ARCHITECTURE.md maps them.
+   One document, read from top to bottom with or without script; html.jy-js (set in the head before the first paint)
+   adds what the script does: N4ML's line in pencil, the film, the chapters coming into focus, and the dialogs.
+   The design system (TALETONE's): Paper is the ground and ink the words; the start is a night on Ink that breaks into
+   day; the CD light is the one borrowed accent, here as the light at the edge of the frame and the line close to the
+   lens; a work's colours live in its cover, its scene's light and its line. Corners: square for photos and covers,
+   pills for chips and buttons. */
 
 /* The rounded faces (subsets by scripts/subset-fonts.py): TALETONE Latin for every Latin letter and digit, in any
    language's line (Manjari drawn at NanumSquareRound's size, 106%, Bold 104%, its line metrics NanumSquareRound's;
@@ -60,10 +59,6 @@
   --tt-spring:cubic-bezier(.34,1.4,.5,1);
   --tt-ease-out:cubic-bezier(.23,1,.32,1);
   --tt-ease-drawer:cubic-bezier(.32,.72,0,1);
-  /* the phone, from the character designer's drawing of its back (assets/phone/phone-back.webp, 984 x 1747 at its
-     outline): a 100px corner and a 10px frame of #3c4968, so at the page's 234px wide a 24px corner and a 2.4px frame;
-     its front, its sides and the phones drawn on the canvas take the same outline */
-  --tt-phone-frame:#3c4968; --tt-phone-body:#e9f0fe; --tt-phone-r:24px; --tt-phone-line:2.4px;
   color-scheme:light;
 }
 /* English pages read in TALETONE Latin with Manjari's punctuation; Japanese pages in M PLUS Rounded 1c, which has no 700
@@ -77,76 +72,73 @@ html:lang(ja) body{word-break:normal;word-break:auto-phrase;line-break:strict;ov
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--tt-canvas)}
+html{background:var(--tt-canvas);overflow-x:clip;scrollbar-gutter:stable}
+/* (while a dialog is open the page under it holds still) */
+html.jy-held{overflow:hidden}
 body{margin:0;background:var(--tt-canvas);color:var(--tt-ink);font-family:var(--tt-sans);font-size:var(--tt-fs-body);line-height:1.8;letter-spacing:var(--tt-track);font-synthesis-weight:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+p,h1,h2,h3,dl,dd,figure{margin:0}
 b,strong,h1,h2,h3{font-weight:700}
 button{font:inherit;color:inherit}
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--tt-focus);outline-offset:3px}
-.jy-chl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .jy-skip{position:fixed;left:16px;top:16px;z-index:90;padding:10px 16px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);text-decoration:none;transform:translateY(-80px);transition:transform .25s var(--tt-ease-out)}
 .jy-skip:focus{transform:none}
 
 /* ---------- shared pieces ---------- */
-/* TALETONE's face in a conversation: the ink mark on the pale light, as the invitation's icon */
+/* TALETONE's face where it is shown as a person would be (the profile): the ink mark on the pale light */
 .jy-av{flex:none;width:var(--av,40px);height:var(--av,40px);border-radius:50%;background:var(--tt-holo);color:var(--tt-ink);display:grid;place-items:center}
 .jy-av svg{width:50%;height:auto;display:block}
-.jy-say{display:flex;align-items:flex-end;gap:12px;margin:0;max-width:min(540px,100%);font-size:clamp(16px,1.4vw,20px);line-height:1.5}
-.jy-bub{display:grid;margin:0;background:var(--tt-canvas);color:var(--tt-ink);border-radius:22px 22px 22px 6px;padding:14px 20px;outline:1px solid var(--tt-canvas-shade);outline-offset:-1px}
-.jy-bub>*{grid-area:1/1}
-.jy-tx b{display:block;font-size:var(--tt-fs-title)}
-.jy-tx small{display:block;margin-top:4px;font-size:var(--tt-fs-ui);line-height:1.6;color:var(--tt-ink-muted)}
-/* The pieces over the stage keep one set of rules, so nothing on screen differs from its kind by chance:
-   - grounds: a control, a bar or a card floating over a world is paper at .94 (ink at .86 on the dark worlds), blurred
-     8px behind; a wash that lets its world show through (the chat room, the profile) is paper at .6 (ink at .5);
-   - corners: a card that holds reading is square (the work's card, the chapter list, the filters); what N4ML says is
-     rounded 18px (in a room or not); a button, a chip, a bar of tabs is a pill;
-   - heights: a button is 44px, a chip or a tab 36px (on a phone's touch screen a chip is 40px). */
-.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
+/* a button is a pill, 44px high: outlined, ink (what to do first) or quiet (a hairline) */
+.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 22px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);text-decoration:none;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
+.jy-btn svg{flex:none}
 .jy-btn-ink{background:var(--tt-ink);color:var(--tt-on-ink);border-color:var(--tt-ink)}
 .jy-btn-quiet{border-color:var(--tt-canvas-shade)}
-.jy-round{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--tt-ink);border-radius:50%;background:var(--tt-canvas);cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-btn small{font-size:var(--tt-fs-caption);font-weight:400;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-x{position:absolute;right:18px;top:18px;z-index:2;width:44px;height:44px;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--tt-ink)}
 .jy-x:hover{background:var(--tt-canvas-shade)}
+/* an outgoing link's arrow, drawn (no arrow characters in the words) */
+.jy-out{display:inline-block;vertical-align:.05em;margin-left:2px}
 
-/* header */
-.jy-top{position:fixed;z-index:60;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
-.jy-top>*{pointer-events:auto}
-.jy-mark{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border-radius:999px;text-decoration:none;color:inherit}
-.jy-mark img{display:block;flex:none}
-.jy-mk{width:24px;height:auto}
-/* the name beside the mark: the one-line lockup laid over the mark (its own mark, its first 10.5%, falls exactly on
-   the mark's and is left out), so the name comes and goes while the mark stays */
-.jy-wm{height:26.33px;width:auto;margin-left:-24px;clip-path:inset(0 0 0 11%);transition:opacity .4s}
-/* (on a phone's width the same drawing a little smaller, so it keeps clear of the language switch, with or without the script) */
-@media (max-width:480px){.jy-wm{height:22px;margin-left:-20px}}
-.jy-menu{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(68px + env(safe-area-inset-top,0px));width:min(280px,calc(100vw - 32px));padding:10px;border:1.5px solid var(--tt-ink);border-radius:0;background:var(--tt-canvas);opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;visibility:hidden;transition:opacity .15s,transform .2s var(--tt-ease-out),visibility 0s .2s}
-.jy-menu.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .15s,transform .2s var(--tt-ease-out),visibility 0s}
-.jy-menu ul{list-style:none;margin:0;padding:0}
-/* the languages, in the header */
-.jy-langtog{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(254,254,254,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);outline:1px solid var(--tt-canvas-shade)}
-.jy-langtog a{display:grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:999px;text-decoration:none;font-family:var(--tt-display);font-weight:700;font-size:var(--tt-fs-label);letter-spacing:var(--tt-track-label);color:var(--tt-ink-muted);transition:background .25s,color .25s}
+/* ---------- the bar: the lockup, the five chapters (numbered), the languages ----------
+   Paper with a hairline once the page has moved; over the night it is clear, the lockup in its paper version and
+   the words in Ink's colours (.jy-dark, while the night is on screen). */
+:root{--jy-top:72px;--jy-gut:max(20px,3.2vw)}
+.jy-top{position:fixed;z-index:50;left:0;right:0;top:0;height:calc(var(--jy-top) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:32px;padding:env(safe-area-inset-top,0px) max(var(--jy-gut),env(safe-area-inset-right,0px)) 0 max(var(--jy-gut),env(safe-area-inset-left,0px));background:var(--tt-canvas);border-bottom:1px solid transparent;transition:border-color .25s,background .35s}
+.jy-top.jy-scrolled{border-bottom-color:var(--tt-canvas-shade)}
+.jy-mark{display:inline-flex;align-items:center;height:44px;text-decoration:none}
+.jy-mark img{display:block;height:17px;width:auto}
+.jy-wm-on{display:none!important}
+.jy-menu{margin-left:auto}
+.jy-menu ol{list-style:none;margin:0;padding:0;display:flex;gap:28px}
+.jy-menu a{display:flex;align-items:center;height:44px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-decoration:none;transition:color .2s}
+.jy-menu a:hover{color:var(--tt-ink)}
+.jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:11px;letter-spacing:.06em;margin-right:7px;color:var(--tt-hair-shadow)}
+.jy-menu a[aria-current]{color:var(--tt-ink)}
+.jy-menu a[aria-current] i{color:var(--tt-status-success)}
+.jy-mchap{display:none}
+.jy-langtog{display:flex;align-items:center;gap:2px;padding-left:20px;border-left:1px solid var(--tt-canvas-shade);height:16px}
+.jy-langtog a{display:grid;place-items:center;min-width:34px;height:44px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow);text-decoration:none;transition:color .2s}
 .jy-langtog a:hover{color:var(--tt-ink)}
-.jy-langtog a[aria-current]{background:var(--tt-ink);color:var(--tt-on-ink)}
-.jy-ink .jy-langtog{background:rgba(20,28,48,.86);outline-color:rgba(254,254,254,.16)}
-.jy-ink .jy-langtog a{color:var(--tt-on-ink-muted)}
-.jy-ink .jy-langtog a:hover{color:var(--tt-on-ink)}
-.jy-ink .jy-langtog a[aria-current]{background:var(--tt-on-ink);color:var(--tt-ink)}
-.jy-menu li a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:0;text-decoration:none;font-weight:700;color:var(--tt-ink)} /* (its own ink: the page's colour turns light in the dark worlds, the menu stays paper) */
-.jy-menu li a:hover{background:var(--tt-canvas-hair)}
+.jy-langtog a[aria-current]{color:var(--tt-ink)}
+.jy-top.jy-dark{background:linear-gradient(rgba(10,16,32,.66),rgba(10,16,32,0));border-bottom-color:transparent}
+.jy-top.jy-dark .jy-wm{display:none}.jy-top.jy-dark .jy-wm-on{display:block!important}
+.jy-top.jy-dark .jy-menu a{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-menu a:hover,.jy-top.jy-dark .jy-menu a[aria-current]{color:var(--tt-on-ink)}
+.jy-top.jy-dark .jy-menu a i{color:rgba(163,168,181,.55)}.jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success-on-ink)}
+.jy-top.jy-dark .jy-langtog{border-left-color:rgba(254,254,254,.16)}
+.jy-top.jy-dark .jy-langtog a{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-langtog a[aria-current],.jy-top.jy-dark .jy-langtog a:hover{color:var(--tt-on-ink)}
+.jy-top.jy-dark :focus-visible{outline-color:var(--tt-focus-on-ink)}
+/* (without script the bar is not fixed: the page is read as it is) */
+html:not(.jy-js) .jy-top{position:relative}
 
 /* the controls: they lift or grow under a real pointer only (on a touch screen a tap leaves a hover stuck), and every
    one gives a little under a press, at once (160ms, a crisp ease-out) */
 @media (hover:hover) and (pointer:fine){
   .jy-btn:hover,.jy-send:hover{transform:translateY(-2px)}
-  .jy-round:hover{transform:scale(1.08)}
   .jy-play:hover{transform:scale(1.06)}
-  .jy-stage-mode .jy-sw-btn:hover{background:none;transform:scale(1.06)}
   .jy-s-filmb:hover img{transform:scale(1.03)}
   .jy-s-filmb:hover .jy-s-play{transform:scale(1.08);background:rgba(20,28,48,.92)}
   .jy-wc-v:hover img{transform:scale(1.04)}
 }
 .jy-btn:active,.jy-send:active{transform:scale(.97)}
-.jy-round:active,.jy-play:active{transform:scale(.95)}
-.jy-stage-mode .jy-sw-btn:active{transform:scale(.96)}
+.jy-play:active{transform:scale(.95)}
