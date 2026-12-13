@@ -55,15 +55,11 @@
   .jy-ccover{width:180px}
   .jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}
   .jy-csteps dd{font-size:17px}
-  .jy-work{gap:18px;padding:14px 0}
-  .jy-work img{width:88px;height:88px}
-  .jy-work .jy-wt{font-size:17px}
-  .jy-scene{grid-template-columns:118px minmax(0,1fr);gap:18px;padding:22px 18px}
-  .jy-scene img{width:118px;height:118px}
-  .jy-scene .jy-wt{font-size:19px}
-  .jy-pl{font-size:11px;margin-bottom:8px}
-  .jy-scene .jy-wd{margin-top:8px}
-  .jy-others-n{flex-basis:100%}
+  .jy-tabs{gap:0 20px;margin-right:calc(-1 * var(--jy-gut));padding-right:var(--jy-gut)}
+  .jy-tab{font-size:15px}
+  .jy-wk.pin .jy-wtx{padding:16px 18px}
+  .jy-wk.pin .jy-wt{font-size:19px}
+  .jy-pl{font-size:11px;margin-bottom:6px}
   .jy-form{padding:22px 18px;border-radius:18px}
   .jy-row2{grid-template-columns:minmax(0,1fr)}
   .jy-foot .jy-ct{font-size:13px}

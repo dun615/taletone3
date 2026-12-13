@@ -74,12 +74,12 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence. |
-| `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
-| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time, and each chapter, work and the case coming into focus as it comes into view (`.in`); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
+| `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
+| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two, four or six across), and each chapter, work and the case coming into focus as it comes into view (`.in`); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
 | `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
-| `44-scenes` | The featured works as scenes (each cover in front of its own light, drawn small and soft once on a canvas) and each cover's colour (`onColour`). |
+| `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
-| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps and the case, round each shown work where its line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
+| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps, round the case's cover, and to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
 | `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then is there as far as the screen goes; the works' lines are drawn as they are reached. |
 | `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
 
@@ -87,7 +87,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 
 Joined in order, so a later part wins where two overlap: `00-base` (the faces, the design system's tokens, the
 shared pieces, the bar), `10-chapters` (the page's grid, each chapter's opening, the start and the daybreak),
-`20-chapter-pieces` (what each chapter holds: about, the steps, the case, the works, the inquiry's form, the footer),
+`20-chapter-pieces` (what each chapter holds: about, the steps, the case, the record's gallery, the inquiry's form, the footer),
 `30-panels` (the profile, a work's story, the player, the shelf), `40-line-and-film` (the line's layers, the night,
 the film, the specks, reduced motion), `50-phone` (up to 760px across).
 
@@ -97,8 +97,10 @@ ground and ink the words; the page opens in Ink's night and comes onto paper at 
 edge; a work's colours stay in its cover, its light and its run of the line; pill controls; TALETONE Latin for Latin
 letters and digits with the three rounded faces, in weights matched by stroke (Korean extra bold only for a chapter's
 name, the largest heading on its screen); one lockup (one line). Where the page departs from the system's pieces, it
-is the approved draft's look: the covers and the form carry soft shadows (a cover's in its own colour), and the
-covers, the featured scenes and the form have rounded corners.
+is the approved draft's look: the case's cover and the form carry soft shadows (the cover's in its own colour), and
+the covers and the form have rounded corners. The record is a gallery of squares after Teenage Engineering's site:
+each cover fills its square, the featured three are large (two by two), the rest small, newest first, with 3 to 4px
+between them and no shadow.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 

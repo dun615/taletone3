@@ -35,6 +35,6 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 /* asked for less motion: nothing moves by itself, nothing comes into focus, the close line is not drawn */
 @media (prefers-reduced-motion:reduce){
   .jy-grooves,.jy-film .jy-gr,.jy-bk{animation:none}
-  .jy-ctl,.jy-subt,.jy-leak::before,.jy-eyebrow,.jy-specks,.jy-ccover,.jy-scene::after,.jy-scene img,.jy-work img,.jy-sbg{transition:none}
+  .jy-ctl,.jy-subt,.jy-leak::before,.jy-eyebrow,.jy-specks,.jy-ccover,.jy-tile img,.jy-tile::after,.jy-wtx{transition:none}
   .jy-fg{display:none}
 }

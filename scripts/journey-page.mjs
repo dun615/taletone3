@@ -72,12 +72,20 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   const workHref = (w) => `${href('/discography/')}?work=${esc(w.slug)}`;
   // a chapter's name is the page's h1 on that chapter's own address, an h2 elsewhere (the start's h1 is the tagline)
   const title = (k, path) => { const h = route === path ? 'h1' : 'h2'; return `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`; };
+  // the first words of a chapter, said as a subtitle: one sentence, or several in their order (each on a line of its
+  // own on a wide screen; the copy's own breaks are kept on a phone)
+  const said = (lead) => {
+    if (!lead) return '';
+    if (!Array.isArray(lead)) return `<p class="jy-subt">${lines(lead)}</p>`;
+    const br = lang.key === 'jp' ? '<br>' : ' <br>';
+    return `<p class="jy-subt jy-subt-s">${lead.filter(Boolean).map((t) => `<span>${esc(t).replace(/\n/g, br)}</span>`).join('')}</p>`;
+  };
   // a chapter: its opening (light at the edge of the frame, the line close to the lens, its name, its first sentence
   // said as a subtitle at the foot of the frame) and its body, with its number and name kept in the margin
   const chapter = (n, attrs, headHtml, lead, bodyHtml, extra = '') => {
     const [k] = CHAPTERS[n - 1];
     return `<section class="jy-chap" ${attrs} data-n="${n}">
-  <div class="jy-opener jy-sec"><div class="jy-leak" aria-hidden="true"></div>${extra}${nearLine(n)}<div class="jy-mg"></div><div class="jy-ct">${headHtml}</div>${lead ? `<p class="jy-subt">${lines(lead)}</p>` : ''}</div>
+  <div class="jy-opener jy-sec"><div class="jy-leak" aria-hidden="true"></div>${extra}${nearLine(n)}<div class="jy-mg"></div><div class="jy-ct">${headHtml}</div>${said(lead)}</div>
 ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no" aria-hidden="true"><b>0${n}</b><span>${esc(c.rail[k])}</span></div></div><div class="jy-ct">${bodyHtml}</div></div>\n` : ''}</section>`;
   };
   // (a required field says right under it what to fix, when it needs fixing)
@@ -97,7 +105,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // ---- the chapters ----
   const start = chapter(1, 'id="home" data-ch="pro"',
     `<p class="jy-eyebrow">TALETONE MUSIC · ${esc(member.name)}</p>${route === '/' ? '<h1' : '<p'} class="jy-ctl jy-tagline">${esc(home.tagline)}${route === '/' ? '</h1>' : '</p>'}`,
-    c.letter, '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
+    '', '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
   const dawn = `<div class="jy-dawn" aria-hidden="true"><div class="jy-specks">${specks(12, 911)}</div></div>`;
 
   const about = chapter(2, 'id="intro" data-ch="tale"', title('tale', '/about/'), c.intro.hello, `<p class="jy-sub" id="jy-hello">${esc(member.tagline || '')}</p>
@@ -118,23 +126,24 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   const approach = chapter(3, 'id="approach" data-ch="tone"', title('tone', '/approach/'), '', `<div class="jy-steps" id="jy-creed">${c.steps.map((s) => { const [n, w] = s.label.split(' · '); return `<div class="jy-step"><span class="jy-step-n">${esc(n)}</span><div><span class="jy-step-l">${esc(w || '')}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`; }).join('')}</div>
     ${caseHtml}`);
 
-  // the record as the site keeps it: the featured three in their order as scenes (the cover in front of its own
-  // light), then every other work, newest first (the script shows them a dozen at a time)
+  // the record as a gallery of squares (each cover fills its own): the featured three large, two by two, in their
+  // order, then every other work small, newest first (the script shows them a dozen at a time). Above it, one line: the
+  // songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a shelf) and the history.
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  const workList = works.map((w) => (w.pinned
-    ? `<li class="jy-wk pin" data-slug="${esc(w.slug)}"><a class="jy-scene" href="${workHref(w)}" data-open="${esc(w.slug)}"><span class="jy-sbg" aria-hidden="true"></span><img src="/${esc(w.image || w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx"><span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>${workText(w)}</span></a></li>`
-    : `<li class="jy-wk" data-slug="${esc(w.slug)}"><a class="jy-work" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${workText(w)}</span></a></li>`)).join('\n');
+  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a></li>`).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
-  const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<ol class="jy-works" id="jy-works" aria-label="${esc(c.discography)}">
+  const units = c.tabUnits || {};
+  const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
+    <div class="jy-gal"><ol class="jy-works" id="jy-works" aria-label="${esc(c.discography)}">
 ${workList}
-    </ol>
+    </ol></div>
     <button class="jy-morebtn" id="jy-more-works" type="button" hidden>${esc(c.more)} <span></span></button>
-    <p class="jy-others"><span class="jy-others-n">${esc(c.tabs.songs)} <small>${songCount}${esc((c.tabUnits || {}).songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-btn jy-btn-quiet" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc((c.tabUnits || {})[k] || '')}</small></button>`).join('')}<button type="button" class="jy-btn jy-btn-quiet" data-history="">${esc(wm.historyLabel || c.history)}</button></p>
     <div class="jy-extra">${extras.map((g) => `<details><summary>${esc(c.tabs[g.key === 'mixWorks' ? 'mix' : 'etc'])} · ${g.items.length}</summary><p>${esc(g.note)}</p><ul>${g.items.map((it) => `<li><b>${esc(it.title)}</b> · ${esc(it.artist)}${it.cover ? ` · ${esc(g.coverTag)}` : ''}${it.own ? ` · ${esc(c.ownSong)}` : ''} · ${esc(it.roles)}${it.dateText ? ` · <time datetime="${esc(it.date)}">${esc(it.dateText)}</time>` : ''}${it.yt ? ` <a href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener">YouTube ${outIcon}</a>` : ''}</li>`).join('')}</ul></details>`).join('')}</div>`);
 
-  // the inquiry: the line has come as far as today
+  // the inquiry: the line has come as far as today. Its first words: these songs began as someone's line of story; one
+  // place on this record is still open; shall we write what goes there, together
   const f = c.form;
-  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), c.contactTitle, `<p class="jy-now" id="jy-now"></p>
+  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.empty, c.contactTitle], `<p class="jy-now" id="jy-now"></p>
     <form class="jy-form" id="jy-form" novalidate>
       <h3>${esc(f.title)}</h3>
       <div class="jy-row2">${field('jy-f-name', f.nameLabel, '<input id="jy-f-name" name="name" autocomplete="organization">')}${field('jy-f-reply', f.contactLabel, '<input id="jy-f-reply" name="reply" type="email" required="required" autocomplete="email" inputmode="email" aria-describedby="jy-f-reply-err">', true)}</div>

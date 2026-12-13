@@ -39,10 +39,10 @@ const relayoutSoon = () => { clearTimeout(layoutT); layoutT = setTimeout(relayou
 addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; relayoutSoon(); } });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
-// the works: the featured three and the six newest at first, then a dozen more each time "more" is pressed (without
-// script every work is in the list)
+// the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
+// dozen fills whole rows of the gallery, two, four or six across; without script every work is in it)
 const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
-let worksShown = 9;
+let worksShown = 15;
 function showWorks() {
   workRows.forEach((li, i) => { li.hidden = i >= worksShown; });
   const rest = workRows.length - worksShown;

@@ -1,9 +1,9 @@
 /* ---------------- N4ML's line: where it runs down the page ----------------
    It comes down out of the dark at the start, lit, and passes through the daybreak into graphite on paper. It passes
    each chapter's number (a ring by the chapter's name; the first, in the dark, sits in a record's groove). Where
-   someone's story comes to it (a work), their line comes out of the cover, the two twist into one for a while (the
-   song) and theirs goes on its way, fading; around a featured cover and the case it first goes once round the cover,
-   and there N4ML's line takes on colour in short runs of light. The approach shows the same meeting once, slowly:
+   someone's story comes to it (the case, and the first work of each row of the gallery), their line comes out of the
+   cover, the two twist into one for a while (the song) and theirs goes on its way, fading; around the case's cover it
+   first goes once round, and with the case and a featured work N4ML's line takes on colour in short runs of light. The approach shows the same meeting once, slowly:
    alongside (TALE), crossing (TONE), twisted (MUSIC). At the inquiry its end curls, not tied to anyone yet.
    Drawn again whenever the page's size or content changes (onLayout); 54-line-draw shows it as it is reached. */
 const thread = $('#jy-thread'), nearSvg = $('#jy-near'), groovesSvg = $('#jy-grooves');
@@ -25,16 +25,19 @@ function buildLine() {
   const meet = [];
   const steps = $$('.jy-step');
   if (steps.length === 3) { const s = steps.map((e) => topOf(e) + e.offsetHeight / 2); meet.push({ kind: 'approach', s, a: s[0] - 160, b: s[2] + 150, c: '#3b4fb8' }); }
-  const caseCover = $('.jy-ccover');
-  [caseCover, ...$$('#jy-works .jy-wk:not([hidden]) img[data-work]')].filter(Boolean).forEach((img) => {
-    const slug = img.dataset.work, big = img === caseCover || !!img.closest('.jy-scene'), c = coverColours[slug] || '#c4c6cc';
+  const caseCover = $('.jy-ccover'), galLeft = $('#jy-works').getBoundingClientRect().left;
+  // (in the gallery only the square at the left of each row: the others' lines would run under their neighbours)
+  const firsts = $$('#jy-works .jy-wk:not([hidden]) img[data-work]').filter((img) => Math.abs(img.getBoundingClientRect().left - galLeft) < 2);
+  [caseCover, ...firsts].filter(Boolean).forEach((img) => {
+    const slug = img.dataset.work, round = img === caseCover, pin = !round && !!img.closest('.pin'), c = coverColours[slug] || '#c4c6cc';
     const r = img.getBoundingClientRect(), cy = topOf(img) + r.height / 2;
-    if (big) {
+    if (pin) meet.push({ kind: 'work', slug, a: cy - 6, b: cy + (narrow ? 120 : 150), turns: 5, c, from: [r.left - 10, cy], lit: true });
+    else if (round) {
       // once round the cover, a little tighter at the end than at the start, so it reads as a line gone round, not a ring
       const cx = r.left + r.width / 2, gap = narrow ? 10 : 16, rx = r.width / 2 + gap, ry = r.height / 2 + gap, tilt = -0.08, te = 3 * Math.PI - 0.55, ts = te - 2 * Math.PI * 1.12, loop = [];
       for (let k = 0; k <= 140; k++) { const t = k / 140, th = ts + (te - ts) * t, f = 1.07 - 0.07 * t, dx = rx * f * Math.cos(th), dy = ry * f * Math.sin(th); loop.push([cx + dx * Math.cos(tilt) - dy * Math.sin(tilt), cy + dx * Math.sin(tilt) + dy * Math.cos(tilt)]); }
       const a = loop[loop.length - 1][1] + 14;
-      meet.push({ kind: 'work', slug, loop, a, b: a + (narrow ? 120 : 150), turns: 5, c });
+      meet.push({ kind: 'work', slug, loop, a, b: a + (narrow ? 120 : 150), turns: 5, c, lit: true });
     } else meet.push({ kind: 'work', slug, a: cy - 6, b: cy + 70, turns: 3, c, from: [r.left - 10, cy] });
   });
   // N4ML's line, from the top of the page down to today; it moves aside a little in each twist, as the other does
@@ -73,17 +76,17 @@ function buildLine() {
       bez(tail, [bx, q.b], [bx - 2, q.b + 14], [lerp(bx, ex, 0.5), ey - 8], [ex, ey]);
       parts.push([body, 'on'], [tail, 'out']);
       const top = q.loop ? Math.min(...q.loop.map((p) => p[1])) : q.a, st = strand(parts, narrow ? 1.8 : 2, q.c, q.slug, thread);
-      // where a featured work's line and N4ML's twist, the pencil line takes on colour, in short runs of light, with a
-      // few quick strokes beside it where the hand went fast
-      if (q.loop) {
+      // where the case's or a featured work's line and N4ML's twist, the pencil line takes on colour, in short runs of
+      // light, with a few quick strokes beside it where the hand went fast
+      if (q.lit) {
         const g = mk('g', {}, thread), dd = dOf(P.filter((p) => p[1] >= q.a && p[1] <= q.b));
         mk('path', { d: dd, fill: 'none', stroke: q.c, 'data-c': q.slug, 'stroke-width': narrow ? 7 : 10, opacity: 0.22, 'stroke-linecap': 'round', 'stroke-dasharray': '16 22 7 28 24 14 5 30' }, g);
         mk('path', { d: dd, fill: 'none', stroke: q.c, 'data-c': q.slug, 'stroke-width': narrow ? 2.8 : 3.6, 'stroke-linecap': 'round', 'stroke-dasharray': '16 22 7 28 24 14 5 30' }, g);
         mk('path', { d: dd, fill: 'none', stroke: '#a9b6ff', 'stroke-width': narrow ? 2.4 : 3, 'stroke-linecap': 'round', 'stroke-dasharray': '6 40 12 34 4 46', 'stroke-dashoffset': 21 }, g);
         for (let k = 0; k < 4; k++) { const hx = ax - 14 - k * 4.5, hy = q.a + 10 + k * 5, L = 10 + noise(k + q.a) * 14; mk('path', { d: `M${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx - L).toFixed(1)} ${(hy + L * 0.36).toFixed(1)}`, stroke: '#141c30', 'stroke-width': 0.9, opacity: 0.5, 'stroke-linecap': 'round' }, g); }
-        g.style.opacity = 0; st.lights = g; st.lightAt = (st.ps[0].L + st.ps[1].L + st.ps[2].L) / st.L;
+        g.style.opacity = 0; st.lights = g; st.lightAt = q.loop ? (st.ps[0].L + st.ps[1].L + st.ps[2].L) / st.L : 0.25;
       }
-      strands.push({ s: st, a: top - innerHeight * 0.12, span: q.loop ? 560 : 300 });
+      strands.push({ s: st, a: top - innerHeight * 0.12, span: q.loop ? 560 : q.lit ? 400 : 300 });
     } else {
       const s = q.s, off = narrow ? 12 : 24, head = [];
       for (let y = q.a; y <= s[0]; y += 4) head.push([lane(y) + off, y]);

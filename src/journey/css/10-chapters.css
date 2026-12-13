@@ -23,6 +23,10 @@ html{scroll-padding-top:var(--jy-top)}
 /* its first sentence, said as a subtitle at the foot of the frame */
 .jy-subt{position:absolute;left:0;right:0;bottom:8vh;z-index:1;padding:0 var(--jy-gut);text-align:center;font-size:clamp(18px,1.55vw,24px);line-height:1.75;letter-spacing:-.005em;transition:opacity 1.2s .8s,filter 1.2s .8s}
 .jy-js .jy-chap:not(.in) .jy-subt{opacity:0;filter:blur(6px)}
+/* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
+.jy-subt-s span{display:block}
+.jy-subt-s span+span{margin-top:.3em}
+@media (min-width:761px){.jy-subt-s br{display:none}}
 /* light coming in at the edge of the frame, in the colours of the CD light */
 .jy-leak{position:absolute;inset:0;pointer-events:none}
 .jy-leak::before{content:"";position:absolute;width:68vw;height:68vw;right:-26vw;top:-30vw;border-radius:50%;
@@ -41,14 +45,13 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-no span{display:block;margin-top:10px;font-size:var(--tt-fs-caption);letter-spacing:.16em;color:var(--tt-ink-muted)}
 .jy-body .jy-ct{padding-block:2vh 18vh}
 
-/* 01 the start: a title sequence in the dark. The line comes down, the name comes into focus, the letter is said */
+/* 01 the start: a title sequence in the dark. The line comes down, the name comes into focus */
 #home .jy-opener{border-top:0;min-height:100svh;color:var(--tt-on-ink)}
 #home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 22vh}
 .jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px;transition:opacity 1.4s .6s}
 .jy-js #home:not(.in) .jy-eyebrow{opacity:0}
 .jy-tagline{font-size:clamp(40px,5.6vw,92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
 #home .jy-ctl{--jy-fringe:-1px 0 rgba(125,140,255,.6),1px 0 rgba(224,179,255,.45);transition-delay:1.1s}
-#home .jy-subt{color:var(--tt-on-ink);text-shadow:0 1px 16px rgba(0,0,0,.7);transition-delay:2.5s}
 #home .jy-leak::before{right:-30vw;top:-36vw;opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
 .jy-dawn{position:relative;height:48vh;overflow:hidden}
 /* the night and the daybreak are the page's own ground with script (under the line, 40-line-and-film); without it
