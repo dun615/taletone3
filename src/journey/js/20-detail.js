@@ -4,10 +4,6 @@ const story = $('#jy-story'), storyBox = $('.jy-box', story), playBtn = $('#jy-p
 let storyWork = null, storyReturn = null, untrapStory = null;
 // who made it (the work's byline: the founder N4ML's own work, or N4ML (TALETONE MUSIC)), then its roles
 function roleLine(roles, byline) { const who = (COPY.bylines || {})[byline] || ''; return [who, ...(roles || []).map((r) => COPY.roles[r])].filter(Boolean).join(' · '); }
-// the making of the song (what the record's card says at a glance); mixing, mastering, recording and editing are in
-// the detail and on the Sound Engineering shelf
-const MAKING = ['produce', 'compose', 'arrange', 'lyrics'];
-const makingLine = (roles, byline) => roleLine((roles || []).filter((r) => MAKING.includes(r)), byline);
 // ---- videos: a YouTube card or the detail's screen turns into the player in place ----
 const ytWatch = (id) => `https://www.youtube.com/watch?v=${id}`;
 function embed(box, id, title) {

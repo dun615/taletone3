@@ -51,9 +51,8 @@ builds them; locally, `npm run build`.
 | `src/journey/js/` | The page's script, in parts (below). |
 | `src/journey/css/` | The page's styles, in parts (below). |
 | `assets/works/` | Covers (`*-1024.webp`, small `*-w320.webp`) and sounds (`*.mp3`). |
-| `assets/phone/phone-back.webp` | The back of the phone, the character designer's drawing (984 × 1747). The page no longer shows a phone; the file is kept. |
 | `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one: in the top bar, `-paper` while the bar is over the night and `-ink` on paper, and once at the foot of the page). The name is never set in type. In the profile the mark is ink on a circle of the CD light, the profile picture's form. |
-| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c, Chiron GoRound TC: subsets, `LICENSES.txt`), app icons, link previews, the old lock screen's film (no longer shown; kept). |
+| `assets/fonts/`, `assets/icons/`, `assets/social/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c, Chiron GoRound TC: subsets, `LICENSES.txt`), app icons, link previews. |
 | `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules; every `journey` word translated, and none that nothing shows any more). |
 | `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens (it opens at its chapter, the line is drawn), the whole page scrolled, a work's story opened and its record played, the inquiry; load budgets. |
 | `.github/workflows/` | `site-validation.yml` on every push; `deploy.yml` on `main`: build, check, publish. |

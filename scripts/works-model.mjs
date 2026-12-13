@@ -24,7 +24,7 @@
 
 export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',
   'fit', 'posX', 'posY', 'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
-  'translations', 'roles', 'field', 'pinned', 'officialCovers', 'origin', 'titles', 'cdZoom', 'byline'];
+  'translations', 'roles', 'pinned', 'officialCovers', 'origin', 'titles', 'cdZoom', 'byline'];
 export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'audio', 'fit', 'posX',
   'posY', 'versions', 'youtube', 'translations', 'roles', 'titles', 'cdZoom'];
 export const KINDS = ['single', 'multilingual', 'album'];

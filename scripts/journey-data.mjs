@@ -52,7 +52,7 @@ export function journeyWorks(worksData, lang, creditRoles) {
     const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { cdZoom: t.cdZoom || tu.cdZoom, title: tu.title, audio: tu.audio, gain: gainOf(tu.audio), roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
-    return { slug: w.slug, ...u, byline: w.byline, roles, gain: gainOf(w.audio), field: w.field || 'original', kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
+    return { slug: w.slug, ...u, byline: w.byline, roles, gain: gainOf(w.audio), kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
     // the featured works (pinned 1, 2, 3) open the record in their order; the rest follow, newest first
   }).sort((a, b) => (a.pinned || 1e3) - (b.pinned || 1e3) || b.date.localeCompare(a.date));
 }
@@ -66,7 +66,7 @@ export function journeyCopy(site, lang) {
   const members = merge(site.membersMeta, lang), footer = merge(site.footerMeta, lang);
   const intro = { hello: plain(members.subtitle), typesLabel: plain(members.typesLabel), types: [projects.audienceGameTitle, projects.audienceCreatorTitle, projects.audienceAnimationTitle].map(plain), creed: plain(String(footer.tagline || '').split(' · ')[0]).replace(/, /, ',\n') };
   const cs = (projects.proof && projects.proof.case) || null;
-  return { ...j, intro, caseStudy: cs, rail: j.rail || site.journey.rail, fields: j.fields || site.journey.fields, roles: j.roles || site.journey.roles, steps: rows, form, mail: { email: contact.email, formKey: contact.formKey, mailSubject: contact.mailSubject } };
+  return { ...j, intro, caseStudy: cs, rail: j.rail || site.journey.rail, roles: j.roles || site.journey.roles, steps: rows, form, mail: { email: contact.email, formKey: contact.formKey, mailSubject: contact.mailSubject } };
 }
 
 // The other work, built as the live Discography's Sound Engineering and ETC tabs: Sound Engineering lists

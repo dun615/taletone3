@@ -116,22 +116,18 @@
     "tagline": "우리의 이야기가 음악이 되는 곳",
     "translations": {
       "en": {
-        "tagline": "Where our story becomes music.",
-        "contactCtaLabel": "Project inquiry"
+        "tagline": "Where our story becomes music."
       },
       "jp": {
-        "tagline": "私たちの物語が、音楽になる場所。",
-        "contactCtaLabel": "プロジェクトのご相談"
+        "tagline": "私たちの物語が、音楽になる場所。"
       },
       "kr": {
         "tagline": "우리의 이야기가 음악이 되는 곳"
       },
       "zh": {
-        "tagline": "我们的故事，成为音乐的地方。",
-        "contactCtaLabel": "项目咨询"
+        "tagline": "我们的故事，成为音乐的地方。"
       }
-    },
-    "contactCtaLabel": "프로젝트 문의"
+    }
   },
   "projects": {
     "translations": {
@@ -1610,15 +1606,8 @@
     "failed": "보내지 못했습니다. 메일 앱으로 이어서 보내겠습니다.",
     "listen": "듣기",
     "pause": "일시정지",
-    "next": "다음 곡",
-    "songs": "곡",
     "roleCaption": "역할",
     "all": "전체",
-    "fields": {
-      "game": "게임·애니·웹툰",
-      "artist": "버추얼·아티스트",
-      "original": "오리지널·기타"
-    },
     "roles": {
       "produce": "프로듀싱",
       "compose": "작곡",
@@ -1630,7 +1619,6 @@
       "rec": "레코딩"
     },
     "close": "닫기",
-    "filter": "필터",
     "tabs": {
       "songs": "음악 제작",
       "mix": "사운드 엔지니어링",
@@ -1690,15 +1678,8 @@
         "failed": "It didn't send, so we'll continue in your mail app.",
         "listen": "Listen",
         "pause": "Pause",
-        "next": "Next song",
-        "songs": "songs",
         "roleCaption": "Role",
         "all": "All",
-        "fields": {
-          "game": "Games, anime & webtoon",
-          "artist": "Virtual & artists",
-          "original": "Originals & more"
-        },
         "roles": {
           "produce": "Production",
           "compose": "Composition",
@@ -1710,7 +1691,6 @@
           "rec": "Recording"
         },
         "close": "Close",
-        "filter": "Filter",
         "tabs": {
           "songs": "Music production",
           "mix": "Sound engineering",
@@ -1787,15 +1767,8 @@
         "failed": "送信できなかったため、メールアプリで続けてお送りします。",
         "listen": "聴く",
         "pause": "一時停止",
-        "next": "次の曲",
-        "songs": "曲",
         "roleCaption": "担当",
         "all": "すべて",
-        "fields": {
-          "game": "ゲーム・アニメ・ウェブトゥーン",
-          "artist": "バーチャル・アーティスト",
-          "original": "オリジナル・その他"
-        },
         "roles": {
           "produce": "プロデュース",
           "compose": "作曲",
@@ -1807,7 +1780,6 @@
           "rec": "レコーディング"
         },
         "close": "閉じる",
-        "filter": "フィルター",
         "tabs": {
           "songs": "音楽制作",
           "mix": "サウンドエンジニアリング",
@@ -1884,15 +1856,8 @@
         "failed": "发送失败，将改用邮件应用继续发送。",
         "listen": "收听",
         "pause": "暂停",
-        "next": "下一首",
-        "songs": "首",
         "roleCaption": "职责",
         "all": "全部",
-        "fields": {
-          "game": "游戏·动画·网络漫画",
-          "artist": "虚拟·艺人",
-          "original": "原创·其他"
-        },
         "roles": {
           "produce": "制作",
           "compose": "作曲",
@@ -1904,7 +1869,6 @@
           "rec": "录音"
         },
         "close": "关闭",
-        "filter": "筛选",
         "tabs": {
           "songs": "音乐制作",
           "mix": "音频工程",
