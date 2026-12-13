@@ -496,12 +496,32 @@
   },
   "footerMeta": {
     "tagline": "이야기는 빛깔이 되고, 빛깔은 음악이 됩니다 · A tale becomes a tone.",
+    "business": {
+      "name": "테일톤뮤직",
+      "representative": "노사무엘",
+      "number": "392-92-01752"
+    },
+    "businessLabels": {
+      "name": "사업자명",
+      "representative": "대표자명",
+      "number": "사업자번호"
+    },
     "translations": {
       "en": {
-        "tagline": "A tale becomes a tone, and the tone becomes music."
+        "tagline": "A tale becomes a tone, and the tone becomes music.",
+        "businessLabels": {
+          "name": "Business name",
+          "representative": "Representative",
+          "number": "Business registration no."
+        }
       },
       "jp": {
-        "tagline": "物語は色になり、その色は音楽になる · A tale becomes a tone."
+        "tagline": "物語は色になり、その色は音楽になる · A tale becomes a tone.",
+        "businessLabels": {
+          "name": "事業者名",
+          "representative": "代表者名",
+          "number": "事業者登録番号"
+        }
       }
     }
   },

@@ -48,6 +48,7 @@
   .jy-row2{grid-template-columns:minmax(0,1fr)}
   .jy-foot{padding-block:48px 120px}
   .jy-foot .jy-ct{grid-template-columns:minmax(0,1fr);gap:24px}
+  .jy-foot-biz{flex-direction:column}
   .jy-sub{font-size:24px}
   .jy-case h3{font-size:24px}
 }

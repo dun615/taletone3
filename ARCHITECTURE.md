@@ -98,7 +98,8 @@ its five chapters into one button that opens them as a list (`00-base`), so the 
 chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
 many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the
-lockup and tagline, the five chapters and the mail address. Motion stays where it says something: the bar's
+lockup and tagline, the five chapters and the mail address, and at its very foot the business's registration (`footerMeta.business`:
+name, representative and number as registered, labelled in the page's language by `businessLabels`). Motion stays where it says something: the bar's
 list opens out of its button and the player rises from the screen's bottom edge (both under 300ms, a fade alone with
 reduced motion); everything else that moves belongs to the line and the film.
 
