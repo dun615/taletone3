@@ -110,7 +110,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
     return `<li${/^\s/.test(line) ? ' class="jy-cr-sub"' : ''}><b>${esc(work)}</b>${roles ? `<span>${esc(roles)}</span>` : ''}</li>`;
   }).join('');
   const langLinks = [['kr', '', 'KR', '한국어', 'ko'], ['en', '/en', 'EN', 'English', 'en'], ['jp', '/ja', 'JP', '日本語', 'ja'], ['zh', '/zh', 'ZH', '简体中文', 'zh-Hans']]
-    .map(([key, p, short, name, iso]) => `<a href="${p}${route}" hreflang="${iso}" lang="${iso}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
+    .map(([key, p, short, name, iso]) => `<a href="${p}${route}" data-base="${p}" hreflang="${iso}" lang="${iso}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
 
   // ---- the chapters ----
   const start = chapter(1, 'id="home" data-ch="pro"',

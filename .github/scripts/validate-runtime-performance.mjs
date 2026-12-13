@@ -492,6 +492,26 @@ async function runFunctionalMatrix(chrome, origin) {
   return checks;
 }
 
+// the language switch keeps the chapter: from the Korean about to each other language's, and from the last back
+async function runLanguageSwitch(chrome, origin) {
+  const checks = [];
+  const { client, close } = await openTab(chrome, functionalViewports[0]);
+  try {
+    const hops = [...languages.slice(1).map(([, prefix, iso]) => ['', iso, prefix]), [languages.at(-1)[1], 'ko', '']];
+    for (const [from, iso, to] of hops) {
+      await go(client, `${origin}${from}/about/`, 1_200);
+      const loaded = client.waitFor('Page.loadEventFired');
+      const found = await evaluate(client, `(() => { const a = document.querySelector('.jy-langtog a[hreflang="${iso}"]'); if (!a) return false; a.click(); return true; })()`);
+      assert(found, `${from || '/'}about: no ${iso} link in the language switch`);
+      await loaded; await sleep(400);
+      const path = await evaluate(client, 'location.pathname');
+      assert(path === `${to}/about/`, `${from || ''}/about/ -> ${iso}: landed on ${path}, expected ${to}/about/`);
+      checks.push(`${from || '/kr'} -> ${iso}`);
+    }
+  } finally { await close(); }
+  return checks;
+}
+
 // the whole story by scrolling (desktop and phone), a record played, and the inquiry refusing an empty form
 async function runInteractionSmoke(chrome, origin) {
   const checks = [];
@@ -558,6 +578,7 @@ try {
   }
   const functionalChecks = await runFunctionalMatrix(chrome, serverHandle.origin);
   const interactionChecks = await runInteractionSmoke(chrome, serverHandle.origin);
+  interactionChecks.push(...await runLanguageSwitch(chrome, serverHandle.origin));
   console.table(results.map(({ key, cold, warm, idle }) => ({
     case: key, requests: cold.requestCount, firstParty: cold.firstPartyRequestCount, googleFonts: cold.googleFontRequestCount,
     coldKB: Math.round(cold.transferBytes / 1024), warmFirstPartyKB: Math.round(warm.firstPartyTransferBytes / 1024),
