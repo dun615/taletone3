@@ -1598,22 +1598,9 @@
     "J4NMMHSf5Og": "2018-09-08"
   },
   "journey": {
-    "notifyFrom": "TALETONE",
-    "notify": "이야기 세계 속으로",
-    "enterLabel": "이야기 세계에 접속하기",
-    "chapterLabels": [
-      "Prologue",
-      "Tale",
-      "Tone",
-      "Music",
-      "Record",
-      "Epilogue"
-    ],
     "letter": "이 노래들도 처음에는,\n누군가가 건넨 한 줄의 이야기였습니다.",
     "found": "그렇게 한 땀 한 땀 엮어 낸\n이야기의 소리들을 만나러 갈까요?",
-    "turnHint": "오선보를 따라 한 곡씩, 그 안에 담긴 이야기를 만나 보세요.",
-    "empty": "그리고 이 음반에는,\n아직 비워 둔 한 자리가 있습니다.",
-    "contactTitle": "그 자리에 담을 이야기를,\n함께 써 내려가 볼까요?",
+    "contactTitle": "다음 노래가 될 이야기를,\n함께 써 내려가 볼까요?",
     "more": "더 보기",
     "send": "문의 보내기",
     "needProject": "프로젝트를 한 줄로 소개해 주세요.",
@@ -1621,16 +1608,10 @@
     "sending": "보내는 중입니다.",
     "received": "문의를 전송했습니다. 확인 후 메일로 답장드리겠습니다.",
     "failed": "보내지 못했습니다. 메일 앱으로 이어서 보내겠습니다.",
-    "rewind": "처음부터 다시 듣기",
     "listen": "듣기",
     "pause": "일시정지",
-    "detail": "상세보기",
-    "prev": "이전 곡",
     "next": "다음 곡",
     "songs": "곡",
-    "recordView": "CD로 보기",
-    "listView": "목록으로 보기",
-    "fieldCaption": "분야",
     "roleCaption": "역할",
     "all": "전체",
     "fields": {
@@ -1650,7 +1631,6 @@
     },
     "close": "닫기",
     "filter": "필터",
-    "writeUs": "문의 작성하기",
     "tabs": {
       "songs": "음악 제작",
       "mix": "사운드 엔지니어링",
@@ -1662,7 +1642,6 @@
       "mix": "건",
       "etc": "건"
     },
-    "countLabel": "작품",
     "ownSong": "직접 만든 곡",
     "video": "영상 재생",
     "covers": "공식 버전 · 커버",
@@ -1686,11 +1665,9 @@
     "credits": "크레딧",
     "tracks": "트랙",
     "youtube": "YouTube에서 보기",
-    "menu": "메뉴",
     "chapters": "챕터",
     "home": "처음으로",
     "discography": "디스코그래피",
-    "profile": "프로필",
     "languages": "언어",
     "featured": "주요 크레딧",
     "people": "파트너",
@@ -1701,13 +1678,9 @@
     "skip": "본문으로 건너뛰기",
     "translations": {
       "en": {
-        "notify": "Into the world of stories",
-        "enterLabel": "Enter the screen",
         "letter": "Every one of these songs\nbegan as a single line someone shared.",
         "found": "Shall we go and meet the sounds\nof stories woven stitch by stitch?",
-        "turnHint": "Follow the staff one song at a time, and meet the story in each.",
-        "empty": "And on this record,\none place is still left open.",
-        "contactTitle": "Shall we write the story\nthat belongs there, together?",
+        "contactTitle": "Shall we write the story\nof the next song, together?",
         "more": "Show more",
         "send": "Send inquiry",
         "needProject": "Please describe your project in one line.",
@@ -1715,16 +1688,10 @@
         "sending": "Sending.",
         "received": "Your inquiry has been sent. We'll read it and reply by email.",
         "failed": "It didn't send, so we'll continue in your mail app.",
-        "rewind": "Listen again from the start",
         "listen": "Listen",
         "pause": "Pause",
-        "detail": "Details",
-        "prev": "Previous song",
         "next": "Next song",
         "songs": "songs",
-        "recordView": "CD view",
-        "listView": "List view",
-        "fieldCaption": "Field",
         "roleCaption": "Role",
         "all": "All",
         "fields": {
@@ -1744,7 +1711,6 @@
         },
         "close": "Close",
         "filter": "Filter",
-        "writeUs": "Write to us",
         "tabs": {
           "songs": "Music production",
           "mix": "Sound engineering",
@@ -1756,7 +1722,6 @@
           "mix": " works",
           "etc": " works"
         },
-        "countLabel": "Work",
         "ownSong": "Original",
         "video": "Play video",
         "covers": "Official versions & covers",
@@ -1780,11 +1745,9 @@
         "credits": "Credits",
         "tracks": "Tracks",
         "youtube": "Watch on YouTube",
-        "menu": "Menu",
         "chapters": "Chapters",
         "home": "Back to the start",
         "discography": "Discography",
-        "profile": "Profile",
         "languages": "Language",
         "featured": "Selected credits",
         "people": "Partners",
@@ -1793,7 +1756,6 @@
         "education": "Education",
         "sns": "Instagram",
         "skip": "Skip to content",
-        "albumTracks": "Tracks",
         "rail": {
           "pro": "Start",
           "tale": "About",
@@ -1802,45 +1764,20 @@
           "epi": "Contact"
         },
         "profileOpen": "View profile",
-        "service": "Music for games, virtual artists and animation",
-        "listenNow": "Listen now",
-        "tapHint": "Tap the phone",
-        "skipScene": "Skip",
         "copyLink": "Copy link",
         "copied": "Copied",
         "inquire": "Project inquiry",
-        "goOnAsk": "Shall we go on?",
         "playerLabel": "Now playing",
         "featuredLabel": "Featured",
-        "rooms": {
-          "tale": {
-            "title": "About",
-            "sub": "The one who makes the story with you"
-          },
-          "tone": {
-            "title": "Approach",
-            "sub": "How a story takes on its color"
-          },
-          "case": {
-            "title": "Case study",
-            "sub": "A real project"
-          }
-        },
-        "notifyTitle": "Invitation",
-        "enterAction": "Enter",
         "bylines": {
           "founder": "Work by N4ML",
           "company": "N4ML (TALETONE MUSIC)"
         }
       },
       "jp": {
-        "notify": "物語の世界へ",
-        "enterLabel": "画面に入る",
         "letter": "この歌たちも最初は、\n誰かが届けてくれた一行の物語でした。",
         "found": "そうして一針ずつ紡いだ\n物語の音に、会いに行きましょうか？",
-        "turnHint": "五線譜をたどって一曲ずつ、込められた物語に出会ってみてください。",
-        "empty": "そしてこのレコードには、\nまだ空けてある場所がひとつあります。",
-        "contactTitle": "そこに込める物語を、\n一緒に綴ってみませんか？",
+        "contactTitle": "次の歌になる物語を、\n一緒に綴ってみませんか？",
         "more": "もっと見る",
         "send": "お問い合わせを送る",
         "needProject": "プロジェクトを一行で教えてください。",
@@ -1848,16 +1785,10 @@
         "sending": "送信しています。",
         "received": "お問い合わせを送信しました。確認のうえ、メールにてご返信いたします。",
         "failed": "送信できなかったため、メールアプリで続けてお送りします。",
-        "rewind": "最初からもう一度聴く",
         "listen": "聴く",
         "pause": "一時停止",
-        "detail": "詳しく",
-        "prev": "前の曲",
         "next": "次の曲",
         "songs": "曲",
-        "recordView": "CDで見る",
-        "listView": "リストで見る",
-        "fieldCaption": "分野",
         "roleCaption": "担当",
         "all": "すべて",
         "fields": {
@@ -1877,7 +1808,6 @@
         },
         "close": "閉じる",
         "filter": "フィルター",
-        "writeUs": "お問い合わせを書く",
         "tabs": {
           "songs": "音楽制作",
           "mix": "サウンドエンジニアリング",
@@ -1889,7 +1819,6 @@
           "mix": "件",
           "etc": "件"
         },
-        "countLabel": "作品",
         "ownSong": "自作曲",
         "video": "動画を再生",
         "covers": "公式バージョン・カバー",
@@ -1913,11 +1842,9 @@
         "credits": "クレジット",
         "tracks": "トラック",
         "youtube": "YouTubeで見る",
-        "menu": "メニュー",
         "chapters": "チャプター",
         "home": "最初に戻る",
         "discography": "ディスコグラフィー",
-        "profile": "プロフィール",
         "languages": "言語",
         "featured": "主なクレジット",
         "people": "パートナー",
@@ -1926,7 +1853,6 @@
         "education": "学歴",
         "sns": "Instagram",
         "skip": "本文へ移動",
-        "albumTracks": "収録曲",
         "rail": {
           "pro": "はじまり",
           "tale": "紹介",
@@ -1935,45 +1861,20 @@
           "epi": "お問い合わせ"
         },
         "profileOpen": "プロフィールを見る",
-        "service": "ゲーム・バーチャル・アニメーションの音楽制作",
-        "listenNow": "音楽を聴く",
-        "tapHint": "スマホをタップしてみてください",
-        "skipScene": "スキップ",
         "copyLink": "リンクをコピー",
         "copied": "コピーしました",
         "inquire": "プロジェクトのご相談",
-        "goOnAsk": "次へ進みますか？",
         "playerLabel": "再生中の曲",
         "featuredLabel": "代表作",
-        "rooms": {
-          "tale": {
-            "title": "紹介",
-            "sub": "物語を一緒につくる人"
-          },
-          "tone": {
-            "title": "アプローチ",
-            "sub": "物語に色をまとわせる方法"
-          },
-          "case": {
-            "title": "事例",
-            "sub": "実際のプロジェクト"
-          }
-        },
-        "notifyTitle": "招待状",
-        "enterAction": "入る",
         "bylines": {
           "founder": "Work by N4ML",
           "company": "N4ML (TALETONE MUSIC)"
         }
       },
       "zh": {
-        "notify": "走进故事的世界",
-        "enterLabel": "进入故事的世界",
         "letter": "这些歌最初，\n也只是有人递来的一行故事。",
         "found": "要不要去见见那些\n一针一线编织出的故事之声？",
-        "turnHint": "沿着五线谱一首一首地，去遇见每首歌里的故事。",
-        "empty": "而这张唱片上，\n还留着一个空位。",
-        "contactTitle": "要放进那个位置的故事，\n要不要一起写下去？",
+        "contactTitle": "将成为下一首歌的故事，\n要不要一起写下去？",
         "more": "查看更多",
         "send": "发送咨询",
         "needProject": "请用一句话介绍您的项目。",
@@ -1981,16 +1882,10 @@
         "sending": "正在发送。",
         "received": "咨询已发送。确认后我们会通过邮件回复您。",
         "failed": "发送失败，将改用邮件应用继续发送。",
-        "rewind": "从头再听一遍",
         "listen": "收听",
         "pause": "暂停",
-        "detail": "查看详情",
-        "prev": "上一首",
         "next": "下一首",
         "songs": "首",
-        "recordView": "以CD查看",
-        "listView": "以列表查看",
-        "fieldCaption": "领域",
         "roleCaption": "职责",
         "all": "全部",
         "fields": {
@@ -2010,7 +1905,6 @@
         },
         "close": "关闭",
         "filter": "筛选",
-        "writeUs": "填写咨询",
         "tabs": {
           "songs": "音乐制作",
           "mix": "音频工程",
@@ -2022,7 +1916,6 @@
           "mix": "项",
           "etc": "项"
         },
-        "countLabel": "作品",
         "ownSong": "原创曲",
         "video": "播放视频",
         "covers": "官方版本 · 翻唱",
@@ -2046,11 +1939,9 @@
         "credits": "制作人员",
         "tracks": "曲目",
         "youtube": "在 YouTube 上观看",
-        "menu": "菜单",
         "chapters": "章节",
         "home": "回到开头",
         "discography": "作品目录",
-        "profile": "简介",
         "languages": "语言",
         "featured": "主要参与作品",
         "people": "合作伙伴",
@@ -2059,7 +1950,6 @@
         "education": "学历",
         "sns": "Instagram",
         "skip": "跳到正文",
-        "albumTracks": "收录曲目",
         "rail": {
           "pro": "开始",
           "tale": "介绍",
@@ -2068,39 +1958,17 @@
           "epi": "咨询"
         },
         "profileOpen": "查看简介",
-        "service": "游戏 · 虚拟 · 动画音乐制作",
-        "listenNow": "收听音乐",
-        "tapHint": "请点一下手机",
-        "skipScene": "跳过",
         "copyLink": "复制链接",
         "copied": "已复制",
         "inquire": "项目咨询",
-        "goOnAsk": "要继续往下吗？",
         "playerLabel": "正在播放",
         "featuredLabel": "代表作",
-        "rooms": {
-          "tale": {
-            "title": "介绍",
-            "sub": "一起创作故事的人"
-          },
-          "tone": {
-            "title": "工作方式",
-            "sub": "为故事赋予色彩的方式"
-          },
-          "case": {
-            "title": "案例",
-            "sub": "实际项目"
-          }
-        },
-        "notifyTitle": "邀请函",
-        "enterAction": "进入",
         "bylines": {
           "founder": "Work by N4ML",
           "company": "N4ML (TALETONE MUSIC)"
         }
       }
     },
-    "albumTracks": "수록곡",
     "rail": {
       "pro": "처음",
       "tale": "소개",
@@ -2109,32 +1977,11 @@
       "epi": "문의"
     },
     "profileOpen": "프로필 보기",
-    "service": "게임 · 버추얼 · 애니메이션 음악 제작",
-    "listenNow": "음악 듣기",
-    "tapHint": "휴대폰을 눌러 보세요",
-    "skipScene": "건너뛰기",
     "copyLink": "링크 복사",
     "copied": "복사했습니다",
     "inquire": "프로젝트 문의",
-    "goOnAsk": "다음으로 갈까요?",
     "playerLabel": "재생 중인 곡",
     "featuredLabel": "대표작",
-    "rooms": {
-      "tale": {
-        "title": "소개",
-        "sub": "이야기를 함께 만들 사람"
-      },
-      "tone": {
-        "title": "작업 방식",
-        "sub": "이야기에 빛깔을 입히는 방식"
-      },
-      "case": {
-        "title": "사례",
-        "sub": "실제 프로젝트"
-      }
-    },
-    "notifyTitle": "초대장",
-    "enterAction": "접속",
     "bylines": {
       "founder": "Work by N4ML",
       "company": "N4ML (TALETONE MUSIC)"

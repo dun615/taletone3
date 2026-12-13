@@ -153,7 +153,7 @@ ${workList}
   // the inquiry: the line has come as far as the form. Its first words: these songs began as someone's line of story; one
   // place on this record is still open; shall we write what goes there, together
   const f = c.form;
-  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.empty, c.contactTitle], `<form class="jy-form" id="jy-form" novalidate>
+  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.contactTitle], `<form class="jy-form" id="jy-form" novalidate>
       <div class="jy-row2">${field('jy-f-name', f.nameLabel, '<input id="jy-f-name" name="name" autocomplete="organization">')}${field('jy-f-reply', f.contactLabel, '<input id="jy-f-reply" name="reply" type="email" required="required" autocomplete="email" inputmode="email" aria-describedby="jy-f-reply-err">', true)}</div>
       ${field('jy-f-project', f.projectLabel, `<input id="jy-f-project" name="project" required="required" maxlength="60" autocomplete="off" placeholder="${esc(f.projectPlaceholder)}" aria-describedby="jy-f-project-err">`, true)}
       <fieldset class="jy-field"><legend>${esc(f.songLabel)}</legend><div class="jy-chips">${(f.songOptions || []).map((o) => `<label class="jy-chip"><input type="checkbox" name="song" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
@@ -162,7 +162,7 @@ ${workList}
       <p class="jy-form-note">${esc(f.mailNote)}</p>
       <div class="jy-sendrow"><button class="jy-send" type="submit">${esc(c.send)}</button><a class="jy-mail" href="mailto:${esc(c.mail.email)}">${esc(c.mail.email)}</a></div>
       <p class="jy-note" id="jy-note" role="status"></p>
-      <button class="jy-rewind" id="jy-rewind" type="button" hidden><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M8 1L2 6l6 5zM16 1l-6 5 6 5z" fill="currentColor"/></svg>${esc(c.rewind)}</button>
+      <button class="jy-rewind" id="jy-rewind" type="button" hidden><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M8 1L2 6l6 5zM16 1l-6 5 6 5z" fill="currentColor"/></svg>${esc(c.home)}</button>
     </form>`);
 
   return `<!DOCTYPE html>
