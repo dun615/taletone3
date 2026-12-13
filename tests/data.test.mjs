@@ -114,5 +114,7 @@ test('credits say each role in the page\'s language, whichever way a description
   const music = (c) => journeyWorks({ works: [{ ...work, credits: c }] }, 'kr', site.creditRoles, site.creditRoleAliases)[0].credits.split('\n')[0];
   assert.equal(music('Music Written by N4ML\nLyrics Written by RuafKa'), '작곡, 편곡 : N4ML');
   assert.equal(music('Music Written by N4ML\nVocal by Seine'), '작사, 작곡, 편곡 : N4ML');
+  assert.equal(music('음악 : N4ML\n작사 : 티그리스 카닌'), '작곡, 편곡 : N4ML');
+  assert.equal(music('음악 : N4ML'), '작사, 작곡, 편곡 : N4ML');
   for (const [k, v] of Object.entries(site.creditRoleAliases)) for (const r of v.split(/\s*,\s*/)) assert.ok(site.creditRoles[r], `${k} names a role creditRoles has (${r})`);
 });

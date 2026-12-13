@@ -16,9 +16,10 @@ export const merge = (base, lang) => {
 // videos' descriptions use: "Role: Name", "Role - Name", "Role by Name", "Role. Name", in English or Japanese) is said
 // "role : names" in the page's language: site-content.json creditRoles holds each role by its Korean name with its
 // en, jp and zh, creditRoleAliases every other spelling of it (the English and Japanese ones, and the Konglish of some
-// descriptions such as "Vocal Played by" or "Drums Designed by"; one spelling may name several roles, "Music Written"
-// is 작곡, 편곡). The people's names stay as written; a line whose roles are not all known (a track's number and
-// title, a contest, a copyright) stays as it is. "Music Written by" also wrote the lyrics when no line credits them.
+// descriptions such as "Vocal Played by" or "Drums Designed by"). The people's names stay as written; a line whose
+// roles are not all known (a track's number and title, a contest, a copyright) stays as it is. The music alone
+// ("음악 : …", "Music Written by …") is said as composition and arrangement, and the lyrics too when no line credits
+// them.
 const ROLE_SAYS = { kr: ' : ', en: ': ', jp: '：', zh: '：' };
 const ROLE_AND = { kr: ', ', en: ', ', jp: '・', zh: '、' };
 const roleKey = (t) => t.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -38,7 +39,7 @@ function creditsIn(text, lang, roles, aliases = {}) {
     label = label.replace(/\s+by$/i, '').trim();
     if (!label || label.length > 60) return null;
     const whole = known.get(roleKey(label));
-    if (whole) return { roles: whole, music: roleKey(label) === 'music written' };
+    if (whole) return { roles: whole };
     const parts = label.split(/(\s*\/\s*|\s*[,·・&]\s*|\s+및\s+|\s+and\s+)/i);
     const out = parts.flatMap((t, i) => (i % 2 ? [/\//.test(t) ? OR : AND] : known.get(roleKey(t)) || [null]));
     return out.includes(null) ? null : { roles: out };
@@ -61,7 +62,8 @@ function creditsIn(text, lang, roles, aliases = {}) {
   const say = (t) => (t === AND ? ROLE_AND[lang] : t === OR ? ' / ' : lang === 'kr' ? t : roles[t][lang]);
   return lines.map(({ line, said }) => {
     if (!said) return line;
-    const rs = said.music && !lyrics ? ['작사', AND, ...said.roles] : said.roles;
+    const music = said.roles.length === 1 && said.roles[0] === '음악';
+    const rs = music ? [...(lyrics ? [] : ['작사', AND]), '작곡', AND, '편곡'] : said.roles;
     return said.lead + rs.map(say).join('') + ROLE_SAYS[lang] + said.names;
   }).join('\n');
 }
