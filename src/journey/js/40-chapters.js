@@ -1,5 +1,5 @@
 /* ---------------- the chapters: which one is being read (the bar shows it, the address follows it), going to one, the
-   works a dozen at a time (each chapter is written in where the line reaches it: 58-written) ----------------
+   works down to the featured three, then all (each chapter is written in where the line reaches it: 58-written) ----------------
    Two lists the later parts add to: onLayout (run when the page's size or content changes: the line is drawn again)
    and onFrame (run once a frame while the page scrolls: what follows the scroll). */
 const onLayout = [], onFrame = [];
@@ -43,22 +43,52 @@ addEventListener('resize', () => {
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
-// the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
-// dozen fills whole rows of the gallery, two or four across; without script every work is in it)
-const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
-let worksShown = 15;
+// the works: at first the gallery down to the foot of the featured three (they and the small squares beside them, in
+// whole rows), then all the rest when "more" is pressed; without script every work is in it. A square is three
+// across (featured), two (an album) or one, and the grid puts each at the first free place from the top (dense), so
+// the works are placed the same way here to find where the featured three end. The grid is six across or three (a
+// narrow column): the place is found again when that changes
+const worksGrid = $('#jy-works'), workRows = $$('.jy-wk', worksGrid), moreWorks = $('#jy-more-works');
+const spanOf = (li) => (li.classList.contains('pin') ? 3 : li.classList.contains('alb') ? 2 : 1);
+let worksOpen = false, worksShown = 0, worksCols = 6;
+// (the grid's columns as it is laid out now; kept as they were while the record is not shown)
+const colsNow = () => (worksGrid.offsetWidth ? getComputedStyle(worksGrid).gridTemplateColumns.split(' ').length : worksCols);
+// how many of the first works fill the rows down to the foot of the last featured one, leaving no place empty
+function featuredRows(cols) {
+  const taken = [];
+  const lastPin = workRows.reduce((k, li, i) => (li.classList.contains('pin') ? i : k), -1);
+  let squares = 0, foot = 0;
+  for (let i = 0; i < workRows.length; i++) {
+    const li = workRows[i], n = Math.min(spanOf(li), cols);
+    let row = 0;
+    place: for (let r = 0; ; r++) for (let c = 0; c + n <= cols; c++) {
+      let free = true;
+      for (let y = r; y < r + n && free; y++) for (let x = c; x < c + n; x++) if (taken[y] && taken[y][x]) { free = false; break; }
+      if (!free) continue;
+      for (let y = r; y < r + n; y++) { taken[y] = taken[y] || []; for (let x = c; x < c + n; x++) taken[y][x] = 1; }
+      row = r; break place;
+    }
+    squares += n * n;
+    if (li.classList.contains('pin')) foot = Math.max(foot, row + n);
+    if (i >= lastPin && taken.length >= foot && squares === taken.length * cols) return i + 1;
+  }
+  return workRows.length;
+}
 function showWorks() {
+  worksCols = colsNow();
+  worksShown = worksOpen ? workRows.length : featuredRows(worksCols);
   workRows.forEach((li, i) => { li.hidden = i >= worksShown; });
   const rest = workRows.length - worksShown;
   moreWorks.hidden = rest <= 0; $('span', moreWorks).textContent = rest > 0 ? rest : '';
 }
 moreWorks.addEventListener('click', () => {
   const next = workRows[worksShown];
-  worksShown += 12; showWorks(); relayout();
+  worksOpen = true; showWorks(); relayout();
   // (the first of the newly shown takes the focus, so a keyboard goes on from where the list went on)
   if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
 });
 showWorks();
+onLayout.push(() => { if (colsNow() !== worksCols) { showWorks(); relayoutSoon(); } });
 
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {

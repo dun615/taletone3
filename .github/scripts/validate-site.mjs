@@ -47,7 +47,7 @@ for (const lang of languages) for (const route of routes) {
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   try { JSON.parse(ld ? ld[1] : ''); } catch { assert(false, `${file}: structured data is not valid JSON`); }
   for (const ch of CHAPTERS) assert(html.includes(`data-ch="${ch}"`), `${file}: chapter ${ch} missing`);
-  assert((html.match(/class="jy-wk(?: pin)?"/g) || []).length === works.length, `${file}: the record must list every work`);
+  assert((html.match(/class="jy-wk(?: pin| alb)?"/g) || []).length === works.length, `${file}: the record must list every work`);
   assert(duplicateIds(html).length === 0, `${file}: duplicate ids ${duplicateIds(html).join(', ')}`);
   assert(html.includes(`journey.css?v=${hash(assetsCss)}`) && html.includes(`journey.js?v=${hash(assetsJs)}`), `${file}: journey asset versions are not their content hashes`);
   assert(html.length < 160_000, `${file}: document ${html.length} bytes > 160000`);
