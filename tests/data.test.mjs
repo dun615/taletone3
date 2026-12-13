@@ -110,5 +110,9 @@ test('credits say each role in the page\'s language, whichever way a description
     '작편곡 : N4ML', '(IP) 총괄 프로듀서 : 강지 (STELLIVE)', 'Produced by', '© N4ML.']);
   assert.deepEqual(say('en').slice(1, 5), ['Composition: 홍길동', 'Vocals: Seine', 'Drum programming: N4ML', 'Mixing / Mastering: N4ML']);
   assert.deepEqual(say('jp').slice(1, 3), ['作曲：홍길동', '歌：Seine']);
-  for (const [k, v] of Object.entries(site.creditRoleAliases)) assert.ok(site.creditRoles[v], `${k} names a role creditRoles has (${v})`);
+  // ("Music Written by" is composition and arrangement, and the lyrics too when no line credits them)
+  const music = (c) => journeyWorks({ works: [{ ...work, credits: c }] }, 'kr', site.creditRoles, site.creditRoleAliases)[0].credits.split('\n')[0];
+  assert.equal(music('Music Written by N4ML\nLyrics Written by RuafKa'), '작곡, 편곡 : N4ML');
+  assert.equal(music('Music Written by N4ML\nVocal by Seine'), '작사, 작곡, 편곡 : N4ML');
+  for (const [k, v] of Object.entries(site.creditRoleAliases)) for (const r of v.split(/\s*,\s*/)) assert.ok(site.creditRoles[r], `${k} names a role creditRoles has (${r})`);
 });
