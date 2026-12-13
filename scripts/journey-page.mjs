@@ -18,14 +18,17 @@ const lines = (value) => esc(value).replace(/\n/g, '<br>');
 const lockLine = { ink: '/assets/logo/lockup-line-ink.svg', paper: '/assets/logo/lockup-line-paper.svg' };
 // a file's address with its content in it, so a browser drops its old copy when the file changes
 const hashed = (file) => `/${file}?v=${createHash('sha256').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 12)}`;
-// The faces each language reads first, loaded early; the Japanese pages also declare M PLUS Rounded 1c here (the other
-// pages never ask for it). Its Medium (500) answers for bold: it has no 700 (00-base.css).
+// The faces each language reads first, loaded early; the Japanese pages also declare M PLUS Rounded 1c here and the
+// Chinese pages Chiron GoRound TC (the other pages never ask for them). M PLUS's Medium (500) answers for bold: it has
+// no 700 (00-base.css).
 const font = (f) => `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`;
 const MPLUS = [['100 300', 300], ['400', 400], ['500 900', 500]].map(([range, w]) => `@font-face{font-family:"M PLUS Rounded 1c";font-style:normal;font-weight:${range};font-display:swap;src:url(/assets/fonts/mplus-rounded-${w}.woff2) format("woff2")}`).join('');
+const CHIRON = [['100 300', 300], ['400', 400], ['500 900', 700]].map(([range, w]) => `@font-face{font-family:"Chiron GoRound TC";font-style:normal;font-weight:${range};font-display:swap;src:url(/assets/fonts/chiron-goround-${w}.woff2) format("woff2")}`).join('');
 const fontHead = (key) => ({
   kr: [font('nanum-square-round-400'), font('nanum-square-round-800'), font('taletone-latin-ko-400')].join('\n'),
   en: [font('taletone-latin-400'), font('taletone-latin-700'), font('manjari-400')].join('\n'),
   jp: [font('mplus-rounded-400'), font('mplus-rounded-500'), font('taletone-latin-400'), font('taletone-latin-700'), font('manjari-700'), `<style>${MPLUS}</style>`].join('\n'),
+  zh: [font('chiron-goround-400'), font('chiron-goround-700'), font('taletone-latin-400'), font('taletone-latin-700'), font('manjari-700'), `<style>${CHIRON}</style>`].join('\n'),
 })[key] + '\n';
 // The mark's shape, once in the page (MARK_DEFS), drawn in ink on a circle of the CD light where TALETONE is shown as
 // a person would be (the profile's picture). No extra request.
@@ -64,7 +67,7 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   const biz = footer.business || {}, bizLabels = footer.businessLabels || {};
   const business = biz.number ? `<ul class="jy-foot-biz">${['name', 'representative', 'number'].filter((k) => biz[k]).map((k) => `<li>${esc(bizLabels[k] || k)} : ${esc(biz[k])}</li>`).join('')}</ul>` : '';
   const html = lang.html;
-  const prefix = lang.prefix; // '' (Korean), '/en' or '/ja'
+  const prefix = lang.prefix; // '' (Korean), '/en', '/ja' or '/zh'
   const href = (p) => `${prefix}${p}`;
   const member = merge((site.members || [])[0] || {}, lang.key);
   // as TALETONE MUSIC's person: the real name with the producer name, "노사무엘 (N4ML)", then the title
@@ -74,6 +77,9 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   const pageTitle = plain(seoPage.title);
   const description = plain(seoPage.description);
   const workHref = (w) => `${href('/discography/')}?work=${esc(w.slug)}`;
+  // a Chinese heading turns its line only after a comma: the browser finds no phrases in Chinese and, balancing the
+  // lines, would cut a word in two at the middle of the tagline; each clause is kept whole
+  const clauses = (text) => (lang.key === 'zh' ? String(text).split(/(?<=，)/).map((t) => `<span class="jy-cl">${esc(t)}</span>`).join('') : esc(text));
   // a chapter's name is the page's h1 on that chapter's own address, an h2 elsewhere (the start's h1 is the tagline)
   const title = (k, path) => { const h = route === path ? 'h1' : 'h2'; return `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`; };
   // the first words of a chapter, said as a subtitle: one sentence, or several in their order (each on a line of its
@@ -81,7 +87,7 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   const said = (lead) => {
     if (!lead) return '';
     if (!Array.isArray(lead)) return `<p class="jy-subt">${lines(lead)}</p>`;
-    const br = lang.key === 'jp' ? '<br>' : ' <br>';
+    const br = lang.key === 'jp' || lang.key === 'zh' ? '<br>' : ' <br>';
     return `<p class="jy-subt jy-subt-s">${lead.filter(Boolean).map((t) => `<span>${esc(t).replace(/\n/g, br)}</span>`).join('')}</p>`;
   };
   // a chapter: its opening (light at the edge of the frame, the line close to the lens, its name, its first sentence
@@ -103,12 +109,12 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
     const [work, roles] = t.replace(/^\*\s*/, '').split(/\s+—\s+/);
     return `<li${/^\s/.test(line) ? ' class="jy-cr-sub"' : ''}><b>${esc(work)}</b>${roles ? `<span>${esc(roles)}</span>` : ''}</li>`;
   }).join('');
-  const langLinks = [['kr', '', 'KR', '한국어'], ['en', '/en', 'EN', 'English'], ['jp', '/ja', 'JP', '日本語']]
-    .map(([key, p, short, name]) => `<a href="${p}${route}" hreflang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}" lang="${key === 'kr' ? 'ko' : key === 'jp' ? 'ja' : 'en'}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
+  const langLinks = [['kr', '', 'KR', '한국어', 'ko'], ['en', '/en', 'EN', 'English', 'en'], ['jp', '/ja', 'JP', '日本語', 'ja'], ['zh', '/zh', 'ZH', '简体中文', 'zh-Hans']]
+    .map(([key, p, short, name, iso]) => `<a href="${p}${route}" hreflang="${iso}" lang="${iso}"${key === lang.key ? ' aria-current="true"' : ''} aria-label="${esc(name)}">${short}</a>`).join('');
 
   // ---- the chapters ----
   const start = chapter(1, 'id="home" data-ch="pro"',
-    `<p class="jy-eyebrow">TALETONE MUSIC · ${esc(member.name)}</p>${route === '/' ? '<h1' : '<p'} class="jy-ctl jy-tagline">${esc(home.tagline)}${route === '/' ? '</h1>' : '</p>'}`,
+    `<p class="jy-eyebrow">TALETONE MUSIC · ${esc(member.name)}</p>${route === '/' ? '<h1' : '<p'} class="jy-ctl jy-tagline">${clauses(home.tagline)}${route === '/' ? '</h1>' : '</p>'}`,
     '', '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
   const dawn = `<div class="jy-dawn" aria-hidden="true"><div class="jy-specks">${specks(12, 911)}</div></div>`;
 

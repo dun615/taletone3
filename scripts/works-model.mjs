@@ -10,8 +10,8 @@
 //   kind 'album'         tracks, each with its own image, thumb and audio (or a YouTube video); the album itself
 //                        has no audio of its own (it plays its title track, titleTrackIndex)
 //
-// A work's titles: `title` is its official title where it was made, `origin` is where that is ('kr', 'en' or 'jp',
-// the content keys), and `titles` holds its titles in the other languages ({ kr, en, jp } but its own): an official
+// A work's titles: `title` is its official title where it was made, `origin` is where that is ('kr', 'en', 'jp' or
+// 'zh', the content keys), and `titles` holds its titles in the other languages ({ kr, en, jp, zh } but its own): an official
 // one, or where a language has none, the name it is commonly called by there; never one made up for the site, and
 // `translations` carries no title. A track has `title` and `titles` and comes from its album's origin. titleIn()
 // says which one each language shows. The other work (Sound Engineering, ETC, in site-content.json) keeps the same
@@ -28,17 +28,17 @@ export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 
 export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'audio', 'fit', 'posX',
   'posY', 'versions', 'youtube', 'translations', 'roles', 'titles', 'cdZoom'];
 export const KINDS = ['single', 'multilingual', 'album'];
-export const LANGS = ['kr', 'en', 'jp'];
+export const LANGS = ['kr', 'en', 'jp', 'zh'];
 export const BYLINES = ['founder', 'company'];
 export const FOUNDED = '2024.11.16';
 
-// The title a page in lang shows for a work or a track (origin: the work's): Japanese pages the official Japanese
-// title, else the official English one, else the title as it was made; English pages the official English title,
-// else the title as it was made; Korean pages the official Korean title, else the title as it was made.
+// The title a page in lang shows for a work or a track (origin: the work's): Japanese and Chinese pages their own
+// official title, else the official English one, else the title as it was made; English pages the official English
+// title, else the title as it was made; Korean pages the official Korean title, else the title as it was made.
 export function titleIn(item, origin, lang) {
   const t = item.titles || {}, own = (l) => (l === origin ? item.title : t[l]);
   if (lang === 'kr') return own('kr') || item.title;
-  if (lang === 'jp') return own('jp') || own('en') || item.title;
+  if (lang === 'jp' || lang === 'zh') return own(lang) || own('en') || item.title;
   return own(lang) || item.title;
 }
 

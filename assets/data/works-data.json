@@ -28,6 +28,10 @@
         "jp": {
           "artist": "DOLONGCHA",
           "type": "DOLONGCHA 2nd Single"
+        },
+        "zh": {
+          "artist": "DOLONGCHA",
+          "type": "DOLONGCHA 2nd Single"
         }
       },
       "roles": [
@@ -68,6 +72,10 @@
         "jp": {
           "artist": "STELLIVE Universe",
           "type": "STELLIVE『Universe』2nd Single"
+        },
+        "zh": {
+          "artist": "STELLIVE Universe",
+          "type": "STELLIVE《Universe》2nd Single"
         }
       },
       "roles": [
@@ -110,6 +118,10 @@
         "jp": {
           "artist": "ゼンレスゾーンゼロ",
           "type": "ゼンレスゾーンゼロ HoYoFair Album『Random Play Anniversary』"
+        },
+        "zh": {
+          "artist": "绝区零",
+          "type": "绝区零 HoYoFair 专辑《Random Play Anniversary》"
         }
       },
       "roles": [
@@ -153,6 +165,10 @@
         "jp": {
           "artist": "Arune",
           "type": "Arune 1st Single"
+        },
+        "zh": {
+          "artist": "Arune",
+          "type": "Arune 1st Single"
         }
       },
       "roles": [
@@ -190,6 +206,10 @@
           "type": "V-llage Kurogami Sasha 1st Single"
         },
         "jp": {
+          "artist": "Kurogami Sasha",
+          "type": "V-llage Kurogami Sasha 1st Single"
+        },
+        "zh": {
           "artist": "Kurogami Sasha",
           "type": "V-llage Kurogami Sasha 1st Single"
         }
@@ -230,6 +250,10 @@
         "jp": {
           "artist": "TOVE",
           "type": "TOVE Single"
+        },
+        "zh": {
+          "artist": "TOVE",
+          "type": "TOVE Single"
         }
       },
       "roles": [
@@ -266,6 +290,10 @@
         "jp": {
           "artist": "SEION",
           "type": "アニメーション『강치 아일랜드』1st OP（Produced by Jang Junho）"
+        },
+        "zh": {
+          "artist": "SEION",
+          "type": "动画《강치 아일랜드》1st OP（Produced by Jang Junho）"
         }
       },
       "roles": [
@@ -303,6 +331,10 @@
           "type": "HAEBOM 3rd Single"
         },
         "jp": {
+          "artist": "HAEBOM",
+          "type": "HAEBOM 3rd Single"
+        },
+        "zh": {
           "artist": "HAEBOM",
           "type": "HAEBOM 3rd Single"
         }
@@ -345,6 +377,10 @@
         "jp": {
           "artist": "DOLONGCHA",
           "type": "DOLONGCHA 1st Single"
+        },
+        "zh": {
+          "artist": "DOLONGCHA",
+          "type": "DOLONGCHA 1st Single"
         }
       },
       "roles": [
@@ -382,6 +418,10 @@
           "type": "V-llage Floweress Loe 1st Single"
         },
         "jp": {
+          "artist": "Floweress Loe (V-llage)",
+          "type": "V-llage Floweress Loe 1st Single"
+        },
+        "zh": {
           "artist": "Floweress Loe (V-llage)",
           "type": "V-llage Floweress Loe 1st Single"
         }
@@ -426,7 +466,8 @@
           "youtube": "https://www.youtube.com/watch?v=fUo3rFXmvU0",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "arrange",
@@ -449,7 +490,8 @@
           "youtube": "https://www.youtube.com/watch?v=0yGPCqrUASk",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "arrange",
@@ -472,7 +514,8 @@
           "youtube": "https://www.youtube.com/watch?v=GwKXPt9Kkqc",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "arrange",
@@ -496,7 +539,8 @@
           "youtube": "https://www.youtube.com/watch?v=hgRS_eGvyII",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "rec",
@@ -515,6 +559,10 @@
           "type": "Dear my heroes 1st EP"
         },
         "jp": {
+          "artist": "Dear my heroes",
+          "type": "Dear my heroes 1st EP"
+        },
+        "zh": {
           "artist": "Dear my heroes",
           "type": "Dear my heroes 1st EP"
         }
@@ -548,6 +596,10 @@
           "type": "V-LUP Beldir 1st Single"
         },
         "jp": {
+          "artist": "Beldir (V-LUP)",
+          "type": "V-LUP Beldir 1st Single"
+        },
+        "zh": {
           "artist": "Beldir (V-LUP)",
           "type": "V-LUP Beldir 1st Single"
         }
@@ -588,6 +640,10 @@
           "type": "MAIMATSU 3rd Single"
         },
         "jp": {
+          "artist": "MAIMATSU",
+          "type": "MAIMATSU 3rd Single"
+        },
+        "zh": {
           "artist": "MAIMATSU",
           "type": "MAIMATSU 3rd Single"
         }
@@ -635,6 +691,10 @@
         "jp": {
           "artist": "RoA",
           "type": "RoA 4th Single"
+        },
+        "zh": {
+          "artist": "RoA",
+          "type": "RoA 4th Single"
         }
       },
       "roles": [
@@ -676,7 +736,8 @@
           "youtube": "https://www.youtube.com/watch?v=VmQu7uM5liI",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -701,7 +762,8 @@
           "youtube": "https://www.youtube.com/watch?v=5F8OFj4wkRc",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -726,7 +788,8 @@
           "youtube": "https://www.youtube.com/watch?v=YDTh5dVImXs",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -751,7 +814,8 @@
           "youtube": "https://www.youtube.com/watch?v=BxVJKaNYS_Y",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -769,6 +833,10 @@
           "type": "SilverLine"
         },
         "jp": {
+          "artist": "V-llage",
+          "type": "SilverLine"
+        },
+        "zh": {
           "artist": "V-llage",
           "type": "SilverLine"
         }
@@ -804,6 +872,10 @@
         "jp": {
           "artist": "V-llage",
           "type": "ゲーム『Welcome to V-llage!』主題歌"
+        },
+        "zh": {
+          "artist": "V-llage",
+          "type": "游戏《Welcome to V-llage!》主题曲"
         }
       },
       "roles": [
@@ -895,6 +967,10 @@
         "jp": {
           "artist": "ティグリス・カニン",
           "type": "V-llage Tygris Kanin 1st Single"
+        },
+        "zh": {
+          "artist": "Tygris Kanin",
+          "type": "V-llage Tygris Kanin 1st Single"
         }
       },
       "roles": [
@@ -934,6 +1010,10 @@
           "type": "Mafhills 1st Single"
         },
         "jp": {
+          "artist": "Mafhills",
+          "type": "Mafhills 1st Single"
+        },
+        "zh": {
           "artist": "Mafhills",
           "type": "Mafhills 1st Single"
         }
@@ -1027,6 +1107,10 @@
         "jp": {
           "artist": "soraniwa",
           "type": "soraniwa Project 1st Single"
+        },
+        "zh": {
+          "artist": "soraniwa",
+          "type": "soraniwa Project 1st Single"
         }
       },
       "roles": [
@@ -1073,6 +1157,10 @@
         "jp": {
           "artist": "Shabel Tonya",
           "type": "崩壊：スターレイル『2023 Multiverse Vistas』人気賞・優秀賞受賞作"
+        },
+        "zh": {
+          "artist": "Shabel Tonya",
+          "type": "崩坏：星穹铁道《2023 Multiverse Vistas》人气奖·优秀奖获奖作品"
         }
       },
       "roles": [
@@ -1111,6 +1199,10 @@
           "type": "Bed Taker 1st Single"
         },
         "jp": {
+          "artist": "Bed Taker",
+          "type": "Bed Taker 1st Single"
+        },
+        "zh": {
           "artist": "Bed Taker",
           "type": "Bed Taker 1st Single"
         }
@@ -1157,6 +1249,10 @@
         "jp": {
           "artist": "N4ML",
           "type": "歌い手8人合唱プロジェクト"
+        },
+        "zh": {
+          "artist": "N4ML",
+          "type": "8人唱见合唱项目"
         }
       },
       "roles": [
@@ -1201,7 +1297,8 @@
           "youtube": "https://www.youtube.com/watch?v=nbTzAphMvbY",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1225,7 +1322,8 @@
           "youtube": "https://www.youtube.com/watch?v=O4kHRkVERdQ",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1250,7 +1348,8 @@
           "youtube": "https://www.youtube.com/watch?v=DFzAGS3nLCs",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1273,7 +1372,8 @@
           "youtube": "https://www.youtube.com/watch?v=gZPk0lxvOng",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1298,7 +1398,8 @@
           "youtube": "https://www.youtube.com/watch?v=sotEommmk78",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1320,7 +1421,8 @@
           "youtube": "https://www.youtube.com/watch?v=aj3qDtxndDQ",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1343,7 +1445,8 @@
           "youtube": "https://www.youtube.com/watch?v=Zuy13RmN47Y",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1367,7 +1470,8 @@
           "youtube": "https://www.youtube.com/watch?v=w4NC8jcnswc",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1389,7 +1493,8 @@
           "youtube": "https://www.youtube.com/watch?v=5Z8-hE38dzU",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1413,7 +1518,8 @@
           "youtube": "https://www.youtube.com/watch?v=Guo69H0z1SM",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1437,7 +1543,8 @@
           "youtube": "https://www.youtube.com/watch?v=MybIyEksk3A",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1459,6 +1566,10 @@
         "jp": {
           "artist": "プロジェクトコネクト",
           "type": "PROJECT CONNECT『SEASON 1』"
+        },
+        "zh": {
+          "artist": "PROJECT CONNECT",
+          "type": "PROJECT CONNECT《SEASON 1》"
         }
       },
       "field": "artist",
@@ -1495,7 +1606,8 @@
           "youtube": "https://www.youtube.com/watch?v=Hh2cWKGjGO8",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1519,7 +1631,8 @@
           "youtube": "https://www.youtube.com/watch?v=S1Nv3KTNO-s",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1545,7 +1658,8 @@
           "youtube": "https://www.youtube.com/watch?v=VWiC3twzVyA",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1571,7 +1685,8 @@
           "youtube": "https://www.youtube.com/watch?v=ABCuAo3-Co8",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "produce",
@@ -1591,6 +1706,10 @@
         "jp": {
           "artist": "ラストオリジン",
           "type": "ゲーム『ラストオリジン』ミスオルカ"
+        },
+        "zh": {
+          "artist": "Last Origin",
+          "type": "游戏《Last Origin》Miss ORCA"
         }
       },
       "field": "game",
@@ -1628,6 +1747,10 @@
         "jp": {
           "artist": "ラストオリジン",
           "type": "ゲーム『ラストオリジン』第2回ミスオルカ"
+        },
+        "zh": {
+          "artist": "Last Origin",
+          "type": "游戏《Last Origin》第2届 Miss ORCA"
         }
       },
       "roles": [
@@ -1669,7 +1792,8 @@
           "youtube": "https://www.youtube.com/watch?v=Fph1MIh8JKU",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "compose",
@@ -1692,7 +1816,8 @@
           "youtube": "https://www.youtube.com/watch?v=6cBLGWYG_Iw",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "compose",
@@ -1715,7 +1840,8 @@
           "youtube": "https://www.youtube.com/watch?v=B4M-c_n2Fic",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "arrange",
@@ -1737,7 +1863,8 @@
           "youtube": "https://www.youtube.com/watch?v=_lGpNSYn53I",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "compose",
@@ -1758,6 +1885,10 @@
         "jp": {
           "artist": "ラストオリジン",
           "type": "ゲーム『ラストオリジン』Café Amor × Horizon"
+        },
+        "zh": {
+          "artist": "Last Origin",
+          "type": "游戏《Last Origin》Café Amor × Horizon"
         }
       },
       "field": "game",
@@ -1794,7 +1925,8 @@
           "youtube": "https://www.youtube.com/watch?v=e395Bz8ZRq8",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "compose",
@@ -1822,7 +1954,8 @@
           "youtube": "https://www.youtube.com/watch?v=9_kzThVik1c",
           "translations": {
             "en": {},
-            "jp": {}
+            "jp": {},
+            "zh": {}
           },
           "roles": [
             "compose",
@@ -1843,6 +1976,10 @@
         "jp": {
           "artist": "POCOTONE",
           "type": "リズムゲーム『Sixtar Gate: STARTRAIL』POCOTONE Pack"
+        },
+        "zh": {
+          "artist": "POCOTONE",
+          "type": "节奏游戏《Sixtar Gate: STARTRAIL》POCOTONE Pack"
         }
       },
       "field": "game",
@@ -1874,6 +2011,10 @@
           "type": "POCOTONE Single"
         },
         "jp": {
+          "artist": "POCOTONE",
+          "type": "POCOTONE Single"
+        },
+        "zh": {
           "artist": "POCOTONE",
           "type": "POCOTONE Single"
         }
@@ -1916,6 +2057,10 @@
         "jp": {
           "artist": "V-LUP Eclipse",
           "type": "V-LUP『Eclipse』Original Song"
+        },
+        "zh": {
+          "artist": "V-LUP Eclipse",
+          "type": "V-LUP《Eclipse》Original Song"
         }
       },
       "roles": [
@@ -1955,6 +2100,10 @@
         "jp": {
           "artist": "イ・ジュイン (V-LUP)",
           "type": "V-LUP イ・ジュイン Original Song"
+        },
+        "zh": {
+          "artist": "Lee Jooin (V-LUP)",
+          "type": "V-LUP Lee Jooin Original Song"
         }
       },
       "roles": [
@@ -2069,6 +2218,10 @@
         "jp": {
           "artist": "エピックセブン",
           "type": "ゲーム『エピックセブン』OST プロジェクト #5"
+        },
+        "zh": {
+          "artist": "EPIC SEVEN",
+          "type": "游戏《EPIC SEVEN》OST 项目 #5"
         }
       },
       "roles": [
@@ -2178,6 +2331,10 @@
         "jp": {
           "artist": "お隣の煉くんは小学生なのにとても上手！",
           "type": "SNSコミック エンディング"
+        },
+        "zh": {
+          "artist": "网络漫画《이웃집 남동생이 초등학생인데 너무 잘해!》",
+          "type": "网络漫画片尾曲"
         }
       },
       "roles": [
@@ -2220,6 +2377,10 @@
         "jp": {
           "artist": "GXG ゲーム音楽コンペティション",
           "type": "第1回 GXG ゲーム音楽コンペティション 金賞"
+        },
+        "zh": {
+          "artist": "GXG 游戏音乐大赛",
+          "type": "第1届 GXG 游戏音乐大赛 金奖"
         }
       },
       "roles": [
@@ -2260,6 +2421,10 @@
         "jp": {
           "artist": "ソウル芸術大学",
           "type": "ソウル芸術大学 実用音楽科 プロモーション映像"
+        },
+        "zh": {
+          "artist": "首尔艺术大学",
+          "type": "首尔艺术大学 实用音乐系 宣传片"
         }
       },
       "roles": [
@@ -2300,6 +2465,10 @@
         },
         "jp": {
           "artist": "世宗芸術高等学校",
+          "type": "校歌"
+        },
+        "zh": {
+          "artist": "世宗艺术高等学校",
           "type": "校歌"
         }
       },
@@ -2343,6 +2512,10 @@
         "jp": {
           "artist": "N4ML",
           "type": "N4ML Original"
+        },
+        "zh": {
+          "artist": "N4ML",
+          "type": "N4ML Original"
         }
       },
       "roles": [
@@ -2382,6 +2555,10 @@
           "type": "N4ML Original"
         },
         "jp": {
+          "artist": "N4ML",
+          "type": "N4ML Original"
+        },
+        "zh": {
           "artist": "N4ML",
           "type": "N4ML Original"
         }

@@ -11,9 +11,9 @@
 /* The rounded faces (subsets by scripts/subset-fonts.py): TALETONE Latin for every Latin letter and digit, in any
    language's line (Manjari drawn at NanumSquareRound's size, 106%, Bold 104%, its line metrics NanumSquareRound's;
    declared for letters and digits only, so spaces and punctuation stay with the line's own face); Manjari for English
-   punctuation; NanumSquareRound for Korean; M PLUS Rounded 1c for Japanese (declared on the Japanese pages only,
-   scripts/journey-page.mjs). Weights matched by stroke: thin (100: Thin, NanumSquareRound Light 300, M PLUS Light 300),
-   regular (400), bold (700: Bold, M PLUS Medium 500), and, for Korean only, extra bold (800: NanumSquareRound
+   punctuation; NanumSquareRound for Korean; M PLUS Rounded 1c for Japanese and Chiron GoRound TC for Chinese (each
+   declared on its own pages only, scripts/journey-page.mjs). Weights matched by stroke: thin (100: Thin, NanumSquareRound Light 300, M PLUS Light 300),
+   regular (400), bold (700: Bold, M PLUS Medium 500, Chiron GoRound Bold 700; thin is Chiron's Light 300), and, for Korean only, extra bold (800: NanumSquareRound
    ExtraBold) for the one largest heading of a screen (the others answer it with their bold). Each file is declared for
    the range of weights it stands for, so every face answers with its own step, never a made-up bold. */
 @font-face{font-family:"TALETONE Latin";font-style:normal;font-weight:100 300;font-display:swap;src:url(/assets/fonts/taletone-latin-100.woff2) format("woff2");unicode-range:U+30-39,U+41-5A,U+61-7A,U+C0-24F}
@@ -62,13 +62,15 @@
   color-scheme:light;
 }
 /* English pages read in TALETONE Latin with Manjari's punctuation; Japanese pages in M PLUS Rounded 1c, which has no 700
-   (its 500 answers for it), with TALETONE Latin first for their Latin letters and digits like every other line */
-:lang(en),:lang(ja){--tt-track-label:.16em}
+   (its 500 answers for it), and Chinese pages in Chiron GoRound TC, each with TALETONE Latin first for their Latin
+   letters and digits like every other line */
+:lang(en),:lang(ja),:lang(zh){--tt-track-label:.16em}
 :lang(en){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-track-head:.01em;--tt-track-title:.01em;--tt-track:.01em;--tt-track-small:.01em}
 :lang(ja){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin","M PLUS Rounded 1c",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
-/* Japanese has no spaces: keep-all would hold whole sentences together and break them anywhere once they overflow.
-   Break at phrases where the browser can, never before 、 or 。 */
-html:lang(ja) body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
+:lang(zh){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"Chiron GoRound TC",sans-serif;--tt-sans:"TALETONE Latin","Chiron GoRound TC",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
+/* Japanese and Chinese have no spaces: keep-all would hold whole sentences together and break them anywhere once they
+   overflow. Break at phrases where the browser can (Japanese), never before 、 or 。 or ， */
+html:lang(ja) body,html:lang(zh) body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}

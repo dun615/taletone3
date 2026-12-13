@@ -22,7 +22,7 @@ function creditsIn(text, lang, roles) {
     if (!m) return line;
     const parts = m[2].split(/(\s*[,/·]\s*|\s+및\s+)/);
     if (!parts.every((t, i) => i % 2 || say(t))) return line;
-    return m[1] + parts.map((t, i) => (i % 2 ? (/및/.test(t) ? (lang === 'jp' ? '・' : ' & ') : lang === 'jp' && /,/.test(t) ? '、' : t) : say(t))).join('') + m[3] + m[4];
+    return m[1] + parts.map((t, i) => (i % 2 ? (/및/.test(t) ? ({ jp: '・', zh: '、' }[lang] || ' & ') : (lang === 'jp' || lang === 'zh') && /,/.test(t) ? '、' : t) : say(t))).join('') + m[3] + m[4];
   }).join('\n');
 }
 
@@ -32,9 +32,9 @@ function creditsIn(text, lang, roles) {
 function artistIn(text, lang, words = {}) {
   if (lang === 'kr') return text;
   for (const k of Object.keys(words).sort((x, y) => y.length - x.length)) if (text.includes(k)) text = text.split(k).join(words[k][lang] || k);
-  return lang === 'en'
-    ? text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1')
-    : text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回');
+  if (lang === 'en') return text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1');
+  if (lang === 'zh') return text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' 等$1人').replace(/제(\d+)회/g, '第$1届');
+  return text.replace(/원곡\s*/g, '原曲 ').replace(/\s*외 (\d+)인/g, ' ほか$1名').replace(/제(\d+)회/g, '第$1回');
 }
 
 export function journeyWorks(worksData, lang, creditRoles) {
@@ -50,7 +50,7 @@ export function journeyWorks(worksData, lang, creditRoles) {
     const u = unit(w, w.origin);
     const versions = (w.versions || []).map((v) => ({ language: v.language || '', audio: v.audio || '', gain: gainOf(v.audio) })).filter((v) => v.audio);
     const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { cdZoom: t.cdZoom || tu.cdZoom, title: tu.title, audio: tu.audio, gain: gainOf(tu.audio), roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
-    const covers = (w.officialCovers || []).map((c) => ({ artist: (lang === 'en' && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
+    const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
     return { slug: w.slug, ...u, byline: w.byline, roles, gain: gainOf(w.audio), field: w.field || 'original', kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
     // the featured works (pinned 1, 2, 3) open the record in their order; the rest follow, newest first

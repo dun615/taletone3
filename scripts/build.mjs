@@ -1,6 +1,6 @@
 // Builds every generated file from its editable source:
 //   scripts/journey-page.mjs, src/journey/* + assets/data/*.json -> the five chapter routes in KR (/), EN (/en/)
-//                                                                 and JP (/ja/), and assets/journey/*
+//                                                                 JP (/ja/) and ZH (/zh/), and assets/journey/*
 //   assets/data/seo-content.json                                -> sitemap.xml
 //   the retired addresses (/members/, /works/, ...)             -> redirect pages
 //   scripts/link-page.mjs + assets/data/links.json              -> link/index.html (the business card's QR page)
@@ -27,11 +27,12 @@ const listOnly = process.argv.includes('--list');
 const read = (file) => readFile(path.join(root, file), 'utf8');
 const readJson = async (file) => JSON.parse(await read(file));
 
-// Content keys stay kr/en/jp; URLs and html lang use ISO codes.
+// Content keys stay kr/en/jp/zh; URLs and html lang use ISO codes (Chinese is Simplified: zh-Hans).
 const languages = [
   { key: 'kr', html: 'ko', prefix: '', locale: 'ko_KR', label: '한국어' },
   { key: 'en', html: 'en', prefix: '/en', locale: 'en_US', label: 'English' },
   { key: 'jp', html: 'ja', prefix: '/ja', locale: 'ja_JP', label: '日本語' },
+  { key: 'zh', html: 'zh-Hans', prefix: '/zh', locale: 'zh_CN', label: '简体中文' },
 ];
 
 const [siteJsonText, seoJsonText, works] = await Promise.all([
@@ -77,7 +78,7 @@ function jsonLd(page, lang) {
     name: seo.siteName,
     alternateName: seo.alternateNames,
     url: rootUrl,
-    inLanguage: ['ko', 'en', 'ja'],
+    inLanguage: languages.map((l) => l.html),
     publisher: { '@id': `${rootUrl}#organization` },
   };
   const webPage = {
@@ -152,7 +153,7 @@ const scriptCopyKeys = [...new Set([...journeyJs.matchAll(/\bCOPY\.(\w+)/g)].map
 const journeyDataFor = (lang) => journeyData(site, works, lang.key, scriptCopyKeys);
 // what search engines and link previews read: canonical, alternates, social cards, structured data
 const liveHead = (page, lang) => {
-  const copy = pageCopy(page, lang), url = urlFor(lang, page.path), ogFile = `assets/social/og-image${{ kr: '', en: '-en', jp: '-ja' }[lang.key]}.jpg`, og = `${baseUrl}/${ogFile}?v=${version(readFileSync(path.join(root, ogFile)))}`;
+  const copy = pageCopy(page, lang), url = urlFor(lang, page.path), ogFile = `assets/social/og-image${{ kr: '', en: '-en', jp: '-ja', zh: '-zh' }[lang.key]}.jpg`, og = `${baseUrl}/${ogFile}?v=${version(readFileSync(path.join(root, ogFile)))}`;
   return [
     '<meta name="robots" content="index, follow">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',

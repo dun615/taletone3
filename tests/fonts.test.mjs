@@ -1,18 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { hangulCharacters, japaneseCharacters } from '../scripts/font-coverage.mjs';
+import { chineseCharacters, hangulCharacters, japaneseCharacters } from '../scripts/font-coverage.mjs';
 
-// The fonts are subsets (scripts/subset-fonts.py): every Hangul syllable and every Japanese character the site can show
-// must be in them, or that character falls back to another face. When this fails, run the subset script again.
-test('the font subsets hold every Korean and Japanese character the site uses', async () => {
+// The fonts are subsets (scripts/subset-fonts.py): every Hangul syllable, Japanese and Chinese character the site can
+// show must be in them, or that character falls back to another face. When this fails, run the subset script again.
+test('the font subsets hold every Korean, Japanese and Chinese character the site uses', async () => {
   const covered = JSON.parse(await readFile('scripts/font-subsets.json', 'utf8'));
   // (a character the face itself does not have, such as 뱨 in a credited name, is recorded as such and falls back)
   const missing = (chars, family) => [...chars].filter((ch) => !covered[family].includes(ch) && !covered[`${family} (not in the face)`].includes(ch)).join('');
   const ko = missing(await hangulCharacters('.'), 'nanum-square-round');
   const ja = missing(await japaneseCharacters('.'), 'mplus-rounded');
+  const zh = missing(await chineseCharacters('.'), 'chiron-goround');
   assert.equal(ko, '', `NanumSquareRound lacks ${ko}: run python3 scripts/subset-fonts.py <the source fonts>`);
   assert.equal(ja, '', `M PLUS Rounded 1c lacks ${ja}: run python3 scripts/subset-fonts.py <the source fonts>`);
+  assert.equal(zh, '', `Chiron GoRound TC lacks ${zh}: run python3 scripts/subset-fonts.py <the source fonts>`);
 });
 
 // Weights matched by stroke (00-base.css): the styles only ever ask for 100, 400 or 700, and 800 (Korean extra bold) for
@@ -30,6 +32,6 @@ test('the styles use only the matched weights', async () => {
 test('every language reads its Latin letters in TALETONE Latin', async () => {
   const css = await readFile('src/journey/css/00-base.css', 'utf8');
   const stacks = [...css.matchAll(/--tt-(sans|display):([^;]+);/g)];
-  assert.ok(stacks.length >= 6, 'the text and display faces of the three languages');
+  assert.ok(stacks.length >= 8, 'the text and display faces of the four languages');
   for (const [, token, stack] of stacks) assert.match(stack, /^"TALETONE Latin( Ko)?",/, `--tt-${token}: ${stack} does not start with TALETONE Latin`);
 });

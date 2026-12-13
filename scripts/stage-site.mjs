@@ -15,7 +15,7 @@ const sha = process.argv[3] || '';
 // Publish only known public entry points; new tooling can never leak by default.
 const PUBLIC = new Set([
   'assets', 'CNAME', '404.html', 'favicon.ico', 'site.webmanifest',
-  'robots.txt', 'sitemap.xml', 'index.html', 'en', 'ja', 'members', 'about', 'discography', 'story-types',
+  'robots.txt', 'sitemap.xml', 'index.html', 'en', 'ja', 'zh', 'members', 'about', 'discography', 'story-types',
   'works', 'approach', 'contact', 'projects', 'link',
 ]);
 const skip = (name) => !PUBLIC.has(name) || name === path.basename(out);

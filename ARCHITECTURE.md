@@ -13,7 +13,7 @@ Read this first, then the file you need. Every source file starts with a comment
 ```
 assets/data/works-data.json ──► scripts/works-model.mjs ──┐   what a work is, where its media are, its rules
 assets/data/site-content.json ───────────────────────────┼─► scripts/journey-data.mjs ─► window.TT_JOURNEY
-                                                          │      (each language: works, copy, other work)      assets/journey/data-{kr,en,jp}.js
+                                                          │      (each language: works, copy, other work)      assets/journey/data-{kr,en,jp,zh}.js
                                                           └─► scripts/journey-page.mjs ─► the HTML of each page
 assets/data/seo-content.json ─► scripts/build.mjs ─► titles, canonical, hreflang, social cards, sitemap.xml, redirects
 assets/data/links.json ─► scripts/link-page.mjs ─► link/index.html    the business card's QR page (/link)
@@ -36,7 +36,7 @@ builds them; locally, `npm run build`.
 | Path | What it is |
 |---|---|
 | `assets/data/works-data.json` | Every work and album track: its official title, where it was made (`origin`), who made it (`byline`: the founder N4ML's own work before the company, or N4ML (TALETONE MUSIC); its words are `journey.bylines` in site-content.json) and its titles in the other languages (`titles`: official, or the name commonly used), credits, cover, small cover, audio, video. |
-| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (the role names of Korean credits in English and Japanese; `creditsIn` in `scripts/journey-data.mjs`), `artistWords` (the events and games named in the other work's artist lines, in English and Japanese; `artistIn`). |
+| `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp` / `.zh`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (the role names of Korean credits in English, Japanese and Chinese; `creditsIn` in `scripts/journey-data.mjs`), `artistWords` (the events and games named in the other work's artist lines, in English, Japanese and Chinese; `artistIn`). |
 | `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
 | `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
@@ -46,14 +46,14 @@ builds them; locally, `npm run build`.
 | `scripts/build.mjs` | Runs all of the above and writes every generated file; `--check` fails if one is stale. |
 | `scripts/audit-works.mjs` | `npm run audit`: each album track by track, problems, unused files. |
 | `scripts/stage-site.mjs` | The deploy's stage: copies only the public entry points (its `PUBLIC` list) into the folder Pages serves. |
-| `scripts/font-coverage.mjs` | The Hangul and Japanese characters the pages can show: what the font subsets must hold (`tests/fonts.test.mjs`). |
-| `scripts/measure-loudness.mjs`, `optimize-assets.mjs`, `subset-fonts.py` | Run by hand: each record's gain (`loudness` in `works-data.json`), WebP images (needs `npm install`), the three faces' subsets (and their record, `scripts/font-subsets.json`). |
+| `scripts/font-coverage.mjs` | The Hangul, Japanese and Chinese characters the pages can show: what the font subsets must hold (`tests/fonts.test.mjs`). |
+| `scripts/measure-loudness.mjs`, `optimize-assets.mjs`, `subset-fonts.py` | Run by hand: each record's gain (`loudness` in `works-data.json`), WebP images (needs `npm install`), the faces' subsets (and their record, `scripts/font-subsets.json`). |
 | `src/journey/js/` | The page's script, in parts (below). |
 | `src/journey/css/` | The page's styles, in parts (below). |
 | `assets/works/` | Covers (`*-1024.webp`, small `*-w320.webp`) and sounds (`*.mp3`). |
 | `assets/phone/phone-back.webp` | The back of the phone, the character designer's drawing (984 × 1747). The page no longer shows a phone; the file is kept. |
 | `assets/logo/` | The designer's mark (`logo-ink`, `logo-paper`) and the lockup `lockup-line-*` (TALETONE MUSIC in one line, the only one: in the top bar, `-paper` while the bar is over the night and `-ink` on paper, and once at the foot of the page). The name is never set in type. In the profile the mark is ink on a circle of the CD light, the profile picture's form. |
-| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c: subsets, `LICENSES.txt`), app icons, link previews, the old lock screen's film (no longer shown; kept). |
+| `assets/fonts/`, `assets/icons/`, `assets/social/`, `assets/video/` | Fonts (TALETONE Latin, Manjari, NanumSquareRound, M PLUS Rounded 1c, Chiron GoRound TC: subsets, `LICENSES.txt`), app icons, link previews, the old lock screen's film (no longer shown; kept). |
 | `.github/scripts/validate-site.mjs` | Static checks of the built site (every page's tags, links, files, redirects, the works' rules). |
 | `.github/scripts/validate-runtime-performance.mjs` | Headless Chrome: every route × language × three screens (it opens at its chapter, the line is drawn), the whole page scrolled, a work's story opened and its record played, the inquiry; load budgets. |
 | `.github/workflows/` | `site-validation.yml` on every push; `deploy.yml` on `main`: build, check, publish. |

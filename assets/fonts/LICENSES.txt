@@ -14,6 +14,11 @@ M PLUS Rounded 1c (mplus-rounded-*.woff2, Japanese pages)
 Copyright 2016 The Rounded M+ Project Authors.
 Licensed under the SIL Open Font License, Version 1.1 (below).
 
+Chiron GoRound TC (chiron-goround-*.woff2, Chinese pages)
+Copyright 2025 The Chiron GoRound TC Project Authors (https://github.com/chiron-fonts/chiron-go-round-tc)
+Licensed under the SIL Open Font License, Version 1.1 (below). Modified for the site: its full-width punctuation
+(，。、．：；！？) is moved to where Simplified Chinese sets it; the marks' shapes are unchanged.
+
 NanumSquareRound (nanum-square-round-*.woff2, Korean)
 by NAVER Corporation, under the NAVER font licence: free to use, including commercially and on the web; the font
 itself may not be sold.

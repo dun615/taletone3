@@ -27,7 +27,7 @@
 /* the real case, at the end of how it is made */
 .jy-case{margin-top:clamp(16px,3vh,40px);padding-top:clamp(48px,8vh,96px);border-top:1px solid var(--tt-canvas-shade)}
 .jy-eye{font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
-:lang(ko) .jy-eye,:lang(ja) .jy-eye{letter-spacing:.12em}
+:lang(ko) .jy-eye,:lang(ja) .jy-eye,:lang(zh) .jy-eye{letter-spacing:.12em}
 .jy-case h3{font-size:clamp(24px,2.4vw,var(--tt-fs-heading));letter-spacing:var(--tt-track-head);margin:12px 0 40px;line-height:1.3}
 .jy-cgrid{display:grid;grid-template-columns:min(272px,32%) minmax(0,1fr);gap:48px;align-items:start}
 /* a cover with its own colour glowing under it (--glow, from the cover: 44-covers); it comes up from over-bright */
@@ -75,7 +75,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-wk.pin .jy-tile::after,.jy-wk.pin .jy-wtx{opacity:1;transform:none}
 .jy-wk.pin .jy-wtx{padding:22px 24px}
 .jy-pl{margin-bottom:8px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.2em;color:rgba(254,254,254,.86)}
-:lang(ko) .jy-pl,:lang(ja) .jy-pl{font-family:var(--tt-sans);letter-spacing:.12em}
+:lang(ko) .jy-pl,:lang(ja) .jy-pl,:lang(zh) .jy-pl{font-family:var(--tt-sans);letter-spacing:.12em}
 .jy-wk.pin .jy-wt{font-size:clamp(20px,1.8vw,28px);line-height:1.3}
 .jy-wk.pin .jy-wa{margin-top:6px;font-size:var(--tt-fs-ui)}
 .jy-wk.pin .jy-wd{display:block;margin-top:6px;font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.08em;color:rgba(254,254,254,.72)}
@@ -89,7 +89,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 
 /* 05 the inquiry: the line has come as far as today */
 .jy-now{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.2em;color:var(--jy-label);margin-bottom:22px}
-:lang(ko) .jy-now,:lang(ja) .jy-now{letter-spacing:.12em}
+:lang(ko) .jy-now,:lang(ja) .jy-now,:lang(zh) .jy-now{letter-spacing:.12em}
 /* (a face a step down from the paper with a hairline: the design system's surfaces, no shadow) */
 .jy-form{border:1px solid var(--tt-canvas-shade);border-radius:24px;padding:40px;display:grid;gap:24px;max-width:720px;background:var(--tt-canvas-hair)}
 .jy-form h3{font-size:var(--tt-fs-title);letter-spacing:var(--tt-track-title)}

@@ -19,7 +19,7 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:12vh 10vh}
 .jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7vw,120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe);transform-origin:0 50%;
   transition:filter 1.4s var(--tt-ease-out),opacity 1.2s var(--tt-ease-out),transform 1.8s var(--tt-ease-out),text-shadow 1.8s var(--tt-ease-out)}
-:lang(en) .jy-ctl,:lang(ja) .jy-ctl{letter-spacing:-.01em}
+:lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* its name comes into focus, as a lens finds it; its colour edges stay, faintly */
 .jy-js .jy-chap:not(.in) .jy-ctl{filter:blur(16px);opacity:0;transform:scale(1.04);text-shadow:-7px 0 rgba(59,79,184,.5),7px 0 rgba(176,132,255,.45)}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
@@ -54,6 +54,7 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px;transition:opacity 1.4s .6s}
 .jy-js #home:not(.in) .jy-eyebrow{opacity:0}
 .jy-tagline{font-size:clamp(40px,5.6vw,92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
+.jy-cl{display:inline-block}
 #home .jy-ctl{--jy-fringe:-1px 0 rgba(125,140,255,.6),1px 0 rgba(224,179,255,.45);transition-delay:1.1s}
 #home .jy-leak::before{right:-30vw;top:-36vw;opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
 .jy-dawn{position:relative;height:48vh;overflow:hidden}

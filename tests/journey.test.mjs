@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 test('every page says whose site it is: the name in the top bar, once', async () => {
   const site = JSON.parse(await readFile('assets/data/site-content.json', 'utf8'));
   assert.equal(site.home.tagline, '우리의 이야기가 음악이 되는 곳');
-  for (const prefix of ['', 'en/', 'ja/']) {
+  for (const prefix of ['', 'en/', 'ja/', 'zh/']) {
     const html = await readFile(prefix + 'index.html', 'utf8');
     assert.ok(/<img class="jy-wm" src="\/assets\/logo\/lockup-line-ink\.svg"/.test(html), `${prefix}: the top bar names TALETONE MUSIC (its one-line lockup)`);
     assert.equal(html.split('lockup-line-ink.svg').length - 1, 2, `${prefix}: the lockup is in the top bar and the footer, not again on the first screen`);
@@ -16,7 +16,7 @@ test('every page says whose site it is: the name in the top bar, once', async ()
 // The journey (one line through the five chapters, the record of every story) is the site.
 test('the site is the journey: indexed, every chapter and every work in the document', async () => {
   const works = JSON.parse(await readFile('assets/data/works-data.json', 'utf8')).works;
-  for (const prefix of ['', 'en/', 'ja/']) for (const route of ['', 'about/', 'approach/', 'discography/', 'contact/']) {
+  for (const prefix of ['', 'en/', 'ja/', 'zh/']) for (const route of ['', 'about/', 'approach/', 'discography/', 'contact/']) {
     const html = await readFile(`${prefix}${route}index.html`, 'utf8');
     assert.ok(html.includes('content="index, follow"') && !html.includes('noindex'), `${prefix}${route}: the site must be indexed`);
     assert.ok(html.includes(`<link rel="canonical" href="https://taletone.net/${prefix}${route}">`), `${prefix}${route}: canonical`);
@@ -44,9 +44,9 @@ test('the site is the journey: indexed, every chapter and every work in the docu
 
 test('each chapter has its own h1, its own structured data, and the sitemap dates them', async () => {
   const sm = await readFile('sitemap.xml', 'utf8');
-  assert.equal((sm.match(/<url>/g) || []).length, 15);
-  assert.equal((sm.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 15, 'every address in the sitemap has its date');
-  for (const prefix of ['', 'en/', 'ja/']) {
+  assert.equal((sm.match(/<url>/g) || []).length, 20, 'five chapters in four languages');
+  assert.equal((sm.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 20, 'every address in the sitemap has its date');
+  for (const prefix of ['', 'en/', 'ja/', 'zh/']) {
     const h1s = [];
     for (const route of ['', 'about/', 'approach/', 'discography/', 'contact/']) {
       const html = await readFile(`${prefix}${route}index.html`, 'utf8');

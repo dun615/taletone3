@@ -22,6 +22,8 @@
   #home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 24vh}
   .jy-eyebrow{font-size:11px;margin-bottom:22px}
   .jy-tagline{font-size:38px}
+  /* (a Chinese clause is kept whole on its line: eight characters fit the column) */
+  :lang(zh) .jy-tagline{font-size:min(38px,calc((100vw - 95px) / 8.3))}
   .jy-dawn{height:36vh}
   .jy-break{height:36vh}
   .jy-fg{opacity:.7}
