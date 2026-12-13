@@ -17,7 +17,7 @@ const cleanRef = (value) => value.trim().replace(/&amp;/gi, '&').split(/[?#]/)[0
 const duplicateIds = (html) => { const seen = new Set(), dup = new Set(); for (const m of html.matchAll(/\sid="([^"]+)"/g)) { if (seen.has(m[1])) dup.add(m[1]); seen.add(m[1]); } return [...dup]; };
 
 const BASE = 'https://taletone.net';
-const languages = [{ key: 'kr', prefix: '', html: 'ko' }, { key: 'en', prefix: 'en/', html: 'en' }, { key: 'jp', prefix: 'ja/', html: 'ja' }];
+const languages = [{ key: 'kr', prefix: '', html: 'ko' }, { key: 'en', prefix: 'en/', html: 'en' }, { key: 'jp', prefix: 'ja/', html: 'ja' }, { key: 'zh', prefix: 'zh/', html: 'zh-Hans' }];
 const routes = ['', 'approach/', 'about/', 'discography/', 'contact/'];
 const CHAPTERS = ['pro', 'tale', 'tone', 'case', 'record', 'epi'];
 
@@ -72,11 +72,11 @@ for (const lang of languages) {
 // ---- sitemap and robots ----
 const sitemap = await text('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-assert(locs.length === 15, `sitemap.xml lists ${locs.length} pages, expected 15`);
+assert(locs.length === languages.length * routes.length, `sitemap.xml lists ${locs.length} pages, expected ${languages.length * routes.length}`);
 for (const lang of languages) for (const route of routes) assert(locs.includes(`${BASE}/${lang.prefix}${route}`), `sitemap.xml: missing ${BASE}/${lang.prefix}${route}`);
 const robots = await text('robots.txt');
 assert(robots.includes(`Sitemap: ${BASE}/sitemap.xml`), 'robots.txt: no sitemap');
-for (const line of robots.split('\n')) if (/^Disallow:\s*\/(?:en|ja|about|approach|discography|contact)?\/?\s*$/.test(line)) assert(false, `robots.txt blocks a live route: ${line}`);
+for (const line of robots.split('\n')) if (/^Disallow:\s*\/(?:en|ja|zh|about|approach|discography|contact)?\/?\s*$/.test(line)) assert(false, `robots.txt blocks a live route: ${line}`);
 
 // ---- data ----
 // every work by the rules in scripts/works-model.mjs (the same rules the page and `npm run audit` use)
@@ -87,8 +87,8 @@ for (const e of model.errors) assert(false, e);
 for (const w of model.warnings) console.warn(`warning: ${w}`);
 // every word of the story in every language (only the brand and the English chapter labels are the same in all)
 const SAME_IN_ALL = ['notifyFrom', 'chapterLabels'];
-for (const lang of ['en', 'jp']) for (const key of Object.keys(site.journey)) if (key !== 'translations' && !SAME_IN_ALL.includes(key)) assert(site.journey.translations[lang][key] !== undefined, `journey.${key} has no ${lang} translation`);
-for (const f of ['assets/video/lockscreen.mp4', 'assets/video/lockscreen.jpg', ...['taletone-latin-100', 'taletone-latin-400', 'taletone-latin-700', 'taletone-latin-ko-100', 'taletone-latin-ko-400', 'taletone-latin-ko-700', 'manjari-100', 'manjari-400', 'manjari-700', 'nanum-square-round-300', 'nanum-square-round-400', 'nanum-square-round-700', 'nanum-square-round-800', 'mplus-rounded-300', 'mplus-rounded-400', 'mplus-rounded-500'].map((f) => `assets/fonts/${f}.woff2`), 'assets/social/og-image.jpg', 'assets/social/og-image-en.jpg', 'assets/social/og-image-ja.jpg', 'CNAME', '404.html']) assert(await exists(f), `${f} missing`);
+for (const lang of ['en', 'jp', 'zh']) for (const key of Object.keys(site.journey)) if (key !== 'translations' && !SAME_IN_ALL.includes(key)) assert(site.journey.translations[lang][key] !== undefined, `journey.${key} has no ${lang} translation`);
+for (const f of ['assets/video/lockscreen.mp4', 'assets/video/lockscreen.jpg', ...['taletone-latin-100', 'taletone-latin-400', 'taletone-latin-700', 'taletone-latin-ko-100', 'taletone-latin-ko-400', 'taletone-latin-ko-700', 'manjari-100', 'manjari-400', 'manjari-700', 'nanum-square-round-300', 'nanum-square-round-400', 'nanum-square-round-700', 'nanum-square-round-800', 'mplus-rounded-300', 'mplus-rounded-400', 'mplus-rounded-500', 'chiron-goround-300', 'chiron-goround-400', 'chiron-goround-700'].map((f) => `assets/fonts/${f}.woff2`), 'assets/social/og-image.jpg', 'assets/social/og-image-en.jpg', 'assets/social/og-image-ja.jpg', 'assets/social/og-image-zh.jpg', 'CNAME', '404.html']) assert(await exists(f), `${f} missing`);
 
 if (errors.length) {
   console.error(`Site validation failed:\n- ${errors.join('\n- ')}`);

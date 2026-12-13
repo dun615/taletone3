@@ -21,6 +21,10 @@
         "jp": {
           "title": "TALETONE MUSIC · ストーリーベースのIP音楽プロダクション",
           "description": "TALETONE MUSICは、サブカルチャーゲーム、VTuber、アニメなど世界観のあるIPのオリジナルソング、OST、キャラクターソングを企画・制作する音楽プロダクションです。"
+        },
+        "zh": {
+          "title": "TALETONE MUSIC · 以故事为本的 IP 音乐制作",
+          "description": "TALETONE MUSIC 是一家以故事为本的音乐制作公司，为二次元游戏、VTuber、动画等 IP 企划并制作原创歌曲、OST 与角色歌。"
         }
       }
     },
@@ -38,6 +42,10 @@
         "jp": {
           "title": "紹介 | TALETONE MUSIC",
           "description": "物語を先に読んでから歌をつくるサブカルチャー音楽プロダクション TALETONE MUSICの代表 N4MLと、制作パートナーを紹介します。"
+        },
+        "zh": {
+          "title": "介绍 | TALETONE MUSIC",
+          "description": "先读故事、再写歌的二次元音乐制作公司 TALETONE MUSIC，在这里介绍代表 N4ML 与合作伙伴。"
         }
       }
     },
@@ -55,6 +63,10 @@
         "jp": {
           "title": "アプローチ | TALETONE MUSIC",
           "description": "物語（TALE）からトーン（TONE）を見つけ、音楽（MUSIC）に仕上げるTALETONE MUSICの制作方法を、HAEBOM「Love Dopamine」の事例で紹介します。"
+        },
+        "zh": {
+          "title": "工作方式 | TALETONE MUSIC",
+          "description": "从故事（TALE）中找到色调（TONE），再完成为音乐（MUSIC）：以 HAEBOM《Love Dopamine》为例，介绍 TALETONE MUSIC 的制作方式。"
         }
       }
     },
@@ -72,6 +84,10 @@
         "jp": {
           "title": "ディスコグラフィー | TALETONE MUSIC",
           "description": "TALETONE MUSICと代表 N4MLのディスコグラフィーです。「Heart Score」「Bubble Sweet」などの制作記録とサウンドエンジニアリング作品を紹介します。"
+        },
+        "zh": {
+          "title": "作品目录 | TALETONE MUSIC",
+          "description": "TALETONE MUSIC 与代表 N4ML 的作品目录。介绍《Heart Score》《Bubble Sweet》等制作记录与音频工程作品。"
         }
       }
     },
@@ -89,6 +105,10 @@
         "jp": {
           "title": "お問い合わせ | TALETONE MUSIC",
           "description": "TALETONE MUSICへのプロジェクトのご相談はこちら。まだ整理されていない物語でも、最初の問いから一緒に設計します。contact@taletone.net"
+        },
+        "zh": {
+          "title": "项目咨询 | TALETONE MUSIC",
+          "description": "TALETONE MUSIC 项目咨询。即使故事还没有整理好，我们也会从第一个问题开始一起设计。contact@taletone.net"
         }
       }
     }

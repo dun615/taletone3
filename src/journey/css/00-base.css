@@ -11,9 +11,9 @@
 /* The rounded faces (subsets by scripts/subset-fonts.py): TALETONE Latin for every Latin letter and digit, in any
    language's line (Manjari drawn at NanumSquareRound's size, 106%, Bold 104%, its line metrics NanumSquareRound's;
    declared for letters and digits only, so spaces and punctuation stay with the line's own face); Manjari for English
-   punctuation; NanumSquareRound for Korean; M PLUS Rounded 1c for Japanese (declared on the Japanese pages only,
-   scripts/journey-page.mjs). Weights matched by stroke: thin (100: Thin, NanumSquareRound Light 300, M PLUS Light 300),
-   regular (400), bold (700: Bold, M PLUS Medium 500), and, for Korean only, extra bold (800: NanumSquareRound
+   punctuation; NanumSquareRound for Korean; M PLUS Rounded 1c for Japanese and Chiron GoRound TC for Chinese (each
+   declared on its own pages only, scripts/journey-page.mjs). Weights matched by stroke: thin (100: Thin, NanumSquareRound Light 300, M PLUS Light 300),
+   regular (400), bold (700: Bold, M PLUS Medium 500, Chiron GoRound Bold 700; thin is Chiron's Light 300), and, for Korean only, extra bold (800: NanumSquareRound
    ExtraBold) for the one largest heading of a screen (the others answer it with their bold). Each file is declared for
    the range of weights it stands for, so every face answers with its own step, never a made-up bold. */
 @font-face{font-family:"TALETONE Latin";font-style:normal;font-weight:100 300;font-display:swap;src:url(/assets/fonts/taletone-latin-100.woff2) format("woff2");unicode-range:U+30-39,U+41-5A,U+61-7A,U+C0-24F}
@@ -62,13 +62,15 @@
   color-scheme:light;
 }
 /* English pages read in TALETONE Latin with Manjari's punctuation; Japanese pages in M PLUS Rounded 1c, which has no 700
-   (its 500 answers for it) */
-:lang(en),:lang(ja){--tt-track-label:.16em}
+   (its 500 answers for it), and Chinese pages in Chiron GoRound TC, each with TALETONE Latin first for their Latin
+   letters and digits like every other line */
+:lang(en),:lang(ja),:lang(zh){--tt-track-label:.16em}
 :lang(en){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-track-head:.01em;--tt-track-title:.01em;--tt-track:.01em;--tt-track-small:.01em}
-:lang(ja){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"M PLUS Rounded 1c",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
-/* Japanese has no spaces: keep-all would hold whole sentences together and break them anywhere once they overflow.
-   Break at phrases where the browser can, never before 、 or 。 */
-html:lang(ja) body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
+:lang(ja){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin","M PLUS Rounded 1c",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
+:lang(zh){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"Chiron GoRound TC",sans-serif;--tt-sans:"TALETONE Latin","Chiron GoRound TC",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
+/* Japanese and Chinese have no spaces: keep-all would hold whole sentences together and break them anywhere once they
+   overflow. Break at phrases where the browser can (Japanese), never before 、 or 。 or ， */
+html:lang(ja) body,html:lang(zh) body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -89,8 +91,8 @@ img{max-width:100%}
 /* TALETONE's face where it is shown as a person would be (the profile): the ink mark on the pale light */
 .jy-av{flex:none;width:var(--av,40px);height:var(--av,40px);border-radius:50%;background:var(--tt-holo);color:var(--tt-ink);display:grid;place-items:center}
 .jy-av svg{width:50%;height:auto;display:block}
-/* a button is a pill, 44px high: outlined, ink (what to do first) or quiet (a hairline) */
-.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 22px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);text-decoration:none;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
+/* a button is a pill, 48px high (the more button and the send button too): outlined, ink (what to do first) or quiet (a hairline) */
+.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);text-decoration:none;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
 .jy-btn svg{flex:none}
 .jy-btn-ink{background:var(--tt-ink);color:var(--tt-on-ink);border-color:var(--tt-ink)}
 .jy-btn-quiet{border-color:var(--tt-canvas-shade)}
@@ -130,15 +132,44 @@ img{max-width:100%}
 .jy-top.jy-dark :focus-visible{outline-color:var(--tt-focus-on-ink)}
 /* (without script the bar is not fixed: the page is read as it is) */
 html:not(.jy-js) .jy-top{position:relative}
+/* Where the five do not fit on one line beside the lockup and the languages (a tablet, a phone; 1023px across or
+   less, in any of the three languages), they fold into one button showing the chapter being read, which opens them
+   as a list under the bar */
+@media (max-width:1023px){
+  .jy-top{gap:12px}
+  .jy-mchap{display:inline-flex;align-items:center;gap:8px;margin-left:auto;height:40px;padding:0 16px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-size:var(--tt-fs-ui);font-weight:700;letter-spacing:var(--tt-track-small);white-space:nowrap;cursor:pointer}
+  .jy-mchap::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s var(--tt-ease-out)}
+  .jy-mchap[aria-expanded="true"]::after{transform:translateY(3px) rotate(-135deg)}
+  .jy-top.jy-dark .jy-mchap{background:transparent;border-color:rgba(254,254,254,.28);color:var(--tt-on-ink)}
+  .jy-js .jy-menu{position:absolute;top:calc(100% + 8px);right:max(var(--jy-gut),env(safe-area-inset-right,0px));width:min(320px,calc(100% - 2 * var(--jy-gut)));margin:0;padding:8px 0;border:1px solid var(--tt-canvas-shade);border-radius:20px;background:var(--tt-canvas)}
+  .jy-js .jy-menu:not(.open){display:none}
+  /* (it opens out of the button that was pressed; it closes at once) */
+  .jy-js .jy-menu{transform-origin:top right;transition:opacity .15s ease-out,transform .18s var(--tt-ease-out)}
+  @starting-style{.jy-js .jy-menu.open{opacity:0}}
+  @media (prefers-reduced-motion:no-preference){@starting-style{.jy-js .jy-menu.open{transform:translateY(-4px) scale(.97)}}}
+  .jy-js .jy-menu ol{flex-direction:column;gap:0}
+  .jy-js .jy-menu a{height:48px;padding:0 22px;color:var(--tt-ink-muted);font-size:var(--tt-fs-body)}
+  .jy-js .jy-menu a:hover,.jy-js .jy-menu a[aria-current]{color:var(--tt-ink)}
+  .jy-js .jy-top.jy-dark .jy-menu a{color:var(--tt-ink-muted)}
+  .jy-js .jy-top.jy-dark .jy-menu a[aria-current]{color:var(--tt-ink)}
+  .jy-js .jy-top.jy-dark .jy-menu a i{color:var(--tt-hair-shadow)}
+  .jy-js .jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success)}
+  .jy-langtog{border-left:0;padding-left:0}
+  /* (without script the five stay in the bar, on a line of their own) */
+  html:not(.jy-js) .jy-top{flex-wrap:wrap;height:auto;padding-block:8px}
+  html:not(.jy-js) .jy-menu{order:3;flex-basis:100%;margin:0}
+  html:not(.jy-js) .jy-menu ol{flex-wrap:wrap;gap:0 18px}
+  html:not(.jy-js) .jy-langtog{margin-left:auto}
+}
 
 /* the controls: they lift or grow under a real pointer only (on a touch screen a tap leaves a hover stuck), and every
    one gives a little under a press, at once (160ms, a crisp ease-out) */
 @media (hover:hover) and (pointer:fine){
-  .jy-btn:hover,.jy-send:hover{transform:translateY(-2px)}
+  .jy-btn:hover,.jy-send:hover,.jy-morebtn:hover{transform:translateY(-2px)}
   .jy-play:hover{transform:scale(1.06)}
   .jy-s-filmb:hover img{transform:scale(1.03)}
   .jy-s-filmb:hover .jy-s-play{transform:scale(1.08);background:rgba(20,28,48,.92)}
   .jy-wc-v:hover img{transform:scale(1.04)}
 }
-.jy-btn:active,.jy-send:active{transform:scale(.97)}
+.jy-btn:active,.jy-send:active,.jy-morebtn:active{transform:scale(.97)}
 .jy-play:active{transform:scale(.95)}

@@ -27,7 +27,8 @@ form.addEventListener('submit', (e) => {
   ].filter((r) => r[0]).map((r) => r[0] + ': ' + (r[1] || '-'));
   const subject = (contact.mailSubject || 'TALETONE MUSIC') + ' · ' + value('project');
   const mailto = () => { location.href = 'mailto:' + contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n')); };
-  const done = () => { say(COPY.received, 'ok'); $('#jy-rewind').hidden = false; };
+  // (sent: N4ML's line goes on to the sentence that says so, 56-line-tie)
+  const done = () => { say(COPY.received, 'ok'); $('#jy-rewind').hidden = false; tieLine(); };
   if (!contact.formKey) { mailto(); return; }
   sending = true; sendBtn.disabled = true; say(COPY.sending);
   fetch('https://api.web3forms.com/submit', {
@@ -39,6 +40,6 @@ form.addEventListener('submit', (e) => {
   }).catch(() => { say(COPY.failed, 'err'); mailto(); }).finally(() => { sending = false; sendBtn.disabled = false; });
 });
 $('#jy-rewind').addEventListener('click', () => {
-  $('#jy-rewind').hidden = true; say(''); form.reset();
+  $('#jy-rewind').hidden = true; untieLine(); say(''); form.reset();
   go('pro');
 });

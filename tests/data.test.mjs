@@ -65,6 +65,9 @@ test('each language shows an official title, never a translated one', () => {
   assert.equal(titleIn(kr, 'kr', 'jp'), 'Heart Score', 'a Japanese page without a Japanese title shows the English one');
   assert.equal(titleIn({ title: '운명', titles: { jp: '運命' } }, 'kr', 'en'), '운명', 'an English page without an English title shows the title as it was made');
   assert.equal(titleIn({ title: '여름을 그리다' }, 'kr', 'jp'), '여름을 그리다');
+  assert.equal(titleIn(kr, 'kr', 'zh'), 'Heart Score', 'a Chinese page without a Chinese title shows the English one');
+  assert.equal(titleIn({ title: '가', titles: { en: 'A', zh: '甲' } }, 'kr', 'zh'), '甲', 'an official Chinese title where there is one');
+  assert.equal(titleIn({ title: '여름을 그리다' }, 'kr', 'zh'), '여름을 그리다');
   const jp = { title: '逆光', titles: { en: 'Gyakkou' } };
   assert.equal(titleIn(jp, 'jp', 'jp'), '逆光');
   assert.equal(titleIn(jp, 'jp', 'kr'), '逆光', 'a Korean page without a Korean title shows the title as it was made');

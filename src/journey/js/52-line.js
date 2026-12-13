@@ -4,7 +4,8 @@
    someone's story comes to it (the case, and the first work of each row of the gallery), their line comes out of the
    cover, the two twist into one for a while (the song) and theirs goes on its way, fading; around the case's cover it
    first goes once round, and with the case and a featured work N4ML's line takes on colour in short runs of light. The approach shows the same meeting once, slowly:
-   alongside (TALE), crossing (TONE), twisted (MUSIC). At the inquiry its end curls, not tied to anyone yet.
+   alongside (TALE), crossing (TONE), twisted (MUSIC). At the inquiry its end curls, not tied to anyone yet (until a
+   story is sent: 56-line-tie).
    Drawn again whenever the page's size or content changes (onLayout); 54-line-draw shows it as it is reached. */
 const thread = $('#jy-thread'), nearSvg = $('#jy-near'), groovesSvg = $('#jy-grooves');
 let LINE = { main: null, strands: [] };
@@ -117,7 +118,8 @@ function buildLine() {
     mk('text', { x, y: yy + 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: dark ? '#dfe4ff' : '#141c30', 'font-size': narrow ? 11 : 13 }, g).textContent = '0' + ch.dataset.n;
     if (dark) first = g;
   });
-  LINE = { main, cr, H, strands, grooves, first, cut: -1, late: -1, firstO: -1 };
+  // (where its loose end stops, the lane and the screen's width: the line goes on from there once a story is sent, 56-line-tie)
+  LINE = { main, cr, H, strands, grooves, first, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
 }
 onLayout.push(buildLine);
 // a cover that comes after the line was drawn gives its work's line its colour then

@@ -426,7 +426,7 @@ const pages = [
   { key: 'discography', path: '/discography/', coldWaitMs: 4_000, warmWaitMs: 2_000, maxFirstPartyRequests: 70, maxGoogleFontRequests: 4, maxTransferBytes: 4_000_000, maxWarmFirstPartyTransferBytes: 60_000, maxCls: 0.05, maxFcpMs: 2_500, maxLcpMs: 4_500, maxLongTasks: 40, maxDomNodes: 3_000 },
 ];
 const routes = [['pro', '/'], ['tone', '/approach/'], ['tale', '/about/'], ['record', '/discography/'], ['epi', '/contact/']];
-const languages = [['kr', '', 'ko'], ['en', '/en', 'en'], ['jp', '/ja', 'ja']];
+const languages = [['kr', '', 'ko'], ['en', '/en', 'en'], ['jp', '/ja', 'ja'], ['zh', '/zh', 'zh-Hans']];
 
 async function openTab(chrome, viewport) {
   const target = await (await fetch(`http://127.0.0.1:${chrome.port}/json/new?about:blank`, { method: 'PUT' })).json();

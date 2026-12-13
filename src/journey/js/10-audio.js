@@ -19,7 +19,7 @@ const tell = (type) => audio.dispatchEvent(new Event(type));
 let nowSlug = null, nowTrack = null;
 const listeners = new Set();
 const emit = () => listeners.forEach((fn) => fn());
-const versionLang = { kr: 'KR', en: 'EN', jp: 'JP' }[LANG];
+const versionLang = { kr: 'KR', en: 'EN', jp: 'JP', zh: 'ZH' }[LANG];
 const chosen = {};
 const versionOf = (w) => { const vs = w.versions || []; return vs.find((x) => x.language === chosen[w.slug]) || vs.find((x) => x.language === versionLang) || vs.find((x) => x.language === 'KR') || vs[0] || null; };
 function sourceOf(w, track) {
