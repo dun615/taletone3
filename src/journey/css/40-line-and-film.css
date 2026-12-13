@@ -1,6 +1,7 @@
 /* The line and the film: the pencil line down the page (#jy-thread under the words, #jy-near over them where it
    passes close to the lens, the grooves turning round the first ring), the night and the daybreak under it all
-   (#jy-ground), and the film over everything (a lens edge, a dark edge, a grain); specks of light in the night. The
+   (#jy-ground), the film over everything (a lens edge, a dark edge, a grain), specks of light in the night, and what the
+   line has not reached yet (each chapter written in where it reaches: 58-written). The
    script draws and sizes them (50-pencil, 52-line, 42-film); without it they are not there and the chapters carry the
    night themselves (10-chapters). */
 .jy-line{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -21,20 +22,49 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-film i{position:absolute;inset:0}
 .jy-vp{background:radial-gradient(ellipse 120% 100% at 50% 46%,transparent 56%,rgba(205,200,255,.34) 84%,rgba(128,122,206,.30) 100%);opacity:0}
 .jy-vd{background:radial-gradient(ellipse 110% 96% at 50% 44%,transparent 46%,rgba(2,4,12,.55) 100%)}
-.jy-film .jy-gr{inset:-120px;opacity:.06;animation:jy-grain .8s steps(4) infinite}
-@keyframes jy-grain{0%{transform:translate(0,0)}25%{transform:translate(-41px,23px)}50%{transform:translate(19px,-37px)}75%{transform:translate(-13px,31px)}100%{transform:translate(0,0)}}
+.jy-film .jy-gr{opacity:.06} /* (the grain holds still: it never moves) */
 
 /* specks of light in the night, out of focus (placed by the page: journey-page) */
 .jy-bk{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(205,220,255,.55),rgba(205,220,255,.18) 60%,transparent);animation:jy-float 14s ease-in-out infinite alternate}
 @keyframes jy-float{to{transform:translate3d(0,-26px,0)}}
 
-/* past the daybreak the night's moving things stop (the grain holds still on paper) */
-.jy-past .jy-film .jy-gr,.jy-past .jy-bk{animation-play-state:paused}
+/* what the line has not come to yet: a chapter's light, its name, its subtitle and what it holds wait, from the first
+   paint, until the line's end reaches them; then each is written in (58-written, which keeps the same list and sets
+   --d, how long a piece waits for the one before it). Words rise a little into place; what the line measures itself by
+   (a name, a step, a cover, the form) does not move, it only appears. Should the script never come, they are there
+   after a few seconds all the same. */
+.jy-js :is(.jy-leak,#home .jy-specks,.jy-eyebrow,.jy-ctl,.jy-subt:not(.jy-subt-s),.jy-subt-s span,.jy-sub,.jy-who,.jy-facts>dt,.jy-facts>dd,.jy-acts,.jy-step,.jy-case .jy-eye,.jy-case h3,.jy-ccover,.jy-csteps>div,.jy-lesson,.jy-case .jy-btn,.jy-tabs,.jy-wk,.jy-morebtn,.jy-form):not(.jy-on){opacity:0}
+.jy-js :is(.jy-eyebrow,.jy-subt:not(.jy-subt-s),.jy-subt-s span,.jy-sub,.jy-who,.jy-facts>dt,.jy-facts>dd,.jy-acts,.jy-case .jy-eye,.jy-case h3,.jy-csteps>div,.jy-lesson,.jy-case .jy-btn,.jy-tabs,.jy-morebtn):not(.jy-on){transform:translateY(10px)}
+.jy-js:not(.jy-live) :is(.jy-leak,#home .jy-specks,.jy-eyebrow,.jy-ctl,.jy-subt:not(.jy-subt-s),.jy-subt-s span,.jy-sub,.jy-who,.jy-facts>dt,.jy-facts>dd,.jy-acts,.jy-step,.jy-case .jy-eye,.jy-case h3,.jy-ccover,.jy-csteps>div,.jy-lesson,.jy-case .jy-btn,.jy-tabs,.jy-wk,.jy-morebtn,.jy-form):not(.jy-on){animation:jy-anyway 0s 4s forwards}
+@keyframes jy-anyway{to{opacity:1;transform:none;clip-path:none}}
+.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),transform .7s var(--tt-ease-out) var(--d,0ms)}
+/* (the light comes up at the frame's edge as the line enters the chapter) */
+.jy-leak.jy-on:not(.jy-set){transition:opacity 1.4s ease var(--d,0ms)}
+#home .jy-specks.jy-on:not(.jy-set){transition:opacity 2s ease var(--d,0ms)}
+/* (a chapter's ring is drawn round from the top, where the line comes in; its number is there as the ring closes, and
+   the chapter's name is written out from it, left to right. The start's words come up as the line comes down past
+   them in the dark) */
+.jy-rmask{stroke-dashoffset:1}
+.jy-ring.jy-on .jy-rmask{stroke-dashoffset:0}
+.jy-ring.jy-on:not(.jy-set) .jy-rmask{transition:stroke-dashoffset .6s var(--tt-ease-out) var(--d,0ms)}
+.jy-ring:not(.jy-on) text{opacity:0}
+.jy-ring.jy-on:not(.jy-set) text{transition:opacity .4s ease calc(var(--d,0ms) + 300ms)}
+.jy-js .jy-chap:not(#home) .jy-ctl:not(.jy-on){clip-path:inset(-.3em 100% -.4em -.3em)}
+.jy-chap:not(#home) .jy-ctl.jy-on:not(.jy-set){clip-path:inset(-.3em -.3em -.4em -.3em);transition:opacity .3s ease calc(var(--d,0ms) + 220ms),clip-path .9s cubic-bezier(.65,0,.35,1) calc(var(--d,0ms) + 220ms)}
+#home .jy-ctl.jy-on:not(.jy-set){transition:opacity 1.2s ease var(--d,0ms)}
+/* (the letter is read one sentence after another; a cover comes up from over-bright as the line reaches it) */
+.jy-subt-s span.jy-on:not(.jy-set){transition:opacity .9s var(--tt-ease-out) var(--d,0ms),transform .9s var(--tt-ease-out) var(--d,0ms)}
+.jy-ccover.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),filter 1.6s var(--tt-ease-out) var(--d,0ms)}
+
+/* past the daybreak the night's moving things stop */
+.jy-past .jy-bk{animation-play-state:paused}
 .jy-past .jy-grooves{animation-play-state:paused;visibility:hidden}
 
-/* asked for less motion: nothing moves by itself, nothing comes into focus, the close line is not drawn */
+/* asked for less motion: nothing moves by itself, everything is written from the start, the close line is not drawn */
 @media (prefers-reduced-motion:reduce){
-  .jy-grooves,.jy-film .jy-gr,.jy-bk{animation:none}
-  .jy-ctl,.jy-subt,.jy-leak::before,.jy-eyebrow,.jy-specks,.jy-ccover,.jy-tile img,.jy-tile::after,.jy-wtx{transition:none}
+  .jy-grooves,.jy-bk{animation:none}
+  .jy-ccover,.jy-tile img,.jy-tile::after,.jy-wtx{transition:none}
+  .jy-js :is(.jy-leak,#home .jy-specks,.jy-eyebrow,.jy-ctl,.jy-subt:not(.jy-subt-s),.jy-subt-s span,.jy-sub,.jy-who,.jy-facts>dt,.jy-facts>dd,.jy-acts,.jy-step,.jy-case .jy-eye,.jy-case h3,.jy-ccover,.jy-csteps>div,.jy-lesson,.jy-case .jy-btn,.jy-tabs,.jy-wk,.jy-morebtn,.jy-form):not(.jy-on){opacity:1;transform:none;clip-path:none}
+  .jy-rmask{stroke-dashoffset:0}.jy-ring:not(.jy-on) text{opacity:1}
   .jy-fg{display:none}
 }

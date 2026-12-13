@@ -1,4 +1,4 @@
-/* ---------------- the inquiry: where the line has come as far as today, the visitor writes the next story ----------------
+/* ---------------- the inquiry: where the line has come to its end, the visitor writes the next story ----------------
    The design system's form: a field that needs fixing turns its line to the error colour and says under it what to
    fix; the result is one sentence under the form (sent, in the success colour; or what happens instead). */
 const form = $('#jy-form'), note = $('#jy-note'), sendBtn = $('.jy-send', form);

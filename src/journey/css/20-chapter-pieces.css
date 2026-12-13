@@ -32,7 +32,7 @@
 .jy-cgrid{display:grid;grid-template-columns:min(272px,32%) minmax(0,1fr);gap:48px;align-items:start}
 /* a cover with its own colour glowing under it (--glow, from the cover: 44-covers); it comes up from over-bright */
 .jy-ccover{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;border-radius:6px;background:var(--tt-canvas-shade);box-shadow:0 30px 70px -24px var(--glow,rgba(20,28,48,.5));transition:filter 1.6s var(--tt-ease-out)}
-.jy-js .jy-case:not(.in) .jy-ccover{filter:brightness(1.75) saturate(.55) blur(3px)}
+.jy-js .jy-ccover:not(.jy-on){filter:brightness(1.75) saturate(.55) blur(3px)}
 /* (where the column is narrow, a tablet or a phone, each question sits over its answer) */
 .jy-csteps{container-type:inline-size}
 .jy-csteps>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--tt-canvas-shade)}
@@ -63,7 +63,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-wk.pin{grid-column:span 2;grid-row:span 2}
 .jy-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--tt-canvas-shade);color:var(--tt-on-ink);text-decoration:none;isolation:isolate}
 .jy-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter 1.2s var(--tt-ease-out),transform .5s var(--tt-ease-out)}
-.jy-js .jy-wk:not(.in) .jy-tile img{filter:brightness(1.4) saturate(.6)}
+.jy-js .jy-wk:not(.jy-on) .jy-tile img{filter:brightness(1.4) saturate(.6)}
 .jy-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,32,.78),rgba(10,16,32,.3) 40%,rgba(10,16,32,0) 66%);opacity:0;transition:opacity .25s}
 .jy-wtx{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;min-width:0;padding:12px 14px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--tt-ease-out)}
 .jy-wt{font-size:var(--tt-fs-ui);font-weight:700;line-height:1.4;letter-spacing:var(--tt-track-title);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -87,12 +87,9 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-extra ul{margin:8px 0 0;padding-left:18px}
 .jy-js .jy-extra{display:none}
 
-/* 05 the inquiry: the line has come as far as today */
-.jy-now{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.2em;color:var(--jy-label);margin-bottom:22px}
-:lang(ko) .jy-now,:lang(ja) .jy-now,:lang(zh) .jy-now{letter-spacing:.12em}
+/* 05 the inquiry: the line has come as far as the form */
 /* (a face a step down from the paper with a hairline: the design system's surfaces, no shadow) */
 .jy-form{border:1px solid var(--tt-canvas-shade);border-radius:24px;padding:40px;display:grid;gap:24px;max-width:720px;background:var(--tt-canvas-hair)}
-.jy-form h3{font-size:var(--tt-fs-title);letter-spacing:var(--tt-track-title)}
 .jy-field{display:grid;gap:9px;min-width:0;margin:0;padding:0;border:0}
 .jy-field label,.jy-field legend{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);padding:0;margin-bottom:9px;letter-spacing:var(--tt-track-small)}
 .jy-field label{margin-bottom:0}

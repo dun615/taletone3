@@ -19,7 +19,8 @@ $$('[data-profile]').forEach((b) => b.addEventListener('click', (e) => { if (!pl
 $$('.jy-langtog a').forEach((a) => a.addEventListener('click', (e) => {
   if (a.hasAttribute('aria-current')) { e.preventDefault(); return; }
   if (!plainClick(e)) return;
-  const pre = (a.getAttribute('href').match(/^\/(en|ja)(?=\/)/) || [''])[0];
+  // (each link carries its language's own beginning of the address: '' for Korean, '/en', '/ja', '/zh')
+  const pre = a.dataset.base || '';
   const ch = currentChapter(), q = new URLSearchParams(location.search);
   const keep = q.has('work') ? `?work=${encodeURIComponent(q.get('work'))}` : q.has('profile') ? '?profile' : '';
   try { sessionStorage.setItem('tt_at', JSON.stringify({ ch, f: placeIn(ch), t: Date.now() })); } catch (_) {}

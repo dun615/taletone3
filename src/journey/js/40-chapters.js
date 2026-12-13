@@ -1,5 +1,5 @@
 /* ---------------- the chapters: which one is being read (the bar shows it, the address follows it), going to one, the
-   works a dozen at a time, and each chapter, work and the case coming into focus as it comes into view ----------------
+   works a dozen at a time (each chapter is written in where the line reaches it: 58-written) ----------------
    Two lists the later parts add to: onLayout (run when the page's size or content changes: the line is drawn again)
    and onFrame (run once a frame while the page scrolls: what follows the scroll). */
 const onLayout = [], onFrame = [];
@@ -55,20 +55,6 @@ moreWorks.addEventListener('click', () => {
   if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
 });
 showWorks();
-
-// today, where the line has come to: the date, written the international way
-{ const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('#jy-now').textContent = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} · ${COPY.notifyNow}`; }
-
-// a chapter's opening, a work and the case come into focus when they come into view (once)
-if (reduce || !window.IntersectionObserver) $$('.jy-chap,.jy-wk,.jy-case').forEach((e) => e.classList.add('in'));
-else {
-  const seen = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    (e.target.classList.contains('jy-opener') ? e.target.closest('.jy-chap') : e.target).classList.add('in');
-    seen.unobserve(e.target);
-  }), { threshold: 0.3 });
-  $$('.jy-opener,.jy-wk,.jy-case').forEach((e) => seen.observe(e));
-}
 
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {

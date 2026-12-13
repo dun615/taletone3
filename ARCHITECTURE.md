@@ -24,7 +24,7 @@ src/journey/css/*.css ─► (joined in file-name order) ─► assets/journey/j
 In the browser a page is its HTML (every chapter, every work, readable without script), its data script and
 `journey.js`. Every route is the same whole page; it opens at its own chapter (`/about/` at the about) and its one
 `h1` is that chapter's name (the start's is the tagline). A tiny script in the head sets `jy-js` before the first
-paint; the styles keep anything that comes into focus as it is reached behind `.jy-js`, so without script the page is
+paint; the styles keep anything that is written in where the line reaches it behind `.jy-js`, so without script the page is
 simply all there. `journey.js` then draws the line in SVG for the page as laid out, and shows it as it is reached.
 A phone is anything up to 760px across (`narrowNow()` in `00-base`, `50-phone.css`).
 
@@ -75,13 +75,14 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
-| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two or four across), and each chapter, work and the case coming into focus as it comes into view (`.in`); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
-| `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
+| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two or four across); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
+| `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a still grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
 | `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
-| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps, round the case's cover, and to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
-| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then is there as far as the screen goes; the works' lines are drawn as they are reached. |
+| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring, drawn round when the line reaches it), through the approach's three steps, round the case's cover, and to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it and takes its cover's colour, to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
+| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself at the start (about two seconds), then its end goes with the reader, a little above the foot of the screen (to its own end at the foot of the page); the works' lines are drawn as it reaches them. Where its end has come to is handed on (`onTip`). |
 | `56-line-tie` | The line at the inquiry once a story is sent (`tieLine`, `untieLine`): its curled end runs on down the margin to the sentence that says so and goes once round it, taking on the CD light as the loop closes; 900ms on the page's ease-out (with reduced motion it fades in), drawn again with the line, taken away by "listen again from the start". |
+| `58-written` | Each chapter written in where the line's end reaches it, in the order it is read: the light at the frame's edge, the chapter's ring drawn round (52-line) and its name written out from it, the subtitle, then what the chapter holds at its own pace (the introduction line after line, the steps with the lines that meet them, the case in its order, the covers along a row, the letter a sentence at a time, the form). What it passed out of sight is simply there; once written it stays; the keyboard's focus writes a piece at once. The list of pieces is also in `40-line-and-film.css`, which keeps them waiting from the first paint (and shows them after 4s if the script never runs). |
 | `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
 
 ## The styles, part by part (`src/journey/css/`)
@@ -90,7 +91,7 @@ Joined in order, so a later part wins where two overlap: `00-base` (the faces, t
 shared pieces, the bar), `10-chapters` (the page's grid, each chapter's opening, the start and the daybreak),
 `20-chapter-pieces` (what each chapter holds: about, the steps, the case, the record's gallery, the inquiry's form, the footer),
 `30-panels` (the profile, a work's story, the player, the shelf), `40-line-and-film` (the line's layers, the night,
-the film, the specks, reduced motion), `50-phone` (up to 760px across).
+the film, the specks, what the line has not reached yet, reduced motion), `50-phone` (up to 760px across).
 
 Three widths: a phone (up to 760px, `50-phone`, one column with the line at 24px), a tablet (761 to 1099px, the end of
 `10-chapters`: the lane narrows to 72px so the words keep their width) and a wide screen. Up to 1023px the bar folds
