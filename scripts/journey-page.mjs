@@ -233,7 +233,6 @@ ${inquiry}
       <div class="jy-info">
         <div class="jy-s-main">
           <p class="jy-s-fmt" id="jy-s-fmt"></p><h3 id="jy-s-title"></h3><p class="jy-s-meta" id="jy-s-meta"></p><p class="jy-s-roles" id="jy-s-roles"></p>
-          <p class="jy-acts"><button type="button" class="jy-btn jy-btn-quiet jy-share" id="jy-s-share">${esc(c.copyLink)}</button><a class="jy-btn jy-btn-quiet" id="jy-s-ask" href="${href('/contact/')}">${esc(c.inquire)}</a></p>
           <div class="jy-s-vers" id="jy-s-vers" role="group" aria-label="${esc(c.versionLabel)}" hidden></div>
           <ol class="jy-s-tracks" id="jy-s-tracks" aria-label="${esc(c.tracks)}"></ol>
           <dl class="jy-s-facts" id="jy-s-facts" data-date="${esc(wm.yearLabel || '')}" data-format="${esc(wm.typeLabel || '')}" data-type="${esc(wm.releaseLabel || '')}"></dl>

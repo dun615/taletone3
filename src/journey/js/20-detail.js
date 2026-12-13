@@ -98,9 +98,6 @@ function closeStory() {
   storyWork = null;
   if (storyUrl != null) { setUrl(storyUrl); storyUrl = null; } document.title = TITLE0;
 }
-copyButton($('#jy-s-share'), () => workUrl(storyWork));
-// (from a work to the inquiry: the page closes and the story goes there)
-$('#jy-s-ask').addEventListener('click', (e) => { e.preventDefault(); storyUrl = null; closeStory(); go('epi'); });
 $('#jy-s-close').addEventListener('click', closeStory);
 story.addEventListener('click', (e) => { if (e.target === story) closeStory(); });
 // a work, wherever it is named (its row in the record, the case's button), opens its detail here; the link stays a
