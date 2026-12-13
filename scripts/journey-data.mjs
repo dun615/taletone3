@@ -46,8 +46,9 @@ export function journeyWorks(worksData, lang, creditRoles) {
   };
   return worksData.works.map((w) => {
     const u = unit(w, w.origin);
-    // (a language version is its own video; versions that share one video are shown once, by the first)
-    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube) })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
+    // (a language version is its own video, and its own credits where it has them; versions that share one video are
+    // shown once, by the first)
+    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube), credits: v.credits ? creditsIn(String(v.credits), lang, creditRoles) : '' })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
     const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];

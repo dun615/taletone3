@@ -26,9 +26,10 @@ function storyView(w) {
   const t = isAlbum(w) ? w.tracks[shown.track] : null, v = t ? null : versionOf(w);
   const vid = (t && t.yt) || (v && v.yt) || w.yt;
   if (vid) stageVideo(vid, (t && t.title) || w.title); else if (w.audio) stageSound(w);
-  const text = String((t && t.credits) || w.credits || '').trim();
+  // (a language version with credits of its own shows them, named by its language)
+  const own = v && v.credits, text = String((t && t.credits) || own || w.credits || '').trim();
   $('#jy-s-cr').hidden = !text; creditsInto($('#jy-s-credits'), text);
-  $('#jy-s-crh').textContent = COPY.credits + (t ? ` · ${pad2(shown.track + 1)} ${t.title}` : '');
+  $('#jy-s-crh').textContent = COPY.credits + (t ? ` · ${pad2(shown.track + 1)} ${t.title}` : own ? ` · ${v.language}` : '');
   $$('#jy-s-vers .jy-vchip').forEach((b) => b.setAttribute('aria-pressed', String(!!v && v.language === b.dataset.lang)));
   $$('#jy-s-tracks button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.track) === shown.track)));
   const yt = $('#jy-s-yt'); yt.href = vid ? ytWatch(vid) : '#'; yt.parentNode.hidden = !vid;

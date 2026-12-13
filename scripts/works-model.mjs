@@ -6,7 +6,8 @@
 // work and track resolves to.
 //
 //   kind 'single'        one song: its YouTube video, no tracks
-//   kind 'multilingual'  one song in several languages: versions [{ language, youtube }], no tracks
+//   kind 'multilingual'  one song in several languages: versions [{ language, youtube, credits? }], no tracks; a
+//                        version has credits only where they are its own (they then stand for the work's)
 //   kind 'album'         tracks, each with its own image, thumb and YouTube video; the album shows its title track
 //                        first (titleTrackIndex)
 //
