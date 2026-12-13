@@ -21,20 +21,19 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-film i{position:absolute;inset:0}
 .jy-vp{background:radial-gradient(ellipse 120% 100% at 50% 46%,transparent 56%,rgba(205,200,255,.34) 84%,rgba(128,122,206,.30) 100%);opacity:0}
 .jy-vd{background:radial-gradient(ellipse 110% 96% at 50% 44%,transparent 46%,rgba(2,4,12,.55) 100%)}
-.jy-film .jy-gr{inset:-120px;opacity:.06;animation:jy-grain .8s steps(4) infinite}
-@keyframes jy-grain{0%{transform:translate(0,0)}25%{transform:translate(-41px,23px)}50%{transform:translate(19px,-37px)}75%{transform:translate(-13px,31px)}100%{transform:translate(0,0)}}
+.jy-film .jy-gr{opacity:.06} /* (the grain holds still: it never moves) */
 
 /* specks of light in the night, out of focus (placed by the page: journey-page) */
 .jy-bk{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(205,220,255,.55),rgba(205,220,255,.18) 60%,transparent);animation:jy-float 14s ease-in-out infinite alternate}
 @keyframes jy-float{to{transform:translate3d(0,-26px,0)}}
 
-/* past the daybreak the night's moving things stop (the grain holds still on paper) */
-.jy-past .jy-film .jy-gr,.jy-past .jy-bk{animation-play-state:paused}
+/* past the daybreak the night's moving things stop */
+.jy-past .jy-bk{animation-play-state:paused}
 .jy-past .jy-grooves{animation-play-state:paused;visibility:hidden}
 
 /* asked for less motion: nothing moves by itself, nothing comes into focus, the close line is not drawn */
 @media (prefers-reduced-motion:reduce){
-  .jy-grooves,.jy-film .jy-gr,.jy-bk{animation:none}
+  .jy-grooves,.jy-bk{animation:none}
   .jy-ctl,.jy-subt,.jy-leak::before,.jy-eyebrow,.jy-specks,.jy-ccover,.jy-tile img,.jy-tile::after,.jy-wtx{transition:none}
   .jy-fg{display:none}
 }
