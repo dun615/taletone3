@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { works } = JSON.parse(readFileSync(path.join(root, 'assets/data/works-data.json'), 'utf8'));
 const exists = (p) => existsSync(path.join(root, p));
 const always = () => true;
-const track = (n, extra = {}) => ({ title: `T${n}`, image: `i${n}.webp`, thumb: `i${n}-w320.webp`, audio: `a${n}.mp3`, ...extra });
+const track = (n, extra = {}) => ({ title: `T${n}`, image: `i${n}.webp`, thumb: `i${n}-w320.webp`, youtube: `https://youtu.be/track000${n}xx`, ...extra });
 const album = (extra = {}) => ({ slug: 'an-album', kind: 'album', date: '2026.01.01', byline: 'company', image: 'c.webp', thumb: 'c-w320.webp', audio: '', titleTrackIndex: 0, origin: 'kr', title: 'An album', tracks: [track(1), track(2)], ...extra });
 const pinned = [1, 2, 3].map((n) => ({ slug: `p${n}`, kind: 'single', date: '2026.01.01', byline: 'company', image: 'x.webp', thumb: 'x-w320.webp', audio: 'x.mp3', origin: 'kr', title: `P${n}`, pinned: n }));
 const problems = (w) => checkWorks([...pinned, w], always).errors;
@@ -43,10 +43,21 @@ test('an album with a sound of its own is refused (SilverLine once played Cloudn
   assert.ok(problems(album({ audio: 'a3.mp3' })).some((e) => e.includes('has no audio of its own')));
 });
 
-test('every album track needs its own image, thumb and sound', () => {
-  assert.ok(problems(album({ tracks: [track(1), track(2, { audio: '' })] })).some((e) => e.includes('needs audio')));
+test('every album track needs its own image, thumb and video', () => {
+  assert.ok(problems(album({ tracks: [track(1), track(2, { youtube: '' })] })).some((e) => e.includes('needs its YouTube video')));
+  assert.ok(problems(album({ tracks: [track(1), track(2, { audio: 'a2.mp3' })] })).some((e) => e.includes('unknown field "audio"')));
   assert.ok(problems(album({ tracks: [track(1), track(2, { thumb: undefined })] })).some((e) => e.includes('own thumb')));
   assert.ok(problems(album({ titleTrackIndex: 5 })).some((e) => e.includes('titleTrackIndex')));
+});
+
+test('the site plays videos: a work with a video keeps no audio, a work with no video at all keeps its own sound, and each language version is a video', () => {
+  const single = { ...pinned[0], slug: 'a-single', pinned: 0 };
+  assert.deepEqual(problems(single), [], 'no video at all: its own sound');
+  assert.deepEqual(problems({ ...single, audio: undefined, youtube: 'https://youtu.be/yiprl7-dU04' }), []);
+  assert.ok(problems({ ...single, youtube: 'https://youtu.be/yiprl7-dU04' }).some((e) => e.includes('its audio is not used')));
+  assert.ok(problems({ ...single, audio: undefined }).some((e) => e.includes('needs a YouTube video')));
+  const multi = { ...single, audio: undefined, kind: 'multilingual', youtube: 'https://youtu.be/yiprl7-dU04', versions: [{ language: 'KR', youtube: 'https://youtu.be/yiprl7-dU04' }, { language: 'JP', youtube: '' }] };
+  assert.ok(problems(multi).some((e) => e.includes('versions[1] (JP): needs its YouTube video')));
 });
 
 test('an unknown field is refused, so a typo or a second way to say the same thing cannot hide (isTitle)', () => {

@@ -1633,7 +1633,6 @@
     "ownSong": "직접 만든 곡",
     "video": "영상 재생",
     "covers": "공식 버전 · 커버",
-    "volume": "볼륨",
     "versionLabel": "버전",
     "cardRoles": {
       "Rec": "레코딩",
@@ -1705,7 +1704,6 @@
         "ownSong": "Original",
         "video": "Play video",
         "covers": "Official versions & covers",
-        "volume": "Volume",
         "versionLabel": "Version",
         "cardRoles": {
           "Rec": "Recording",
@@ -1747,7 +1745,6 @@
         "copyLink": "Copy link",
         "copied": "Copied",
         "inquire": "Project inquiry",
-        "playerLabel": "Now playing",
         "featuredLabel": "Featured",
         "bylines": {
           "founder": "Work by N4ML",
@@ -1794,7 +1791,6 @@
         "ownSong": "自作曲",
         "video": "動画を再生",
         "covers": "公式バージョン・カバー",
-        "volume": "音量",
         "versionLabel": "バージョン",
         "cardRoles": {
           "Rec": "レコーディング",
@@ -1836,7 +1832,6 @@
         "copyLink": "リンクをコピー",
         "copied": "コピーしました",
         "inquire": "プロジェクトのご相談",
-        "playerLabel": "再生中の曲",
         "featuredLabel": "代表作",
         "bylines": {
           "founder": "Work by N4ML",
@@ -1883,7 +1878,6 @@
         "ownSong": "原创曲",
         "video": "播放视频",
         "covers": "官方版本 · 翻唱",
-        "volume": "音量",
         "versionLabel": "版本",
         "cardRoles": {
           "Rec": "录音",
@@ -1925,7 +1919,6 @@
         "copyLink": "复制链接",
         "copied": "已复制",
         "inquire": "项目咨询",
-        "playerLabel": "正在播放",
         "featuredLabel": "代表作",
         "bylines": {
           "founder": "Work by N4ML",
@@ -1944,7 +1937,6 @@
     "copyLink": "링크 복사",
     "copied": "복사했습니다",
     "inquire": "프로젝트 문의",
-    "playerLabel": "재생 중인 곡",
     "featuredLabel": "대표작",
     "bylines": {
       "founder": "Work by N4ML",

@@ -19,8 +19,7 @@ function cardEl(it, g) {
   } else {
     box.classList.add('jy-wc-au');
     const tag = document.createElement('span'); tag.className = 'jy-wc-tag'; tag.textContent = it.roles;
-    const au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = ASSET + it.audio; au.dataset.gain = it.gain; au.setAttribute('aria-label', it.title);
-    au.addEventListener('play', () => { if (!audio.paused) pause(); quietOthers(au); applyGain(); });
+    const au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = ASSET + it.audio; au.setAttribute('aria-label', it.title);
     box.append(tag, au);
   }
   const copy = document.createElement('div'); copy.className = 'jy-wc-c';

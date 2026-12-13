@@ -204,7 +204,6 @@ ${inquiry}
 </main>
 <footer class="jy-foot jy-sec"><div></div><div class="jy-ct"><div class="jy-foot-brand"><img class="jy-foot-logo" src="${lockLine.ink}" alt="TALETONE MUSIC" width="160" height="17"><p>${esc(footer.tagline || '')}</p></div><div><a class="jy-foot-mail" href="mailto:${esc(c.mail.email)}">${esc(c.mail.email)}</a></div>${business}</div></footer>
 
-<div class="jy-np" id="jy-np" role="region" aria-label="${esc(c.playerLabel)}" hidden><button type="button" class="jy-np-play" id="jy-np-play" aria-label="${esc(c.listen)}"><span class="jy-npd" id="jy-npd"></span><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path id="jy-np-i" d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button><button type="button" class="jy-npt" id="jy-np-open"><b id="jy-npt"></b><span id="jy-npa"></span></button><span class="jy-eq" aria-hidden="true"><i></i><i></i></span><input type="range" class="jy-vol" id="jy-vol" min="0" max="100" value="100" aria-label="${esc(c.volume)}"></div>
 
 <section class="jy-shelf" id="jy-shelf" aria-labelledby="jy-shelf-h" hidden>
   <button class="jy-x" type="button" id="jy-shelf-x" aria-label="${esc(c.close)}">${closeIcon}</button>
@@ -230,17 +229,20 @@ ${inquiry}
   <div class="jy-box" role="dialog" aria-modal="true" aria-labelledby="jy-s-title" tabindex="-1">
     <button class="jy-x" id="jy-s-close" type="button" aria-label="${esc(c.close)}">${closeIcon}</button>
     <div class="jy-in">
-      <div class="jy-artside"><figure class="jy-s-cover"><span class="jy-vy jy-s-lp" id="jy-s-lp"><img id="jy-s-v" alt=""></span><img class="jy-art" id="jy-s-a" alt=""></figure><div class="jy-s-video" id="jy-s-video" hidden></div><div class="jy-s-film" id="jy-s-film" hidden><button type="button" class="jy-s-filmb" id="jy-s-filmb"><img id="jy-s-filmi" alt="" decoding="async"><span class="jy-s-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></span><span class="jy-s-filml">${esc(c.video)}</span></button></div></div>
+      <div class="jy-stage" id="jy-s-stage"><button type="button" class="jy-s-filmb" id="jy-s-filmb"><img id="jy-s-filmi" alt="" decoding="async"><span class="jy-s-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 20 20"><path id="jy-pi" d="M6 4l10 6-10 6z" fill="currentColor"/></svg></span></button><audio id="jy-s-au" preload="none"></audio><span class="jy-s-pg" id="jy-s-pg" aria-hidden="true"></span></div>
       <div class="jy-info">
-        <p class="jy-s-fmt" id="jy-s-fmt"></p><h3 id="jy-s-title"></h3><p class="jy-s-meta" id="jy-s-meta"></p><p class="jy-s-roles" id="jy-s-roles"></p>
-        <p class="jy-acts"><button type="button" class="jy-btn jy-btn-quiet jy-share" id="jy-s-share">${esc(c.copyLink)}</button><a class="jy-btn jy-btn-quiet" id="jy-s-ask" href="${href('/contact/')}">${esc(c.inquire)}</a></p>
-        <dl class="jy-s-facts" id="jy-s-facts" data-date="${esc(wm.yearLabel || '')}" data-format="${esc(wm.typeLabel || '')}" data-type="${esc(wm.releaseLabel || '')}"></dl>
-        <div class="jy-s-vers" id="jy-s-vers" role="group" aria-label="${esc(c.versionLabel)}" hidden></div>
-        <ol class="jy-s-tracks" id="jy-s-tracks" aria-label="${esc(c.tracks)}"></ol>
-        <section class="jy-s-cr" id="jy-s-cr" hidden><p class="jy-s-crh" id="jy-s-crh"></p><div class="jy-s-crl" id="jy-s-credits" tabindex="0"></div></section>
-        <section class="jy-s-covers" id="jy-s-covers" hidden><p class="jy-s-crh">${esc(c.covers)}</p><ul id="jy-s-covl"></ul></section>
-        <p class="jy-s-yt"><a id="jy-s-yt" target="_blank" rel="noopener">${esc(c.youtube)} ${outIcon}</a></p>
-        <div class="jy-player"><button class="jy-play" id="jy-play" type="button" aria-pressed="false" aria-label="${esc(c.listen)}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path id="jy-pi" d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button><svg class="jy-prog" viewBox="0 0 360 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 60 6, 120 2, 180 6 S 300 10, 358 6" fill="none" stroke="#e5e6e8" stroke-width="1.5" stroke-linecap="round"/><path id="jy-pg" d="M2 6 C 60 6, 120 2, 180 6 S 300 10, 358 6" fill="none" stroke="#141c30" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></div>
+        <div class="jy-s-main">
+          <p class="jy-s-fmt" id="jy-s-fmt"></p><h3 id="jy-s-title"></h3><p class="jy-s-meta" id="jy-s-meta"></p><p class="jy-s-roles" id="jy-s-roles"></p>
+          <p class="jy-acts"><button type="button" class="jy-btn jy-btn-quiet jy-share" id="jy-s-share">${esc(c.copyLink)}</button><a class="jy-btn jy-btn-quiet" id="jy-s-ask" href="${href('/contact/')}">${esc(c.inquire)}</a></p>
+          <div class="jy-s-vers" id="jy-s-vers" role="group" aria-label="${esc(c.versionLabel)}" hidden></div>
+          <ol class="jy-s-tracks" id="jy-s-tracks" aria-label="${esc(c.tracks)}"></ol>
+          <dl class="jy-s-facts" id="jy-s-facts" data-date="${esc(wm.yearLabel || '')}" data-format="${esc(wm.typeLabel || '')}" data-type="${esc(wm.releaseLabel || '')}"></dl>
+        </div>
+        <div class="jy-s-side">
+          <section class="jy-s-cr" id="jy-s-cr" hidden><p class="jy-s-crh" id="jy-s-crh"></p><div class="jy-s-crl" id="jy-s-credits"></div></section>
+          <section class="jy-s-covers" id="jy-s-covers" hidden><p class="jy-s-crh">${esc(c.covers)}</p><ul id="jy-s-covl"></ul></section>
+          <p class="jy-s-yt"><a id="jy-s-yt" target="_blank" rel="noopener">${esc(c.youtube)} ${outIcon}</a></p>
+        </div>
       </div>
     </div>
   </div>

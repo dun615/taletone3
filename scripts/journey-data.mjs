@@ -42,17 +42,16 @@ export function journeyWorks(worksData, lang, creditRoles) {
   // (a work's or a track's title by the works model's rule: official titles only, never a translation)
   const unit = (item, origin) => {
     const u = local(item);
-    return { cdZoom: item.cdZoom || 1, title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
+    return { title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
   };
-  const gains = (worksData.loudness && worksData.loudness.files) || {};
-  const gainOf = (src) => (src && gains[src] && typeof gains[src].gain === 'number' ? gains[src].gain : 0);
   return worksData.works.map((w) => {
     const u = unit(w, w.origin);
-    const versions = (w.versions || []).map((v) => ({ language: v.language || '', audio: v.audio || '', gain: gainOf(v.audio) })).filter((v) => v.audio);
-    const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { cdZoom: t.cdZoom || tu.cdZoom, title: tu.title, audio: tu.audio, gain: gainOf(tu.audio), roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
+    // (a language version is its own video; versions that share one video are shown once, by the first)
+    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube) })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
+    const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
-    return { slug: w.slug, ...u, byline: w.byline, roles, gain: gainOf(w.audio), kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
+    return { slug: w.slug, ...u, byline: w.byline, roles, kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
     // the featured works (pinned 1, 2, 3) open the record in their order; the rest follow, newest first
   }).sort((a, b) => (a.pinned || 1e3) - (b.pinned || 1e3) || b.date.localeCompare(a.date));
 }
@@ -79,10 +78,9 @@ export function journeyExtras(site, worksData, lang) {
   const roleText = (roles) => String(roles || '').split(/\s*·\s*/).filter(Boolean).map((word) => { const m = word.match(/^(.*?)(\s*\(.*\))?$/); return (cardRoles[m[1]] || m[1]) + (m[2] || ''); }).join(' · ');
   // (dates are written the international way in every language: 2022-11-10)
   const dateText = (d) => String(d).replace(/\./g, '-');
-  const gains = (worksData.loudness && worksData.loudness.files) || {};
   const card = (it, extra = {}) => {
     const yt = ytId(it.youtube), shown = String((yt && dates[yt]) || it.date || '');
-    return { title: plain(titleIn(it, it.origin, lang)), artist: artistIn(it.artist || '', lang, site.artistWords), roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), gain: (it.audio && gains[it.audio] && gains[it.audio].gain) || 0, date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
+    return { title: plain(titleIn(it, it.origin, lang)), artist: artistIn(it.artist || '', lang, site.artistWords), roles: roleText(it.roles), keys: keysOf(it.roles), yt, audio: yt ? '' : (it.audio || ''), date: shown, dateText: dateText(shown), cover: !!it.cover, ...extra };
   };
   const own = [];
   for (const w of worksData.works) {

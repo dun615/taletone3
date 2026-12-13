@@ -166,10 +166,9 @@ html:not(.jy-js) .jy-top{position:relative}
    one gives a little under a press, at once (160ms, a crisp ease-out) */
 @media (hover:hover) and (pointer:fine){
   .jy-btn:hover,.jy-send:hover,.jy-morebtn:hover{transform:translateY(-2px)}
-  .jy-play:hover{transform:scale(1.06)}
   .jy-s-filmb:hover img{transform:scale(1.03)}
   .jy-s-filmb:hover .jy-s-play{transform:scale(1.08);background:rgba(20,28,48,.92)}
   .jy-wc-v:hover img{transform:scale(1.04)}
 }
 .jy-btn:active,.jy-send:active,.jy-morebtn:active{transform:scale(.97)}
-.jy-play:active{transform:scale(.95)}
+.jy-s-filmb:active .jy-s-play{transform:scale(.95)}

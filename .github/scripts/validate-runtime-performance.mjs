@@ -540,10 +540,11 @@ async function runInteractionSmoke(chrome, origin) {
       assert(typeof sent === 'number' && sent >= 1, `${viewport.key}: an empty inquiry was not refused (${sent})`);
       assert(!net1.requests?.some?.((r) => /web3forms/.test(r.url)), `${viewport.key}: an empty inquiry was sent`);
       assert(net1.sameOriginFailures.length === 0, `${viewport.key}: failed requests in the story: ${net1.sameOriginFailures.join(', ')}`);
-      // a record plays: its row opens its story, the story's play button plays it
+      // a work opens: its row opens its story, the stage's button turns the video into its player; the one work with
+      // no video plays its own sound from the same button
       const capture2 = capturePhase(client, origin);
       await go(client, `${origin}/discography/`, 2_500);
-      // (real clicks, so the browser lets the record sound)
+      // (real clicks, so the browser lets it sound)
       const press = async (selector) => {
         const box = await evaluate(client, `(() => { const b = document.querySelector('${selector}'); if (!b) return null; b.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
         if (box) for (const type of ['mousePressed', 'mouseReleased']) await client.send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 });
@@ -552,14 +553,19 @@ async function runInteractionSmoke(chrome, origin) {
       const opened = await press('#jy-works a[data-open]');
       await sleep(900);
       const storyOpen = await evaluate(client, `!document.getElementById('jy-story').hidden`);
-      if (opened && storyOpen) await press('#jy-play');
-      await sleep(2_000);
+      if (opened && storyOpen) await press('#jy-s-filmb');
+      await sleep(600);
       assert(storyOpen, `${viewport.key}: a work's row did not open its story`);
-      const play = await evaluate(client, `(() => { const a = [...document.querySelectorAll('audio')].find((x) => x.src); return { src: a ? a.src : '', paused: a ? a.paused : true, t: a ? a.currentTime : 0 }; })()`);
+      const film = await evaluate(client, `!!document.querySelector('#jy-s-stage iframe.jy-embed')`);
+      assert(film, `${viewport.key}: the story's play button did not turn the stage into the video's player`);
+      await go(client, `${origin}/discography/?work=sejong-arts-anthem`, 2_000);
+      await press('#jy-s-filmb');
+      await sleep(2_000);
+      const play = await evaluate(client, `(() => { const a = document.getElementById('jy-s-au'); return { src: a ? a.src : '', t: a ? a.currentTime : 0 }; })()`);
       const net2 = capture2.finish();
-      assert(net2.audioRequests >= 1, `${viewport.key}: playing a record requested no MP3`);
-      assert(net2.sameOriginFailures.length === 0, `${viewport.key}: failed requests playing a record: ${net2.sameOriginFailures.join(', ')}`);
-      checks.push(`${viewport.key}/story`, `${viewport.key}/play ${play.t > 0 ? 'playing' : 'requested'}`);
+      assert(net2.audioRequests >= 1, `${viewport.key}: playing the work with no video requested no MP3`);
+      assert(net2.sameOriginFailures.length === 0, `${viewport.key}: failed requests opening a work: ${net2.sameOriginFailures.join(', ')}`);
+      checks.push(`${viewport.key}/story`, `${viewport.key}/video`, `${viewport.key}/sound ${play.t > 0 ? 'playing' : 'requested'}`);
     } finally { await close(); }
   }
   return checks;
