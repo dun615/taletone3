@@ -56,9 +56,6 @@ moreWorks.addEventListener('click', () => {
 });
 showWorks();
 
-// today, where the line has come to: the date, written the international way
-{ const d = new Date(), p = (n) => String(n).padStart(2, '0'); $('#jy-now').textContent = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} · ${COPY.notifyNow}`; }
-
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {
   if (openDialogs.size || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;

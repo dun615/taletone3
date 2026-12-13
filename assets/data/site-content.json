@@ -461,7 +461,6 @@
     "translations": {
       "kr": {
         "form": {
-          "title": "이야기의 첫 단서를 남겨 주세요",
           "nameLabel": "이름 / 소속",
           "contactLabel": "연락받을 이메일 (필수)",
           "projectLabel": "프로젝트 한 줄 소개 (필수)",
@@ -485,7 +484,6 @@
       "en": {
         "mailSubject": "[TALETONE MUSIC] Project inquiry",
         "form": {
-          "title": "Leave the first clue to your story",
           "nameLabel": "Name / Organization",
           "contactLabel": "Reply email (required)",
           "projectLabel": "Your project in one line (required)",
@@ -509,7 +507,6 @@
       "jp": {
         "mailSubject": "[TALETONE MUSIC] プロジェクトのご相談",
         "form": {
-          "title": "物語の最初の手がかりをお聞かせください",
           "nameLabel": "お名前 / ご所属",
           "contactLabel": "メールアドレス（必須）",
           "projectLabel": "プロジェクトの概要（必須）",
@@ -533,7 +530,6 @@
       "zh": {
         "mailSubject": "[TALETONE MUSIC] 项目咨询",
         "form": {
-          "title": "请留下故事的第一条线索",
           "nameLabel": "姓名 / 所属",
           "contactLabel": "回复邮箱（必填）",
           "projectLabel": "一句话介绍项目（必填）",
@@ -559,7 +555,6 @@
     "mailSubject": "[TALETONE MUSIC] 프로젝트 문의",
     "formKey": "0e2fc060-8216-4f7d-9cc7-770b2842df69",
     "form": {
-      "title": "이야기의 첫 단서를 남겨 주세요",
       "nameLabel": "이름 / 소속",
       "contactLabel": "연락받을 이메일 (필수)",
       "projectLabel": "프로젝트 한 줄 소개 (필수)",
@@ -1604,7 +1599,6 @@
   },
   "journey": {
     "notifyFrom": "TALETONE",
-    "notifyNow": "지금",
     "notify": "이야기 세계 속으로",
     "enterLabel": "이야기 세계에 접속하기",
     "chapterLabels": [
@@ -1707,7 +1701,6 @@
     "skip": "본문으로 건너뛰기",
     "translations": {
       "en": {
-        "notifyNow": "now",
         "notify": "Into the world of stories",
         "enterLabel": "Enter the screen",
         "letter": "Every one of these songs\nbegan as a single line someone shared.",
@@ -1841,7 +1834,6 @@
         }
       },
       "jp": {
-        "notifyNow": "今",
         "notify": "物語の世界へ",
         "enterLabel": "画面に入る",
         "letter": "この歌たちも最初は、\n誰かが届けてくれた一行の物語でした。",
@@ -1975,7 +1967,6 @@
         }
       },
       "zh": {
-        "notifyNow": "现在",
         "notify": "走进故事的世界",
         "enterLabel": "进入故事的世界",
         "letter": "这些歌最初，\n也只是有人递来的一行故事。",

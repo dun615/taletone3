@@ -41,7 +41,7 @@ function buildLine() {
       meet.push({ kind: 'work', slug, loop, a, b: a + (narrow ? 120 : 150), turns: 5, c, lit: true });
     } else meet.push({ kind: 'work', slug, a: cy - 6, b: cy + 70, turns: 3, c, from: [r.left - 10, cy] });
   });
-  // N4ML's line, from the top of the page down to today; it moves aside a little in each twist, as the other does
+  // N4ML's line, from the top of the page down to the inquiry; it moves aside a little in each twist, as the other does
   const P = [];
   for (let y = 0; y <= yEnd; y += 6) {
     let x = lane(y);

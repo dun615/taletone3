@@ -150,12 +150,10 @@ ${workList}
     <button class="jy-morebtn" id="jy-more-works" type="button" hidden>${esc(c.more)} <span></span></button>
     <div class="jy-extra">${extras.map((g) => `<details><summary>${esc(c.tabs[g.key === 'mixWorks' ? 'mix' : 'etc'])} · ${g.items.length}</summary><p>${esc(g.note)}</p><ul>${g.items.map((it) => `<li><b>${esc(it.title)}</b> · ${esc(it.artist)}${it.cover ? ` · ${esc(g.coverTag)}` : ''}${it.own ? ` · ${esc(c.ownSong)}` : ''} · ${esc(it.roles)}${it.dateText ? ` · <time datetime="${esc(it.date)}">${esc(it.dateText)}</time>` : ''}${it.yt ? ` <a href="https://www.youtube.com/watch?v=${esc(it.yt)}" target="_blank" rel="noopener">YouTube ${outIcon}</a>` : ''}</li>`).join('')}</ul></details>`).join('')}</div>`);
 
-  // the inquiry: the line has come as far as today. Its first words: these songs began as someone's line of story; one
+  // the inquiry: the line has come as far as the form. Its first words: these songs began as someone's line of story; one
   // place on this record is still open; shall we write what goes there, together
   const f = c.form;
-  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.empty, c.contactTitle], `<p class="jy-now" id="jy-now"></p>
-    <form class="jy-form" id="jy-form" novalidate>
-      <h3>${esc(f.title)}</h3>
+  const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.empty, c.contactTitle], `<form class="jy-form" id="jy-form" novalidate>
       <div class="jy-row2">${field('jy-f-name', f.nameLabel, '<input id="jy-f-name" name="name" autocomplete="organization">')}${field('jy-f-reply', f.contactLabel, '<input id="jy-f-reply" name="reply" type="email" required="required" autocomplete="email" inputmode="email" aria-describedby="jy-f-reply-err">', true)}</div>
       ${field('jy-f-project', f.projectLabel, `<input id="jy-f-project" name="project" required="required" maxlength="60" autocomplete="off" placeholder="${esc(f.projectPlaceholder)}" aria-describedby="jy-f-project-err">`, true)}
       <fieldset class="jy-field"><legend>${esc(f.songLabel)}</legend><div class="jy-chips">${(f.songOptions || []).map((o) => `<label class="jy-chip"><input type="checkbox" name="song" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>

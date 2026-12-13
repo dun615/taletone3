@@ -3,14 +3,14 @@
    it reaches, in the order they are read: the light at the edge of the chapter's frame; the chapter's ring, which the
    line goes once round (52-line), and its name, written out from the ring; the subtitle; then what the chapter holds,
    each in its own pace: the introduction line after line, each step as the others' line meets it, the case in the
-   order it is told, the record's covers a row at a time, the letter one sentence after another, today's date where
-   the line has come to, and the form. Pieces the line reaches together come one after another; a piece it passed out
-   of sight is simply there. Once written, a piece stays. With reduced motion everything is simply there. */
+   order it is told, the record's covers a row at a time, the letter one sentence after another, and the form. Pieces
+   the line reaches together come one after another; a piece it passed out of sight is simply there. Once written, a
+   piece stays. With reduced motion everything is simply there. */
 // (the same list is in 40-line-and-film.css, which keeps these waiting from the first paint)
 const WRITTEN = ['.jy-leak', '#home .jy-specks', '.jy-eyebrow', '.jy-ctl', '.jy-subt:not(.jy-subt-s)', '.jy-subt-s span',
   '.jy-sub', '.jy-who', '.jy-facts > dt', '.jy-facts > dd', '.jy-acts',
   '.jy-step', '.jy-case .jy-eye', '.jy-case h3', '.jy-ccover', '.jy-csteps > div', '.jy-lesson', '.jy-case .jy-btn',
-  '.jy-tabs', '.jy-wk', '.jy-morebtn', '.jy-now', '.jy-form'].join(',');
+  '.jy-tabs', '.jy-wk', '.jy-morebtn', '.jy-form'].join(',');
 // how long after the one before a piece written together with it starts (ms): the letter is read a sentence at a
 // time, the covers come quickly along a row, a chapter's name waits for its ring
 const paceOf = (el) => (el.matches('#contact .jy-subt-s span') ? 280 : el.matches('.jy-wk') ? 45 : el.matches('.jy-ctl') ? 160 : 80);
