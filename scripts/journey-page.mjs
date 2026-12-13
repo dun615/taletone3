@@ -25,7 +25,7 @@ const MPLUS = [['100 300', 300], ['400', 400], ['500 900', 500]].map(([range, w]
 const fontHead = (key) => ({
   kr: [font('nanum-square-round-400'), font('nanum-square-round-800'), font('taletone-latin-ko-400')].join('\n'),
   en: [font('taletone-latin-400'), font('taletone-latin-700'), font('manjari-400')].join('\n'),
-  jp: [font('mplus-rounded-400'), font('mplus-rounded-500'), font('manjari-700'), `<style>${MPLUS}</style>`].join('\n'),
+  jp: [font('mplus-rounded-400'), font('mplus-rounded-500'), font('taletone-latin-400'), font('taletone-latin-700'), font('manjari-700'), `<style>${MPLUS}</style>`].join('\n'),
 })[key] + '\n';
 // The mark's shape, once in the page (MARK_DEFS), drawn in ink on a circle of the CD light where TALETONE is shown as
 // a person would be (the profile's picture). No extra request.

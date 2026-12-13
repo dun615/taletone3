@@ -62,10 +62,10 @@
   color-scheme:light;
 }
 /* English pages read in TALETONE Latin with Manjari's punctuation; Japanese pages in M PLUS Rounded 1c, which has no 700
-   (its 500 answers for it) */
+   (its 500 answers for it), with TALETONE Latin first for their Latin letters and digits like every other line */
 :lang(en),:lang(ja){--tt-track-label:.16em}
 :lang(en){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-track-head:.01em;--tt-track-title:.01em;--tt-track:.01em;--tt-track-small:.01em}
-:lang(ja){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"M PLUS Rounded 1c",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
+:lang(ja){--tt-display:"TALETONE Latin",Manjari,NanumSquareRound,"M PLUS Rounded 1c",sans-serif;--tt-sans:"TALETONE Latin","M PLUS Rounded 1c",NanumSquareRound,Manjari,sans-serif;--tt-track-head:0;--tt-track-title:.02em;--tt-track:.04em;--tt-track-small:.04em}
 /* Japanese has no spaces: keep-all would hold whole sentences together and break them anywhere once they overflow.
    Break at phrases where the browser can, never before 、 or 。 */
 html:lang(ja) body{word-break:normal;word-break:auto-phrase;line-break:strict;overflow-wrap:break-word}

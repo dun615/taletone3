@@ -24,3 +24,12 @@ test('the styles use only the matched weights', async () => {
   const weights = new Set([...rules.matchAll(/font-weight:(\w+)/g), ...rules.matchAll(/font:(\d+) /g)].map((m) => m[1]));
   assert.deepEqual([...weights].filter((w) => !['100', '400', '700', '800', 'inherit', 'normal'].includes(w)), []);
 });
+
+// TALETONE Latin draws every Latin letter and digit in any language's line (00-base.css): each language's text and
+// display faces name it first, so the Japanese pages' English words are not left to M PLUS Rounded 1c.
+test('every language reads its Latin letters in TALETONE Latin', async () => {
+  const css = await readFile('src/journey/css/00-base.css', 'utf8');
+  const stacks = [...css.matchAll(/--tt-(sans|display):([^;]+);/g)];
+  assert.ok(stacks.length >= 6, 'the text and display faces of the three languages');
+  for (const [, token, stack] of stacks) assert.match(stack, /^"TALETONE Latin( Ko)?",/, `--tt-${token}: ${stack} does not start with TALETONE Latin`);
+});
