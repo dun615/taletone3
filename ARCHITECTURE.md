@@ -94,7 +94,12 @@ the film, the specks, what the line has not reached yet, reduced motion), `50-ph
 
 Three widths: a phone (up to 760px, `50-phone`, one column with the line at 24px), a tablet (761 to 1099px, the end of
 `10-chapters`: the lane narrows to 72px so the words keep their width) and a wide screen. Up to 1023px the bar folds
-its five chapters into one button that opens them as a list (`00-base`), so the bar always stays on one line. A
+its five chapters into one button that opens them as a list (`00-base`), so the bar always stays on one line. The
+page is composed for a 16:9 screen: on a wide screen that is wider still (21:9, 32:9; `00-base`, from 1100px across),
+the composition keeps the 16:9 frame the screen's height gives, centred, and only the background (the night, the paper,
+the light, the line's wandering) reaches out to the sides. Sizes that follow the screen's width use `--jy-fw` (one
+hundredth of the frame's width, `1vw` on any other screen), never `vw`; `--jy-side` is the room on each side, which the
+lane, the bar and the shelf add; there a new height lays the page out again (`40-chapters`). A
 chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
 many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the

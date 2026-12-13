@@ -66,7 +66,7 @@
 .jy-info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 48px;padding:28px 30px 30px}
 .jy-s-main,.jy-s-side{min-width:0}
 .jy-s-side>.jy-s-cr:first-child .jy-s-crh{margin-top:4px} /* (the credits start level with the work's format line) */
-.jy-info h3{margin:0;font-size:clamp(26px,2.6vw,32px);line-height:1.2;letter-spacing:var(--tt-track-title);text-wrap:balance}
+.jy-info h3{margin:0;font-size:clamp(26px,2.6 * var(--jy-fw),32px);line-height:1.2;letter-spacing:var(--tt-track-title);text-wrap:balance}
 .jy-s-fmt{margin:0 0 8px;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-label);text-transform:uppercase;color:var(--tt-ink-muted)}
 .jy-s-meta{margin:10px 0 0;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);line-height:1.6}
 .jy-s-roles{margin:8px 0 0;font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small);line-height:1.6}
@@ -110,11 +110,11 @@
 .jy-out{display:inline-block;vertical-align:.05em;margin-left:2px}
 
 /* the shelf: the other work (Sound Engineering, ETC) as cards, over the page */
-.jy-shelf:not([hidden]){display:block;position:fixed;inset:0;z-index:75;overflow:auto;overscroll-behavior:contain;background:var(--tt-canvas);padding:calc(76px + env(safe-area-inset-top,0px)) max(24px,5vw) 60px;opacity:0;transition:opacity .3s}
+.jy-shelf:not([hidden]){display:block;position:fixed;inset:0;z-index:75;overflow:auto;overscroll-behavior:contain;background:var(--tt-canvas);padding:calc(76px + env(safe-area-inset-top,0px)) calc(var(--jy-side) + max(24px,5 * var(--jy-fw))) 60px;opacity:0;transition:opacity .3s}
 .jy-shelf.open{opacity:1}
 .jy-shelf .jy-x{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));z-index:2;display:grid;background:var(--tt-canvas);border:1px solid var(--tt-ink)}
 .jy-shelf-in{max-width:1180px;margin:0 auto}
-.jy-shelf h3{margin:0;font-size:clamp(28px,3vw,32px);letter-spacing:var(--tt-track-head)}
+.jy-shelf h3{margin:0;font-size:clamp(28px,3 * var(--jy-fw),32px);letter-spacing:var(--tt-track-head)}
 .jy-shelf-n{margin:8px 0 0;color:var(--tt-ink-muted)}
 .jy-shelf-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .jy-fchip{height:36px;padding:0 14px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font-size:var(--tt-fs-ui);cursor:pointer;transition:background .2s,color .2s,border-color .2s}

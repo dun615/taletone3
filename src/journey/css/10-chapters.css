@@ -3,7 +3,7 @@
    close to the lens, the name coming into focus, the first sentence said as a subtitle at the foot of the frame), and
    the start: a title sequence in the dark, then the daybreak. With script each piece is written in where the line
    reaches it (40-line-and-film, 58-written); without it everything is simply there. */
-:root{--jy-lane:max(240px,27vw);--jy-pad:72px;--jy-night:#0a1020;--jy-label:#3b4fb8;
+:root{--jy-lane:calc(var(--jy-side) + max(240px,27 * var(--jy-fw)));--jy-pad:72px;--jy-night:#0a1020;--jy-label:#3b4fb8;
   /* a heading's colour edges, faintly, as a lens leaves them */
   --jy-fringe:-.7px 0 rgba(59,79,184,.34),.7px 0 rgba(176,132,255,.30)}
 html{scroll-padding-top:var(--jy-top)}
@@ -17,25 +17,28 @@ html{scroll-padding-top:var(--jy-top)}
    takes in a language it never runs into the name) */
 .jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:74vh;overflow-x:clip}
 .jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:12vh 10vh}
-.jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7vw,120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
+.jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7 * var(--jy-fw),120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:8vh;padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:clamp(16px,1.5vw,20px);line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:8vh;padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:clamp(16px,1.5 * var(--jy-fw),20px);line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}
 @media (min-width:761px){.jy-subt-s br{display:none}}
 /* light coming in at the edge of the frame, in the colours of the CD light */
 .jy-leak{position:absolute;inset:0;pointer-events:none}
-.jy-leak::before{content:"";position:absolute;width:68vw;height:68vw;right:-26vw;top:-30vw;border-radius:50%;
+.jy-leak::before{content:"";position:absolute;width:calc(68 * var(--jy-fw));height:calc(68 * var(--jy-fw));right:calc(var(--jy-side) + -26 * var(--jy-fw));top:calc(-30 * var(--jy-fw));border-radius:50%;
   background:radial-gradient(closest-side,rgba(205,220,255,.95),rgba(242,219,255,.55) 46%,rgba(255,251,238,.22) 72%,transparent);
   opacity:.9}
-.jy-chap[data-n="3"] .jy-leak::before{right:auto;left:-34vw;top:auto;bottom:-36vw;background:radial-gradient(closest-side,rgba(252,234,255,.95),rgba(217,219,255,.6) 48%,transparent)}
-.jy-chap[data-n="4"] .jy-leak::before{top:-24vw;right:-30vw;background:radial-gradient(closest-side,rgba(205,231,255,.95),rgba(255,251,238,.5) 50%,transparent)}
-.jy-chap[data-n="5"] .jy-leak::before{top:-12vw;background:radial-gradient(closest-side,rgba(237,227,255,.95),rgba(208,199,255,.5) 50%,transparent)}
+.jy-chap[data-n="3"] .jy-leak::before{right:auto;left:calc(var(--jy-side) + -34 * var(--jy-fw));top:auto;bottom:calc(-36 * var(--jy-fw));background:radial-gradient(closest-side,rgba(252,234,255,.95),rgba(217,219,255,.6) 48%,transparent)}
+.jy-chap[data-n="4"] .jy-leak::before{top:calc(-24 * var(--jy-fw));right:calc(var(--jy-side) + -30 * var(--jy-fw));background:radial-gradient(closest-side,rgba(205,231,255,.95),rgba(255,251,238,.5) 50%,transparent)}
+.jy-chap[data-n="5"] .jy-leak::before{top:calc(-12 * var(--jy-fw));background:radial-gradient(closest-side,rgba(237,227,255,.95),rgba(208,199,255,.5) 50%,transparent)}
 /* the same line, passing close to the lens: large, soft (strokes laid over one another), faster than the page */
-.jy-fg{position:absolute;left:0;top:-12%;width:100%;height:124%;z-index:3;pointer-events:none;will-change:transform}
+/* (it runs off its box at the foot: the box fades out there, so where it leaves is never a cut edge, on a wide screen
+   least of all) */
+.jy-fg{position:absolute;left:0;top:-12%;width:100%;height:124%;z-index:3;pointer-events:none;will-change:transform;
+  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
 .jy-fg path{fill:none;stroke-width:calc(var(--w) * 1px);stroke-linecap:round;vector-effect:non-scaling-stroke}
 /* the chapter's number and name in the margin, kept while it is read */
 .jy-no{position:sticky;top:calc(var(--jy-top) + 44px)}
@@ -47,10 +50,10 @@ html{scroll-padding-top:var(--jy-top)}
 #home .jy-opener{border-top:0;min-height:100svh;color:var(--tt-on-ink)}
 #home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 22vh}
 .jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px}
-.jy-tagline{font-size:clamp(40px,5.6vw,92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
+.jy-tagline{font-size:clamp(40px,5.6 * var(--jy-fw),92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
 .jy-cl{display:inline-block}
 #home .jy-ctl{--jy-fringe:-1px 0 rgba(125,140,255,.6),1px 0 rgba(224,179,255,.45)}
-#home .jy-leak::before{right:-30vw;top:-36vw;opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
+#home .jy-leak::before{right:calc(var(--jy-side) + -30 * var(--jy-fw));top:calc(-36 * var(--jy-fw));opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
 .jy-dawn{position:relative;height:48vh;overflow:hidden}
 /* the night and the daybreak are the page's own ground with script (under the line, 40-line-and-film); without it
    the start and the dawn carry them */
