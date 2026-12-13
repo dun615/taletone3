@@ -102,7 +102,7 @@ function buildLine() {
   }
   // each chapter's number, a ring on the line beside the chapter's name; the first, in the dark, sits in a record's
   // groove (one line going round and in, drawn in chalk, turning slowly)
-  const R = narrow ? 15 : 22; let grooves = null, first = null;
+  const R = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;
   $$('.jy-chap').forEach((ch) => {
     const t = $('.jy-ctl', ch), cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
     const yy = topOf(t) + lh / 2, x = lane(yy), dark = ch.dataset.n === '1';
@@ -114,12 +114,21 @@ function buildLine() {
     }
     const g = mk('g', {}, thread);
     mk('circle', { cx: x, cy: yy, r: R - 1, fill: dark ? '#131b2f' : '#fefefe' }, g);
-    sketchRing(x, yy, R, 30 + +ch.dataset.n * 3, dark ? '#e3e8ff' : '#141c30', narrow ? 1.5 : 1.9, g);
+    // (on paper the ring is drawn round, from the top where the line comes in, when the line's end reaches it:
+    // 58-written; drawn again after it was reached, it is simply there)
+    let pen = g;
+    if (!dark) {
+      g.setAttribute('class', t.classList.contains('jy-on') ? 'jy-ring jy-on jy-set' : 'jy-ring');
+      const id = `jy-rm${ch.dataset.n}`, m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: x - R * 2, y: yy - R * 2, width: R * 4, height: R * 4 }, g);
+      mk('circle', { class: 'jy-rmask', cx: x, cy: yy, r: R, fill: 'none', stroke: '#fff', 'stroke-width': R, pathLength: 1, 'stroke-dasharray': '1 1', transform: `rotate(-90 ${x} ${yy})` }, m);
+      pen = mk('g', { mask: `url(#${id})` }, g); rings[ch.dataset.n] = g;
+    }
+    sketchRing(x, yy, R, 30 + +ch.dataset.n * 3, dark ? '#e3e8ff' : '#141c30', narrow ? 1.5 : 1.9, pen);
     mk('text', { x, y: yy + 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: dark ? '#dfe4ff' : '#141c30', 'font-size': narrow ? 11 : 13 }, g).textContent = '0' + ch.dataset.n;
-    if (dark) first = g;
+    if (dark) { first = g; firstY = yy - R; }
   });
   // (where its loose end stops, the lane and the screen's width: the line goes on from there once a story is sent, 56-line-tie)
-  LINE = { main, cr, H, strands, grooves, first, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
+  LINE = { main, cr, H, strands, grooves, first, firstY, firstAt: null, rings, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
 }
 onLayout.push(buildLine);
 // a cover that comes after the line was drawn gives its work's line its colour then
