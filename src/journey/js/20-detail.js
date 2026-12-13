@@ -36,14 +36,14 @@ function storyView(w, play) {
 }
 let storyUrl = null;
 const workUrl = (w) => `${BASE}/discography/?work=${encodeURIComponent(w.slug)}`;
-function openStory(slug, from) {
+function openStory(slug, from, track) {
   const w = bySlug[slug];
   if (!w) return;
   storyWork = w; storyReturn = from || document.activeElement;
   if (story.hidden) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
   setUrl(workUrl(w)); document.title = `${w.title} · TALETONE MUSIC`;
   story.dataset.slug = w.slug;
-  stageQuiet(); shown.track = w.titleTrack || 0; shown.lang = null;
+  stageQuiet(); shown.track = track != null && w.tracks && w.tracks[track] ? +track : w.titleTrack || 0; shown.lang = null;
   $('#jy-s-fmt').textContent = [w.format, (w.date || '').slice(0, 4)].filter(Boolean).join(' · ');
   $('#jy-s-title').textContent = w.title;
   $('#jy-s-meta').textContent = w.artist || '';
@@ -108,11 +108,12 @@ function closeStory() {
 }
 $('#jy-s-close').addEventListener('click', closeStory);
 story.addEventListener('click', (e) => { if (e.target === story) closeStory(); });
-// a work, wherever it is named (its row in the record, the case's button), opens its detail here; the link stays a
+// a work, wherever it is named (its row in the record, the case's button, an album's track run on into the record),
+// opens its detail here (on that track); the link stays a
 // real link (to the work's own address) for a new tab or a page without script
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open]');
   if (!b || story.contains(b) || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
   e.preventDefault();
-  openStory(b.dataset.open, b);
+  openStory(b.dataset.open, b, b.dataset.track);
 });
