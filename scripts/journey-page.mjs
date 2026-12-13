@@ -194,7 +194,7 @@ ${approach}
 ${record}
 ${inquiry}
 </main>
-<footer class="jy-foot jy-sec"><div></div><div class="jy-ct"><img class="jy-foot-logo" src="${lockLine.ink}" alt="TALETONE MUSIC" width="160" height="17"><p>${esc(footer.tagline || '')}</p><p><a href="mailto:${esc(c.mail.email)}">${esc(c.mail.email)}</a></p></div></footer>
+<footer class="jy-foot jy-sec"><div></div><div class="jy-ct"><div class="jy-foot-brand"><img class="jy-foot-logo" src="${lockLine.ink}" alt="TALETONE MUSIC" width="160" height="17"><p>${esc(footer.tagline || '')}</p></div><ol class="jy-foot-nav">${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol><div><a class="jy-foot-mail" href="mailto:${esc(c.mail.email)}">${esc(c.mail.email)}</a></div></div></footer>
 
 <div class="jy-np" id="jy-np" role="region" aria-label="${esc(c.playerLabel)}" hidden><button type="button" class="jy-np-play" id="jy-np-play" aria-label="${esc(c.listen)}"><span class="jy-npd" id="jy-npd"></span><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path id="jy-np-i" d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button><button type="button" class="jy-npt" id="jy-np-open"><b id="jy-npt"></b><span id="jy-npa"></span></button><span class="jy-eq" aria-hidden="true"><i></i><i></i></span><input type="range" class="jy-vol" id="jy-vol" min="0" max="100" value="100" aria-label="${esc(c.volume)}"></div>
 

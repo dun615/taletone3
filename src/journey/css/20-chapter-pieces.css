@@ -3,7 +3,8 @@
    every other work small), the inquiry (the form) and the footer. */
 
 /* 02 about */
-.jy-sub{font-size:clamp(18px,1.4vw,22px);color:var(--tt-ink-muted);line-height:1.75}
+/* the motto: the design system's whisper (thin, muted, once on its screen; never under 24px) */
+.jy-sub{font-weight:100;font-size:var(--tt-fs-whisper);color:var(--tt-ink-muted);line-height:1.45;text-wrap:balance}
 .jy-who{margin-top:40px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .jy-who b{font-size:var(--tt-fs-title);letter-spacing:var(--tt-track-title)}
 .jy-who span{font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
@@ -16,30 +17,33 @@
 #intro .jy-acts{margin-top:36px}
 
 /* 03 how it is made */
-.jy-step{min-height:30vh;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--tt-canvas-shade);padding-block:5vh}
+.jy-step{min-height:22vh;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--tt-canvas-shade);padding-block:clamp(40px,6vh,64px)}
 .jy-step:first-child{border-top:0}
 .jy-step-n{font-family:var(--tt-display);font-weight:100;font-size:56px;line-height:1;align-self:start;padding-top:6px}
 .jy-step-l{font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
-.jy-step h3{font-size:clamp(22px,1.9vw,30px);margin:12px 0;letter-spacing:var(--tt-track-title);line-height:1.4}
-.jy-step p{font-size:17px;line-height:1.8;color:var(--tt-ink-muted);max-width:540px}
+.jy-step h3{font-size:clamp(20px,1.9vw,32px);margin:10px 0 8px;letter-spacing:var(--tt-track-title);line-height:1.4}
+.jy-step p{font-size:var(--tt-fs-body);line-height:1.8;color:var(--tt-ink-muted);max-width:34em}
 
 /* the real case, at the end of how it is made */
-.jy-case{margin-top:12vh;padding-top:9vh;border-top:1px solid var(--tt-canvas-shade)}
+.jy-case{margin-top:clamp(16px,3vh,40px);padding-top:clamp(48px,8vh,96px);border-top:1px solid var(--tt-canvas-shade)}
 .jy-eye{font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
 :lang(ko) .jy-eye,:lang(ja) .jy-eye{letter-spacing:.12em}
-.jy-case h3{font-size:clamp(28px,2.8vw,42px);letter-spacing:var(--tt-track-head);margin:14px 0 44px;line-height:1.3}
+.jy-case h3{font-size:clamp(24px,2.4vw,var(--tt-fs-heading));letter-spacing:var(--tt-track-head);margin:12px 0 40px;line-height:1.3}
 .jy-cgrid{display:grid;grid-template-columns:min(272px,32%) minmax(0,1fr);gap:48px;align-items:start}
 /* a cover with its own colour glowing under it (--glow, from the cover: 44-covers); it comes up from over-bright */
 .jy-ccover{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;border-radius:6px;background:var(--tt-canvas-shade);box-shadow:0 30px 70px -24px var(--glow,rgba(20,28,48,.5));transition:filter 1.6s var(--tt-ease-out)}
 .jy-js .jy-case:not(.in) .jy-ccover{filter:brightness(1.75) saturate(.55) blur(3px)}
+/* (where the column is narrow, a tablet or a phone, each question sits over its answer) */
+.jy-csteps{container-type:inline-size}
 .jy-csteps>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--tt-canvas-shade)}
+@container (max-width:479px){.jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}}
 .jy-csteps>div:first-child{border-top:0;padding-top:0}
 .jy-csteps dt{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small);padding-top:5px}
-.jy-csteps dd{font-size:18px;line-height:1.7}
+.jy-csteps dd{font-size:clamp(16px,1.3vw,var(--tt-fs-title));line-height:1.7}
 .jy-csteps .jy-ans dt{color:var(--jy-label)}
 .jy-csteps .jy-ans dd{font-weight:700}
 .jy-lesson{margin-top:28px;font-size:var(--tt-fs-body);line-height:1.85;color:var(--tt-ink-muted);padding-left:18px;border-left:2px solid var(--jy-label)}
-.jy-case .jy-btn{margin-top:30px;height:46px;padding:0 24px;font-size:15px}
+.jy-case .jy-btn{margin-top:32px}
 
 /* 04 the works: one line above (the songs made here, shown; the other work and the history, opened from it), then a
    gallery of squares, each cover filling its own: the featured three large (two by two), the rest small, newest first.
@@ -72,10 +76,10 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-wk.pin .jy-wtx{padding:22px 24px}
 .jy-pl{margin-bottom:8px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.2em;color:rgba(254,254,254,.86)}
 :lang(ko) .jy-pl,:lang(ja) .jy-pl{font-family:var(--tt-sans);letter-spacing:.12em}
-.jy-wk.pin .jy-wt{font-size:clamp(19px,1.7vw,26px);line-height:1.3}
+.jy-wk.pin .jy-wt{font-size:clamp(20px,1.8vw,28px);line-height:1.3}
 .jy-wk.pin .jy-wa{margin-top:6px;font-size:var(--tt-fs-ui)}
 .jy-wk.pin .jy-wd{display:block;margin-top:6px;font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.08em;color:rgba(254,254,254,.72)}
-.jy-morebtn{margin-top:28px;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--tt-ink);background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.jy-morebtn{margin-top:32px;height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--tt-ink);background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-morebtn span{color:var(--tt-ink-muted);font-weight:400}
 /* the other work as plain lists, for a page without script */
 .jy-extra{margin-top:24px;font-size:var(--tt-fs-ui)}
@@ -86,8 +90,9 @@ html:not(.jy-js) button.jy-tab{display:none}
 /* 05 the inquiry: the line has come as far as today */
 .jy-now{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.2em;color:var(--jy-label);margin-bottom:22px}
 :lang(ko) .jy-now,:lang(ja) .jy-now{letter-spacing:.12em}
-.jy-form{border:1px solid var(--tt-canvas-shade);border-radius:22px;padding:36px;display:grid;gap:22px;max-width:680px;background:var(--tt-canvas);box-shadow:0 30px 60px -44px rgba(20,28,48,.45)}
-.jy-form h3{font-size:19px;letter-spacing:var(--tt-track-title)}
+/* (a face a step down from the paper with a hairline: the design system's surfaces, no shadow) */
+.jy-form{border:1px solid var(--tt-canvas-shade);border-radius:24px;padding:40px;display:grid;gap:24px;max-width:720px;background:var(--tt-canvas-hair)}
+.jy-form h3{font-size:var(--tt-fs-title);letter-spacing:var(--tt-track-title)}
 .jy-field{display:grid;gap:9px;min-width:0;margin:0;padding:0;border:0}
 .jy-field label,.jy-field legend{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);padding:0;margin-bottom:9px;letter-spacing:var(--tt-track-small)}
 .jy-field label{margin-bottom:0}
@@ -106,7 +111,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-chip input:focus-visible+span{outline:2px solid var(--tt-focus);outline-offset:3px}
 .jy-form-note{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);line-height:1.75}
 .jy-sendrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.jy-send{height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-weight:700;font-size:15px;cursor:pointer;transition:transform .16s var(--tt-ease-out)}
+.jy-send{height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);font-weight:700;font-size:var(--tt-fs-ui);cursor:pointer;transition:transform .16s var(--tt-ease-out)}
 .jy-send:disabled{background:var(--tt-canvas-shade);color:var(--tt-ink-muted);cursor:default;transform:none}
 .jy-mail{display:inline-flex;align-items:center;min-height:44px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-underline-offset:3px}
 .jy-note{min-height:1.6em;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted)}
@@ -115,8 +120,14 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-note.ok{color:var(--tt-status-success)}
 .jy-rewind{justify-self:start;height:44px;padding:0 18px 0 14px;border:1px solid var(--tt-ink);border-radius:999px;background:transparent;color:var(--tt-ink);display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
 
-/* the footer */
-.jy-foot{border-top:1px solid var(--tt-canvas-shade);padding-block:56px 96px;background:var(--tt-canvas)}
-.jy-foot .jy-ct{display:grid;gap:14px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);line-height:1.7}
-.jy-foot-logo{height:14px;width:auto;display:block;margin-bottom:8px}
-.jy-foot a{text-underline-offset:3px}
+/* the footer: the lockup and the line it stands for, the five chapters, the address to write to */
+.jy-foot{border-top:1px solid var(--tt-canvas-shade);padding-block:64px 96px;background:var(--tt-canvas-hair)}
+.jy-foot .jy-ct{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);line-height:1.7}
+.jy-foot-logo{height:15px;width:auto;display:block;margin-bottom:16px}
+.jy-foot-brand p{max-width:26em}
+.jy-foot-nav{list-style:none;margin:0;padding:0;display:grid;gap:0;align-content:start}
+.jy-foot-nav a,.jy-foot-mail{display:inline-flex;align-items:center;min-height:44px;color:var(--tt-ink);text-decoration:none;transition:color .2s}
+.jy-foot-nav a i{font-style:normal;font-family:var(--tt-display);font-size:11px;letter-spacing:.06em;margin-right:10px;color:var(--tt-hair-shadow)}
+.jy-foot-mail{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--tt-canvas-shade);align-self:start}
+@media (hover:hover) and (pointer:fine){.jy-foot-nav a:hover,.jy-foot-mail:hover{color:var(--tt-ink-muted)}.jy-foot-mail:hover{text-decoration-color:currentColor}}
+@media (max-width:900px){.jy-foot .jy-ct{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.jy-foot-brand{grid-column:1/-1}}

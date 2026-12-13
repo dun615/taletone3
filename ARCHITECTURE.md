@@ -91,14 +91,23 @@ shared pieces, the bar), `10-chapters` (the page's grid, each chapter's opening,
 `30-panels` (the profile, a work's story, the player, the shelf), `40-line-and-film` (the line's layers, the night,
 the film, the specks, reduced motion), `50-phone` (up to 760px across).
 
+Three widths: a phone (up to 760px, `50-phone`, one column with the line at 24px), a tablet (761 to 1099px, the end of
+`10-chapters`: the lane narrows to 72px so the words keep their width) and a wide screen. Up to 1023px the bar folds
+its five chapters into one button that opens them as a list (`00-base`), so the bar always stays on one line. A
+chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
+many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
+48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the
+lockup and tagline, the five chapters and the mail address.
+
 The design system (TALETONE's, its source the design system artifact) in short, as this page uses it: Paper is the
 ground and ink the words; the page opens in Ink's night and comes onto paper at the daybreak; the CD light
 (`--tt-holo` and its colours) is the one accent, in the line's light, the light at a chapter's edge and the lens's
 edge; a work's colours stay in its cover, its light and its run of the line; pill controls; TALETONE Latin for Latin
 letters and digits with the three rounded faces, in weights matched by stroke (Korean extra bold only for a chapter's
 name, the largest heading on its screen); one lockup (one line). Where the page departs from the system's pieces, it
-is the approved draft's look: the case's cover and the form carry soft shadows (the cover's in its own colour), and
-the covers and the form have rounded corners. The record is a gallery of squares after Teenage Engineering's site:
+is the approved draft's look: the case's cover casts a soft glow in its own colour, and the covers and the form
+have rounded corners. The form itself has no shadow (the system uses none): it is a canvas-hair surface with a
+canvas-shade hairline. The record is a gallery of squares after Teenage Engineering's site:
 each cover fills its square, the featured three are large (two by two), the rest small, newest first, with 3 to 4px
 between them and no shadow; four across within the page's column (two on a phone), so a wide screen shows the same
 sizes, not larger squares.

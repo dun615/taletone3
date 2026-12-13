@@ -30,7 +30,10 @@ test('the site is the journey: indexed, every chapter and every work in the docu
     // the intro comes first, then the philosophy, then a real project; the chapter menu is always there
     assert.ok(html.indexOf('id="jy-creed"') < html.indexOf('id="jy-case-req"') && html.includes('data-open="love-dopamine"'), 'the Love Dopamine case follows the philosophy');
     assert.ok(html.indexOf('id="jy-hello"') < html.indexOf('id="jy-creed"') && html.indexOf('id="jy-creed"') < html.indexOf('id="discography"'));
-    assert.equal((html.match(/<a href="[^"]*" data-go="(?:pro|tale|tone|record|epi)">/g) || []).length, 5, 'the menu lists the five chapters');
+    const menu = (html.match(/<nav class="jy-menu"[\s\S]*?<\/nav>/) || [''])[0], foot = (html.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
+    const chapterLinks = (part) => (part.match(/<a href="[^"]*" data-go="(?:pro|tale|tone|record|epi)">/g) || []).length;
+    assert.equal(chapterLinks(menu), 5, 'the menu lists the five chapters');
+    assert.equal(chapterLinks(foot), 5, 'the footer lists the five chapters');
     assert.ok(/name="project" required="required"/.test(html) && /name="reply" type="email" required="required"/.test(html), 'project and email are required');
     assert.ok(!/수면|바닷속|마법의 서|심해/.test(html), `${prefix}${route}: sea or book words in the journey`);
   }

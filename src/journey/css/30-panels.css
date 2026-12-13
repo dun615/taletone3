@@ -33,17 +33,18 @@
 /* with script it waits at the side and comes in as a sheet */
 .jy-js .jy-profile{position:fixed;inset:0;z-index:70;max-width:none;margin:0;padding:16px;display:grid;justify-items:end;background:rgba(254,254,254,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .45s}
 .jy-js .jy-profile.open{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
-.jy-js .jy-sheet{width:min(480px,100%);height:100%;overflow:auto;overscroll-behavior:contain;border:1.5px solid var(--tt-ink);padding:40px 32px 32px;background:var(--tt-canvas);transform:translateX(24px);transition:transform .45s var(--tt-ease-drawer)}
+.jy-js .jy-sheet{width:min(480px,100%);height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--tt-ink);padding:40px 32px 32px;background:var(--tt-canvas);transform:translateX(24px);transition:transform .45s var(--tt-ease-drawer)}
 .jy-js .jy-profile.open .jy-sheet{transform:none}
 .jy-js .jy-profile .jy-x{display:grid}
 @media (max-width:760px){.jy-js .jy-profile{padding:8px}.jy-js .jy-sheet{padding:36px 20px 28px}}
 
 /* story panel (a work opened) */
 .jy-story{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(254,254,254,.74);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);justify-items:center}
-.jy-box{position:relative;width:min(1100px,100%);height:min(680px,100%);border:1.5px solid var(--tt-ink);border-radius:0;padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out);max-height:100%}
+.jy-box{position:relative;width:min(1100px,100%);height:min(680px,100%);border:1px solid var(--tt-ink);border-radius:0;padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out);max-height:100%}
 .jy-story.open .jy-box{transform:none;opacity:1}
 .jy-in{height:100%;border-radius:0;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;min-height:0}
-.jy-artside{position:relative;overflow:hidden;display:grid;place-items:center}
+/* (the picture's side is a face a step down from the paper, so a cover or a film sits on it as on a wall) */
+.jy-artside{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--tt-canvas-hair)}
 /* the detail's picture side: the cover as it is, its CD sliding out from behind it (turning while it plays), the video in its
    place on demand */
 .jy-s-cover{position:relative;margin:0;width:min(64%,380px);aspect-ratio:1}
