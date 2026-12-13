@@ -22,10 +22,10 @@ const versionOf = (w) => { const vs = w.versions || []; return vs.find((x) => x.
 const isAlbum = (w) => w.tracks && w.tracks.length > 1;
 // the open work as chosen: the stage's video (or its own sound), the credits that go with it, which chip and track
 // are pressed, where "YouTube" goes
-function storyView(w) {
+function storyView(w, play) {
   const t = isAlbum(w) ? w.tracks[shown.track] : null, v = t ? null : versionOf(w);
   const vid = (t && t.yt) || (v && v.yt) || w.yt;
-  if (vid) stageVideo(vid, (t && t.title) || w.title); else if (w.audio) stageSound(w);
+  if (vid) stageVideo(vid, (t && t.title) || w.title, play); else if (w.audio) stageSound(w);
   // (a language version with credits of its own shows them, named by its language)
   const own = v && v.credits, text = String((t && t.credits) || own || w.credits || '').trim();
   $('#jy-s-cr').hidden = !text; creditsInto($('#jy-s-credits'), text);
@@ -57,16 +57,24 @@ function openStory(slug, from) {
     b.addEventListener('click', () => { shown.lang = v.language; storyView(w); });
     vers.appendChild(b);
   });
-  // an album's tracks: each its own video and credits
+  // an album's tracks, under their heading: each a row with its own art, number, title and a play mark, and its own
+  // video and credits; choosing one plays it on the stage (brought into view if the list has been scrolled past it)
   const tracks = $('#jy-s-tracks'); tracks.textContent = '';
   if (isAlbum(w)) w.tracks.forEach((t, i) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.dataset.track = i;
-    b.innerHTML = '<i></i><span></span>'; b.firstChild.textContent = pad2(i + 1); b.lastChild.textContent = t.title;
-    b.addEventListener('click', () => { shown.track = i; storyView(w); });
+    b.innerHTML = '<img alt="" loading="lazy" decoding="async"><i></i><span></span><b aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></b>';
+    const [img, no, name] = b.children;
+    if (t.thumb) img.src = ASSET + t.thumb; else img.style.visibility = 'hidden';
+    no.textContent = pad2(i + 1); name.textContent = t.title;
+    b.addEventListener('click', () => {
+      shown.track = i; storyView(w, true);
+      const top = stage.getBoundingClientRect().top, inner = $('.jy-in', story);
+      if (top < inner.getBoundingClientRect().top) inner.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
     li.appendChild(b); tracks.appendChild(li);
   });
-  tracks.hidden = !tracks.children.length;
+  $('#jy-s-tl').hidden = !tracks.children.length;
   // official covers: each plays on the stage
   const cov = $('#jy-s-covl'); cov.textContent = '';
   (w.covers || []).forEach((c) => {

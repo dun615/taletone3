@@ -75,11 +75,20 @@
 .jy-s-vers{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .jy-vchip{min-width:44px;height:36px;padding:0 12px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font:700 var(--tt-fs-label)/1 var(--tt-display);letter-spacing:var(--tt-track-label);cursor:pointer}
 .jy-vchip[aria-pressed="true"]{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink)}
-.jy-s-tracks{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:2px}
-.jy-s-tracks button{width:100%;display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer;font-size:var(--tt-fs-ui)}
-.jy-s-tracks button:hover{background:var(--tt-canvas-hair)}
-.jy-s-tracks button[aria-pressed="true"]{background:var(--tt-canvas-hair);font-weight:700}
-.jy-s-tracks i{font-style:normal;font-family:var(--tt-display);font-size:var(--tt-fs-label);color:var(--tt-ink-muted);width:22px;letter-spacing:var(--tt-track-label)}
+/* an album's tracks: a heading, then each track a row that reads as something to press (its art, number and title, a
+   play mark at the end; the one on the stage outlined in ink with its mark filled) */
+.jy-s-lab{margin:24px 0 10px;font-family:var(--tt-display);font-size:var(--tt-fs-label);font-weight:700;letter-spacing:var(--tt-track-label);text-transform:uppercase;color:var(--tt-ink-muted)}
+.jy-s-tracks{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.jy-s-tracks button{width:100%;display:grid;grid-template-columns:44px auto minmax(0,1fr) 32px;align-items:center;gap:12px;min-height:60px;padding:7px 12px 7px 7px;border:1px solid var(--tt-canvas-shade);border-radius:14px;background:var(--tt-canvas);color:var(--tt-ink);text-align:left;cursor:pointer;font-size:var(--tt-fs-ui);transition:border-color .2s,background .2s}
+.jy-s-tracks img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:var(--tt-canvas-hair)}
+.jy-s-tracks i{font-style:normal;font-family:var(--tt-display);font-size:var(--tt-fs-label);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-label)}
+.jy-s-tracks span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jy-s-tracks b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--tt-canvas-shade);color:var(--tt-ink);transition:background .2s,border-color .2s,color .2s}
+.jy-s-tracks b svg{margin-left:2px}
+@media (hover:hover) and (pointer:fine){.jy-s-tracks button:hover,.jy-s-tracks button:hover b{border-color:var(--tt-ink)}}
+.jy-s-tracks button:active{background:var(--tt-canvas-hair)}
+.jy-s-tracks button[aria-pressed="true"]{border-color:var(--tt-ink);font-weight:700}
+.jy-s-tracks button[aria-pressed="true"] b{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink)}
 .jy-s-crh{margin:18px 0 6px;font-size:var(--tt-fs-caption);font-weight:700;letter-spacing:var(--tt-track-small)}
 .jy-s-crl{font-size:var(--tt-fs-caption);line-height:1.7;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-s-crl p{margin:0 0 10px;display:flex;flex-direction:column}.jy-s-crl strong{color:var(--tt-ink)}

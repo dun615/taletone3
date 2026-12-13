@@ -234,7 +234,7 @@ ${inquiry}
         <div class="jy-s-main">
           <p class="jy-s-fmt" id="jy-s-fmt"></p><h3 id="jy-s-title"></h3><p class="jy-s-meta" id="jy-s-meta"></p><p class="jy-s-roles" id="jy-s-roles"></p>
           <div class="jy-s-vers" id="jy-s-vers" role="group" aria-label="${esc(c.versionLabel)}" hidden></div>
-          <ol class="jy-s-tracks" id="jy-s-tracks" aria-label="${esc(c.tracks)}"></ol>
+          <div class="jy-s-tl" id="jy-s-tl" hidden><p class="jy-s-lab" id="jy-s-trh">${esc(c.tracks)}</p><ol class="jy-s-tracks" id="jy-s-tracks" aria-labelledby="jy-s-trh"></ol></div>
           <dl class="jy-s-facts" id="jy-s-facts" data-date="${esc(wm.yearLabel || '')}" data-format="${esc(wm.typeLabel || '')}" data-type="${esc(wm.releaseLabel || '')}"></dl>
         </div>
         <div class="jy-s-side">
