@@ -495,7 +495,7 @@
     }
   },
   "footerMeta": {
-    "tagline": "이야기는 빛깔이 되고, 빛깔은 음악이 됩니다 · A tale becomes a tone.",
+    "tagline": "A tale becomes a tone, A tone becomes music.",
     "business": {
       "name": "테일톤뮤직",
       "representative": "노사무엘",
@@ -508,7 +508,6 @@
     },
     "translations": {
       "en": {
-        "tagline": "A tale becomes a tone, and the tone becomes music.",
         "businessLabels": {
           "name": "Business name",
           "representative": "Representative",
@@ -516,7 +515,6 @@
         }
       },
       "jp": {
-        "tagline": "物語は色になり、その色は音楽になる · A tale becomes a tone.",
         "businessLabels": {
           "name": "事業者名",
           "representative": "代表者名",
