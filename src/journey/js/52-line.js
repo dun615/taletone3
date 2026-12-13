@@ -58,7 +58,16 @@ function buildLine() {
     C.unshift(C.pop());
     const past = Math.min(60, (rows[0].r - rows[0].l) * 0.4);
     let Q = [...C, C[0], [C[0][0] + past, C[0][1]]];
-    for (let n = 0; n < 3; n++) { const S = [Q[0]]; for (let k = 0; k < Q.length - 1; k++) { const [a, b] = [Q[k], Q[k + 1]]; S.push([lerp(a[0], b[0], 0.25), lerp(a[1], b[1], 0.25)], [lerp(a[0], b[0], 0.75), lerp(a[1], b[1], 0.75)]); } S.push(Q[Q.length - 1]); Q = S; }
+    // (no point twice or in a straight run; then each corner round over a short reach, not cutting into a cover)
+    Q = Q.filter((q, k) => !k || Math.hypot(q[0] - Q[k - 1][0], q[1] - Q[k - 1][1]) > 0.5);
+    Q = Q.filter((q, k) => !k || k === Q.length - 1 || Math.abs((q[0] - Q[k - 1][0]) * (Q[k + 1][1] - q[1]) - (q[1] - Q[k - 1][1]) * (Q[k + 1][0] - q[0])) > 0.5);
+    { const R = narrow ? 9 : 14, S = [Q[0]];
+      for (let k = 1; k < Q.length - 1; k++) {
+        const [a, v, b] = [Q[k - 1], Q[k], Q[k + 1]], la = Math.hypot(v[0] - a[0], v[1] - a[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]), r = Math.min(R, la / 2, lb / 2);
+        const p0 = [v[0] + (a[0] - v[0]) * r / la, v[1] + (a[1] - v[1]) * r / la], p1 = [v[0] + (b[0] - v[0]) * r / lb, v[1] + (b[1] - v[1]) * r / lb];
+        for (let j = 0; j <= 6; j++) { const t = j / 6, u = 1 - t; S.push([u * u * p0[0] + 2 * u * t * v[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * v[1] + t * t * p1[1]]); }
+      }
+      S.push(Q[Q.length - 1]); Q = S; }
     const D = [];
     for (let k = 0; k < Q.length - 1; k++) { const [a, b] = [Q[k], Q[k + 1]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let j = 0; j < n; j++) D.push([lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]); }
     D.push(Q[Q.length - 1]);
@@ -123,9 +132,14 @@ function buildLine() {
       strands.push({ s: strand([[head, 'in'], [body, 'on'], [tail, 'out']], 2, q.c, null, thread), a: q.a, span: q.b - q.a });
     }
   }
-  // (the album's ring, drawn round as it is opened: 54-line-draw)
-  const ring = albumRing ? strand([[albumRing.P.slice(0, 12), 'in'], [albumRing.P.slice(11), 'on']], narrow ? 2 : 2.4, coverColours[albumRing.slug] || '#8a8ea0', albumRing.slug, thread) : null;
-  if (ring) strandTo(ring, 0);
+  // (the album's ring, drawn round as it is opened: 54-line-draw; over the covers, on a band of paper as wide as a
+  // thick pencil stroke, so it shows on a dark cover as on a light one)
+  let ring = null;
+  if (albumRing) {
+    const g = mk('g', {}, nearSvg), paper = drawable(albumRing.P, '#fefefe', narrow ? 7 : 9, g);
+    ring = strand([[albumRing.P.slice(0, 12), 'in'], [albumRing.P.slice(11), 'on']], narrow ? 2.4 : 3, coverColours[albumRing.slug] || '#8a8ea0', albumRing.slug, g);
+    ring.paper = paper; strandTo(ring, 0); paper.style.strokeDashoffset = paper._L;
+  }
   // each chapter's number, a ring on the line beside the chapter's name; the first, in the dark, sits in a record's
   // groove (one line going round and in, drawn in chalk, turning slowly)
   const R = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;

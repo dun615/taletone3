@@ -35,7 +35,7 @@ function drawLine() {
     if (LINE.grooves && groove !== LINE.late) { LINE.late = groove; LINE.grooves.style.opacity = groove.toFixed(3); }
   }
   // an opened album's ring goes round in a little over half a second (at once with reduced motion)
-  if (LINE.ring && albumOpen) { const k = reduce ? 1 : easeOut(clamp((performance.now() - albumOpen.at) / ALBUM_RING_MS)); if (k !== LINE.ring.k) { LINE.ring.k = k; strandTo(LINE.ring, k); } }
+  if (LINE.ring && albumOpen) { const k = reduce ? 1 : easeOut(clamp((performance.now() - albumOpen.at) / ALBUM_RING_MS)); if (k !== LINE.ring.k) { LINE.ring.k = k; strandTo(LINE.ring, k); LINE.ring.paper.style.strokeDashoffset = LINE.ring.paper._L * (1 - k); } }
   for (const o of LINE.strands) { const k = reduce ? 1 : clamp((reach - o.a) / o.span); if (k !== o.k) { o.k = k; strandTo(o.s, k); } }
 }
 onFrame.push(drawLine);
