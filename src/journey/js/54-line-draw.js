@@ -14,6 +14,7 @@ let firstFoot = 0, looked = false;
 // (a page opened at a later chapter, or with reduced motion, has no coming down)
 function skipIntro() { introDone = true; }
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const ALBUM_RING_MS = 650;
 function drawLine() {
   if (!LINE.main) return;
   const t = performance.now() - T0, intro = introDone ? 1 : easeOut(clamp(t / 1600));
@@ -33,6 +34,8 @@ function drawLine() {
     if (fo !== LINE.firstO) { LINE.firstO = fo; LINE.first.style.opacity = fo; }
     if (LINE.grooves && groove !== LINE.late) { LINE.late = groove; LINE.grooves.style.opacity = groove.toFixed(3); }
   }
+  // an opened album's ring goes round in a little over half a second (at once with reduced motion)
+  if (LINE.ring && albumOpen) { const k = reduce ? 1 : easeOut(clamp((performance.now() - albumOpen.at) / ALBUM_RING_MS)); if (k !== LINE.ring.k) { LINE.ring.k = k; strandTo(LINE.ring, k); LINE.ring.paper.style.strokeDashoffset = LINE.ring.paper._L * (1 - k); } }
   for (const o of LINE.strands) { const k = reduce ? 1 : clamp((reach - o.a) / o.span); if (k !== o.k) { o.k = k; strandTo(o.s, k); } }
 }
 onFrame.push(drawLine);

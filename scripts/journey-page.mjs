@@ -139,8 +139,10 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // the record as a gallery of squares (each cover fills its own): the featured three large, two by two, in their
   // order, then every other work small, newest first (the script shows them a dozen at a time). Above it, one line: the
   // songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a shelf) and the history.
+  // An album's square has an arrow at its right edge that runs its tracks on into the gallery (46-album).
+  const albumArrow = (w) => (w.kind === 'album' && w.tracks.length > 1 && !w.pinned ? `<button class="jy-albtn" type="button" aria-expanded="false" aria-label="${esc(w.title)} · ${esc(c.tracks)} ${w.tracks.length}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '');
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a></li>`).join('\n');
+  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a>${albumArrow(w)}</li>`).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
   const units = c.tabUnits || {};
   const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
@@ -233,9 +235,8 @@ ${inquiry}
       <div class="jy-info">
         <div class="jy-s-main">
           <p class="jy-s-fmt" id="jy-s-fmt"></p><h3 id="jy-s-title"></h3><p class="jy-s-meta" id="jy-s-meta"></p><p class="jy-s-roles" id="jy-s-roles"></p>
-          <p class="jy-acts"><button type="button" class="jy-btn jy-btn-quiet jy-share" id="jy-s-share">${esc(c.copyLink)}</button><a class="jy-btn jy-btn-quiet" id="jy-s-ask" href="${href('/contact/')}">${esc(c.inquire)}</a></p>
           <div class="jy-s-vers" id="jy-s-vers" role="group" aria-label="${esc(c.versionLabel)}" hidden></div>
-          <ol class="jy-s-tracks" id="jy-s-tracks" aria-label="${esc(c.tracks)}"></ol>
+          <div class="jy-s-tl" id="jy-s-tl" hidden><p class="jy-s-lab" id="jy-s-trh">${esc(c.tracks)}</p><ol class="jy-s-tracks" id="jy-s-tracks" aria-labelledby="jy-s-trh"></ol></div>
           <dl class="jy-s-facts" id="jy-s-facts" data-date="${esc(wm.yearLabel || '')}" data-format="${esc(wm.typeLabel || '')}" data-type="${esc(wm.releaseLabel || '')}"></dl>
         </div>
         <div class="jy-s-side">

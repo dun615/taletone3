@@ -28,7 +28,7 @@ function buildLine() {
   if (steps.length === 3) { const s = steps.map((e) => topOf(e) + e.offsetHeight / 2); meet.push({ kind: 'approach', s, a: s[0] - 160, b: s[2] + 150, c: '#3b4fb8' }); }
   const caseCover = $('.jy-ccover'), galLeft = $('#jy-works').getBoundingClientRect().left;
   // (in the gallery only the square at the left of each row: the others' lines would run under their neighbours)
-  const firsts = $$('#jy-works .jy-wk:not([hidden]) img[data-work]').filter((img) => Math.abs(img.getBoundingClientRect().left - galLeft) < 2);
+  const firsts = $$('#jy-works .jy-wk:not([hidden]):not(.jy-trk) img[data-work]').filter((img) => Math.abs(img.getBoundingClientRect().left - galLeft) < 2);
   [caseCover, ...firsts].filter(Boolean).forEach((img) => {
     const slug = img.dataset.work, round = img === caseCover, pin = !round && !!img.closest('.pin'), c = coverColours[slug] || '#c4c6cc';
     const r = img.getBoundingClientRect(), cy = topOf(img) + r.height / 2;
@@ -41,6 +41,38 @@ function buildLine() {
       meet.push({ kind: 'work', slug, loop, a, b: a + (narrow ? 120 : 150), turns: 5, c, lit: true });
     } else meet.push({ kind: 'work', slug, a: cy - 6, b: cy + 70, turns: 3, c, from: [r.left - 10, cy] });
   });
+  // an album opened in the record (46-album): once round it and its tracks, in the gaps between the squares, in its
+  // cover's colour, a little past where it began
+  const run = albumOpen && albumOpen.li.isConnected ? [albumOpen.li, ...albumOpen.items] : null;
+  let albumRing = null;
+  if (run) {
+    const rows = [];
+    for (const e of run) {
+      const r = e.getBoundingClientRect(), t = topOf(e), row = rows.find((q) => Math.abs(q.t - t) < 2);
+      if (row) { row.l = Math.min(row.l, r.left); row.r = Math.max(row.r, r.right); } else rows.push({ t, b: t + r.height, l: r.left, r: r.right });
+    }
+    const o = parseFloat(getComputedStyle($('#jy-works')).rowGap) / 2 || 2, C = [];
+    rows.forEach((q) => C.push([q.r + o, q.t - o], [q.r + o, q.b + o]));
+    for (let i = rows.length - 1; i >= 0; i--) C.push([rows[i].l - o, rows[i].b + o], [rows[i].l - o, rows[i].t - o]);
+    // (from its top left, corners a little round as a hand goes round them, and on along the top past the start)
+    C.unshift(C.pop());
+    const past = Math.min(60, (rows[0].r - rows[0].l) * 0.4);
+    let Q = [...C, C[0], [C[0][0] + past, C[0][1]]];
+    // (no point twice or in a straight run; then each corner round over a short reach, not cutting into a cover)
+    Q = Q.filter((q, k) => !k || Math.hypot(q[0] - Q[k - 1][0], q[1] - Q[k - 1][1]) > 0.5);
+    Q = Q.filter((q, k) => !k || k === Q.length - 1 || Math.abs((q[0] - Q[k - 1][0]) * (Q[k + 1][1] - q[1]) - (q[1] - Q[k - 1][1]) * (Q[k + 1][0] - q[0])) > 0.5);
+    { const R = narrow ? 9 : 14, S = [Q[0]];
+      for (let k = 1; k < Q.length - 1; k++) {
+        const [a, v, b] = [Q[k - 1], Q[k], Q[k + 1]], la = Math.hypot(v[0] - a[0], v[1] - a[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]), r = Math.min(R, la / 2, lb / 2);
+        const p0 = [v[0] + (a[0] - v[0]) * r / la, v[1] + (a[1] - v[1]) * r / la], p1 = [v[0] + (b[0] - v[0]) * r / lb, v[1] + (b[1] - v[1]) * r / lb];
+        for (let j = 0; j <= 6; j++) { const t = j / 6, u = 1 - t; S.push([u * u * p0[0] + 2 * u * t * v[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * v[1] + t * t * p1[1]]); }
+      }
+      S.push(Q[Q.length - 1]); Q = S; }
+    const D = [];
+    for (let k = 0; k < Q.length - 1; k++) { const [a, b] = [Q[k], Q[k + 1]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let j = 0; j < n; j++) D.push([lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]); }
+    D.push(Q[Q.length - 1]);
+    albumRing = { P: D, slug: albumOpen.slug };
+  }
   // N4ML's line, from the top of the page down to the inquiry; it moves aside a little in each twist, as the other does
   const P = [];
   for (let y = 0; y <= yEnd; y += 6) {
@@ -100,6 +132,14 @@ function buildLine() {
       strands.push({ s: strand([[head, 'in'], [body, 'on'], [tail, 'out']], 2, q.c, null, thread), a: q.a, span: q.b - q.a });
     }
   }
+  // (the album's ring, drawn round as it is opened: 54-line-draw; over the covers, on a band of paper as wide as a
+  // thick pencil stroke, so it shows on a dark cover as on a light one)
+  let ring = null;
+  if (albumRing) {
+    const g = mk('g', {}, nearSvg), paper = drawable(albumRing.P, '#fefefe', narrow ? 7 : 9, g);
+    ring = strand([[albumRing.P.slice(0, 12), 'in'], [albumRing.P.slice(11), 'on']], narrow ? 2.4 : 3, coverColours[albumRing.slug] || '#8a8ea0', albumRing.slug, g);
+    ring.paper = paper; strandTo(ring, 0); paper.style.strokeDashoffset = paper._L;
+  }
   // each chapter's number, a ring on the line beside the chapter's name; the first, in the dark, sits in a record's
   // groove (one line going round and in, drawn in chalk, turning slowly)
   const R = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;
@@ -128,7 +168,7 @@ function buildLine() {
     if (dark) { first = g; firstY = yy - R; }
   });
   // (where its loose end stops, the lane and the screen's width: the line goes on from there once a story is sent, 56-line-tie)
-  LINE = { main, cr, H, strands, grooves, first, firstY, firstAt: null, rings, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
+  LINE = { main, cr, H, strands, ring, grooves, first, firstY, firstAt: null, rings, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
 }
 onLayout.push(buildLine);
 // a cover that comes after the line was drawn gives its work's line its colour then

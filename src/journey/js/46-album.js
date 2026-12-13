@@ -1,0 +1,38 @@
+/* ---------------- an album in the record: the arrow at the right edge of its square runs its tracks on into the
+   gallery after it, each a square of its own cover (pressed, it opens the album's detail on that track), and N4ML's
+   line goes once round the album and its tracks (52-line: albumRun, 54-line-draw); pressed again, they go. One album
+   is open at a time. ---------------- */
+let albumOpen = null;
+function closeAlbum() {
+  if (!albumOpen) return;
+  albumOpen.items.forEach((li) => li.remove());
+  albumOpen.btn.setAttribute('aria-expanded', 'false');
+  albumOpen = null;
+}
+function openAlbum(li) {
+  const w = bySlug[li.dataset.slug], btn = $('.jy-albtn', li);
+  if (!w || !w.tracks || !btn) return;
+  closeAlbum();
+  const items = w.tracks.map((t, i) => {
+    const e = document.createElement('li'), a = document.createElement('a');
+    e.className = 'jy-wk jy-trk jy-on'; e.style.setProperty('--i', i);
+    a.className = 'jy-tile'; a.href = workUrl(w); a.dataset.open = w.slug; a.dataset.track = i;
+    a.innerHTML = '<img alt="" decoding="async"><span class="jy-wtx"><span class="jy-wt"></span><span class="jy-wa"></span></span>';
+    if (t.thumb) a.firstChild.src = ASSET + t.thumb;
+    $('.jy-wt', a).textContent = t.title; $('.jy-wa', a).textContent = `${pad2(i + 1)} · ${w.title}`;
+    e.appendChild(a); return e;
+  });
+  li.after(...items);
+  btn.setAttribute('aria-expanded', 'true');
+  albumOpen = { slug: w.slug, li, btn, items, at: performance.now() };
+  relayout();
+  // the line goes round as the tracks come (54-line-draw), frame by frame until it has
+  const tick = () => { drawLine(); if (albumOpen && performance.now() - albumOpen.at < ALBUM_RING_MS + 50) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+$('#jy-works').addEventListener('click', (e) => {
+  const btn = e.target.closest('.jy-albtn');
+  if (!btn) return;
+  const li = btn.closest('.jy-wk');
+  if (albumOpen && albumOpen.li === li) { closeAlbum(); relayout(); } else openAlbum(li);
+});

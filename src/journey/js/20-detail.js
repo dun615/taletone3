@@ -22,10 +22,10 @@ const versionOf = (w) => { const vs = w.versions || []; return vs.find((x) => x.
 const isAlbum = (w) => w.tracks && w.tracks.length > 1;
 // the open work as chosen: the stage's video (or its own sound), the credits that go with it, which chip and track
 // are pressed, where "YouTube" goes
-function storyView(w) {
+function storyView(w, play) {
   const t = isAlbum(w) ? w.tracks[shown.track] : null, v = t ? null : versionOf(w);
   const vid = (t && t.yt) || (v && v.yt) || w.yt;
-  if (vid) stageVideo(vid, (t && t.title) || w.title); else if (w.audio) stageSound(w);
+  if (vid) stageVideo(vid, (t && t.title) || w.title, play); else if (w.audio) stageSound(w);
   // (a language version with credits of its own shows them, named by its language)
   const own = v && v.credits, text = String((t && t.credits) || own || w.credits || '').trim();
   $('#jy-s-cr').hidden = !text; creditsInto($('#jy-s-credits'), text);
@@ -36,14 +36,14 @@ function storyView(w) {
 }
 let storyUrl = null;
 const workUrl = (w) => `${BASE}/discography/?work=${encodeURIComponent(w.slug)}`;
-function openStory(slug, from) {
+function openStory(slug, from, track) {
   const w = bySlug[slug];
   if (!w) return;
   storyWork = w; storyReturn = from || document.activeElement;
   if (story.hidden) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
   setUrl(workUrl(w)); document.title = `${w.title} · TALETONE MUSIC`;
   story.dataset.slug = w.slug;
-  stageQuiet(); shown.track = w.titleTrack || 0; shown.lang = null;
+  stageQuiet(); shown.track = track != null && w.tracks && w.tracks[track] ? +track : w.titleTrack || 0; shown.lang = null;
   $('#jy-s-fmt').textContent = [w.format, (w.date || '').slice(0, 4)].filter(Boolean).join(' · ');
   $('#jy-s-title').textContent = w.title;
   $('#jy-s-meta').textContent = w.artist || '';
@@ -57,16 +57,24 @@ function openStory(slug, from) {
     b.addEventListener('click', () => { shown.lang = v.language; storyView(w); });
     vers.appendChild(b);
   });
-  // an album's tracks: each its own video and credits
+  // an album's tracks, under their heading: each a row with its own art, number, title and a play mark, and its own
+  // video and credits; choosing one plays it on the stage (brought into view if the list has been scrolled past it)
   const tracks = $('#jy-s-tracks'); tracks.textContent = '';
   if (isAlbum(w)) w.tracks.forEach((t, i) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.dataset.track = i;
-    b.innerHTML = '<i></i><span></span>'; b.firstChild.textContent = pad2(i + 1); b.lastChild.textContent = t.title;
-    b.addEventListener('click', () => { shown.track = i; storyView(w); });
+    b.innerHTML = '<img alt="" loading="lazy" decoding="async"><i></i><span></span><b aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></b>';
+    const [img, no, name] = b.children;
+    if (t.thumb) img.src = ASSET + t.thumb; else img.style.visibility = 'hidden';
+    no.textContent = pad2(i + 1); name.textContent = t.title;
+    b.addEventListener('click', () => {
+      shown.track = i; storyView(w, true);
+      const top = stage.getBoundingClientRect().top, inner = $('.jy-in', story);
+      if (top < inner.getBoundingClientRect().top) inner.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
     li.appendChild(b); tracks.appendChild(li);
   });
-  tracks.hidden = !tracks.children.length;
+  $('#jy-s-tl').hidden = !tracks.children.length;
   // official covers: each plays on the stage
   const cov = $('#jy-s-covl'); cov.textContent = '';
   (w.covers || []).forEach((c) => {
@@ -98,16 +106,14 @@ function closeStory() {
   storyWork = null;
   if (storyUrl != null) { setUrl(storyUrl); storyUrl = null; } document.title = TITLE0;
 }
-copyButton($('#jy-s-share'), () => workUrl(storyWork));
-// (from a work to the inquiry: the page closes and the story goes there)
-$('#jy-s-ask').addEventListener('click', (e) => { e.preventDefault(); storyUrl = null; closeStory(); go('epi'); });
 $('#jy-s-close').addEventListener('click', closeStory);
 story.addEventListener('click', (e) => { if (e.target === story) closeStory(); });
-// a work, wherever it is named (its row in the record, the case's button), opens its detail here; the link stays a
+// a work, wherever it is named (its row in the record, the case's button, an album's track run on into the record),
+// opens its detail here (on that track); the link stays a
 // real link (to the work's own address) for a new tab or a page without script
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open]');
   if (!b || story.contains(b) || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
   e.preventDefault();
-  openStory(b.dataset.open, b);
+  openStory(b.dataset.open, b, b.dataset.track);
 });
