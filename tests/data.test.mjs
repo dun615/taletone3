@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkTitledItems, checkWorks, mediaOf, orphans, tileSpan, titleIn } from '../scripts/works-model.mjs';
+import { checkTitledItems, checkWorks, mediaOf, orphans, titleIn } from '../scripts/works-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { works } = JSON.parse(readFileSync(path.join(root, 'assets/data/works-data.json'), 'utf8'));
@@ -58,13 +58,6 @@ test('the site plays videos: a work with a video keeps no audio, a work with no 
   assert.ok(problems({ ...single, audio: undefined }).some((e) => e.includes('needs a YouTube video')));
   const multi = { ...single, audio: undefined, kind: 'multilingual', youtube: 'https://youtu.be/yiprl7-dU04', versions: [{ language: 'KR', youtube: 'https://youtu.be/yiprl7-dU04' }, { language: 'JP', youtube: '' }] };
   assert.ok(problems(multi).some((e) => e.includes('versions[1] (JP): needs its YouTube video')));
-});
-
-test('a square in the gallery: a featured work three across, an album two, every other work one; only an album can ask to stay small', () => {
-  assert.deepEqual([pinned[0], album(), album({ tile: 'small' }), { ...pinned[0], pinned: 0 }].map(tileSpan), [3, 2, 1, 1]);
-  assert.deepEqual(problems(album({ tile: 'small' })), []);
-  assert.ok(problems(album({ tile: 'large' })).some((e) => e.includes("tile can only be 'small'")));
-  assert.ok(problems({ ...pinned[0], slug: 'a-single', pinned: 0, tile: 'small' }).some((e) => e.includes("tile can only be 'small'")));
 });
 
 test('an unknown field is refused, so a typo or a second way to say the same thing cannot hide (isTitle)', () => {

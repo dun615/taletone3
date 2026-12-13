@@ -39,11 +39,7 @@ function buildLine() {
       for (let k = 0; k <= 140; k++) { const t = k / 140, th = ts + (te - ts) * t, f = 1.07 - 0.07 * t, dx = rx * f * Math.cos(th), dy = ry * f * Math.sin(th); loop.push([cx + dx * Math.cos(tilt) - dy * Math.sin(tilt), cy + dx * Math.sin(tilt) + dy * Math.cos(tilt)]); }
       const a = loop[loop.length - 1][1] + 14;
       meet.push({ kind: 'work', slug, loop, a, b: a + (narrow ? 120 : 150), turns: 5, c, lit: true });
-    } else {
-      // (a twist no longer than about half its square, so the small squares of a narrow gallery keep plain line between them)
-      const len = Math.min(76, Math.round(r.height * 0.55));
-      meet.push({ kind: 'work', slug, a: cy - 6, b: cy - 6 + len, turns: len < 60 ? 2 : 3, c, from: [r.left - 10, cy] });
-    }
+    } else meet.push({ kind: 'work', slug, a: cy - 6, b: cy + 70, turns: 3, c, from: [r.left - 10, cy] });
   });
   // N4ML's line, from the top of the page down to the inquiry; it moves aside a little in each twist, as the other does
   const P = [];

@@ -56,25 +56,11 @@
 .jy-tab-h{margin-left:auto}
 @media (hover:hover) and (pointer:fine){button.jy-tab:hover{color:var(--tt-ink)}}
 html:not(.jy-js) button.jy-tab{display:none}
-/* the gallery: its squares hold only covers. Five across: the featured three share one square three by three (one
-   at a time, swiped or scrolled sideways, a dot for each), an album is two by two, every other work one. In a
-   narrow column two across: the featured square and an album the column's width, every other work one. A later
-   small one takes the place beside a large one (dense), so nothing is left empty but the end of the last row */
 .jy-gal{container-type:inline-size}
-.jy-works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row dense;gap:4px}
+.jy-works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+@container (max-width:519px){.jy-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}}
 .jy-wk{min-width:0}
-.jy-wk.alb{grid-column:span 2;grid-row:span 2}
-.jy-feat{position:relative;min-width:0;grid-column:span 3;grid-row:span 3;border-radius:3px;overflow:hidden}
-@container (max-width:599px){.jy-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.jy-feat{grid-column:span 2;grid-row:span 2}}
-.jy-feat-strip{list-style:none;margin:0;padding:0;height:100%;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-.jy-feat-strip::-webkit-scrollbar{display:none}
-.jy-feat-strip>.jy-wk{flex:0 0 100%;scroll-snap-align:start}
-.jy-feat-dots{position:absolute;left:0;right:0;bottom:8px;z-index:2;display:flex;justify-content:center;pointer-events:none}
-html:not(.jy-js) .jy-feat-dots{display:none}
-.jy-feat-dot{pointer-events:auto;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.jy-feat-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(254,254,254,.5);box-shadow:0 0 0 1px rgba(10,16,32,.28);transition:background .2s,transform .2s var(--tt-ease-out)}
-.jy-feat-dot[aria-current="true"]::before{background:rgb(254,254,254);transform:scale(1.3)}
-.jy-feat-dot:focus-visible{outline:2px solid rgb(254,254,254);outline-offset:-6px;border-radius:50%}
+.jy-wk.pin{grid-column:span 2;grid-row:span 2}
 .jy-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--tt-canvas-shade);color:var(--tt-on-ink);text-decoration:none;isolation:isolate}
 .jy-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter 1.2s var(--tt-ease-out),transform .5s var(--tt-ease-out)}
 .jy-js .jy-wk:not(.jy-on) .jy-tile img{filter:brightness(1.4) saturate(.6)}
@@ -85,11 +71,9 @@ html:not(.jy-js) .jy-feat-dots{display:none}
 .jy-wd{display:none}
 @media (hover:hover) and (pointer:fine){.jy-tile:hover::after,.jy-tile:hover .jy-wtx{opacity:1;transform:none}.jy-tile:hover img{transform:scale(1.03)}}
 .jy-tile:focus-visible::after,.jy-tile:focus-visible .jy-wtx{opacity:1;transform:none}
-/* (a work's name over the foot of its cover, only while it is pointed at or focused: larger on the larger squares,
-   and the featured three with their mark and date) */
-.jy-wk.alb .jy-wtx{padding:16px 18px}
+/* the featured three: their name, the artist and the date, always over the foot of the cover */
+.jy-wk.pin .jy-tile::after,.jy-wk.pin .jy-wtx{opacity:1;transform:none}
 .jy-wk.pin .jy-wtx{padding:22px 24px}
-.jy-feat .jy-wk.pin .jy-wtx{padding-bottom:44px}
 .jy-pl{margin-bottom:8px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.2em;color:rgba(254,254,254,.86)}
 :lang(ko) .jy-pl,:lang(ja) .jy-pl,:lang(zh) .jy-pl{font-family:var(--tt-sans);letter-spacing:.12em}
 .jy-wk.pin .jy-wt{font-size:clamp(20px,1.8 * var(--jy-fw),28px);line-height:1.3}

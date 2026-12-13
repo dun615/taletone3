@@ -39,7 +39,7 @@ builds them; locally, `npm run build`.
 | `assets/data/site-content.json` | The words. `journey` holds the story's own copy with `translations.en` / `.jp` / `.zh`; the story also reads `members` (the profile), `projects` (the case and the steps), `contact` (the form), `membersMeta`, `footerMeta`, `partners`, `home`, `worksMeta`, `mixWorks` and `bgmWorks` (Sound Engineering, ETC), `videoDates`, `creditRoles` (each credit role by its Korean name, with its English, Japanese and Chinese) and `creditRoleAliases` (every other spelling of a role the credits use, English, Japanese or Konglish such as "Drums Designed by", to its Korean name; the music alone, "음악" or "Music Written", is said 작곡, 편곡, and 작사 too when no line credits the lyrics): `creditsIn` in `scripts/journey-data.mjs` says each credit line "role : names" in the page's language, the names as written, `artistWords` (the events and games named in the other work's artist lines, in English, Japanese and Chinese; `artistIn`). |
 | `assets/data/seo-content.json` | The five chapter routes, their titles and descriptions, the site name. |
 | `assets/data/links.json` | The business card's link page: the name, the role and its buttons (`label`, `url`, `icon`, `primary` for the one in paper colour), in order. Add a button here. |
-| `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `tileSpan()` (how large its square in the gallery is), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
+| `scripts/works-model.mjs` | The model of a work: allowed fields, `mediaOf()` (where a cover, small cover, sound and video come from), `titleIn()` (which official title each language shows), `checkWorks()` (the rules), `orphans()`. Everything that reads works goes through it. |
 | `scripts/journey-data.mjs` | Data → what the page shows, per language. |
 | `scripts/journey-page.mjs` | That data → the HTML document. |
 | `scripts/link-page.mjs` | `links.json` → `/link/` (its own dark page, apart from the journey; `noindex`, not in the sitemap). |
@@ -74,7 +74,7 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
 | `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script and go once the script runs); `go()`, moving to a chapter from any link. |
-| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works down to the foot of the featured square and six others at least at first (whole rows, found by placing the squares as the grid does, five across or two), the rest when "more" is pressed; the featured square's dots (which of the three is in view, and going to one); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
+| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), the works shown a dozen at a time (the featured three and twelve at first: whole rows of a gallery two or four across); keys 1 to 5. Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (one call per frame while scrolling). |
 | `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a still grain made once), and the line close to the lens at each chapter's opening moving faster than the page. Past the daybreak the night's moving things stop (`body.jy-past`). |
 | `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
 | `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
@@ -116,13 +116,9 @@ name, the largest heading on its screen); one lockup (one line). Where the page 
 is the approved draft's look: the case's cover casts a soft glow in its own colour, and the covers and the form
 have rounded corners. The form itself has no shadow (the system uses none): it is a canvas-hair surface with a
 canvas-shade hairline. The record is a gallery of squares after Teenage Engineering's site:
-its squares hold only covers (a work's name shows over its cover when it is pointed at or focused, never as a square
-of text). The featured three share the largest square, one at a time (swiped or scrolled sideways, a dot for each;
-nothing moves by itself); an album is the middle size (`tile: 'small'` on an album keeps it small); every other work
-is one square, newest first, with 3 to 4px between them and no shadow. Five across within the page's column (the
-featured square three by three, an album two by two); on a phone two across (the featured square and an album the
-column's width). A later small one takes the place beside a large one, so nothing is left empty but the end of the
-last row. A wide screen shows the same sizes, not larger squares.
+each cover fills its square, the featured three are large (two by two), the rest small, newest first, with 3 to 4px
+between them and no shadow; four across within the page's column (two on a phone), so a wide screen shows the same
+sizes, not larger squares.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 

@@ -25,16 +25,10 @@
 // released before it is 'founder' (shown as the founder N4ML's own work, never as the company's), one after it
 // 'company' (N4ML (TALETONE MUSIC)). A work released near the date can go either way: its byline says which, not
 // the date. The words for each are site-content.json's journey.bylines, the only two the site shows.
-//
-// Its square in the gallery (tileSpan): 3 the largest (the featured three, sharing one square), 2 the middle size (an
-// album), 1 every other work; the gallery's styles say how many columns each takes on each screen.
-// An album that should stay small says so itself: `tile: 'small'` (the only value, and only on an album).
 
 export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',
   'fit', 'posX', 'posY', 'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
-  'translations', 'roles', 'pinned', 'officialCovers', 'origin', 'titles', 'byline', 'tile'];
-// how many squares across (and down) a work takes in the gallery
-export const tileSpan = (w) => (w.pinned ? 3 : w.kind === 'album' && w.tile !== 'small' ? 2 : 1);
+  'translations', 'roles', 'pinned', 'officialCovers', 'origin', 'titles', 'byline'];
 export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'fit', 'posX',
   'posY', 'versions', 'youtube', 'translations', 'roles', 'titles'];
 export const KINDS = ['single', 'multilingual', 'album'];
@@ -109,7 +103,6 @@ export function checkWorks(works, exists) {
     if (!w.image || !w.thumb) err(`${name}: needs image and thumb (the small cover, *-w320.webp)`);
     if (!LANGS.includes(w.origin)) err(`${name}: origin must be where it was made (${LANGS.join(', ')})`);
     if (!BYLINES.includes(w.byline)) err(`${name}: byline must say who made it: 'founder' (released before ${FOUNDED}) or 'company' (after)`);
-    if (w.tile !== undefined && !(w.tile === 'small' && w.kind === 'album' && !w.pinned)) err(`${name}: tile can only be 'small', on an album that is not featured (it keeps the album a small square in the gallery)`);
     checkTitles(w, name, err, w.origin);
     for (const [where, p] of mediaPaths(w)) if (!exists(p)) err(`${where}: file ${p} does not exist`);
     const tracks = w.tracks || [];

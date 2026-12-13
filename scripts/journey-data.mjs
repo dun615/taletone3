@@ -1,7 +1,7 @@
 // The data the journey shows, ready for the page: each work, the copy, and the other work (Sound Engineering, ETC),
 // localized for one language. scripts/journey-page.mjs draws the HTML from it; journeyData() is the window.TT_JOURNEY
 // script that src/journey/js/ reads. Where a work's media are found is decided in scripts/works-model.mjs.
-import { mediaOf, tileSpan, titleIn, ytId } from './works-model.mjs';
+import { mediaOf, titleIn, ytId } from './works-model.mjs';
 
 export const plain = (value) => String(value ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 export const merge = (base, lang) => {
@@ -94,7 +94,7 @@ export function journeyWorks(worksData, lang, creditRoles, roleAliases) {
     const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, thumb: tu.thumb, credits: tu.credits, yt: tu.yt }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
-    return { slug: w.slug, ...u, byline: w.byline, roles, kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, span: tileSpan(w), covers };
+    return { slug: w.slug, ...u, byline: w.byline, roles, kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
     // the featured works (pinned 1, 2, 3) open the record in their order; the rest follow, newest first
   }).sort((a, b) => (a.pinned || 1e3) - (b.pinned || 1e3) || b.date.localeCompare(a.date));
 }

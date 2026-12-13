@@ -136,18 +136,11 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   const approach = chapter(3, 'id="approach" data-ch="tone"', title('tone', '/approach/'), '', `<div class="jy-steps" id="jy-creed">${c.steps.map((s) => { const [n, w] = s.label.split(' · '); return `<div class="jy-step"><span class="jy-step-n">${esc(n)}</span><div><span class="jy-step-l">${esc(w || '')}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div>`; }).join('')}</div>
     ${caseHtml}`);
 
-  // the record as a gallery of squares that hold only covers (a work's name shows over its cover when it is pointed
-  // at or focused), by the size the works model gives (tileSpan). The featured three share the largest square, in
-  // their order (`jy-feat`: one at a time, swiped sideways, with a dot for each); an album is the middle size (`alb`);
-  // every other work is one square, newest first (the script shows the rows down to the featured square at first).
-  // Above it, one line: the songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a
-  // shelf) and the history.
+  // the record as a gallery of squares (each cover fills its own): the featured three large, two by two, in their
+  // order, then every other work small, newest first (the script shows them a dozen at a time). Above it, one line: the
+  // songs made here (the record shown), the other work (Sound Engineering, ETC: opened as a shelf) and the history.
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  const featuredNo = (w) => `${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}`;
-  const workTile = (w) => `<li class="jy-wk${w.pinned ? ' pin' : w.span === 2 ? ' alb' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.span > 1 ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${featuredNo(w)}</span>` : ''}${workText(w)}</span></a></li>`;
-  const featured = works.filter((w) => w.pinned);
-  const workList = `<li class="jy-feat"><ol class="jy-feat-strip" id="jy-feat-strip" aria-label="${esc(c.featuredLabel)}">${featured.map(workTile).join('')}</ol><span class="jy-feat-dots">${featured.map((w, i) => `<button type="button" class="jy-feat-dot" data-i="${i}" aria-label="${featuredNo(w)}"></button>`).join('')}</span></li>
-${works.filter((w) => !w.pinned).map(workTile).join('\n')}`;
+  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a></li>`).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
   const units = c.tabUnits || {};
   const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>

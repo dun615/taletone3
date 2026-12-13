@@ -1,5 +1,5 @@
 /* ---------------- the chapters: which one is being read (the bar shows it, the address follows it), going to one, the
-   works down to the featured square, then all (each chapter is written in where the line reaches it: 58-written) ----------------
+   works a dozen at a time (each chapter is written in where the line reaches it: 58-written) ----------------
    Two lists the later parts add to: onLayout (run when the page's size or content changes: the line is drawn again)
    and onFrame (run once a frame while the page scrolls: what follows the scroll). */
 const onLayout = [], onFrame = [];
@@ -43,66 +43,22 @@ addEventListener('resize', () => {
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 
-// the works: at first the gallery down to the foot of the featured square and at least six other works (on a wide
-// screen the six beside it), in whole rows, then all the rest when "more" is pressed; without script every work is in it. The squares' sizes are
-// read from the grid as it is laid out (five across or two), and placed as the grid places them (each at the first
-// free place from the top: dense) to find where the featured square ends; found again when the columns change
-const worksGrid = $('#jy-works'), workItems = [...worksGrid.children], moreWorks = $('#jy-more-works');
-const spanOf = (el) => {
-  const m = worksGrid.offsetWidth && /span (\d+)/.exec(getComputedStyle(el).gridColumnEnd);
-  return m ? +m[1] : el.classList.contains('jy-feat') ? 3 : el.classList.contains('alb') ? 2 : 1;
-};
-let worksOpen = false, worksShown = 0, worksCols = 5;
-// (the grid's columns as it is laid out now; kept as they were while the record is not shown)
-const colsNow = () => (worksGrid.offsetWidth ? getComputedStyle(worksGrid).gridTemplateColumns.split(' ').length : worksCols);
-// how many of the first squares fill the rows down to the foot of the featured one, with six others at least,
-// leaving no place empty
-function featuredRows(cols) {
-  const taken = [], feat = workItems.findIndex((el) => el.classList.contains('jy-feat'));
-  let squares = 0, foot = 0;
-  for (let i = 0; i < workItems.length; i++) {
-    const n = Math.min(spanOf(workItems[i]), cols);
-    let row = 0;
-    place: for (let r = 0; ; r++) for (let c = 0; c + n <= cols; c++) {
-      let free = true;
-      for (let y = r; y < r + n && free; y++) for (let x = c; x < c + n; x++) if (taken[y] && taken[y][x]) { free = false; break; }
-      if (!free) continue;
-      for (let y = r; y < r + n; y++) { taken[y] = taken[y] || []; for (let x = c; x < c + n; x++) taken[y][x] = 1; }
-      row = r; break place;
-    }
-    squares += n * n;
-    if (i === feat) foot = row + n;
-    if (i >= feat + 6 && taken.length >= foot && squares === taken.length * cols) return i + 1;
-  }
-  return workItems.length;
-}
+// the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
+// dozen fills whole rows of the gallery, two or four across; without script every work is in it)
+const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
+let worksShown = 15;
 function showWorks() {
-  worksCols = colsNow();
-  worksShown = worksOpen ? workItems.length : featuredRows(worksCols);
-  workItems.forEach((el, i) => { el.hidden = i >= worksShown; });
-  const rest = workItems.length - worksShown;
+  workRows.forEach((li, i) => { li.hidden = i >= worksShown; });
+  const rest = workRows.length - worksShown;
   moreWorks.hidden = rest <= 0; $('span', moreWorks).textContent = rest > 0 ? rest : '';
 }
 moreWorks.addEventListener('click', () => {
-  const next = workItems[worksShown];
-  worksOpen = true; showWorks(); relayout();
+  const next = workRows[worksShown];
+  worksShown += 12; showWorks(); relayout();
   // (the first of the newly shown takes the focus, so a keyboard goes on from where the list went on)
   if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
 });
 showWorks();
-onLayout.push(() => { if (colsNow() !== worksCols) { showWorks(); relayoutSoon(); } });
-// the featured square: its three works side by side, one in view at a time (swiped, or scrolled sideways); its
-// dots say which is in view and go to one when pressed. Nothing moves by itself
-const featStrip = $('#jy-feat-strip'), featDots = $$('.jy-feat-dot');
-if (featStrip) {
-  const markFeat = () => {
-    const k = Math.round(featStrip.scrollLeft / Math.max(1, featStrip.clientWidth));
-    featDots.forEach((d, i) => d.setAttribute('aria-current', i === k ? 'true' : 'false'));
-  };
-  featStrip.addEventListener('scroll', markFeat, { passive: true });
-  featDots.forEach((d, i) => d.addEventListener('click', () => featStrip.scrollTo({ left: i * featStrip.clientWidth, behavior: reduce ? 'auto' : 'smooth' })));
-  markFeat();
-}
 
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {
