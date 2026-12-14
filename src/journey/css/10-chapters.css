@@ -21,7 +21,7 @@ html{scroll-padding-top:var(--jy-top)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:clamp(16px,1.5 * var(--jy-fw),20px);line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),14 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}

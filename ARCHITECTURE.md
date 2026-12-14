@@ -105,7 +105,10 @@ lane, the bar and the shelf add; there a new height lays the page out again (`40
 more across the whole page is also drawn as on a 16:9 screen 1150px high and scaled to the largest 16:9 frame the
 screen holds: by its height on a wider screen, by its width on a squarer one such as 16:10 or 5:4 (a zoom on the page,
 `--jy-z`, smaller or larger alike; set before the first paint by the page's head and kept by `frameScale` in
-`00-base`), so every desktop shows as much as a 16:9 one, only smaller or larger. Under the zoom the screen's units are multiplied too, so CSS uses
+`00-base`), so every desktop shows as much as a 16:9 one, only smaller or larger. Where it draws the page smaller,
+the reading steps keep a floor on the screen itself (label 11px, caption 12, a control's words 13, body 14, title 16:
+the type tokens in `00-base.css`, through `--jy-px`, one pixel of the screen), so the words stay readable and the
+browser's own zoom still enlarges them. Under the zoom the screen's units are multiplied too, so CSS uses
 `--jy-vh` (`--jy-svh`, `--jy-dvh`) for the screen's height, never `vh`, and the scripts measure in the page's own units:
 `rectOf(el)`, `atY()` and `screenH()` (`00-base`) instead of a box, `scrollY` and `innerHeight`, and a scroll asked for is
 multiplied by `Z`. A

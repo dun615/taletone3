@@ -50,7 +50,11 @@
      text of 13px or less; Latin labels in capitals take --tt-track-label whatever the page's language */
   /* the design system's text steps (tokens.json type): label, caption, a control's words, body, title, whisper,
      heading, display-ko. Every size on the page is one of them; a size that follows the screen moves between two. */
-  --tt-fs-label:12px; --tt-fs-caption:13px; --tt-fs-ui:14px; --tt-fs-body:16px; --tt-fs-title:20px; --tt-fs-whisper:28px;
+  /* (where the frame's scale draws the page smaller, the reading steps keep a floor on the screen itself: label 11px,
+     caption 12, a control's words 13, body 14, title 16; --jy-px is one pixel of the screen in the page's units) */
+  --jy-px:calc(1px / var(--jy-z,1));
+  --tt-fs-label:max(12px,11 * var(--jy-px)); --tt-fs-caption:max(13px,12 * var(--jy-px)); --tt-fs-ui:max(14px,13 * var(--jy-px));
+  --tt-fs-body:max(16px,14 * var(--jy-px)); --tt-fs-title:max(20px,16 * var(--jy-px)); --tt-fs-whisper:28px;
   --tt-fs-heading:32px; --tt-fs-display:48px;
   --tt-track-head:-.02em; --tt-track-title:-.02em; --tt-track:-.01em; --tt-track-small:0; --tt-track-label:.11em; /* (.16em with the +.05em
      the Korean pages' Latin carries in its capitals) */
@@ -128,7 +132,7 @@ html.jy-js{zoom:var(--jy-z,1)}
 .jy-menu ol{list-style:none;margin:0;padding:0;display:flex;gap:28px}
 .jy-menu a{display:flex;align-items:center;height:44px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-decoration:none;transition:color .2s}
 .jy-menu a:hover{color:var(--tt-ink)}
-.jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:11px;letter-spacing:.06em;margin-right:7px;color:var(--tt-hair-shadow)}
+.jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:max(11px,10 * var(--jy-px));letter-spacing:.06em;margin-right:7px;color:var(--tt-hair-shadow)}
 .jy-menu a[aria-current]{color:var(--tt-ink)}
 .jy-menu a[aria-current] i{color:var(--tt-status-success)}
 .jy-mchap{display:none}

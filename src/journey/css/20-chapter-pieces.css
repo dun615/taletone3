@@ -39,7 +39,7 @@
 @container (max-width:479px){.jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}}
 .jy-csteps>div:first-child{border-top:0;padding-top:0}
 .jy-csteps dt{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small);padding-top:5px}
-.jy-csteps dd{font-size:clamp(16px,1.3 * var(--jy-fw),var(--tt-fs-title));line-height:1.7}
+.jy-csteps dd{font-size:max(clamp(16px,1.3 * var(--jy-fw),20px),14 * var(--jy-px));line-height:1.7}
 .jy-csteps .jy-ans dt{color:var(--jy-label)}
 .jy-csteps .jy-ans dd{font-weight:700}
 .jy-lesson{margin-top:28px;font-size:var(--tt-fs-body);line-height:1.85;color:var(--tt-ink-muted);padding-left:18px;border-left:2px solid var(--jy-label)}
@@ -50,7 +50,7 @@
    each cover filling its own: the featured three large (two by two), the rest small, newest first. A small square's
    name comes up over it when a pointer is on it or it has the focus; a large one's is always there */
 .jy-tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 28px;margin:0 0 18px;white-space:nowrap}
-.jy-tab{flex:none;padding:10px 0;border:0;background:none;font:inherit;font-size:clamp(16px,1.2 * var(--jy-fw),18px);line-height:1.5;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-title);cursor:pointer;transition:color .2s}
+.jy-tab{flex:none;padding:10px 0;border:0;background:none;font:inherit;font-size:max(clamp(16px,1.2 * var(--jy-fw),18px),14 * var(--jy-px));line-height:1.5;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-title);cursor:pointer;transition:color .2s}
 .jy-tab small{margin-left:4px;font-size:var(--tt-fs-caption);font-weight:400;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-tab.on{color:var(--tt-ink);font-weight:700;cursor:default}
 .jy-tab-h{margin-left:auto}
