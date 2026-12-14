@@ -65,10 +65,10 @@ the same name (the build's syntax check fails). Numbers leave room to insert a p
 
 | Part | What it does |
 |---|---|
-| `00-base` | The data the page carries, the five chapters (`CHAPTERS`, `ROUTE_OF`), helpers (`narrowNow`, `topOf`, `clamp`, `lerp`). |
+| `00-base` | The data the page carries, the five chapters (`CHAPTERS`, `ROUTE_OF`), the frame's scale (`Z`, `frameScale`), helpers (`narrowNow`, `rectOf`, `atY`, `screenH`, `topOf`, `clamp`, `lerp`). |
 | `10-sound` | One sound at a time (a video playing in place, an audio element playing; a hidden page is quiet), and a YouTube video turned into its player in place (`embed`, `unEmbed`). The site plays videos; only a work with no video at all has its own sound. |
 | `14-dialogs` | Focus stays inside a dialog; Esc closes; focus returns. While a dialog is open the page under it is inert (`outside()`) and holds still (`holdPage`, `html.jy-held`). |
-| `20-detail` | A work opened (the story dialog): on a screen wider than 16:9 drawn as on a 16:9 screen 1150px high and scaled to the screen's height (`--jy-z`, at least 0.72), so a shorter wide screen shows as much of the work; its video on the stage, as wide as the dialog, then the work and its facts on the left and its credits and covers on the right; a language version chosen changes the video and the credits; an album's tracks are listed under a heading, each a row with its cover, number, title and a play mark, and choosing one plays it on the stage (scrolled back into view) with its credits. Any `a[data-open]` on the page opens it; the link stays a real link to `/discography/?work=slug`. |
+| `20-detail` | A work opened (the story dialog): its video on the stage, as wide as the dialog, then the work and its facts on the left and its credits and covers on the right; a language version chosen changes the video and the credits; an album's tracks are listed under a heading, each a row with its cover, number, title and a play mark, and choosing one plays it on the stage (scrolled back into view) with its credits. Any `a[data-open]` on the page opens it; the link stays a real link to `/discography/?work=slug`. |
 | `22-stage` | The detail's 16:9 stage: the chosen video's still with a play button that turns it into the player (choosing another video while one plays plays the new one); a work with no video, its cover and the same button for its own sound, with a line along the foot for how far it has played. |
 | `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
 | `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
@@ -100,7 +100,13 @@ page is composed for a 16:9 screen: on a wide screen that is wider still (21:9, 
 the composition keeps the 16:9 frame the screen's height gives, centred, and only the background (the night, the paper,
 the light, the line's wandering) reaches out to the sides. Sizes that follow the screen's width use `--jy-fw` (one
 hundredth of the frame's width, `1vw` on any other screen), never `vw`; `--jy-side` is the room on each side, which the
-lane, the bar and the shelf add; there a new height lays the page out again (`40-chapters`). A
+lane, the bar and the shelf add; there a new height lays the page out again (`40-chapters`). There the whole page is
+also drawn as on a 16:9 screen 1150px high and scaled to the screen's height (a zoom on the page, `--jy-z`, never
+below 0.72; set before the first paint by the page's head and kept by `frameScale` in `00-base`), so a shorter wide
+screen shows as much as a 16:9 one, only smaller. Under the zoom the screen's units are multiplied too, so CSS uses
+`--jy-vh` (`--jy-svh`, `--jy-dvh`) for the screen's height, never `vh`, and the scripts measure in the page's own units:
+`rectOf(el)`, `atY()` and `screenH()` (`00-base`) instead of a box, `scrollY` and `innerHeight`, and a scroll asked for is
+multiplied by `Z`. A
 chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so however
 many lines it takes in a language it never runs into the name. Sizes keep to the design system's steps: buttons are
 48px pills, N4ML's tagline in the about chapter is the whisper step (Light, ink-muted), and the footer is a band on canvas-hair with the

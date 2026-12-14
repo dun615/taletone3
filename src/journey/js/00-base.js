@@ -24,5 +24,15 @@ const CHAPTERS = ['pro', 'tale', 'tone', 'record', 'epi'];
 const ROUTE_OF = { pro: '/', tale: '/about/', tone: '/approach/', record: '/discography/', epi: '/contact/' };
 // a phone's width: the line runs down the left edge and everything reads to its right
 const narrowNow = () => document.documentElement.clientWidth <= 760;
+// the frame's scale: on a screen wider than 16:9 the whole page is drawn as on a 16:9 screen 1150px high and scaled to
+// this screen's height (zoom on the page, never below 0.72; set first by the page's head, kept here as the screen
+// changes). The scripts measure in the page's own units: what the screen reports (a box, the scroll, its height) is
+// divided by Z, and a scroll asked for is multiplied by it
+const frameWide = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
+let Z = 1;
+function frameScale() { Z = frameWide.matches ? clamp(innerHeight / 1150, 0.72, 1) : 1; document.documentElement.style.setProperty('--jy-z', Z.toFixed(4)); }
+frameScale(); addEventListener('resize', frameScale);
+const rectOf = (el) => { const b = el.getBoundingClientRect(); return { left: b.left / Z, right: b.right / Z, top: b.top / Z, bottom: b.bottom / Z, width: b.width / Z, height: b.height / Z }; };
+const atY = () => scrollY / Z, screenH = () => innerHeight / Z;
 // a place on the page, from the top of the document
-const topOf = (el) => el.getBoundingClientRect().top + scrollY;
+const topOf = (el) => rectOf(el).top + atY();

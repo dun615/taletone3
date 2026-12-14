@@ -17,7 +17,7 @@
 #intro .jy-acts{margin-top:36px}
 
 /* 03 how it is made */
-.jy-step{min-height:22vh;display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--tt-canvas-shade);padding-block:clamp(40px,6vh,64px)}
+.jy-step{min-height:calc(22 * var(--jy-vh));display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--tt-canvas-shade);padding-block:clamp(40px,calc(6 * var(--jy-vh)),64px)}
 .jy-step:first-child{border-top:0}
 .jy-step-n{font-family:var(--tt-display);font-weight:100;font-size:56px;line-height:1;align-self:start;padding-top:6px}
 .jy-step-l{font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
@@ -25,7 +25,7 @@
 .jy-step p{font-size:var(--tt-fs-body);line-height:1.8;color:var(--tt-ink-muted);max-width:34em}
 
 /* the real case, at the end of how it is made */
-.jy-case{margin-top:clamp(16px,3vh,40px);padding-top:clamp(48px,8vh,96px);border-top:1px solid var(--tt-canvas-shade)}
+.jy-case{margin-top:clamp(16px,calc(3 * var(--jy-vh)),40px);padding-top:clamp(48px,calc(8 * var(--jy-vh)),96px);border-top:1px solid var(--tt-canvas-shade)}
 .jy-eye{font-size:var(--tt-fs-label);letter-spacing:.22em;color:var(--jy-label)}
 :lang(ko) .jy-eye,:lang(ja) .jy-eye,:lang(zh) .jy-eye{letter-spacing:.12em}
 .jy-case h3{font-size:clamp(24px,2.4 * var(--jy-fw),var(--tt-fs-heading));letter-spacing:var(--tt-track-head);margin:12px 0 40px;line-height:1.3}

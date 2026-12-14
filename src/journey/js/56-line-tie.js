@@ -13,11 +13,11 @@ function buildTie() {
   const note = $('#jy-note');
   if (!TIE.sent || !LINE.end || !note.textContent) return;
   const range = document.createRange(); range.selectNodeContents(note);
-  const b = range.getBoundingClientRect(); if (!b.width) return;
+  const b = rectOf(range); if (!b.width) return;
   const { lane, narrow, W } = LINE, [ex, ey] = LINE.end;
   // the loop: round the sentence, passing its corners with room to spare (gap), clockwise from its left, ending a
   // little inside itself; tilted by no more than a couple of pixels at its ends, so it never cuts into the words
-  const cx = b.left + b.width / 2, cy = b.top + scrollY + b.height / 2, hw = b.width / 2, hh = b.height / 2, gap = narrow ? 7 : 9;
+  const cx = b.left + b.width / 2, cy = b.top + atY() + b.height / 2, hw = b.width / 2, hh = b.height / 2, gap = narrow ? 7 : 9;
   const rx = Math.min(hw * 1.2 + 10, W - 8 - cx), ry = (hh + gap) / Math.sqrt(Math.max(0.2, 1 - (hw / rx) ** 2)), tilt = -Math.min(0.05, 2 / rx), loop = [];
   for (let k = 0; k <= 160; k++) {
     const t = k / 160, th = Math.PI + t * Math.PI * 2 * 1.08, f = 1.04 - 0.08 * t, dx = rx * f * Math.cos(th), dy = ry * f * Math.sin(th);

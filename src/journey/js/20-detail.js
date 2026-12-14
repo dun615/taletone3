@@ -4,11 +4,6 @@ const story = $('#jy-story'), storyBox = $('.jy-box', story);
 let storyWork = null, storyReturn = null, untrapStory = null;
 // what the stage shows of the open work: an album's track, a multilingual single's language version
 const shown = { track: 0, lang: null };
-// on a screen wider than 16:9 the dialog is drawn as it is on a 16:9 screen 1150px high and scaled to this screen's
-// height (--jy-z, never below 0.72), so a shorter wide screen shows as much of the work as a 16:9 one, only smaller
-const storyFrame = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
-function storyScale() { document.documentElement.style.setProperty('--jy-z', storyFrame.matches ? clamp(innerHeight / 1150, 0.72, 1).toFixed(4) : '1'); }
-storyScale(); addEventListener('resize', storyScale);
 // who made it (the work's byline: the founder N4ML's own work, or N4ML (TALETONE MUSIC)), then its roles
 function roleLine(roles, byline) { const who = (COPY.bylines || {})[byline] || ''; return [who, ...(roles || []).map((r) => COPY.roles[r])].filter(Boolean).join(' · '); }
 // credits keep their wording: blank lines split groups, '[Music Credits]' or '1. Song' lines head them

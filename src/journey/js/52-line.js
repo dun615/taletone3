@@ -13,7 +13,7 @@ function buildLine() {
   // (the old drawing must not hold the page open while the page is measured)
   thread.setAttribute('height', 0); nearSvg.setAttribute('height', 0);
   const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight, narrow = narrowNow();
-  const laneX = narrow ? 24 : $('#home .jy-ct').getBoundingClientRect().left;
+  const laneX = narrow ? 24 : rectOf($('#home .jy-ct')).left;
   for (const s of [thread, nearSvg]) { s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`); }
   thread.textContent = ''; nearSvg.textContent = ''; penGid = 0;
   penDefs = mk('defs', {}, thread);
@@ -26,12 +26,12 @@ function buildLine() {
   const meet = [];
   const steps = $$('.jy-step');
   if (steps.length === 3) { const s = steps.map((e) => topOf(e) + e.offsetHeight / 2); meet.push({ kind: 'approach', s, a: s[0] - 160, b: s[2] + 150, c: '#3b4fb8' }); }
-  const caseCover = $('.jy-ccover'), galLeft = $('#jy-works').getBoundingClientRect().left;
+  const caseCover = $('.jy-ccover'), galLeft = rectOf($('#jy-works')).left;
   // (in the gallery only the square at the left of each row: the others' lines would run under their neighbours)
-  const firsts = $$('#jy-works .jy-wk:not([hidden]):not(.jy-trk) img[data-work]').filter((img) => Math.abs(img.getBoundingClientRect().left - galLeft) < 2);
+  const firsts = $$('#jy-works .jy-wk:not([hidden]):not(.jy-trk) img[data-work]').filter((img) => Math.abs(rectOf(img).left - galLeft) < 2);
   [caseCover, ...firsts].filter(Boolean).forEach((img) => {
     const slug = img.dataset.work, round = img === caseCover, pin = !round && !!img.closest('.pin'), c = coverColours[slug] || '#c4c6cc';
-    const r = img.getBoundingClientRect(), cy = topOf(img) + r.height / 2;
+    const r = rectOf(img), cy = topOf(img) + r.height / 2;
     if (pin) meet.push({ kind: 'work', slug, a: cy - 6, b: cy + (narrow ? 120 : 150), turns: 5, c, from: [r.left - 10, cy], lit: true });
     else if (round) {
       // once round the cover, a little tighter at the end than at the start, so it reads as a line gone round, not a ring
@@ -48,7 +48,7 @@ function buildLine() {
   if (run) {
     const rows = [];
     for (const e of run) {
-      const r = e.getBoundingClientRect(), t = topOf(e), row = rows.find((q) => Math.abs(q.t - t) < 2);
+      const r = rectOf(e), t = topOf(e), row = rows.find((q) => Math.abs(q.t - t) < 2);
       if (row) { row.l = Math.min(row.l, r.left); row.r = Math.max(row.r, r.right); } else rows.push({ t, b: t + r.height, l: r.left, r: r.right });
     }
     const o = parseFloat(getComputedStyle($('#jy-works')).rowGap) / 2 || 2, C = [];
@@ -119,7 +119,7 @@ function buildLine() {
         for (let k = 0; k < 4; k++) { const hx = ax - 14 - k * 4.5, hy = q.a + 10 + k * 5, L = 10 + noise(k + q.a) * 14; mk('path', { d: `M${hx.toFixed(1)} ${hy.toFixed(1)}L${(hx - L).toFixed(1)} ${(hy + L * 0.36).toFixed(1)}`, stroke: '#141c30', 'stroke-width': 0.9, opacity: 0.5, 'stroke-linecap': 'round' }, g); }
         g.style.opacity = 0; st.lights = g; st.lightAt = q.loop ? (st.ps[0].L + st.ps[1].L + st.ps[2].L) / st.L : 0.25;
       }
-      strands.push({ s: st, a: top - innerHeight * 0.12, span: q.loop ? 560 : q.lit ? 400 : 300 });
+      strands.push({ s: st, a: top - screenH() * 0.12, span: q.loop ? 560 : q.lit ? 400 : 300 });
     } else {
       const s = q.s, off = narrow ? 12 : 24, head = [];
       for (let y = q.a; y <= s[0]; y += 4) head.push([lane(y) + off, y]);

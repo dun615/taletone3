@@ -11,6 +11,9 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { plain, merge, journeyWorks, journeyCopy, journeyExtras } from './journey-data.mjs';
 
+// the frame's scale, set before the first paint (the same rule as frameScale in 00-base): on a screen wider than 16:9
+// the page is drawn as on a 16:9 screen 1150px high, scaled to this screen's height, never below 0.72
+const FRAME_SCALE = "matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)').matches&&document.documentElement.style.setProperty('--jy-z',Math.max(.72,Math.min(1,innerHeight/1150)).toFixed(4))";
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lines = (value) => esc(value).replace(/\n/g, '<br>');
 
@@ -180,7 +183,7 @@ ${head || '<meta name="robots" content="noindex, nofollow">'}
 <link rel="icon" href="${hashed('assets/icons/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${hashed('assets/icons/apple-touch-icon.png')}">
 ${fontHead(lang.key)}<link rel="stylesheet" href="${assets.css}">
-<script>document.documentElement.classList.add('jy-js')</script>
+<script>document.documentElement.classList.add('jy-js');${FRAME_SCALE}</script>
 </head>
 <body data-route="${esc(route)}" data-lang="${lang.key}" data-base="${esc(prefix)}" data-assets="/">
 ${MARK_DEFS}

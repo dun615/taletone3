@@ -13,8 +13,8 @@
 
 /* the night the page opens in, and its daybreak (heights set from the start and the dawn: 42-film) */
 .jy-ground{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none}
-.jy-night{height:100svh;background:radial-gradient(ellipse 70% 62% at 66% 40%,#1e2848 0%,#141c30 44%,var(--jy-night) 100%)}
-.jy-break{height:48vh;background:linear-gradient(180deg,var(--jy-night) 0%,#1a2146 18%,#3d4383 36%,#8a87c9 54%,#cbc7f1 70%,#ece9ff 84%,var(--tt-canvas) 100%)}
+.jy-night{height:calc(100 * var(--jy-svh));background:radial-gradient(ellipse 70% 62% at 66% 40%,#1e2848 0%,#141c30 44%,var(--jy-night) 100%)}
+.jy-break{height:calc(48 * var(--jy-vh));background:linear-gradient(180deg,var(--jy-night) 0%,#1a2146 18%,#3d4383 36%,#8a87c9 54%,#cbc7f1 70%,#ece9ff 84%,var(--tt-canvas) 100%)}
 html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,html:not(.jy-js) .jy-grooves{display:none}
 
 /* the film: a lens edge in the CD light on paper, a dark edge in the night, a grain over both (opacities: 42-film) */
