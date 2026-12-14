@@ -18,8 +18,8 @@ document.documentElement.classList.add('jy-live');
 let unwritten = [];
 function measureUnwritten() {
   unwritten = $$(WRITTEN).filter((el) => !el.classList.contains('jy-on')).map((el) => {
-    const r = el.getBoundingClientRect();
-    return r.width || r.height ? { el, y: r.top + scrollY, x: r.left, h: r.height } : null; // (a hidden one waits for its turn)
+    const r = rectOf(el);
+    return r.width || r.height ? { el, y: r.top + atY(), x: r.left, h: r.height } : null; // (a hidden one waits for its turn)
   }).filter(Boolean).sort((a, b) => a.y - b.y || a.x - b.x);
 }
 function write(el, delay, now) {
@@ -37,7 +37,7 @@ function writeTo(tip) {
   while (unwritten.length && unwritten[0].y <= tip) {
     const { el, y, h } = unwritten.shift();
     if (el.classList.contains('jy-on')) continue;
-    const gone = reduce || y + h < scrollY;
+    const gone = reduce || y + h < atY();
     write(el, gone ? 0 : delay, gone);
     if (!gone) delay = Math.min(delay + paceOf(el), 900);
   }

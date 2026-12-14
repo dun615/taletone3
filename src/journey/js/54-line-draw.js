@@ -18,9 +18,9 @@ const ALBUM_RING_MS = 650;
 function drawLine() {
   if (!LINE.main) return;
   const t = performance.now() - T0, intro = introDone ? 1 : easeOut(clamp(t / 1600));
-  if (!looked) firstFoot = scrollY + innerHeight;
-  const reach = Math.max(scrollY + innerHeight * 0.78, Math.min(firstFoot, scrollY + innerHeight));
-  const end = scrollY + innerHeight >= LINE.H - 4 ? LINE.H : reach;
+  if (!looked) firstFoot = atY() + screenH();
+  const reach = Math.max(atY() + screenH() * 0.78, Math.min(firstFoot, atY() + screenH()));
+  const end = atY() + screenH() >= LINE.H - 4 ? LINE.H : reach;
   const cut = Math.round(Math.min(reduce ? LINE.H : end * intro, LINE.H));
   if (cut !== LINE.cut) { LINE.cut = cut; LINE.cr.setAttribute('height', cut); onTip.forEach((f) => f(cut)); }
   // the first ring, in the dark, is there once the line comes down to it, and its record's grooves answer it once:

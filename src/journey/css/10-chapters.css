@@ -15,13 +15,13 @@ html{scroll-padding-top:var(--jy-top)}
 /* a chapter's opening */
 /* (two rows: the name, centred in what the frame leaves; the subtitle at its foot, in the flow, so however many lines it
    takes in a language it never runs into the name) */
-.jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:74vh;overflow-x:clip}
-.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:12vh 10vh}
+.jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:calc(74 * var(--jy-vh));overflow-x:clip}
+.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:calc(12 * var(--jy-vh)) calc(10 * var(--jy-vh))}
 .jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7 * var(--jy-fw),120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:8vh;padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:clamp(16px,1.5 * var(--jy-fw),20px);line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:clamp(16px,1.5 * var(--jy-fw),20px);line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}
@@ -44,17 +44,17 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-no{position:sticky;top:calc(var(--jy-top) + 44px)}
 .jy-no b{display:block;font-family:var(--tt-display);font-weight:100;font-size:44px;line-height:1;letter-spacing:-.02em}
 .jy-no span{display:block;margin-top:10px;font-size:var(--tt-fs-caption);letter-spacing:.16em;color:var(--tt-ink-muted)}
-.jy-body .jy-ct{padding-block:0 clamp(64px,12vh,128px)}
+.jy-body .jy-ct{padding-block:0 clamp(64px,calc(12 * var(--jy-vh)),128px)}
 
 /* 01 the start: a title sequence in the dark. The line comes down, the words come up as it passes them */
-#home .jy-opener{border-top:0;min-height:100svh;color:var(--tt-on-ink)}
-#home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 22vh}
+#home .jy-opener{border-top:0;min-height:calc(100 * var(--jy-svh));color:var(--tt-on-ink)}
+#home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + calc(6 * var(--jy-vh))) calc(22 * var(--jy-vh))}
 .jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px}
 .jy-tagline{font-size:clamp(40px,5.6 * var(--jy-fw),92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
 .jy-cl{display:inline-block}
 #home .jy-ctl{--jy-fringe:-1px 0 rgba(125,140,255,.6),1px 0 rgba(224,179,255,.45)}
 #home .jy-leak::before{right:calc(var(--jy-side) + -30 * var(--jy-fw));top:calc(-36 * var(--jy-fw));opacity:1;background:radial-gradient(closest-side,rgba(150,168,255,.30),rgba(224,179,255,.14) 50%,transparent)}
-.jy-dawn{position:relative;height:48vh;overflow:hidden}
+.jy-dawn{position:relative;height:calc(48 * var(--jy-vh));overflow:hidden}
 /* the night and the daybreak are the page's own ground with script (under the line, 40-line-and-film); without it
    the start and the dawn carry them */
 html:not(.jy-js) #home{background:radial-gradient(ellipse 70% 62% at 66% 40%,#1e2848 0%,#141c30 44%,var(--jy-night) 100%)}

@@ -7,13 +7,13 @@ const chapterEls = Object.fromEntries(CHAPTERS.map((k) => [k, $(`.jy-chap[data-c
 let chapTops = [], followUrl = false, readingNow = null;
 function measureChapters() { chapTops = CHAPTERS.map((k) => [k, topOf(chapterEls[k])]); }
 // the chapter being read: the last one whose top has passed 40% of the screen
-function currentChapter() { let cur = 'pro'; for (const [k, y] of chapTops) if (y <= scrollY + innerHeight * 0.4) cur = k; return cur; }
+function currentChapter() { let cur = 'pro'; for (const [k, y] of chapTops) if (y <= atY() + screenH() * 0.4) cur = k; return cur; }
 // how far into a chapter the visitor is (0 at its top, 1 at its end)
-function placeIn(k) { const el = chapterEls[k]; return clamp((scrollY - topOf(el)) / (el.offsetHeight || 1)); }
+function placeIn(k) { const el = chapterEls[k]; return clamp((atY() - topOf(el)) / (el.offsetHeight || 1)); }
 function goTo(k, smooth = true, f = 0) {
   const el = chapterEls[k]; if (!el) return;
-  const y = k === 'pro' && !f ? 0 : Math.round(topOf(el) + f * el.offsetHeight);
-  scrollTo({ top: y, behavior: smooth && !reduce ? 'smooth' : 'instant' });
+  const y = k === 'pro' && !f ? 0 : topOf(el) + f * el.offsetHeight;
+  scrollTo({ top: Math.round(y * Z), behavior: smooth && !reduce ? 'smooth' : 'instant' });
 }
 const navLinks = $$('#jy-menu a[data-go]');
 function syncChapter() {
@@ -35,11 +35,10 @@ addEventListener('scroll', askFrame, { passive: true });
 // once it has settled (a phone's bar coming and going changes only the height, and nothing here depends on it; on a
 // screen wider than 16:9 the frame is set by the height, so there a new height lays the page out again too)
 let layoutT = 0, lastW = innerWidth, lastH = innerHeight;
-const framed = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
 function relayout() { measureChapters(); onLayout.forEach((f) => f()); askFrame(); }
 const relayoutSoon = () => { clearTimeout(layoutT); layoutT = setTimeout(relayout, 120); };
 addEventListener('resize', () => {
-  if (innerWidth !== lastW || (framed.matches && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; relayoutSoon(); }
+  if (innerWidth !== lastW || (frameWide.matches && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; relayoutSoon(); }
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
 

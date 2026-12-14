@@ -110,7 +110,14 @@ img{max-width:100%}
    the screen's height gives, centred, and only the background (the night, the paper, the light, the line's wandering)
    reaches out to the sides: --jy-fw is one hundredth of the frame's width, --jy-side the room left on each side */
 :root{--jy-fw:1vw;--jy-side:0px}
-@media (min-aspect-ratio:16/9) and (min-width:1100px){:root{--jy-fw:calc(100vh * 16 / 900);--jy-side:max(0px,(100vw - 100vh * 16 / 9) / 2)}}
+@media (min-aspect-ratio:16/9) and (min-width:1100px){:root{--jy-fw:calc(100 * var(--jy-vh) * 16 / 900);--jy-side:max(0px,(100vw / var(--jy-z,1) - 100 * var(--jy-vh) * 16 / 9) / 2)}}
+/* the frame's scale: there the frame is also drawn as on a 16:9 screen 1150px high and the whole page scaled to the
+   screen's height (--jy-z, set by the page's head and 00-base, smaller or larger alike), so a shorter wide screen shows as
+   much as a 16:9 one. Under the zoom every length is multiplied by it, the screen's (vh) too, so the screen's units
+   are divided by it first: --jy-vh (and its small and dynamic kinds) is one hundredth of the screen's height in the
+   page's own units; elsewhere --jy-z is 1 and they are plain vh */
+:root{--jy-vh:calc(1vh / var(--jy-z,1));--jy-svh:calc(1svh / var(--jy-z,1));--jy-dvh:calc(1dvh / var(--jy-z,1))}
+html.jy-js{zoom:var(--jy-z,1)}
 .jy-top{position:fixed;z-index:50;left:0;right:0;top:0;height:calc(var(--jy-top) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:32px;padding:env(safe-area-inset-top,0px) calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-right,0px))) 0 calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-left,0px)));background:var(--tt-canvas);border-bottom:1px solid transparent;transition:border-color .25s,background .35s}
 .jy-top.jy-scrolled{border-bottom-color:var(--tt-canvas-shade)}
 .jy-mark{display:inline-flex;align-items:center;height:44px;text-decoration:none}

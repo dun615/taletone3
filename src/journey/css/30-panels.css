@@ -41,7 +41,7 @@
 /* story panel (a work opened): the video first, as wide as the dialog, then the work's words in two columns; the
    dialog is as wide as the screen's height allows, so the title shows under the video without scrolling */
 .jy-story{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(254,254,254,.74);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
-.jy-box{position:relative;display:flex;flex-direction:column;width:min(1040px,100%,max(560px,calc((100vh - 290px) * 16 / 9 + 22px)));width:min(1040px,100%,max(560px,calc((100dvh - 290px) * 16 / 9 + 22px)));max-height:100%;border:1px solid var(--tt-ink);padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out)}
+.jy-box{position:relative;display:flex;flex-direction:column;width:min(1040px,100%,max(560px,calc((100 * var(--jy-vh) - 290px) * 16 / 9 + 22px)));width:min(1040px,100%,max(560px,calc((100 * var(--jy-dvh) - 290px) * 16 / 9 + 22px)));max-height:100%;border:1px solid var(--tt-ink);padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out)}
 .jy-story.open .jy-box{transform:none;opacity:1}
 .jy-in{min-height:0;overflow:auto;overscroll-behavior:contain}
 /* the stage: 16:9; a video's still with its play button, the player in its place once pressed; a work with no video,

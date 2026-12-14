@@ -11,6 +11,9 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { plain, merge, journeyWorks, journeyCopy, journeyExtras } from './journey-data.mjs';
 
+// the frame's scale, set before the first paint (the same rule as frameScale in 00-base): on a screen wider than 16:9
+// the page is drawn as on a 16:9 screen 1150px high, scaled to this screen's height
+const FRAME_SCALE = "matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)').matches&&document.documentElement.style.setProperty('--jy-z',(innerHeight/1150).toFixed(4))";
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lines = (value) => esc(value).replace(/\n/g, '<br>');
 
@@ -142,7 +145,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // An album's square has an arrow at its right edge that runs its tracks on into the gallery (46-album).
   const albumArrow = (w) => (w.kind === 'album' && w.tracks.length > 1 && !w.pinned ? `<button class="jy-albtn" type="button" aria-expanded="false" aria-label="${esc(w.title)} · ${esc(c.tracks)} ${w.tracks.length}"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '');
   const workText = (w) => `<span class="jy-wt">${esc(w.title)}</span><span class="jy-wa">${esc(w.artist)}</span><span class="jy-wd">${esc(w.date)}</span>`;
-  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}" alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a>${albumArrow(w)}</li>`).join('\n');
+  const workList = works.map((w) => `<li class="jy-wk${w.pinned ? ' pin' : ''}" data-slug="${esc(w.slug)}"><a class="jy-tile" href="${workHref(w)}" data-open="${esc(w.slug)}"><img src="/${esc(w.pinned ? (w.image || w.thumb) : w.thumb)}"${!w.pinned && w.image && w.image !== w.thumb ? ` data-full="/${esc(w.image)}"` : ''} alt="" loading="lazy" decoding="async" data-work="${esc(w.slug)}"><span class="jy-wtx">${w.pinned ? `<span class="jy-pl">${esc(c.featuredLabel)} ${String(w.pinned).padStart(2, '0')}</span>` : ''}${workText(w)}</span></a>${albumArrow(w)}</li>`).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
   const units = c.tabUnits || {};
   const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
@@ -180,7 +183,7 @@ ${head || '<meta name="robots" content="noindex, nofollow">'}
 <link rel="icon" href="${hashed('assets/icons/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${hashed('assets/icons/apple-touch-icon.png')}">
 ${fontHead(lang.key)}<link rel="stylesheet" href="${assets.css}">
-<script>document.documentElement.classList.add('jy-js')</script>
+<script>document.documentElement.classList.add('jy-js');${FRAME_SCALE}</script>
 </head>
 <body data-route="${esc(route)}" data-lang="${lang.key}" data-base="${esc(prefix)}" data-assets="/">
 ${MARK_DEFS}
