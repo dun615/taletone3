@@ -109,11 +109,12 @@ img{max-width:100%}
 /* the frame: the page is laid out for a 16:9 screen. On a wider one (21:9, 32:9) the composition keeps the 16:9 frame
    the screen's height gives, centred, and only the background (the night, the paper, the light, the line's wandering)
    reaches out to the sides: --jy-fw is one hundredth of the frame's width, --jy-side the room left on each side */
-:root{--jy-fw:1vw;--jy-side:0px}
+:root{--jy-fw:calc(1vw / var(--jy-z,1));--jy-side:0px}
 @media (min-aspect-ratio:16/9) and (min-width:1100px){:root{--jy-fw:calc(100 * var(--jy-vh) * 16 / 900);--jy-side:max(0px,(100vw / var(--jy-z,1) - 100 * var(--jy-vh) * 16 / 9) / 2)}}
-/* the frame's scale: there the frame is also drawn as on a 16:9 screen 1150px high and the whole page scaled to the
-   screen's height (--jy-z, set by the page's head and 00-base, smaller or larger alike), so a shorter wide screen shows as
-   much as a 16:9 one. Under the zoom every length is multiplied by it, the screen's (vh) too, so the screen's units
+/* the frame's scale: from 1100px across the frame is also drawn as on a 16:9 screen 1150px high and the whole page
+   scaled to the largest 16:9 frame the screen holds (--jy-z, set by the page's head and 00-base: by the height on a
+   wider screen, by the width on a squarer one, smaller or larger alike), so every desktop screen shows the same
+   composition in the same proportions. Under the zoom every length is multiplied by it, the screen's (vh) too, so the screen's units
    are divided by it first: --jy-vh (and its small and dynamic kinds) is one hundredth of the screen's height in the
    page's own units; elsewhere --jy-z is 1 and they are plain vh */
 :root{--jy-vh:calc(1vh / var(--jy-z,1));--jy-svh:calc(1svh / var(--jy-z,1));--jy-dvh:calc(1dvh / var(--jy-z,1))}

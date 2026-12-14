@@ -5,6 +5,7 @@
 //
 //   node scripts/optimize-assets.mjs variant --width=320 <image> [...]
 //     Writes <name>-w320.webp next to each image: a smaller copy for thumbnails (a work's `thumb`).
+//     With --width=640 it writes the thumbnail's double-density copy (<name>-w640.webp), which every *-w320 thumb needs.
 
 const [command, ...rest] = process.argv.slice(2);
 const option = (name, fallback) => Number(rest.find((arg) => arg.startsWith(`--${name}=`))?.split('=')[1] || fallback);

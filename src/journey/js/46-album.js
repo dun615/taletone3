@@ -19,6 +19,7 @@ function openAlbum(li) {
     a.className = 'jy-tile'; a.href = workUrl(w); a.dataset.open = w.slug; a.dataset.track = i;
     a.innerHTML = '<img alt="" decoding="async"><span class="jy-wtx"><span class="jy-wt"></span><span class="jy-wa"></span></span>';
     if (t.thumb) a.firstChild.src = ASSET + t.thumb;
+    if (t.thumb2x) a.firstChild.srcset = `${ASSET + t.thumb} 1x, ${ASSET + t.thumb2x} 2x`;
     if (t.image && t.image !== t.thumb) a.firstChild.dataset.full = ASSET + t.image;
     $('.jy-wt', a).textContent = t.title; $('.jy-wa', a).textContent = `${pad2(i + 1)} · ${w.title}`;
     e.appendChild(a); return e;
@@ -38,7 +39,7 @@ function fetchTracks(li) {
   const w = bySlug[li.dataset.slug];
   if (!w || !w.tracks || albumFetched.has(w.slug)) return;
   albumFetched.add(w.slug);
-  new Set(w.tracks.map((t) => t.thumb).filter(Boolean)).forEach((src) => { const im = new Image(); im.decoding = 'async'; im.src = ASSET + src; });
+  new Set(w.tracks.map((t) => (dense && t.thumb2x) || t.thumb).filter(Boolean)).forEach((src) => { const im = new Image(); im.decoding = 'async'; im.src = ASSET + src; });
 }
 const albumSquares = $$('#jy-works .jy-albtn').map((b) => b.closest('.jy-wk'));
 if (window.IntersectionObserver) {
