@@ -52,13 +52,16 @@ export const ytId = (url) => {
 };
 
 // A work's or a track's media: its cover, its small cover (for chips and lists), its sound and its video.
-// The small cover falls back to the cover, then to the video's still, so nothing shows empty.
+// The small cover falls back to the cover, then to the video's still, so nothing shows empty. A small cover made at
+// 320px (*-w320.webp) has a twice as large one beside it (*-w640.webp, thumb2x) for screens of double density.
+export const thumb2xOf = (thumb) => (/-w320\.webp$/.test(thumb || '') ? thumb.replace(/-w320\.webp$/, '-w640.webp') : '');
 export function mediaOf(item) {
   const yt = ytId(item.youtube);
   const image = item.image || '';
   return {
     image,
     thumb: item.thumb || image || (yt ? `https://i.ytimg.com/vi/${yt}/mqdefault.jpg` : ''),
+    thumb2x: thumb2xOf(item.thumb),
     audio: item.audio || '',
     yt,
   };
@@ -69,7 +72,8 @@ export function mediaPaths(work) {
   const out = [];
   const add = (where, p) => { if (p && !/^https?:/.test(p)) out.push([where, p]); };
   for (const k of ['image', 'thumb', 'audio']) add(`${work.slug}.${k}`, work[k]);
-  (work.tracks || []).forEach((t, i) => { for (const k of ['image', 'thumb']) add(`${work.slug}.tracks[${i}].${k}`, t[k]); });
+  add(`${work.slug}.thumb (its -w640)`, thumb2xOf(work.thumb));
+  (work.tracks || []).forEach((t, i) => { for (const k of ['image', 'thumb']) add(`${work.slug}.tracks[${i}].${k}`, t[k]); add(`${work.slug}.tracks[${i}].thumb (its -w640)`, thumb2xOf(t.thumb)); });
   return out;
 }
 

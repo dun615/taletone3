@@ -17,6 +17,8 @@ if (first !== 'pro' || cameAt) {
   const stop = () => { moved = true; };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
   onLayout.push(() => { if (!moved) goTo(first, false, cameAt); });
+  // (and in the same frame, before it is drawn: a font that changes how the words above wrap moves nothing in view)
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!moved) goTo(first, false, cameAt); }).observe($('#journey'));
 } else scrollTo(0, 0);
 introTick();
 if (want && bySlug[want]) setTimeout(() => openStory(want), 300);

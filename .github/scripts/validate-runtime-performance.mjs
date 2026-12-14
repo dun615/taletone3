@@ -17,11 +17,18 @@ const viewports = [
   { key: 'desktop', width: 1440, height: 900, dpr: 1, mobile: false },
   { key: 'mobile', width: 390, height: 844, dpr: 3, mobile: true },
 ];
+// (a wide short screen and a squarer desktop: there the page is drawn in the 16:9 frame and scaled to the screen,
+// smaller here; the line must still reach the page's foot and every chapter be written in)
+const wideViewport = { key: 'wide', width: 2312, height: 833, dpr: 1, mobile: false };
+const squareViewport = { key: 'desktop-5:4', width: 1280, height: 1024, dpr: 1, mobile: false };
 const functionalViewports = [
   viewports[0],
   { key: 'tablet', width: 820, height: 1180, dpr: 2, mobile: true },
   viewports[1],
+  wideViewport,
+  squareViewport,
 ];
+const interactionViewports = [...viewports, wideViewport, squareViewport];
 
 const mimeTypes = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.css', 'text/css; charset=utf-8'],
@@ -467,7 +474,7 @@ function validateResult(result) {
   if (idle) assert(idle.taskDuration <= 2.4, `${key}: idle TaskDuration ${idle.taskDuration.toFixed(3)}s / 3s > 2.4s`);
 }
 
-// every chapter route in every language and on three screens: it opens on its own chapter, in its language
+// every chapter route in every language and on five screens: it opens on its own chapter, in its language
 async function runFunctionalMatrix(chrome, origin) {
   const checks = [];
   for (const viewport of functionalViewports) {
@@ -515,7 +522,7 @@ async function runLanguageSwitch(chrome, origin) {
 // the whole story by scrolling (desktop and phone), a record played, and the inquiry refusing an empty form
 async function runInteractionSmoke(chrome, origin) {
   const checks = [];
-  for (const viewport of viewports) {
+  for (const viewport of interactionViewports) {
     const { client, close } = await openTab(chrome, viewport);
     try {
       const capture = capturePhase(client, origin);
@@ -524,6 +531,11 @@ async function runInteractionSmoke(chrome, origin) {
       await evaluate(client, `scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })`);
       await sleep(1_800);
       const atEnd = await evaluate(client, `(document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go === 'epi'`);
+      // at the foot the line has come all the way down and the last chapter is written in
+      const foot = await evaluate(client, `(() => { const t = document.getElementById('jy-thread'), c = document.querySelector('#jy-reveal rect'); const de = document.documentElement, page = de.getBoundingClientRect().height / (parseFloat(getComputedStyle(de).zoom) || 1); return { page: Math.round(page), h: t ? +t.getAttribute('height') : 0, cut: c ? +c.getAttribute('height') : 0, waiting: document.querySelectorAll('#contact .jy-ctl:not(.jy-on), #contact .jy-form:not(.jy-on)').length }; })()`);
+      assert(Math.abs(foot.h - foot.page) < 4, `${viewport.key}: the line is ${foot.h} long on a page ${foot.page} long`);
+      assert(foot.h > 0 && foot.cut >= foot.h - 4, `${viewport.key}: the line stopped at ${foot.cut} of ${foot.h}`);
+      assert(foot.waiting === 0, `${viewport.key}: ${foot.waiting} piece(s) of the last chapter were never written in`);
       const steps = 80;
       for (let i = steps - 1; i >= 0; i--) {
         await evaluate(client, `scrollTo({ top: ${i / steps} * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' })`);
