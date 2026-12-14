@@ -61,6 +61,20 @@ html:not(.jy-js) button.jy-tab{display:none}
 @container (max-width:519px){.jy-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}}
 .jy-wk{min-width:0}
 .jy-wk.pin{grid-column:span 2;grid-row:span 2}
+/* the featured three as one group: on a wider gallery in its flow as if not grouped; on a phone one row swiped across,
+   a card and the edge of the next in view, a dot for each below it (the one in view dark: 47-featured) */
+.jy-pins,.jy-pinrow{display:contents}
+.jy-pinrow{list-style:none;margin:0;padding:0}
+.jy-dots{display:none}
+@container (max-width:519px){
+  .jy-pins{display:block;grid-column:1/-1;min-width:0}
+  .jy-pinrow{display:flex;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .jy-pinrow::-webkit-scrollbar{display:none}
+  .jy-pinrow>.jy-wk.pin{flex:0 0 84%;scroll-snap-align:start}
+  .jy-dots{display:flex;justify-content:center;gap:6px;padding:10px 0 7px}
+  .jy-dots i{width:6px;height:6px;border-radius:50%;background:var(--tt-hair-shadow);transition:background .2s}
+  .jy-dots i.on{background:var(--tt-ink)}
+}
 .jy-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--tt-canvas-shade);color:var(--tt-on-ink);text-decoration:none;isolation:isolate}
 .jy-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter 1.2s var(--tt-ease-out),transform .5s var(--tt-ease-out)}
 .jy-js .jy-wk:not(.jy-on) .jy-tile img{filter:brightness(1.4) saturate(.6)}
