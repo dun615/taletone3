@@ -19,10 +19,11 @@ function openAlbum(li) {
     a.className = 'jy-tile'; a.href = workUrl(w); a.dataset.open = w.slug; a.dataset.track = i;
     a.innerHTML = '<img alt="" decoding="async"><span class="jy-wtx"><span class="jy-wt"></span><span class="jy-wa"></span></span>';
     if (t.thumb) a.firstChild.src = ASSET + t.thumb;
+    if (t.image && t.image !== t.thumb) a.firstChild.dataset.full = ASSET + t.image;
     $('.jy-wt', a).textContent = t.title; $('.jy-wa', a).textContent = `${pad2(i + 1)} · ${w.title}`;
     e.appendChild(a); return e;
   });
-  li.after(...items);
+  li.after(...items); sharpCovers(items);
   btn.setAttribute('aria-expanded', 'true');
   albumOpen = { slug: w.slug, li, btn, items, at: performance.now() };
   relayout();

@@ -12,7 +12,8 @@ let LINE = { main: null, strands: [] };
 function buildLine() {
   // (the old drawing must not hold the page open while the page is measured)
   thread.setAttribute('height', 0); nearSvg.setAttribute('height', 0);
-  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight, narrow = narrowNow();
+  // (the page's size from its own box: under the frame's scale the root's clientWidth and scrollHeight come in the screen's units)
+  const page = rectOf(document.documentElement), W = Math.round(page.width), H = Math.round(page.height), narrow = narrowNow();
   const laneX = narrow ? 24 : rectOf($('#home .jy-ct')).left;
   for (const s of [thread, nearSvg]) { s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`); }
   thread.textContent = ''; nearSvg.textContent = ''; penGid = 0;
