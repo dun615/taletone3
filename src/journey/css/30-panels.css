@@ -48,6 +48,9 @@
    its cover on the paper's shade, the same button for its sound and a line along the foot for how far it has played */
 .jy-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .jy-stage .jy-embed{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* (a player is drawn at the screen's own scale: the page's zoom (00-base) would reach into it as a pixel ratio below
+   one, and a video drawn so can go black while it plays; undone on the player, it still fills its box) */
+.jy-embed{zoom:calc(1 / var(--jy-z,1))}
 .jy-stage audio{display:none}
 .jy-s-filmb{position:absolute;inset:0;width:100%;padding:0;border:0;background:#000;cursor:pointer;color:#fff}
 .jy-s-filmb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--tt-ease-out)}
