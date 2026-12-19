@@ -1,6 +1,6 @@
 Read ARCHITECTURE.md first: it maps the flow (data → model → page → script), every folder and every part of the page's script and styles, and where each kind of change goes.
 
-The site is the journey (a phone, a line, the record of every story) at the five chapter routes (`/`, `/about/`, `/approach/`, `/discography/`, `/contact/`, and the same under `/en/`, `/ja/` and `/zh/`).
+The site is the journey (one line through the record of every story) at the five chapter routes (`/`, `/about/`, `/approach/`, `/discography/`, `/contact/`, and the same under `/en/`, `/ja/` and `/zh/`).
 
 - Never edit generated files (the route pages incl. `en/`, `ja/` and `zh/`, the redirect pages, `link/`, `assets/journey/`, `sitemap.xml`); edit the sources (`src/journey/js/`, `src/journey/css/`, `scripts/`) or the `.json` data, then run `npm run build`. Generated files are gitignored: commit sources only; `.github/workflows/deploy.yml` builds, validates and deploys to GitHub Pages on every push to `main` (live commit: `/version.txt`).
 - Language lives in the URL: KR at `/`, EN at `/en/`, JP at `/ja/`, ZH (Simplified Chinese, `zh-Hans`) at `/zh/` (content keys stay `kr`/`en`/`jp`/`zh`).

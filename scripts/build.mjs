@@ -136,7 +136,7 @@ ${urls.join('\n')}
 `;
 }
 
-// ---- The site: the journey (a phone, a line, the record of every story) at the five chapter routes ----
+// ---- The site: the journey (one line through the record of every story) at the five chapter routes ----
 // Its sources are src/journey/* and scripts/journey-page.mjs, reading the data files.
 // the page's styles: the parts in src/journey/css/, in file-name order (later parts win where they overlap)
 const journeyCssParts = (await readdir(path.join(root, 'src/journey/css'))).filter((f) => f.endsWith('.css')).sort();

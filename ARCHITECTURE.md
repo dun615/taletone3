@@ -135,12 +135,10 @@ sizes, not larger squares.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
-Four visitors the page is kept fit for: one looking for someone to commission (the inquiry is one press away from a
-work's page and the profile), one passing the site on (each chapter has its own address, which follows the chapter read; a work's page and the
-profile have their own address,
-`/discography/?work=slug` and `/about/?profile`, set while they are open, and a button that copies it), a listener
-(a song that ends hands over to the next work in the record), and one presenting on a shared screen (keys 1 to 5
-go to the chapters).
+Three visitors the page is kept fit for: one looking for someone to commission (the inquiry is one press away in the bar,
+and in the profile), one passing the site on (each chapter has its own address, which follows the chapter read; a work's page and the
+profile have their own address, `/discography/?work=slug` and `/about/?profile`, set while they are open; the profile
+has a button that copies it), and one presenting on a shared screen (keys 1 to 5 go to the chapters).
 
 ## Common changes
 
