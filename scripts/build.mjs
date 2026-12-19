@@ -22,6 +22,8 @@ import { renderLinkPage } from './link-page.mjs';
 import { FOUNDED } from './works-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// the business card's links (links.json): the company's YouTube channel and N4ML's X account name them for search (sameAs)
+const cardLink = (icon) => JSON.parse(readFileSync(path.join(root, 'assets/data/links.json'), 'utf8')).links.find((l) => l.icon === icon)?.url;
 const check = process.argv.includes('--check');
 const listOnly = process.argv.includes('--list');
 const read = (file) => readFile(path.join(root, file), 'utf8');
@@ -68,10 +70,11 @@ function jsonLd(page, lang) {
     description: home.description,
     foundingDate: FOUNDED.replace(/\./g, '-'),
     founder: { '@id': `${rootUrl}#producer` },
+    sameAs: [cardLink('youtube')].filter(Boolean),
   };
   // the person: N4ML (the producer's own name), who founded the company; works before it are his own
   const m0 = site.members[0] ? merge(site.members[0], lang.key) : null;
-  const person = m0 && Object.fromEntries(Object.entries({ '@type': 'Person', '@id': `${rootUrl}#producer`, name: plain(m0.name), alternateName: m0.realName || null, jobTitle: plain(m0.role || ''), worksFor: { '@id': `${rootUrl}#organization` }, url: `${urlFor(lang, '/about/')}?profile`, sameAs: m0.iglink ? [m0.iglink] : null }).filter(([, v]) => v));
+  const person = m0 && Object.fromEntries(Object.entries({ '@type': 'Person', '@id': `${rootUrl}#producer`, name: plain(m0.name), alternateName: m0.realName || null, jobTitle: plain(m0.role || ''), worksFor: { '@id': `${rootUrl}#organization` }, url: `${urlFor(lang, '/about/')}?profile`, sameAs: [m0.iglink, cardLink('x')].filter(Boolean) }).filter(([, v]) => v));
   const website = {
     '@type': 'WebSite',
     '@id': `${rootUrl}#website`,
