@@ -14,8 +14,11 @@ const ytWatch = (id) => `https://www.youtube.com/watch?v=${id}`;
 function embed(box, id, title) {
   quietOthers(null);
   const f = document.createElement('iframe');
-  f.className = 'jy-embed'; f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = title || 'YouTube';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  // (YouTube's own embed, with the permissions and referrer its embed code gives: in the privacy-enhanced one
+  // (youtube-nocookie) videos stopped, picture and sound, about 44 seconds in, while on YouTube itself they played on)
+  f.className = 'jy-embed'; f.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = title || 'YouTube';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
   f._was = [...box.childNodes]; box.replaceChildren(f); box.classList.add('playing');
 }
 function unEmbed(f) { const box = f.parentNode; if (!box) return; box.replaceChildren(...(f._was || [])); box.classList.remove('playing'); }
