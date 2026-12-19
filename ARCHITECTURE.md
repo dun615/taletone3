@@ -144,7 +144,7 @@ has a button that copies it), and one presenting on a shared screen (keys 1 to 5
 
 | To | Edit | Then |
 |---|---|---|
-| Add or fix a work or a track | `works-data.json` (the fields in `works-model.mjs`) | `npm run audit`, `npm run check` |
+| Add or fix a work or a track | `works-data.json` (the fields in `works-model.mjs`); a new cover's small ones by `node scripts/optimize-assets.mjs variant --width=320 <image>` (and `--width=640`) | `npm run audit`, `npm run check` |
 | Change words | `site-content.json` (`journey`, and its `translations`) | `npm run check` |
 | Change a title or description for search | `seo-content.json` | `npm run check` |
 | Change how the line or a chapter moves or looks | the part in `src/journey/js/` named for it | `npm run check` and the runtime check |
