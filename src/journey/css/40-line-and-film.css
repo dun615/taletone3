@@ -37,8 +37,8 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 @keyframes jy-anyway{to{opacity:1;transform:none;clip-path:none}}
 .jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),transform .7s var(--tt-ease-out) var(--d,0ms)}
 /* (the light comes up at the frame's edge as the line enters the chapter) */
-.jy-leak.jy-on:not(.jy-set){transition:opacity 1.4s ease var(--d,0ms)}
-#home .jy-specks.jy-on:not(.jy-set){transition:opacity 2s ease var(--d,0ms)}
+.jy-leak.jy-on:not(.jy-set){transition:opacity .6s ease var(--d,0ms)}
+#home .jy-specks.jy-on:not(.jy-set){transition:opacity .6s ease var(--d,0ms)}
 /* (a chapter's ring is drawn round from the top, where the line comes in; its number is there as the ring closes, and
    the chapter's name is written out from it, left to right; the start's words the same, from the first ring in the
    dark) */
@@ -51,7 +51,7 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-ctl.jy-on:not(.jy-set){clip-path:inset(-.3em -.3em -.4em -.3em);transition:opacity .3s ease calc(var(--d,0ms) + 220ms),clip-path .9s cubic-bezier(.65,0,.35,1) calc(var(--d,0ms) + 220ms)}
 /* (the letter is read one sentence after another; a cover comes up from over-bright as the line reaches it) */
 .jy-subt-s span.jy-on:not(.jy-set){transition:opacity .9s var(--tt-ease-out) var(--d,0ms),transform .9s var(--tt-ease-out) var(--d,0ms)}
-.jy-ccover.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),filter 1.6s var(--tt-ease-out) var(--d,0ms)}
+.jy-ccover.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),filter .6s var(--tt-ease-out) var(--d,0ms)}
 
 /* asked for less motion: everything is written from the start */
 @media (prefers-reduced-motion:reduce){

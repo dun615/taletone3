@@ -124,13 +124,13 @@ that department's rule. A new movement first says which department it belongs to
 - Drawing: N4ML's line and what it writes. The only thing that moves while the page is read, and only where the line
   goes, once: it comes down at the start (1.6s), its end goes with the reader, the others' lines are drawn as it
   reaches them, a chapter's ring is drawn round (0.6s) and its name written out from it (0.9s), what a chapter holds
-  is written in (words rise 10px and come up, 0.6 to 0.9s; a cover comes up from over-bright), the album's ring
+  is written in (words rise 10px and come up, 0.6 to 0.9s; a cover comes up from over-bright in 0.6s), the album's ring
   (650ms, its tracks 40ms apart), the tie at the inquiry (900ms). Once drawn, it stays (`54-line-draw`, `58-written`).
 - Camera: the lens edge, the dark edge, the grain (`42-film`). They never move; only how much of each shows follows
   the night turning to paper.
 - Art and light: the night, the daybreak, the specks and the record's grooves in the night, the light at a chapter's
-  edge. They hold still and the page is scrolled through them; a light comes up once, where the line first reaches it
-  (a chapter's edge 1.4s, the start's specks 2s).
+  edge. They hold still and the page is scrolled through them; a light comes up once, in 0.6s, where the line first
+  reaches it.
 - Colour: a cover's colour in its work's line and in the glow under the case's cover (`44-covers`), the CD light the
   one accent. Set once, never animated.
 - The controls stand outside the animation: a press, a hover, the bar's list, the profile's sheet, a work's story, the
