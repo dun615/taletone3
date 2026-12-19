@@ -1,5 +1,5 @@
 /* The line and the film: the pencil line down the page (#jy-thread under the words, #jy-near over them where it
-   passes close to the lens, the grooves turning round the first ring), the night and the daybreak under it all
+   goes round a cover, the grooves round the first ring), the night and the daybreak under it all
    (#jy-ground), the film over everything (a lens edge, a dark edge, a grain), specks of light in the night, and what the
    line has not reached yet (each chapter written in where it reaches: 58-written). The
    script draws and sizes them (50-pencil, 52-line, 42-film); without it they are not there and the chapters carry the
@@ -8,8 +8,7 @@
 #jy-thread{z-index:1}
 #jy-near{z-index:3}
 #jy-thread text{font-family:var(--tt-display);font-weight:700;letter-spacing:.04em}
-.jy-grooves{position:absolute;z-index:1;pointer-events:none;overflow:visible;animation:jy-turn 120s linear infinite;will-change:transform}
-@keyframes jy-turn{to{transform:rotate(360deg)}}
+.jy-grooves{position:absolute;z-index:1;pointer-events:none;overflow:visible}
 
 /* the night the page opens in, and its daybreak (heights set from the start and the dawn: 42-film) */
 .jy-ground{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none}
@@ -24,9 +23,8 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-vd{background:radial-gradient(ellipse 110% 96% at 50% 44%,transparent 46%,rgba(2,4,12,.55) 100%)}
 .jy-film .jy-gr{opacity:.06} /* (the grain holds still: it never moves) */
 
-/* specks of light in the night, out of focus (placed by the page: journey-page) */
-.jy-bk{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(205,220,255,.55),rgba(205,220,255,.18) 60%,transparent);animation:jy-float 14s ease-in-out infinite alternate}
-@keyframes jy-float{to{transform:translate3d(0,-26px,0)}}
+/* specks of light in the night, out of focus, holding still (placed by the page: journey-page) */
+.jy-bk{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(205,220,255,.55),rgba(205,220,255,.18) 60%,transparent)}
 
 /* what the line has not come to yet: a chapter's light, its name, its subtitle and what it holds wait, from the first
    paint, until the line's end reaches them; then each is written in (58-written, which keeps the same list and sets
@@ -55,15 +53,9 @@ html:not(.jy-js) .jy-ground,html:not(.jy-js) .jy-film,html:not(.jy-js) .jy-line,
 .jy-subt-s span.jy-on:not(.jy-set){transition:opacity .9s var(--tt-ease-out) var(--d,0ms),transform .9s var(--tt-ease-out) var(--d,0ms)}
 .jy-ccover.jy-on:not(.jy-set){transition:opacity .6s var(--tt-ease-out) var(--d,0ms),filter 1.6s var(--tt-ease-out) var(--d,0ms)}
 
-/* past the daybreak the night's moving things stop */
-.jy-past .jy-bk{animation-play-state:paused}
-.jy-past .jy-grooves{animation-play-state:paused;visibility:hidden}
-
-/* asked for less motion: nothing moves by itself, everything is written from the start, the close line is not drawn */
+/* asked for less motion: everything is written from the start */
 @media (prefers-reduced-motion:reduce){
-  .jy-grooves,.jy-bk{animation:none}
   .jy-ccover,.jy-tile img,.jy-tile::after,.jy-wtx{transition:none}
   .jy-js :is(.jy-leak,#home .jy-specks,.jy-eyebrow,.jy-ctl,.jy-subt:not(.jy-subt-s),.jy-subt-s span,.jy-sub,.jy-who,.jy-facts>dt,.jy-facts>dd,.jy-chap .jy-acts,.jy-step,.jy-case .jy-eye,.jy-case h3,.jy-ccover,.jy-csteps>div,.jy-lesson,.jy-case .jy-btn,.jy-tabs,.jy-wk,.jy-morebtn,.jy-form):not(.jy-on){opacity:1;transform:none;clip-path:none}
   .jy-rmask{stroke-dashoffset:0}.jy-ring:not(.jy-on) text{opacity:1}
-  .jy-fg{display:none}
 }

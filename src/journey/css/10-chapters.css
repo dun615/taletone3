@@ -1,6 +1,6 @@
 /* The chapters: the document's grid (a margin on the left where the line runs and each chapter's number and name
-   stay while it is read, the words to its right), each chapter's opening (light at the edge of the frame, the line
-   close to the lens, the name coming into focus, the first sentence said as a subtitle at the foot of the frame), and
+   stay while it is read, the words to its right), each chapter's opening (light at the edge of the frame, the name
+   written out from its ring, the first sentence said as a subtitle at the foot of the frame), and
    the start: a title sequence in the dark, then the daybreak. With script each piece is written in where the line
    reaches it (40-line-and-film, 58-written); without it everything is simply there. */
 :root{--jy-lane:calc(var(--jy-side) + max(240px,27 * var(--jy-fw)));--jy-pad:72px;--jy-night:#0a1020;--jy-label:#3b4fb8;
@@ -34,12 +34,6 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-chap[data-n="3"] .jy-leak::before{right:auto;left:calc(var(--jy-side) + -34 * var(--jy-fw));top:auto;bottom:calc(-36 * var(--jy-fw));background:radial-gradient(closest-side,rgba(252,234,255,.95),rgba(217,219,255,.6) 48%,transparent)}
 .jy-chap[data-n="4"] .jy-leak::before{top:calc(-24 * var(--jy-fw));right:calc(var(--jy-side) + -30 * var(--jy-fw));background:radial-gradient(closest-side,rgba(205,231,255,.95),rgba(255,251,238,.5) 50%,transparent)}
 .jy-chap[data-n="5"] .jy-leak::before{top:calc(-12 * var(--jy-fw));background:radial-gradient(closest-side,rgba(237,227,255,.95),rgba(208,199,255,.5) 50%,transparent)}
-/* the same line, passing close to the lens: large, soft (strokes laid over one another), faster than the page */
-/* (it runs off its box at the foot: the box fades out there, so where it leaves is never a cut edge, on a wide screen
-   least of all) */
-.jy-fg{position:absolute;left:0;top:-12%;width:100%;height:124%;z-index:3;pointer-events:none;will-change:transform;
-  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
-.jy-fg path{fill:none;stroke-width:calc(var(--w) * 1px);stroke-linecap:round;vector-effect:non-scaling-stroke}
 /* the chapter's number and name in the margin, kept while it is read */
 .jy-no{position:sticky;top:calc(var(--jy-top) + 44px)}
 .jy-no b{display:block;font-family:var(--tt-display);font-weight:100;font-size:44px;line-height:1;letter-spacing:-.02em}
