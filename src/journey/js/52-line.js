@@ -142,7 +142,7 @@ function buildLine() {
     ring.paper = paper; strandTo(ring, 0); paper.style.strokeDashoffset = paper._L;
   }
   // each chapter's number, a ring on the line beside the chapter's name; the first, in the dark, sits in a record's
-  // groove (one line going round and in, drawn in chalk, turning slowly)
+  // groove (one line going round and in, drawn in chalk)
   const R = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;
   $$('.jy-chap').forEach((ch) => {
     const t = $('.jy-ctl', ch), cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;

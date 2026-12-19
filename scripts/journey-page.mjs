@@ -47,16 +47,13 @@ const playIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="t
 
 // the five chapters: their key (the content's), their element's id and their address
 const CHAPTERS = [['pro', 'home', '/'], ['tale', 'intro', '/about/'], ['tone', 'approach', '/approach/'], ['record', 'discography', '/discography/'], ['epi', 'contact', '/contact/']];
-// specks of light in the night, out of focus, placed the same way on every build
+// specks of light in the night, out of focus, placed the same way on every build (each takes five draws: the last is
+// no longer used, and is still drawn so that every speck keeps its place)
 function specks(n, seed) {
   let s = seed;
   const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  return Array.from({ length: n }, () => { const z = 6 + rnd() * 34; return `<i class="jy-bk" style="left:${(rnd() * 96).toFixed(1)}%;top:${(rnd() * 92).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;opacity:${(0.25 + rnd() * 0.6).toFixed(2)};animation-delay:-${(rnd() * 14).toFixed(1)}s"></i>`; }).join('');
+  return Array.from({ length: n }, () => { const z = 6 + rnd() * 34; const i = `<i class="jy-bk" style="left:${(rnd() * 96).toFixed(1)}%;top:${(rnd() * 92).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;opacity:${(0.25 + rnd() * 0.6).toFixed(2)}"></i>`; rnd(); return i; }).join('');
 }
-// the line again, passing close to the lens at a chapter's opening: large, soft (strokes laid over one another, never a
-// blur filter), in the colours of the CD light; its own path in a box of 100 by 100
-const NEAR = { 2: 'M106 4 C86 24 70 48 80 70 S102 94 108 108', 3: 'M-8 96 C6 84 22 92 30 110', 4: 'M108 30 C92 44 84 66 93 84 S104 100 110 106', 5: 'M106 -6 C90 10 80 28 91 46 S104 60 110 64' };
-const nearLine = (n) => NEAR[n] ? `<svg class="jy-fg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="jy-fg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0ff"/><stop offset=".55" stop-color="#c6a8ff"/><stop offset="1" stop-color="#a7c4ff"/></linearGradient></defs>${[[46, 0.05], [34, 0.07], [24, 0.09], [16, 0.11], [9, 0.13]].map(([w, o]) => `<path d="${NEAR[n]}" stroke="url(#jy-fg${n})" style="--w:${w}" opacity="${o}"/>`).join('')}</svg>` : '';
 
 export function renderJourney({ lang, route, seoPage, site, worksData, assets, head = '' }) {
   const c = journeyCopy(site, lang.key);
@@ -93,12 +90,12 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
     const br = lang.key === 'jp' || lang.key === 'zh' ? '<br>' : ' <br>';
     return `<p class="jy-subt jy-subt-s">${lead.filter(Boolean).map((t) => `<span>${esc(t).replace(/\n/g, br)}</span>`).join('')}</p>`;
   };
-  // a chapter: its opening (light at the edge of the frame, the line close to the lens, its name, its first sentence
-  // said as a subtitle at the foot of the frame) and its body, with its number and name kept in the margin
+  // a chapter: its opening (light at the edge of the frame, its name, its first sentence said as a subtitle at the foot
+  // of the frame) and its body, with its number and name kept in the margin
   const chapter = (n, attrs, headHtml, lead, bodyHtml, extra = '') => {
     const [k] = CHAPTERS[n - 1];
     return `<section class="jy-chap" ${attrs} data-n="${n}">
-  <div class="jy-opener jy-sec"><div class="jy-leak" aria-hidden="true"></div>${extra}${nearLine(n)}<div class="jy-mg"></div><div class="jy-ct">${headHtml}</div>${said(lead)}</div>
+  <div class="jy-opener jy-sec"><div class="jy-leak" aria-hidden="true"></div>${extra}<div class="jy-mg"></div><div class="jy-ct">${headHtml}</div>${said(lead)}</div>
 ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no" aria-hidden="true"><b>0${n}</b><span>${esc(c.rail[k])}</span></div></div><div class="jy-ct">${bodyHtml}</div></div>\n` : ''}</section>`;
   };
   // (a required field says right under it what to fix, when it needs fixing)

@@ -499,6 +499,32 @@ async function runFunctionalMatrix(chrome, origin) {
   return checks;
 }
 
+// the reader keeps their place when the screen changes size: scrolled into the record by the wheel, then a phone
+// turned on its side and a desktop window made narrower, what was a third of the way down the screen is still there
+async function runKeepPlace(chrome, origin) {
+  const checks = [];
+  const turned = { ...viewports[1], key: 'mobile turned', width: viewports[1].height, height: viewports[1].width };
+  const narrower = { ...viewports[0], key: 'desktop narrower', width: 1100 };
+  for (const [from, to] of [[viewports[1], turned], [viewports[0], narrower]]) {
+    const { client, close } = await openTab(chrome, from);
+    try {
+      await go(client, `${origin}/discography/`, 1_500);
+      await client.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: from.width / 2, y: from.height / 2, deltaX: 0, deltaY: Math.round(from.height * 0.9) });
+      await sleep(900);
+      // (the piece crossed by the line a third of the way down, and how far down it: that point should stay on the line)
+      const before = await evaluate(client, `(() => { const y = innerHeight * 0.35, el = document.elementFromPoint(innerWidth / 2, y); if (!el) return null; const r = el.getBoundingClientRect(); el.setAttribute('data-kept', (y - r.top) / r.height); return { scrolled: scrollY }; })()`);
+      await client.send('Emulation.setDeviceMetricsOverride', { width: to.width, height: to.height, deviceScaleFactor: to.dpr, mobile: to.mobile });
+      await sleep(900);
+      const off = await evaluate(client, `(() => { const el = document.querySelector('[data-kept]'); if (!el) return null; const r = el.getBoundingClientRect(); return r.top + +el.dataset.kept * r.height - innerHeight * 0.35; })()`);
+      const key = `${from.key} -> ${to.key}: place kept`;
+      assert(before && before.scrolled > 0, `${key}: the wheel did not scroll the page`);
+      assert(off !== null && Math.abs(off) <= 8, `${key}: what was on the reading line is ${off === null ? 'gone' : Math.round(off) + 'px off it'}`);
+      checks.push(key);
+    } finally { await close(); }
+  }
+  return checks;
+}
+
 // the language switch keeps the chapter: from the Korean about to each other language's, and from the last back
 async function runLanguageSwitch(chrome, origin) {
   const checks = [];
@@ -597,6 +623,7 @@ try {
   const functionalChecks = await runFunctionalMatrix(chrome, serverHandle.origin);
   const interactionChecks = await runInteractionSmoke(chrome, serverHandle.origin);
   interactionChecks.push(...await runLanguageSwitch(chrome, serverHandle.origin));
+  interactionChecks.push(...await runKeepPlace(chrome, serverHandle.origin));
   console.table(results.map(({ key, cold, warm, idle }) => ({
     case: key, requests: cold.requestCount, firstParty: cold.firstPartyRequestCount, googleFonts: cold.googleFontRequestCount,
     coldKB: Math.round(cold.transferBytes / 1024), warmFirstPartyKB: Math.round(warm.firstPartyTransferBytes / 1024),

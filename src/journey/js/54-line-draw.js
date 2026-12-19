@@ -23,14 +23,12 @@ function drawLine() {
   const end = atY() + screenH() >= LINE.H - 4 ? LINE.H : reach;
   const cut = Math.round(Math.min(reduce ? LINE.H : end * intro, LINE.H));
   if (cut !== LINE.cut) { LINE.cut = cut; LINE.cr.setAttribute('height', cut); onTip.forEach((f) => f(cut)); }
-  // the first ring, in the dark, is there once the line comes down to it, and its record's grooves answer it once:
-  // they come up brighter than they stay and settle (about a second), as the start's words are written out from the ring
+  // the first ring, in the dark, is there once the line comes down to it, its record's grooves with it, as the start's
+  // words are written out from the ring
   if (LINE.first) {
     if (LINE.firstAt == null && cut >= LINE.firstY) LINE.firstAt = t;
     const since = LINE.firstAt == null ? -1 : t - LINE.firstAt, settled = reduce || (introDone && since >= 0);
-    const fo = settled ? 1 : clamp(since / 300);
-    const up = clamp((since - 120) / 300), down = clamp((since - 420) / 700);
-    const groove = settled ? 0.32 : since < 0 ? 0 : 0.64 * up - 0.32 * (down * (2 - down));
+    const fo = settled ? 1 : clamp(since / 300), groove = 0.32 * fo;
     if (fo !== LINE.firstO) { LINE.firstO = fo; LINE.first.style.opacity = fo; }
     if (LINE.grooves && groove !== LINE.late) { LINE.late = groove; LINE.grooves.style.opacity = groove.toFixed(3); }
   }

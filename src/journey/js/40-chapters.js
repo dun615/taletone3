@@ -1,5 +1,6 @@
 /* ---------------- the chapters: which one is being read (the bar shows it, the address follows it), going to one, the
-   works a dozen at a time (each chapter is written in where the line reaches it: 58-written) ----------------
+   reader's place kept when the screen changes size, the works a dozen at a time (each chapter is written in where the
+   line reaches it: 58-written) ----------------
    Two lists the later parts add to: onLayout (run when the page's size or content changes: the line is drawn again)
    and onFrame (run once a frame while the page scrolls: what follows the scroll). */
 const onLayout = [], onFrame = [];
@@ -37,10 +38,49 @@ addEventListener('scroll', askFrame, { passive: true });
 let layoutT = 0, lastW = innerWidth, lastH = innerHeight;
 function relayout() { measureChapters(); onLayout.forEach((f) => f()); askFrame(); }
 const relayoutSoon = () => { clearTimeout(layoutT); layoutT = setTimeout(relayout, 120); };
+
+// the reader keeps their place when the screen changes size (a phone turned or unfolded, a window made larger): what
+// was at the reading line, a third of the way down the screen, is put back on it, in the same frame, before it is
+// drawn. (Only for the screen's own changes: what the reader opens moves what follows it.)
+const journey = $('#journey');
+let place = null, resizedAt = -1e9, seenW = innerWidth, seenH = innerHeight;
+function notePlace() {
+  // (not between the screen's change and its being taken up here: what is in view there has not been put back yet)
+  if (openDialogs.size || innerWidth !== seenW || innerHeight !== seenH) return;
+  if (scrollY < 1) { place = null; return; }
+  const y = innerHeight * 0.35; let el = null, h = Infinity;
+  for (const x of [0.5, 0.3, 0.7]) {
+    const hit = document.elementFromPoint(innerWidth * x, y);
+    if (!hit || hit === journey || !journey.contains(hit)) continue;
+    const r = hit.getBoundingClientRect();
+    if (r.height > 0 && r.height < h) { el = hit; h = r.height; }
+  }
+  const k = currentChapter(), r = el && el.getBoundingClientRect();
+  // (how far down that piece the line crossed it, so a piece drawn larger or smaller is crossed in the same place)
+  place = el ? { el, across: (y - r.top) / r.height, k, f: placeIn(k) } : { k, f: placeIn(k) };
+}
+function keepPlace() {
+  if (!place || openDialogs.size || performance.now() - resizedAt > 1000) return;
+  const laid = place.el && place.el.isConnected && place.el.getClientRects().length;
+  if (!laid) { goTo(place.k, false, place.f); return; }
+  const r = place.el.getBoundingClientRect(), d = r.top + place.across * r.height - innerHeight * 0.35;
+  if (Math.abs(d) >= 1) scrollTo({ top: scrollY + d, behavior: 'instant' });
+}
+onFrame.push(notePlace);
+
+// the screen's size, taken up by whichever comes first, the resize or the page's new size (a touch screen whose height
+// alone changes is its bars or its keyboard coming and going while the reader scrolls or types: nothing on the page
+// moves for that, and the place is left alone)
+const coarse = matchMedia('(pointer: coarse)');
+function takeSize() {
+  if (innerWidth !== seenW || (innerHeight !== seenH && !coarse.matches)) resizedAt = performance.now();
+  seenW = innerWidth; seenH = innerHeight; keepPlace();
+}
 addEventListener('resize', () => {
+  takeSize();
   if (innerWidth !== lastW || (frameWide.matches && innerHeight !== lastH)) { lastW = innerWidth; lastH = innerHeight; relayoutSoon(); }
 });
-if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe($('#journey')); }
+if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { takeSize(); const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe(journey); }
 
 // the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
 // dozen fills whole rows of the gallery, two or four across; without script every work is in it)

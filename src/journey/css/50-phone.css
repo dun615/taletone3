@@ -26,8 +26,6 @@
   :lang(zh) .jy-tagline{font-size:min(38px,calc((100vw - 95px) / 8.3))}
   .jy-dawn{height:36vh}
   .jy-break{height:36vh}
-  .jy-fg{opacity:.7}
-  .jy-fg path{stroke-width:calc(var(--w) * .6px)}
   .jy-body .jy-ct{padding-block:0 64px}
 
   /* the chapters' pieces */
