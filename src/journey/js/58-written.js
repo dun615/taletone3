@@ -32,14 +32,20 @@ function write(el, delay, now) {
     if (ring) { ring.style.setProperty('--d', `${delay}ms`); ring.classList.add('jy-on'); if (now) ring.classList.add('jy-set'); }
   }
 }
+// (a leap: the reader moved the line's end more than half a screen at once, as when the scrollbar is dragged or End
+// pressed; what it reaches then comes in together, each at its own short pace, instead of one after another. Only
+// once the visitor has done something (`looked`, 54-line-draw): a page opened at a chapter is written in as usual)
+let lastTip = 0;
 function writeTo(tip) {
+  const leap = looked && tip - lastTip > screenH() / 2;
+  lastTip = tip;
   let delay = 0;
   while (unwritten.length && unwritten[0].y <= tip) {
     const { el, y, h } = unwritten.shift();
     if (el.classList.contains('jy-on')) continue;
     const gone = reduce || y + h < atY();
     write(el, gone ? 0 : delay, gone);
-    if (!gone) delay = Math.min(delay + paceOf(el), 900);
+    if (!gone && !leap) delay = Math.min(delay + paceOf(el), 900);
   }
 }
 onTip.push(writeTo);

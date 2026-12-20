@@ -10,15 +10,23 @@
   .jy-js .jy-menu{top:100%;left:max(var(--jy-gut),env(safe-area-inset-left,0px));width:auto;border-radius:18px;transform-origin:top center}
   .jy-js .jy-menu a{padding:0 20px}
   .jy-langtog a{min-width:30px}
+  /* (with script the languages go from the bar to the foot of the list, so the lockup is never squeezed by a long
+     chapter name) */
+  .jy-js .jy-top>.jy-langtog{display:none}
+  .jy-js .jy-menulang{display:flex;gap:4px;margin:8px 20px 0;padding-top:8px;border-top:1px solid var(--tt-canvas-shade)}
+  .jy-js .jy-top .jy-menu .jy-menulang a{justify-content:center;min-width:48px;height:44px;padding:0;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow)}
+  .jy-js .jy-top .jy-menu .jy-menulang a[aria-current]{color:var(--tt-ink)}
 
   /* one column, to the right of the line */
   .jy-sec{grid-template-columns:minmax(0,1fr)}
   .jy-mg{display:none}
   .jy-ct,.jy-subt{padding-left:calc(var(--jy-lane) + var(--jy-pad))}
-  .jy-opener{min-height:60vh}
-  .jy-opener .jy-ct{padding-block:9vh 7vh}
+  /* (a chapter's opening is as tall as its name and its subtitle, not a share of the screen: on a phone the empty
+     frame above the subtitle was most of the way to the record and the form) */
+  .jy-opener{min-height:0}
+  .jy-opener .jy-ct{padding-block:7vh 3vh}
   .jy-ctl{font-size:46px}
-  .jy-subt{font-size:var(--tt-fs-body);margin-bottom:6vh}
+  .jy-subt{font-size:var(--tt-fs-body);margin-bottom:5vh}
   #home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 24vh}
   .jy-eyebrow{font-size:11px;margin-bottom:22px}
   .jy-tagline{font-size:38px}
@@ -31,7 +39,7 @@
   /* the chapters' pieces */
   .jy-facts{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:40px}
   .jy-facts dd{margin-bottom:14px}
-  .jy-step{grid-template-columns:52px minmax(0,1fr);min-height:0;padding-block:5vh}
+  .jy-step{grid-template-columns:52px minmax(0,1fr);min-height:0;padding-block:3vh}
   .jy-step-n{font-size:34px}
   .jy-case{margin-top:16px;padding-top:56px}
   .jy-case h3{margin-bottom:28px}

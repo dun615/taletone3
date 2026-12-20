@@ -6,6 +6,7 @@
     "TALETONE"
   ],
   "baseUrl": "https://taletone.net",
+  "companyAccounts": ["https://x.com/taletonemusic"],
   "pages": [
     {
       "key": "home",

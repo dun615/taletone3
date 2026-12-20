@@ -81,7 +81,12 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   // lines, would cut a word in two at the middle of the tagline; each clause is kept whole
   const clauses = (text) => (lang.key === 'zh' ? String(text).split(/(?<=，)/).map((t) => `<span class="jy-cl">${esc(t)}</span>`).join('') : esc(text));
   // a chapter's name is the page's h1 on that chapter's own address, an h2 elsewhere (the start's h1 is the tagline)
-  const title = (k, path) => { const h = route === path ? 'h1' : 'h2'; return `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`; };
+  // (a name too long for one line breaks only where the copy marks it with "|" (railBreak), never inside a word)
+  const title = (k, path) => {
+    const h = route === path ? 'h1' : 'h2', at = (c.railBreak || {})[k];
+    if (at && at.replace(/\|/g, '') !== c.rail[k]) throw new Error(`railBreak.${k} (${at}) is not the name ${c.rail[k]} with its breaks marked`);
+    return at ? `<${h} class="jy-ctl jy-ctl-kb">${at.split('|').map(esc).join('<wbr>')}</${h}>` : `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`;
+  };
   // the first words of a chapter, said as a subtitle: one sentence, or several in their order (each on a line of its
   // own on a wide screen; the copy's own breaks are kept on a phone)
   const said = (lead) => {
@@ -115,7 +120,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // ---- the chapters ----
   const start = chapter(1, 'id="home" data-ch="pro"',
     `<p class="jy-eyebrow">TALETONE MUSIC · ${esc(member.name)}</p>${route === '/' ? '<h1' : '<p'} class="jy-ctl jy-tagline">${clauses(home.tagline)}${route === '/' ? '</h1>' : '</p>'}`,
-    '', '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
+    home.what, '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
   const dawn = `<div class="jy-dawn" aria-hidden="true"><div class="jy-specks">${specks(12, 911)}</div></div>`;
 
   const about = chapter(2, 'id="intro" data-ch="tale"', title('tale', '/about/'), c.intro.hello, `<p class="jy-sub" id="jy-hello">${esc(member.tagline || '')}</p>
@@ -194,7 +199,7 @@ ${MARK_DEFS}
 <header class="jy-top jy-dark" id="jy-top">
   <a class="jy-mark" href="${href('/')}" data-go="pro" aria-label="TALETONE MUSIC · ${esc(c.home)}"><img class="jy-wm" src="${lockLine.ink}" alt=""><img class="jy-wm-on" src="${lockLine.paper}" alt=""></a>
   <button class="jy-mchap" type="button" id="jy-mchap" aria-controls="jy-menu" aria-expanded="false" aria-label="${esc(c.chapters)}">${esc(c.rail.pro)}</button>
-  <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters)}"><ol>${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol></nav>
+  <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters)}"><ol>${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol><div class="jy-menulang" role="group" aria-label="${esc(c.languages)}">${langLinks}</div></nav>
   <nav class="jy-langtog" aria-label="${esc(c.languages)}">${langLinks}</nav>
 </header>
 <svg class="jy-line" id="jy-thread" aria-hidden="true" focusable="false"><defs id="jy-defs"></defs></svg>

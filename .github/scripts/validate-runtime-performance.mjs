@@ -350,7 +350,7 @@ async function snapshot(client) {
       longTaskDuration: perf.longTaskDuration || 0,
       domNodes: document.getElementsByTagName('*').length,
       line: !!document.querySelector('#jy-thread path'),
-      chapter: (document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go || '',
+      chapter: (document.querySelector('#jy-menu a[data-go][aria-current]') || {}).dataset?.go || '',
       records: document.querySelectorAll('#jy-works li').length,
       overflow: document.documentElement.scrollWidth > innerWidth + 1,
       observerErrors: perf.errors || [],
@@ -484,7 +484,7 @@ async function runFunctionalMatrix(chrome, origin) {
         const key = `${viewport.key}/${lkey}${route}`, capture = capturePhase(client, origin);
         await go(client, `${origin}${prefix}${route}`, 1_600);
         const network = capture.finish();
-        const s = await evaluate(client, `(() => ({ lang: document.documentElement.lang, line: !!document.querySelector('#jy-thread path'), narrow: document.documentElement.clientWidth <= 760, current: (document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go || '', chip: (document.getElementById('jy-mchap') || {}).textContent || '', overflow: document.documentElement.scrollWidth > innerWidth + 1, errors: (window.__ttRuntimePerf || {}).errors || [] }))()`);
+        const s = await evaluate(client, `(() => ({ lang: document.documentElement.lang, line: !!document.querySelector('#jy-thread path'), narrow: document.documentElement.clientWidth <= 760, current: (document.querySelector('#jy-menu a[data-go][aria-current]') || {}).dataset?.go || '', chip: (document.getElementById('jy-mchap') || {}).textContent || '', overflow: document.documentElement.scrollWidth > innerWidth + 1, errors: (window.__ttRuntimePerf || {}).errors || [] }))()`);
         assert(s.lang === htmlLang, `${key}: html lang ${s.lang} != ${htmlLang}`);
         assert(s.line, `${key}: the line was not drawn`);
         assert(s.current === chapter, `${key}: opened on chapter ${s.current}, expected ${chapter}`);
@@ -556,7 +556,7 @@ async function runInteractionSmoke(chrome, origin) {
       // (to the end at once, then back to the start a little at a time, so the line is drawn and undrawn frame by frame)
       await evaluate(client, `scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })`);
       await sleep(1_800);
-      const atEnd = await evaluate(client, `(document.querySelector('#jy-menu a[aria-current]') || {}).dataset?.go === 'epi'`);
+      const atEnd = await evaluate(client, `(document.querySelector('#jy-menu a[data-go][aria-current]') || {}).dataset?.go === 'epi'`);
       // at the foot the line has come all the way down and the last chapter is written in
       const foot = await evaluate(client, `(() => { const t = document.getElementById('jy-thread'), c = document.querySelector('#jy-reveal rect'); const de = document.documentElement, page = de.getBoundingClientRect().height / (parseFloat(getComputedStyle(de).zoom) || 1); return { page: Math.round(page), h: t ? +t.getAttribute('height') : 0, cut: c ? +c.getAttribute('height') : 0, waiting: document.querySelectorAll('#contact .jy-ctl:not(.jy-on), #contact .jy-form:not(.jy-on)').length }; })()`);
       assert(Math.abs(foot.h - foot.page) < 4, `${viewport.key}: the line is ${foot.h} long on a page ${foot.page} long`);

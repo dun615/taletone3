@@ -1,4 +1,4 @@
-/* ---------------- dialogs: focus stays inside, Esc closes, focus returns ---------------- */
+/* ---------------- dialogs: focus stays inside, Esc or Back closes, focus returns ---------------- */
 // (what a dialog makes inert while it is open: the bar, the journey and its line, the footer, the skip link)
 const outside = () => [$('.jy-top'), $('#journey'), $('.jy-foot'), $('.jy-skip')].filter(Boolean);
 function trap(box, closeFn) {
@@ -21,7 +21,27 @@ function holdPage(name, on) {
   html.classList.toggle('jy-held', openDialogs.size > 0);
 }
 // the address bar says what is open (a work's page, the profile), so the link a visitor copies opens the same thing
-const setUrl = (path) => { try { history.replaceState(null, '', path); } catch (_) {} };
+// (the entry keeps its state: it counts the dialogs open over it, below)
+const setUrl = (path) => { try { history.replaceState(history.state, '', path); } catch (_) {} };
+// Back closes what is open: a dialog opened (a work, the profile, the shelf) adds one entry to the history, so a
+// phone's Back closes it instead of leaving the site; closed another way (its button, Esc, a link in it), the page
+// goes back over that entry itself. Each entry says how many dialogs were open over it (ttLayers).
+const layers = [];
+function layerOpen(name, closeFn) {
+  if (layers.some((l) => l.name === name)) return;
+  layers.push({ name, closeFn });
+  try { history.pushState({ ttLayers: layers.length }, '', location.href); } catch (_) {}
+}
+function layerShut(name) {
+  const i = layers.findIndex((l) => l.name === name);
+  if (i < 0) return;
+  layers.splice(i, 1);
+  try { history.back(); } catch (_) {}
+}
+addEventListener('popstate', (e) => {
+  const keep = (e.state && e.state.ttLayers) || 0;
+  while (layers.length > keep) layers.pop().closeFn();
+});
 const TITLE0 = document.title;
 // a button that copies a link and says so for a moment
 function copyButton(btn, urlOf) {
