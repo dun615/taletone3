@@ -480,7 +480,7 @@
           "nameLabel": "이름 / 소속",
           "contactLabel": "연락받을 이메일 (필수)",
           "projectLabel": "프로젝트 한 줄 소개 (필수)",
-          "projectPlaceholder": "예: 버추얼 데뷔곡, 게임 캐릭터송",
+          "projectPlaceholder": "예: 버추얼 데뷔곡, 캐릭터송",
           "songLabel": "필요한 노래",
           "songOptions": [
             "오리지널송",
@@ -503,7 +503,7 @@
           "nameLabel": "Name / Organization",
           "contactLabel": "Reply email (required)",
           "projectLabel": "Your project in one line (required)",
-          "projectPlaceholder": "e.g. a virtual artist's debut song, a game character song",
+          "projectPlaceholder": "e.g. a VTuber debut song",
           "songLabel": "Songs you need",
           "songOptions": [
             "Original song",
@@ -516,8 +516,8 @@
           "scheduleLabel": "Timeline / release date (optional)",
           "messageLabel": "Anything else to share (optional)",
           "mailNote": "Please include your email and a line about your project. Budget and timing can be undecided. We'll reply to the email you leave.",
-          "budgetPlaceholder": "Range / to discuss / undecided",
-          "schedulePlaceholder": "Release target / undecided"
+          "budgetPlaceholder": "Range / to discuss / TBD",
+          "schedulePlaceholder": "Release target / TBD"
         }
       },
       "jp": {
@@ -526,7 +526,7 @@
           "nameLabel": "お名前 / ご所属",
           "contactLabel": "メールアドレス（必須）",
           "projectLabel": "プロジェクトの概要（必須）",
-          "projectPlaceholder": "例：バーチャルアーティストのデビュー曲、ゲームのキャラクターソング",
+          "projectPlaceholder": "例：VTuberのデビュー曲",
           "songLabel": "ご希望の楽曲",
           "songOptions": [
             "オリジナルソング",
@@ -549,7 +549,7 @@
           "nameLabel": "姓名 / 所属",
           "contactLabel": "回复邮箱（必填）",
           "projectLabel": "一句话介绍项目（必填）",
-          "projectPlaceholder": "例：虚拟艺人出道曲、游戏角色歌",
+          "projectPlaceholder": "例：虚拟艺人出道曲",
           "songLabel": "需要的歌曲",
           "songOptions": [
             "原创歌曲",
@@ -574,7 +574,7 @@
       "nameLabel": "이름 / 소속",
       "contactLabel": "연락받을 이메일 (필수)",
       "projectLabel": "프로젝트 한 줄 소개 (필수)",
-      "projectPlaceholder": "예: 버추얼 데뷔곡, 게임 캐릭터송",
+      "projectPlaceholder": "예: 버추얼 데뷔곡, 캐릭터송",
       "songLabel": "필요한 노래",
       "songOptions": [
         "오리지널송",

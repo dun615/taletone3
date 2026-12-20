@@ -52,7 +52,9 @@
   .jy-wk.pin .jy-wtx{padding:16px 18px}
   .jy-wk.pin .jy-wt{font-size:var(--tt-fs-title)}
   .jy-pl{font-size:11px;margin-bottom:6px}
-  .jy-form{padding:24px 20px;border-radius:20px}
+  /* (the form and its fields a little narrower inside, so each field's example is whole on a 360px phone) */
+  .jy-form{padding:24px 16px;border-radius:20px}
+  .jy-field input,.jy-field textarea{padding-inline:12px}
   .jy-row2{grid-template-columns:minmax(0,1fr)}
   .jy-foot{padding-block:48px 120px}
   .jy-foot .jy-ct{grid-template-columns:minmax(0,1fr);gap:24px}
