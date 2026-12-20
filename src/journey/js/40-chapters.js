@@ -83,7 +83,7 @@ addEventListener('resize', () => {
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { takeSize(); const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe(journey); }
 
 // the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
-// dozen fills whole rows of the gallery, two or four across; without script every work is in it)
+// dozen fills whole rows of the gallery, three or four across; without script every work is in it)
 const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
 let worksShown = 15;
 function showWorks() {

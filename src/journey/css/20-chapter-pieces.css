@@ -58,7 +58,8 @@
 html:not(.jy-js) button.jy-tab{display:none}
 .jy-gal{container-type:inline-size}
 .jy-works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-@container (max-width:519px){.jy-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}}
+/* (three across on a phone: two across made the record most of the way from the featured three to the inquiry) */
+@container (max-width:519px){.jy-works{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}}
 .jy-wk{min-width:0}
 .jy-wk.pin{grid-column:span 2;grid-row:span 2}
 /* the featured three as one group: on a wider gallery in its flow as if not grouped; on a phone one row swiped across,
