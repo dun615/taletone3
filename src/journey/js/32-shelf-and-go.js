@@ -54,7 +54,7 @@ function openShelf(key, from) {
   shelfG = g; shelfShown = 12; shelfRoles.clear(); if (!was) shelfReturn = from || document.activeElement;
   $('#jy-shelf-h').textContent = COPY.tabs[key]; $('#jy-shelf-n').textContent = g.note;
   renderShelf(); shelf.hidden = false; shelf.scrollTop = 0; requestAnimationFrame(() => shelf.classList.add('open'));
-  if (!was) { outside().forEach((el) => { el.inert = true; }); holdPage('shelf', true); }
+  if (!was) { outside().forEach((el) => { el.inert = true; }); holdPage('shelf', true); layerOpen('shelf', closeShelf); }
   $('#jy-shelf-x').focus({ preventScroll: true });
 }
 function closeShelf() {
@@ -63,6 +63,7 @@ function closeShelf() {
   shelf.classList.remove('open'); shelf.hidden = true; shelfG = null;
   outside().forEach((el) => { el.inert = false; }); holdPage('shelf', false);
   if (shelfReturn && shelfReturn.focus) shelfReturn.focus({ preventScroll: true });
+  layerShut('shelf');
 }
 $$('[data-shelf]').forEach((b) => b.addEventListener('click', () => openShelf(b.dataset.shelf, b)));
 // (the plain lists of the same work are for a page without script; with the shelf they are never shown, so they go)

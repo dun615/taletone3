@@ -19,6 +19,8 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:calc(12 * var(--jy-vh)) calc(10 * var(--jy-vh))}
 .jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7 * var(--jy-fw),120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
+/* a long name breaks only where its copy marks it (<wbr>, railBreak), not inside a word */
+.jy-ctl-kb{word-break:keep-all}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
 .jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),14 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}

@@ -1741,6 +1741,7 @@
           "record": "Discography",
           "epi": "Contact"
         },
+        "railBreak": {},
         "profileOpen": "View profile",
         "copyLink": "Copy link",
         "copied": "Copied",
@@ -1827,6 +1828,9 @@
           "tone": "アプローチ",
           "record": "ディスコグラフィー",
           "epi": "お問い合わせ"
+        },
+        "railBreak": {
+          "record": "ディスコ|グラフィー"
         },
         "profileOpen": "プロフィールを見る",
         "copyLink": "リンクをコピー",
@@ -1915,6 +1919,7 @@
           "record": "作品目录",
           "epi": "咨询"
         },
+        "railBreak": {},
         "profileOpen": "查看简介",
         "copyLink": "复制链接",
         "copied": "已复制",
@@ -1933,6 +1938,7 @@
       "record": "디스코그래피",
       "epi": "문의"
     },
+    "railBreak": {},
     "profileOpen": "프로필 보기",
     "copyLink": "링크 복사",
     "copied": "복사했습니다",

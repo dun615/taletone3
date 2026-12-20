@@ -41,6 +41,7 @@ function openStory(slug, from, track) {
   if (!w) return;
   storyWork = w; storyReturn = from || document.activeElement;
   if (story.hidden) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
+  layerOpen('story', closeStory);
   setUrl(workUrl(w)); document.title = `${w.title} · TALETONE MUSIC`;
   story.dataset.slug = w.slug;
   stageQuiet(); shown.track = track != null && w.tracks && w.tracks[track] ? +track : w.titleTrack || 0; shown.lang = null;
@@ -105,6 +106,7 @@ function closeStory() {
   if (storyReturn && storyReturn.focus) storyReturn.focus({ preventScroll: true });
   storyWork = null;
   if (storyUrl != null) { setUrl(storyUrl); storyUrl = null; } document.title = TITLE0;
+  layerShut('story');
 }
 $('#jy-s-close').addEventListener('click', closeStory);
 story.addEventListener('click', (e) => { if (e.target === story) closeStory(); });

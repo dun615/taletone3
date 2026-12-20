@@ -118,8 +118,6 @@
 .jy-acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .jy-acts .jy-btn{height:44px;padding:0 16px;font-size:var(--tt-fs-ui);text-decoration:none}
 .jy-share.done{border-color:var(--tt-ink)}
-/* an outgoing link's arrow, drawn (no arrow characters in the words) */
-.jy-out{display:inline-block;vertical-align:.05em;margin-left:2px}
 
 /* the shelf: the other work (Sound Engineering, ETC) as cards, over the page */
 .jy-shelf:not([hidden]){display:block;position:fixed;inset:0;z-index:75;overflow:auto;overscroll-behavior:contain;background:var(--tt-canvas);padding:calc(76px + env(safe-area-inset-top,0px)) calc(var(--jy-side) + max(24px,5 * var(--jy-fw))) 60px;opacity:0;transition:opacity .3s}

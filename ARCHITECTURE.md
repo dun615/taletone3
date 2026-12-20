@@ -63,29 +63,31 @@ builds them; locally, `npm run build`.
 All parts share one scope: a name declared in one is visible in the later ones, and two parts may not declare
 the same name (the build's syntax check fails). Numbers leave room to insert a part.
 
+Each part says what it does in its first lines, and the details are in its comments; this is the map.
+
 | Part | What it does |
 |---|---|
-| `00-base` | The data the page carries, the five chapters (`CHAPTERS`, `ROUTE_OF`), the frame's scale (`Z`, `frameScale`), helpers (`narrowNow`, `rectOf`, `atY`, `screenH`, `topOf`, `clamp`, `lerp`). |
-| `10-sound` | One sound at a time (a video playing in place, an audio element playing; a hidden page is quiet), and a YouTube video turned into its player in place (`embed`, `unEmbed`). The site plays videos; only a work with no video at all has its own sound. |
-| `14-dialogs` | Focus stays inside a dialog; Esc closes; focus returns. While a dialog is open the page under it is inert (`outside()`) and holds still (`holdPage`, `html.jy-held`). |
-| `20-detail` | A work opened (the story dialog): its video on the stage, as wide as the dialog, then the work and its facts on the left, its credits and covers on the right. A language version chosen changes the video and the credits; an album's tracks are rows (cover, number, title, a play mark), and one chosen plays on the stage with its credits. Any `a[data-open]` opens it; the link stays a real link to `/discography/?work=slug`. |
-| `22-stage` | The detail's 16:9 stage: the chosen video's still with a play button that turns it into the player (another video chosen while one plays plays at once); a work with no video, its cover and the same button for its own sound, with a line along the foot for how far it has played. |
-| `24-profile` | The profile: a sheet from the side with script (`/about/?profile` while open), a section at the end of the page without it. |
-| `26-chapter-menu` | The bar: the five chapters (a row on a wide screen; on a phone a list opened from the chapter's name), and the language switch, which hands the next page the chapter and the place in it (`tt_at`; 90-start takes it up). |
-| `30-inquiry` | The form (the design system's FormField): checks with the error under its field, sending (Web3Forms), the result in one sentence; once sent, N4ML's line goes on to it (`tieLine`, 56). |
-| `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page, opened from the line above the record's gallery (the plain lists under the record are for a page without script); `go()`, moving to a chapter from any link. |
-| `40-chapters` | Which chapter is being read (the bar shows it, the address follows it), going to one (`goTo`), keys 1 to 5. The reader's place kept when the screen changes size (a phone turned or unfolded, a window resized; not a touch screen's bars or keyboard): what was a third of the way down the screen is put back there before it is drawn. The works shown a dozen at a time (the featured three and twelve: whole rows two or four across). Two lists the later parts add to: `onLayout` (the page's size or content changed) and `onFrame` (once a frame while scrolling). |
-| `42-film` | The night the page opens in and its daybreak (`#jy-ground`), the bar dark over the night, the film over everything (a lens edge, a dark edge, a still grain made once). Nothing in it moves by itself: only how far the night has turned to paper follows the reader. |
-| `44-covers` | Each cover's colour (`onColour`): it colours its work's line, and the case's cover casts its shadow in it. |
-| `45-cover-files` | A square's cover file: the small one (w320, or w640 on a double-density screen, by `srcset`) while the square is drawn no larger than it holds; once the frame's scale draws it larger, its full cover (`data-full`, set by the page, and by `46-album` for tracks). |
-| `46-album` | An album in the record: the arrow at the right edge of its square (`.jy-albtn`) runs its tracks on into the gallery right after it, each a square of its own cover that opens the album's detail on that track (`openStory(slug, from, track)`). N4ML's line goes once round the album and its tracks along the gaps between the squares, on a band of paper so it shows on any cover, in the album's colour (52-line, drawn by 54-line-draw). One album is open at a time. Its track covers are fetched once its square comes within 600px of the screen (or its arrow is pointed at or focused), so the tracks come with their covers. |
-| `47-featured` | The featured three on a phone: one row swiped across, a card and the edge of the next in view (the group `.jy-pins` from the page; on a wider gallery it lays out as if not grouped), its dots following the card in view. |
-| `50-pencil` | The hand: every line is drawn in pencil out of geometry alone (no filter): strokes laid in overlapping pieces that drift and tremble a little, rings sketched round; `strand()` for a line that meets N4ML's and goes on. |
-| `52-line` | Where N4ML's line runs (`buildLine`): down the lane left of the words, by each chapter's number (a ring), through the approach's three steps, round the case's cover, to the first square of each row of the record's gallery (the others' lines would run under their neighbours), where a work's line meets it in its cover's colour (an open album's tracks get the ring of 46-album instead), to its curled end at the inquiry. Drawn again only when the width or the page's height changes or more works are shown. |
-| `54-line-draw` | The line shown as it is reached (`drawLine`): it comes down by itself from the first frame, quick at first (the first ring and its record's grooves at once, the start's words written out from the ring), then its end goes with the reader a little above the foot of the screen (on the first screen all the way down, so a page opened at a chapter is whole before it is scrolled); the works' lines are drawn as it reaches them. Where its end has come to is handed on (`onTip`). |
-| `56-line-tie` | The line at the inquiry once a story is sent (`tieLine`, `untieLine`): its curled end runs on down the margin to the sentence that says so and goes once round it, taking on the CD light as the loop closes; drawn again with the line, taken away by "listen again from the start". |
-| `58-written` | Each chapter written in where the line's end reaches it, in reading order: the light at the frame's edge, the ring and the chapter's name, the subtitle, then what the chapter holds at its own pace (the introduction line after line, the steps with their lines, the case in its order, the covers along a row, the letter a sentence at a time, the form). What it passed out of sight is simply there; what a leap of the reader's (more than half a screen at once: the scrollbar dragged, End) reaches comes in together; once written it stays; the keyboard's focus writes a piece at once. The list of pieces is also in `40-line-and-film.css`, which keeps them waiting from the first paint (and shows them after 4s if the script never runs). |
-| `90-start` | Where the visitor came in: the chapter of the address, `?work=`, `?profile`, or the place the other language's page was at. |
+| `00-base` | The page's data, the five chapters (`CHAPTERS`, `ROUTE_OF`), the frame's scale (`Z`, `frameScale`) and the helpers in page units (`rectOf`, `atY`, `screenH`, `topOf`). |
+| `10-sound` | One sound at a time; a YouTube video turned into its player in place (`embed`, `unEmbed`). |
+| `14-dialogs` | Focus stays inside a dialog, Esc or Back closes it (`layerOpen`, `layerShut`), the page under it is inert and holds still (`holdPage`); the address says what is open (`setUrl`). |
+| `20-detail` | A work opened (`openStory`): its stage, facts, credits, language versions, tracks and covers; any `a[data-open]` opens it and stays a real link to `/discography/?work=slug`. |
+| `22-stage` | The detail's 16:9 stage: a still and a play button that becomes the player; a work with no video plays its own sound. |
+| `24-profile` | The profile: a sheet from the side (`/about/?profile`), a section at the end of the page without script. |
+| `26-chapter-menu` | The bar: the chapters (a row, or a list from the chapter chip) and the language switch, which hands the next page its place (`tt_at`). |
+| `30-inquiry` | The form (Web3Forms): errors under their fields, the result in one sentence, then the line goes on to it (`tieLine`). |
+| `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page; `go()`, moving to a chapter from any link. |
+| `40-chapters` | Which chapter is read (the bar and the address follow it), `goTo`, the reader's place kept when the screen changes size, the works a dozen at a time; the lists `onLayout` and `onFrame`. |
+| `42-film` | The night and its daybreak (`#jy-ground`), the lens edge, the dark edge and the grain; only how far the night has turned follows the reader. |
+| `44-covers` | Each cover's colour (`onColour`) for its work's line and the case's shadow. |
+| `45-cover-files` | Which cover file a square shows (320px, 640px, or the full one once the frame's scale draws it larger). |
+| `46-album` | An album's tracks run on into the gallery from the arrow on its square, N4ML's line once round them; one album open at a time. |
+| `47-featured` | The featured three on a phone: one row swiped across, its dots following the card in view. |
+| `50-pencil` | The hand: every line drawn in pencil from geometry alone; `strand()` for a line that meets N4ML's and goes on. |
+| `52-line` | Where N4ML's line runs (`buildLine`), from the start to its curled end at the inquiry. |
+| `54-line-draw` | The line shown as it is reached (`drawLine`), its end handed on (`onTip`). |
+| `56-line-tie` | The line at the inquiry once a story is sent (`tieLine`, `untieLine`). |
+| `58-written` | Each chapter written in where the line's end reaches it; the list of pieces is also in `40-line-and-film.css`. |
+| `90-start` | Where the visitor came in: the address's chapter, `?work=`, `?profile`, or the other language's place. |
 
 ## The styles, part by part (`src/journey/css/`)
 

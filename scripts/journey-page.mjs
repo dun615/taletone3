@@ -81,7 +81,12 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
   // lines, would cut a word in two at the middle of the tagline; each clause is kept whole
   const clauses = (text) => (lang.key === 'zh' ? String(text).split(/(?<=，)/).map((t) => `<span class="jy-cl">${esc(t)}</span>`).join('') : esc(text));
   // a chapter's name is the page's h1 on that chapter's own address, an h2 elsewhere (the start's h1 is the tagline)
-  const title = (k, path) => { const h = route === path ? 'h1' : 'h2'; return `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`; };
+  // (a name too long for one line breaks only where the copy marks it with "|" (railBreak), never inside a word)
+  const title = (k, path) => {
+    const h = route === path ? 'h1' : 'h2', at = (c.railBreak || {})[k];
+    if (at && at.replace(/\|/g, '') !== c.rail[k]) throw new Error(`railBreak.${k} (${at}) is not the name ${c.rail[k]} with its breaks marked`);
+    return at ? `<${h} class="jy-ctl jy-ctl-kb">${at.split('|').map(esc).join('<wbr>')}</${h}>` : `<${h} class="jy-ctl">${esc(c.rail[k])}</${h}>`;
+  };
   // the first words of a chapter, said as a subtitle: one sentence, or several in their order (each on a line of its
   // own on a wide screen; the copy's own breaks are kept on a phone)
   const said = (lead) => {
