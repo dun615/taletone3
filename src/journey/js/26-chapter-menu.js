@@ -1,5 +1,5 @@
 /* ---------------- the bar: the five chapters (a row on wide screens; on a phone a list from the chapter chip) and the
-   languages ---------------- */
+   languages (on a phone at the foot of that list, so the lockup keeps its width) ---------------- */
 const chipBtn = $('#jy-mchap'), menu = $('#jy-menu');
 function setMenu(open) { chipBtn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open); }
 chipBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
@@ -16,7 +16,7 @@ $$('[data-profile]').forEach((b) => b.addEventListener('click', (e) => { if (!pl
 // Another language keeps the visitor where they are: the same chapter's address in that language, the work or the
 // profile that is open (its ?work= or ?profile), and the very place in the chapter (handed over for the next page to
 // take up: 90-start)
-$$('.jy-langtog a').forEach((a) => a.addEventListener('click', (e) => {
+$$('.jy-langtog a, .jy-menulang a').forEach((a) => a.addEventListener('click', (e) => {
   if (a.hasAttribute('aria-current')) { e.preventDefault(); return; }
   if (!plainClick(e)) return;
   // (each link carries its language's own beginning of the address: '' for Korean, '/en', '/ja', '/zh')

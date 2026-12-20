@@ -73,7 +73,7 @@ Each part says what it does in its first lines, and the details are in its comme
 | `20-detail` | A work opened (`openStory`): its stage, facts, credits, language versions, tracks and covers; any `a[data-open]` opens it and stays a real link to `/discography/?work=slug`. |
 | `22-stage` | The detail's 16:9 stage: a still and a play button that becomes the player; a work with no video plays its own sound. |
 | `24-profile` | The profile: a sheet from the side (`/about/?profile`), a section at the end of the page without script. |
-| `26-chapter-menu` | The bar: the chapters (a row, or a list from the chapter chip) and the language switch, which hands the next page its place (`tt_at`). |
+| `26-chapter-menu` | The bar: the chapters (a row, or a list from the chapter chip) and the language switch (on a phone at the foot of that list), which hands the next page its place (`tt_at`). |
 | `30-inquiry` | The form (Web3Forms): errors under their fields, the result in one sentence, then the line goes on to it (`tieLine`). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page; `go()`, moving to a chapter from any link. |
 | `40-chapters` | Which chapter is read (the bar and the address follow it), `goTo`, the reader's place kept when the screen changes size, the works a dozen at a time; the lists `onLayout` and `onFrame`. |

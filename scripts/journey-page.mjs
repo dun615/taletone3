@@ -199,7 +199,7 @@ ${MARK_DEFS}
 <header class="jy-top jy-dark" id="jy-top">
   <a class="jy-mark" href="${href('/')}" data-go="pro" aria-label="TALETONE MUSIC · ${esc(c.home)}"><img class="jy-wm" src="${lockLine.ink}" alt=""><img class="jy-wm-on" src="${lockLine.paper}" alt=""></a>
   <button class="jy-mchap" type="button" id="jy-mchap" aria-controls="jy-menu" aria-expanded="false" aria-label="${esc(c.chapters)}">${esc(c.rail.pro)}</button>
-  <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters)}"><ol>${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol></nav>
+  <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters)}"><ol>${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol><div class="jy-menulang" role="group" aria-label="${esc(c.languages)}">${langLinks}</div></nav>
   <nav class="jy-langtog" aria-label="${esc(c.languages)}">${langLinks}</nav>
 </header>
 <svg class="jy-line" id="jy-thread" aria-hidden="true" focusable="false"><defs id="jy-defs"></defs></svg>

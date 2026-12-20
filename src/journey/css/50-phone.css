@@ -10,6 +10,12 @@
   .jy-js .jy-menu{top:100%;left:max(var(--jy-gut),env(safe-area-inset-left,0px));width:auto;border-radius:18px;transform-origin:top center}
   .jy-js .jy-menu a{padding:0 20px}
   .jy-langtog a{min-width:30px}
+  /* (with script the languages go from the bar to the foot of the list, so the lockup is never squeezed by a long
+     chapter name) */
+  .jy-js .jy-top>.jy-langtog{display:none}
+  .jy-js .jy-menulang{display:flex;gap:4px;margin:8px 20px 0;padding-top:8px;border-top:1px solid var(--tt-canvas-shade)}
+  .jy-js .jy-top .jy-menu .jy-menulang a{justify-content:center;min-width:48px;height:44px;padding:0;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow)}
+  .jy-js .jy-top .jy-menu .jy-menulang a[aria-current]{color:var(--tt-ink)}
 
   /* one column, to the right of the line */
   .jy-sec{grid-template-columns:minmax(0,1fr)}
