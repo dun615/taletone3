@@ -120,7 +120,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // ---- the chapters ----
   const start = chapter(1, 'id="home" data-ch="pro"',
     `<p class="jy-eyebrow">TALETONE MUSIC · ${esc(member.name)}</p>${route === '/' ? '<h1' : '<p'} class="jy-ctl jy-tagline">${clauses(home.tagline)}${route === '/' ? '</h1>' : '</p>'}`,
-    '', '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
+    home.what, '', `<div class="jy-specks" aria-hidden="true">${specks(16, 7)}</div>`);
   const dawn = `<div class="jy-dawn" aria-hidden="true"><div class="jy-specks">${specks(12, 911)}</div></div>`;
 
   const about = chapter(2, 'id="intro" data-ch="tale"', title('tale', '/about/'), c.intro.hello, `<p class="jy-sub" id="jy-hello">${esc(member.tagline || '')}</p>

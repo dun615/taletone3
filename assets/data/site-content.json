@@ -114,18 +114,38 @@
   ],
   "home": {
     "tagline": "우리의 이야기가 음악이 되는 곳",
+    "what": [
+      "스토리 기반 IP 음악제작 전문 프로덕션.",
+      "게임·버추얼·애니메이션"
+    ],
     "translations": {
       "en": {
-        "tagline": "Where our story becomes music."
+        "tagline": "Where our story becomes music.",
+        "what": [
+          "A production house for story-driven IP music.",
+          "Games · VTubers · Animation"
+        ]
       },
       "jp": {
-        "tagline": "私たちの物語が、音楽になる場所。"
+        "tagline": "私たちの物語が、音楽になる場所。",
+        "what": [
+          "ストーリーベースのIP音楽制作専門プロダクション。",
+          "ゲーム・VTuber・アニメ"
+        ]
       },
       "kr": {
-        "tagline": "우리의 이야기가 음악이 되는 곳"
+        "tagline": "우리의 이야기가 음악이 되는 곳",
+        "what": [
+          "스토리 기반 IP 음악제작 전문 프로덕션.",
+          "게임·버추얼·애니메이션"
+        ]
       },
       "zh": {
-        "tagline": "我们的故事，成为音乐的地方。"
+        "tagline": "我们的故事，成为音乐的地方。",
+        "what": [
+          "以故事为基础的IP音乐专业制作公司。",
+          "游戏 · VTuber · 动画"
+        ]
       }
     }
   },
