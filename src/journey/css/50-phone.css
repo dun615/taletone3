@@ -21,10 +21,12 @@
   .jy-sec{grid-template-columns:minmax(0,1fr)}
   .jy-mg{display:none}
   .jy-ct,.jy-subt{padding-left:calc(var(--jy-lane) + var(--jy-pad))}
-  .jy-opener{min-height:60vh}
-  .jy-opener .jy-ct{padding-block:9vh 7vh}
+  /* (a chapter's opening is as tall as its name and its subtitle, not a share of the screen: on a phone the empty
+     frame above the subtitle was most of the way to the record and the form) */
+  .jy-opener{min-height:0}
+  .jy-opener .jy-ct{padding-block:7vh 3vh}
   .jy-ctl{font-size:46px}
-  .jy-subt{font-size:var(--tt-fs-body);margin-bottom:6vh}
+  .jy-subt{font-size:var(--tt-fs-body);margin-bottom:5vh}
   #home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + 6vh) 24vh}
   .jy-eyebrow{font-size:11px;margin-bottom:22px}
   .jy-tagline{font-size:38px}
@@ -37,7 +39,7 @@
   /* the chapters' pieces */
   .jy-facts{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:40px}
   .jy-facts dd{margin-bottom:14px}
-  .jy-step{grid-template-columns:52px minmax(0,1fr);min-height:0;padding-block:5vh}
+  .jy-step{grid-template-columns:52px minmax(0,1fr);min-height:0;padding-block:3vh}
   .jy-step-n{font-size:34px}
   .jy-case{margin-top:16px;padding-top:56px}
   .jy-case h3{margin-bottom:28px}
