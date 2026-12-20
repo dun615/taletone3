@@ -460,7 +460,7 @@
           "nameLabel": "이름 / 소속",
           "contactLabel": "연락받을 이메일 (필수)",
           "projectLabel": "프로젝트 한 줄 소개 (필수)",
-          "projectPlaceholder": "예: 버추얼 아티스트 데뷔곡, 게임 캐릭터송",
+          "projectPlaceholder": "예: 버추얼 데뷔곡, 게임 캐릭터송",
           "songLabel": "필요한 노래",
           "songOptions": [
             "오리지널송",
@@ -554,7 +554,7 @@
       "nameLabel": "이름 / 소속",
       "contactLabel": "연락받을 이메일 (필수)",
       "projectLabel": "프로젝트 한 줄 소개 (필수)",
-      "projectPlaceholder": "예: 버추얼 아티스트 데뷔곡, 게임 캐릭터송",
+      "projectPlaceholder": "예: 버추얼 데뷔곡, 게임 캐릭터송",
       "songLabel": "필요한 노래",
       "songOptions": [
         "오리지널송",

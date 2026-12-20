@@ -22,7 +22,8 @@ import { renderLinkPage } from './link-page.mjs';
 import { FOUNDED } from './works-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// the business card's links (links.json): the company's YouTube channel and N4ML's X account name them for search (sameAs)
+// for search (sameAs): the company's YouTube channel (the business card's link, links.json) and its own accounts
+// (companyAccounts, seo-content.json) name the company; N4ML's Instagram and X (the card's) name the producer
 const cardLink = (icon) => JSON.parse(readFileSync(path.join(root, 'assets/data/links.json'), 'utf8')).links.find((l) => l.icon === icon)?.url;
 const check = process.argv.includes('--check');
 const listOnly = process.argv.includes('--list');
@@ -70,7 +71,7 @@ function jsonLd(page, lang) {
     description: home.description,
     foundingDate: FOUNDED.replace(/\./g, '-'),
     founder: { '@id': `${rootUrl}#producer` },
-    sameAs: [cardLink('youtube')].filter(Boolean),
+    sameAs: [cardLink('youtube'), ...(seo.companyAccounts || [])].filter(Boolean),
   };
   // the person: N4ML (the producer's own name), who founded the company; works before it are his own
   const m0 = site.members[0] ? merge(site.members[0], lang.key) : null;

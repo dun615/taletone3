@@ -101,9 +101,14 @@
 .jy-cov.noimg img{visibility:hidden}
 .jy-s-yt{margin:6px 0 0;font-size:var(--tt-fs-ui)}
 .jy-s-yt a{display:inline-flex;align-items:center;gap:4px;min-height:44px;text-underline-offset:3px}
-.jy-story .jy-x{z-index:5;background:var(--tt-canvas);border:1px solid var(--tt-ink)}
+/* the close button: outside the dialog at its top right, clear of the player's own controls (the story keeps room
+   for it at the sides); where the dialog fills the screen's width, in a row of its own over the video */
+.jy-story{padding-inline:72px}
+.jy-story .jy-x{z-index:5;top:-1px;right:-59px;background:var(--tt-canvas);border:1px solid var(--tt-ink)}
 /* a phone, or a tablet held upright: the dialog fills the screen, the words in one column under the video */
 @media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+  .jy-story{padding-inline:16px}
+  .jy-story .jy-x{position:static;flex:none;align-self:flex-end;margin:0 0 6px}
   .jy-box{width:100%}
   .jy-info{grid-template-columns:minmax(0,1fr);padding:22px 20px 26px}
   .jy-s-side>.jy-s-cr:first-child .jy-s-crh{margin-top:24px}
