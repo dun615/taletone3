@@ -7,6 +7,7 @@
   /* the bar (its five already folded into one button, 00-base): smaller, the list as wide as the screen */
   .jy-mark img{height:15px}
   .jy-mchap{height:36px;padding:0 14px;font-size:var(--tt-fs-caption)}
+  .jy-js .jy-mmail{width:36px;height:36px}
   .jy-js .jy-menu{top:100%;left:max(var(--jy-gut),env(safe-area-inset-left,0px));width:auto;border-radius:18px;transform-origin:top center}
   .jy-js .jy-menu a{padding:0 20px}
   .jy-langtog a{min-width:30px}
@@ -52,7 +53,9 @@
   .jy-wk.pin .jy-wtx{padding:16px 18px}
   .jy-wk.pin .jy-wt{font-size:var(--tt-fs-title)}
   .jy-pl{font-size:11px;margin-bottom:6px}
-  .jy-form{padding:24px 20px;border-radius:20px}
+  /* (the form and its fields a little narrower inside, so each field's example is whole on a 360px phone) */
+  .jy-form{padding:24px 16px;border-radius:20px}
+  .jy-field input,.jy-field textarea{padding-inline:12px}
   .jy-row2{grid-template-columns:minmax(0,1fr)}
   .jy-foot{padding-block:48px 120px}
   .jy-foot .jy-ct{grid-template-columns:minmax(0,1fr);gap:24px}

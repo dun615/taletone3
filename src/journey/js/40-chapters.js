@@ -23,10 +23,21 @@ function syncChapter() {
   readingNow = k;
   navLinks.forEach((a) => { if (a.dataset.go === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   chipBtn.textContent = COPY.rail[k];
+  fitMail();
   // (while a work, the profile or the shelf is open, the address is theirs)
   if (followUrl && !openDialogs.size && location.pathname !== BASE + ROUTE_OF[k]) setUrl(BASE + ROUTE_OF[k]);
 }
 onFrame.push(syncChapter);
+// the inquiry's own round button beside the chip (a tablet, a phone): one tap to the form from anywhere; not while
+// the inquiry is being read, nor where it does not fit beside the lockup and the chip (a long chapter name on a
+// narrow phone): there the chip's list still has it
+const mailBtn = $('#jy-mmail'), mailBar = $('#jy-top');
+function fitMail() {
+  if (!mailBtn) return;
+  mailBtn.hidden = readingNow === 'epi';
+  if (!mailBtn.hidden && mailBar.scrollWidth > mailBar.clientWidth + 1) mailBtn.hidden = true;
+}
+onLayout.push(fitMail);
 
 // one frame's work at a time, however many scroll events come in it
 let frameAsked = false;
@@ -83,7 +94,7 @@ addEventListener('resize', () => {
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { takeSize(); const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe(journey); }
 
 // the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
-// dozen fills whole rows of the gallery, two or four across; without script every work is in it)
+// dozen fills whole rows of the gallery, three or four across; without script every work is in it)
 const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
 let worksShown = 15;
 function showWorks() {

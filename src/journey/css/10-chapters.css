@@ -15,15 +15,17 @@ html{scroll-padding-top:var(--jy-top)}
 /* a chapter's opening */
 /* (two rows: the name, centred in what the frame leaves; the subtitle at its foot, in the flow, so however many lines it
    takes in a language it never runs into the name) */
-.jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:calc(74 * var(--jy-vh));overflow-x:clip}
-.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:calc(12 * var(--jy-vh)) calc(10 * var(--jy-vh))}
+/* (a chapter's name, its ring and the subtitle take a little under half the screen, so what the chapter holds is in
+   view with its name: the inquiry is as many screens down on a desktop as on a phone) */
+.jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:calc(44 * var(--jy-vh));overflow-x:clip}
+.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:calc(8 * var(--jy-vh)) calc(6 * var(--jy-vh))}
 .jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7 * var(--jy-fw),120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* a long name breaks only where its copy marks it (<wbr>, railBreak), not inside a word */
 .jy-ctl-kb{word-break:keep-all}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),14 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}

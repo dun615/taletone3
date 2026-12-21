@@ -9,7 +9,7 @@
 
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { plain, merge, journeyWorks, journeyCopy, journeyExtras } from './journey-data.mjs';
+import { plain, merge, artistIn, journeyWorks, journeyCopy, journeyExtras } from './journey-data.mjs';
 
 // the frame's scale, set before the first paint (the same rule as frameScale in 00-base): on a screen 1100px or more
 // across the page is drawn as on a 16:9 screen 1150px high, scaled to the largest 16:9 frame the screen holds
@@ -106,12 +106,14 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no
   // (a required field says right under it what to fix, when it needs fixing)
   const field = (id, label, input, required) => `<div class="jy-field"><label for="${id}">${esc(label)}</label>${input}${required ? `<p class="jy-ferr" id="${id}-err" hidden></p>` : ''}</div>`;
   // the history, as the live sheet reads it: '| 2026' opens a year, '* work — roles' an entry, an indented '* track'
-  // belongs to the entry above, '[text](url)' links it, '#tags' lines are dropped
+  // belongs to the entry above, '[text](url)' links it, '#tags' lines are dropped. In another language the words
+  // around an entry's names ('and N others', a school, a festival) are said as the other work says them (artistIn)
   const creditLines = String(member.creditsText || '').split('\n').filter((line) => line.trim() && !/^\s*#/.test(line)).map((line) => {
     const t = line.trim(), link = t.match(/^\[(.+)\]\((https?:[^)]+)\)$/);
     if (link) return `<li><a href="${esc(link[2])}" target="_blank" rel="noopener">${esc(link[1])} ${outIcon}</a></li>`;
     if (t.startsWith('|')) return `<li class="jy-cr-year">${esc(t.replace(/^\|\s*/, ''))}</li>`;
-    const [work, roles] = t.replace(/^\*\s*/, '').split(/\s+—\s+/);
+    const [entry, roles] = t.replace(/^\*\s*/, '').split(/\s+—\s+/);
+    const [who, ...rest] = entry.split(' · '), work = [artistIn(who, lang.key, site.artistWords), ...rest].join(' · ');
     return `<li${/^\s/.test(line) ? ' class="jy-cr-sub"' : ''}><b>${esc(work)}</b>${roles ? `<span>${esc(roles)}</span>` : ''}</li>`;
   }).join('');
   const langLinks = [['kr', '', 'KR', '한국어', 'ko'], ['en', '/en', 'EN', 'English', 'en'], ['jp', '/ja', 'JP', '日本語', 'ja'], ['zh', '/zh', 'ZH', '简体中文', 'zh-Hans']]
@@ -199,6 +201,7 @@ ${MARK_DEFS}
 <header class="jy-top jy-dark" id="jy-top">
   <a class="jy-mark" href="${href('/')}" data-go="pro" aria-label="TALETONE MUSIC · ${esc(c.home)}"><img class="jy-wm" src="${lockLine.ink}" alt=""><img class="jy-wm-on" src="${lockLine.paper}" alt=""></a>
   <button class="jy-mchap" type="button" id="jy-mchap" aria-controls="jy-menu" aria-expanded="false" aria-label="${esc(c.chapters)}">${esc(c.rail.pro)}</button>
+  <a class="jy-mmail" id="jy-mmail" href="${href('/contact/')}" data-go="epi" aria-label="${esc(c.rail.epi)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></a>
   <nav class="jy-menu" id="jy-menu" aria-label="${esc(c.chapters)}"><ol>${CHAPTERS.map(([k, , path], i) => `<li><a href="${href(path)}" data-go="${k}"><i>0${i + 1}</i>${esc(c.rail[k])}</a></li>`).join('')}</ol><div class="jy-menulang" role="group" aria-label="${esc(c.languages)}">${langLinks}</div></nav>
   <nav class="jy-langtog" aria-label="${esc(c.languages)}">${langLinks}</nav>
 </header>

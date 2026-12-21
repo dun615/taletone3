@@ -19,7 +19,8 @@ function drawLine() {
   if (!LINE.main) return;
   const t = performance.now() - T0, intro = introDone ? 1 : easeOut(clamp(t / 1600));
   if (!looked) firstFoot = atY() + screenH();
-  const reach = Math.max(atY() + screenH() * 0.78, Math.min(firstFoot, atY() + screenH()));
+  // (just above the foot: what has come onto the screen is written while it is in view, never left blank below the end)
+  const reach = Math.max(atY() + screenH() * 0.95, Math.min(firstFoot, atY() + screenH()));
   const end = atY() + screenH() >= LINE.H - 4 ? LINE.H : reach;
   const cut = Math.round(Math.min(reduce ? LINE.H : end * intro, LINE.H));
   if (cut !== LINE.cut) { LINE.cut = cut; LINE.cr.setAttribute('height', cut); onTip.forEach((f) => f(cut)); }
