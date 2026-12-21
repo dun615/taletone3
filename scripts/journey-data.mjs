@@ -68,10 +68,10 @@ function creditsIn(text, lang, roles, aliases = {}) {
   }).join('\n');
 }
 
-// An artist line of the other work in another language: the names stay as written; only the words around them
+// An artist line of the other work (and of the history's entries, journey-page) in another language: the names stay as written; only the words around them
 // (an original's singer, 'and N others', a contest's number, and the events and games of site-content.json artistWords)
 // are said in that language.
-function artistIn(text, lang, words = {}) {
+export function artistIn(text, lang, words = {}) {
   if (lang === 'kr') return text;
   for (const k of Object.keys(words).sort((x, y) => y.length - x.length)) if (text.includes(k)) text = text.split(k).join(words[k][lang] || k);
   if (lang === 'en') return text.replace(/원곡\s*/g, 'original by ').replace(/\s*외 (\d+)인/g, ' and $1 others').replace(/제(\d+)회/g, 'No. $1');

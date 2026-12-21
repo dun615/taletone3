@@ -23,10 +23,21 @@ function syncChapter() {
   readingNow = k;
   navLinks.forEach((a) => { if (a.dataset.go === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   chipBtn.textContent = COPY.rail[k];
+  fitMail();
   // (while a work, the profile or the shelf is open, the address is theirs)
   if (followUrl && !openDialogs.size && location.pathname !== BASE + ROUTE_OF[k]) setUrl(BASE + ROUTE_OF[k]);
 }
 onFrame.push(syncChapter);
+// the inquiry's own round button beside the chip (a tablet, a phone): one tap to the form from anywhere; not while
+// the inquiry is being read, nor where it does not fit beside the lockup and the chip (a long chapter name on a
+// narrow phone): there the chip's list still has it
+const mailBtn = $('#jy-mmail'), mailBar = $('#jy-top');
+function fitMail() {
+  if (!mailBtn) return;
+  mailBtn.hidden = readingNow === 'epi';
+  if (!mailBtn.hidden && mailBar.scrollWidth > mailBar.clientWidth + 1) mailBtn.hidden = true;
+}
+onLayout.push(fitMail);
 
 // one frame's work at a time, however many scroll events come in it
 let frameAsked = false;

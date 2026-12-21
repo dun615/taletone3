@@ -50,11 +50,12 @@
      text of 13px or less; Latin labels in capitals take --tt-track-label whatever the page's language */
   /* the design system's text steps (tokens.json type): label, caption, a control's words, body, title, whisper,
      heading, display-ko. Every size on the page is one of them; a size that follows the screen moves between two. */
-  /* (where the frame's scale draws the page smaller, the reading steps keep a floor on the screen itself: label 11px,
-     caption 12, a control's words 13, body 14, title 16; --jy-px is one pixel of the screen in the page's units) */
+  /* (where the frame's scale draws the page smaller, the reading steps are never smaller on the screen itself than
+     their own size, as on a phone: label 12px, caption 13, a control's words 14, body 16, title 20; --jy-px is one
+     pixel of the screen in the page's units) */
   --jy-px:calc(1px / var(--jy-z,1));
-  --tt-fs-label:max(12px,11 * var(--jy-px)); --tt-fs-caption:max(13px,12 * var(--jy-px)); --tt-fs-ui:max(14px,13 * var(--jy-px));
-  --tt-fs-body:max(16px,14 * var(--jy-px)); --tt-fs-title:max(20px,16 * var(--jy-px)); --tt-fs-whisper:28px;
+  --tt-fs-label:max(12px,12 * var(--jy-px)); --tt-fs-caption:max(13px,13 * var(--jy-px)); --tt-fs-ui:max(14px,14 * var(--jy-px));
+  --tt-fs-body:max(16px,16 * var(--jy-px)); --tt-fs-title:max(20px,20 * var(--jy-px)); --tt-fs-whisper:28px;
   --tt-fs-heading:32px; --tt-fs-display:48px;
   --tt-track-head:-.02em; --tt-track-title:-.02em; --tt-track:-.01em; --tt-track-small:0; --tt-track-label:.11em; /* (.16em with the +.05em
      the Korean pages' Latin carries in its capitals) */
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid var(--tt-focus);outline-offset:3px}
-.jy-skip{position:fixed;left:16px;top:16px;z-index:90;padding:10px 16px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);text-decoration:none;transform:translateY(-80px);transition:transform .25s var(--tt-ease-out)}
+.jy-skip{position:fixed;left:16px;top:16px;z-index:90;padding:10px 16px;border-radius:999px;background:var(--tt-ink);color:var(--tt-on-ink);text-decoration:none;transform:translateY(calc(-100% - 24px));transition:transform .25s var(--tt-ease-out)}
 .jy-skip:focus{transform:none}
 
 /* ---------- shared pieces ---------- */
@@ -135,7 +136,7 @@ html.jy-js{zoom:var(--jy-z,1)}
 .jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:max(11px,10 * var(--jy-px));letter-spacing:.06em;margin-right:7px;color:var(--tt-hair-shadow)}
 .jy-menu a[aria-current]{color:var(--tt-ink)}
 .jy-menu a[aria-current] i{color:var(--tt-status-success)}
-.jy-mchap,.jy-menulang{display:none}
+.jy-mchap,.jy-menulang,.jy-mmail{display:none}
 .jy-langtog{display:flex;align-items:center;gap:2px;padding-left:20px;border-left:1px solid var(--tt-canvas-shade);height:16px}
 .jy-langtog a{display:grid;place-items:center;min-width:34px;height:44px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow);text-decoration:none;transition:color .2s}
 .jy-langtog a:hover{color:var(--tt-ink)}
@@ -158,6 +159,11 @@ html:not(.jy-js) .jy-top{position:relative}
   .jy-mchap::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s var(--tt-ease-out)}
   .jy-mchap[aria-expanded="true"]::after{transform:translateY(3px) rotate(-135deg)}
   .jy-top.jy-dark .jy-mchap{background:transparent;border-color:rgba(254,254,254,.28);color:var(--tt-on-ink)}
+  /* (the inquiry's round button after the chip, in the chip's outline: 40-chapters hides it in the inquiry and where
+     it does not fit) */
+  .jy-js .jy-mmail{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--tt-canvas-shade);border-radius:50%;background:var(--tt-canvas);color:var(--tt-ink);transition:transform .16s var(--tt-ease-out)}
+  .jy-js .jy-mmail:active{transform:scale(.94)}
+  .jy-top.jy-dark .jy-mmail{background:transparent;border-color:rgba(254,254,254,.28);color:var(--tt-on-ink)}
   .jy-js .jy-menu{position:absolute;top:calc(100% + 8px);right:max(var(--jy-gut),env(safe-area-inset-right,0px));width:min(320px,calc(100% - 2 * var(--jy-gut)));margin:0;padding:8px 0;border:1px solid var(--tt-canvas-shade);border-radius:20px;background:var(--tt-canvas)}
   .jy-js .jy-menu:not(.open){display:none}
   /* (it opens out of the button that was pressed; it closes at once) */

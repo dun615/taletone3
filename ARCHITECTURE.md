@@ -73,7 +73,7 @@ Each part says what it does in its first lines, and the details are in its comme
 | `20-detail` | A work opened (`openStory`): its stage, facts, credits, language versions, tracks and covers; any `a[data-open]` opens it and stays a real link to `/discography/?work=slug`. |
 | `22-stage` | The detail's 16:9 stage: a still and a play button that becomes the player; a work with no video plays its own sound. |
 | `24-profile` | The profile: a sheet from the side (`/about/?profile`), a section at the end of the page without script. |
-| `26-chapter-menu` | The bar: the chapters (a row, or a list from the chapter chip) and the language switch (on a phone at the foot of that list), which hands the next page its place (`tt_at`). |
+| `26-chapter-menu` | The bar: the chapters (a row, or a list from the chapter chip, with the inquiry's round button beside it: `fitMail` in `40-chapters`) and the language switch (on a phone at the foot of that list), which hands the next page its place (`tt_at`). |
 | `30-inquiry` | The form (Web3Forms): errors under their fields, the result in one sentence, then the line goes on to it (`tieLine`). |
 | `32-shelf-and-go` | Sound Engineering and ETC as cards on a shelf over the page; `go()`, moving to a chapter from any link. |
 | `40-chapters` | Which chapter is read (the bar and the address follow it), `goTo`, the reader's place kept when the screen changes size, the works a dozen at a time; the lists `onLayout` and `onFrame`. |
@@ -110,9 +110,10 @@ The frame, on any screen 1100px or more across (`00-base`):
 - The whole page is drawn as on a 16:9 screen 1150px high and scaled to the largest 16:9 frame the screen holds (by
   its height on a wider screen, by its width on a squarer one such as 16:10 or 5:4): a zoom, `--jy-z`, set before the
   first paint by the page's head and kept by `frameScale`. Every desktop shows as much as a 16:9 one.
-- Where the zoom draws the page smaller, the reading steps keep a floor on the screen itself (label 11px, caption 12,
-  a control's words 13, body 14, title 16: the type tokens in `00-base.css`, through `--jy-px`), and the browser's own
-  zoom still enlarges them.
+- Where the zoom draws the page smaller, the reading steps are never smaller on the screen itself than their own size,
+  as on a phone (label 12px, caption 13, a control's words 14, body 16, title 20: the type tokens in `00-base.css`,
+  through `--jy-px`), and the browser's own zoom still enlarges them. The form puts two fields side by side only
+  where each one's example is whole (a container query in its own letters).
 - Under the zoom CSS uses `--jy-vh` (`--jy-svh`, `--jy-dvh`) for the screen's height, never `vh`, and the scripts
   measure in the page's units: `rectOf(el)`, `atY()` and `screenH()` instead of a box, `scrollY` and `innerHeight`; a
   scroll asked for is multiplied by `Z`.
@@ -152,7 +153,8 @@ is the approved draft's look: the case's cover casts a soft glow in its own colo
 have rounded corners. The form has no shadow (the system uses none): a canvas-hair surface with a canvas-shade
 hairline. The record is a gallery of squares after Teenage Engineering's site: each cover fills its square, the
 featured three large (two by two), the rest small, newest first, 3 to 4px apart, no shadow; four across within the
-page's column (three on a phone), so a wide screen shows the same sizes, not larger squares.
+page's column (three on a phone), so a wide screen shows the same sizes, not larger squares. Every square is album
+art only; a work's name comes over its cover on hover or focus.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.
 
