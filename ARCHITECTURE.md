@@ -145,7 +145,7 @@ that department's rule. A new movement first says which department it belongs to
 With reduced motion the line and everything it writes are simply there (the tie at the inquiry fades in); the
 controls keep their short answers (the bar's list only fades).
 
-The design system (TALETONE's, its source the design system artifact) in short, as this page uses it: Paper is the
+The design system (TALETONE's, its source `design-system/` in the private `taletone-hq` repository) in short, as this page uses it: Paper is the
 ground and ink the words; the page opens in Ink's night and comes onto paper at the daybreak; the CD light
 (`--tt-holo` and its colours) is the one accent, in the line's light, the light at a chapter's edge and the lens's
 edge; a work's colours stay in its cover, its light and its run of the line; pill controls; TALETONE Latin for Latin
