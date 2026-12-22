@@ -65,7 +65,8 @@ function notePlace() {
   if (scrollY < 1) { place = null; return; }
   const y = viewH() * 0.35; let el = null, h = Infinity;
   for (const x of [0.5, 0.3, 0.7]) {
-    const hit = document.elementFromPoint(viewW() * x, y);
+    // (over a cover, the cover itself: the words kept on it are out of sight and do not grow with it)
+    const at = document.elementFromPoint(viewW() * x, y), hit = at && (at.closest('.jy-tile') || at);
     if (!hit || hit === journey || !journey.contains(hit)) continue;
     const r = hit.getBoundingClientRect();
     if (r.height > 0 && r.height < h) { el = hit; h = r.height; }
