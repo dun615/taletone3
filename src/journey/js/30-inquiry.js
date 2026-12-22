@@ -31,13 +31,15 @@ form.addEventListener('submit', (e) => {
   const done = () => { say(COPY.received, 'ok'); $('#jy-rewind').hidden = false; tieLine(); };
   if (!contact.formKey) { mailto(); return; }
   sending = true; sendBtn.disabled = true; say(COPY.sending);
+  // (no answer in 20 seconds counts as not sent)
+  const stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000);
   fetch('https://api.web3forms.com/submit', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ access_key: contact.formKey, subject, from_name: value('name') || value('reply'), replyto: value('reply'), message: lines.join('\n') }),
   }).then((r) => r.json()).then((res) => {
     if (!res || !res.success) throw new Error('send failed');
-    done();
-  }).catch(() => { say(COPY.failed, 'err'); mailto(); }).finally(() => { sending = false; sendBtn.disabled = false; });
+  }).finally(() => { clearTimeout(late); sending = false; sendBtn.disabled = false; })
+    .then(done, () => { say(COPY.failed, 'err'); mailto(); });
 });
 $('#jy-rewind').addEventListener('click', () => {
   $('#jy-rewind').hidden = true; untieLine(); say(''); form.reset();

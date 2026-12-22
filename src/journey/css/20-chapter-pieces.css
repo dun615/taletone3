@@ -33,10 +33,12 @@
 /* a cover with its own colour glowing under it (--glow, from the cover: 44-covers); it comes up from over-bright */
 .jy-ccover{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;border-radius:6px;background:var(--tt-canvas-shade);box-shadow:0 30px 70px -24px var(--glow,rgba(20,28,48,.5));transition:filter .6s var(--tt-ease-out)}
 .jy-js .jy-ccover:not(.jy-on){filter:brightness(1.75) saturate(.55) blur(3px)}
-/* (where the column is narrow, a tablet or a phone, each question sits over its answer) */
+/* (where the column is narrow, a tablet or a phone, each question sits over its answer. A rule by a column's width in px
+   is kept to the screens drawn at their own size: under the frame's scale Safari measures the column in the screen's
+   pixels and Chrome in the page's, so there it would hold in one and not in the other) */
 .jy-csteps{container-type:inline-size}
 .jy-csteps>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--tt-canvas-shade)}
-@container (max-width:479px){.jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}}
+@media (max-width:1099px){@container (max-width:479px){.jy-csteps>div{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 0}}}
 .jy-csteps>div:first-child{border-top:0;padding-top:0}
 .jy-csteps dt{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small);padding-top:5px}
 .jy-csteps dd{font-size:max(clamp(16px,1.3 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.7;text-wrap:balance}
@@ -62,7 +64,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-gal{container-type:inline-size}
 .jy-works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 /* (three across on a phone: two across made the record most of the way from the featured three to the inquiry) */
-@container (max-width:519px){.jy-works{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}}
+@media (max-width:1099px){@container (max-width:519px){.jy-works{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}}}
 .jy-wk{min-width:0}
 .jy-wk.pin{grid-column:span 2;grid-row:span 2}
 /* the featured three as one group: on a wider gallery in its flow as if not grouped; on a phone one row swiped across,
@@ -70,7 +72,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-pins,.jy-pinrow{display:contents}
 .jy-pinrow{list-style:none;margin:0;padding:0}
 .jy-dots{display:none}
-@container (max-width:519px){
+@media (max-width:1099px){@container (max-width:519px){
   .jy-pins{display:block;grid-column:1/-1;min-width:0}
   .jy-pinrow{display:flex;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
   .jy-pinrow::-webkit-scrollbar{display:none}
@@ -78,7 +80,7 @@ html:not(.jy-js) button.jy-tab{display:none}
   .jy-dots{display:flex;justify-content:center;gap:6px;padding:10px 0 7px}
   .jy-dots i{width:6px;height:6px;border-radius:50%;background:var(--tt-hair-shadow);transition:background .2s}
   .jy-dots i.on{background:var(--tt-ink)}
-}
+}}
 .jy-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:3px;background:var(--tt-canvas-shade);color:var(--tt-on-ink);text-decoration:none;isolation:isolate}
 .jy-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .6s var(--tt-ease-out),transform .3s var(--tt-ease-out)}
 .jy-js .jy-wk:not(.jy-on) .jy-tile img{filter:brightness(1.4) saturate(.6)}
@@ -106,7 +108,7 @@ html:not(.jy-js) button.jy-tab{display:none}
 .jy-albtn[aria-expanded="true"]{background:var(--tt-ink);color:var(--tt-on-ink)}
 .jy-albtn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .jy-albtn:active{transform:scale(.94)}
-@container (max-width:519px){.jy-albtn{right:6px;width:30px;height:30px;margin-top:-15px}}
+@media (max-width:1099px){@container (max-width:519px){.jy-albtn{right:6px;width:30px;height:30px;margin-top:-15px}}}
 html:not(.jy-js) .jy-albtn{display:none}
 .jy-trk{animation:jy-trk-in .3s var(--tt-ease-out) both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes jy-trk-in{from{opacity:0}}

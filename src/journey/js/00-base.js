@@ -16,7 +16,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANG = body.dataset.lang || 'kr';
 const BASE = body.dataset.base || '';
 const ASSET = body.dataset.assets || '/';
-const bySlug = Object.fromEntries(WORKS.map((w) => [w.slug, w]));
+// (with nothing of an object's own in it: ?work=constructor is no work)
+const bySlug = Object.assign(Object.create(null), Object.fromEntries(WORKS.map((w) => [w.slug, w])));
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 // the five chapters, in the order they are read, and each one's own address
@@ -29,11 +30,16 @@ const narrowNow = () => document.documentElement.clientWidth <= 760;
 // zoom on the page, smaller or larger alike; set first by the page's head, kept here as the screen changes). The
 // scripts measure in the page's own units: what the screen reports (a box, the scroll, its height) is divided by Z,
 // and a scroll asked for is multiplied by it. (Phones and tablets keep their own layouts, at 1.)
-const frameOn = matchMedia('(min-width:1100px)'), frameWide = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
-let Z = 1;
-function frameScale() { Z = frameOn.matches ? Math.min(innerWidth * 9 / 16, innerHeight) / 1150 : 1; document.documentElement.style.setProperty('--jy-z', Z.toFixed(4)); }
+const frameWide = matchMedia('(min-aspect-ratio:16/9) and (min-width:1100px)');
+// The scale itself is worked out in one place, the page's head (TT_FRAME, journey-page). A box is measured in the
+// screen's pixels, but in an older Safari in the page's own already: which of the two, R, is read off the page itself.
+let Z = 1, R = 1;
+function frameScale() {
+  Z = window.TT_FRAME(); const r = html.getBoundingClientRect().width / (html.offsetWidth || 1);
+  R = Math.abs(r - Z) <= Math.abs(r - 1) ? Z : 1;
+}
 frameScale(); addEventListener('resize', frameScale);
-const rectOf = (el) => { const b = el.getBoundingClientRect(); return { left: b.left / Z, right: b.right / Z, top: b.top / Z, bottom: b.bottom / Z, width: b.width / Z, height: b.height / Z }; };
+const rectOf = (el) => { const b = el.getBoundingClientRect(); return { left: b.left / R, right: b.right / R, top: b.top / R, bottom: b.bottom / R, width: b.width / R, height: b.height / R }; };
 const atY = () => scrollY / Z, screenH = () => innerHeight / Z;
 // a place on the page, from the top of the document
 const topOf = (el) => rectOf(el).top + atY();

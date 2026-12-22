@@ -10,7 +10,7 @@ function sharpCovers(scope) {
   (scope || $$('img[data-full]')).forEach((li) => {
     const img = li.matches('img') ? li : $('img[data-full]', li);
     if (!img || !img.dataset.full) return;
-    const w = img.getBoundingClientRect().width * dpr; // (the screen's pixels)
+    const w = rectOf(img).width * Z * dpr; // (the screen's pixels)
     if (w > (dense && img.srcset ? 640 : 320) * 1.1) { img.removeAttribute('srcset'); img.src = img.dataset.full; delete img.dataset.full; }
   });
 }

@@ -1,7 +1,7 @@
 // The detail of a work (a dialog): its video on the stage, then its facts, credits, versions, tracks and covers.
 /* ---------------- story panel ---------------- */
 const story = $('#jy-story'), storyBox = $('.jy-box', story);
-let storyWork = null, storyReturn = null, untrapStory = null;
+let storyWork = null, storyReturn = null, untrapStory = null, storyGone = 0;
 // what the stage shows of the open work: an album's track, a multilingual single's language version
 const shown = { track: 0, lang: null };
 // who made it (the work's byline: the founder N4ML's own work, or N4ML (TALETONE MUSIC)), then its roles
@@ -39,9 +39,11 @@ const workUrl = (w) => `${BASE}/discography/?work=${encodeURIComponent(w.slug)}`
 function openStory(slug, from, track) {
   const w = bySlug[slug];
   if (!w) return;
+  // (opened again while it was still fading away, it stays)
+  clearTimeout(storyGone); if (untrapStory) untrapStory();
+  if (!storyWork) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
   storyWork = w; storyReturn = from || document.activeElement;
-  if (story.hidden) storyUrl = new URLSearchParams(location.search).has('work') ? BASE + '/discography/' : location.pathname;
-  layerOpen('story', closeStory);
+  layerOpen('story', closeStory, storyUrl);
   setUrl(workUrl(w)); document.title = `${w.title} · TALETONE MUSIC`;
   story.dataset.slug = w.slug;
   stageQuiet(); shown.track = track != null && w.tracks && w.tracks[track] ? +track : w.titleTrack || 0; shown.lang = null;
@@ -90,21 +92,19 @@ function openStory(slug, from, track) {
   storyView(w);
   $('.jy-in', story).scrollTop = 0;
   story.hidden = false; holdPage('story', true);
-  outside().forEach((el) => { el.inert = true; });
-  requestAnimationFrame(() => story.classList.add('open'));
+  requestAnimationFrame(() => { if (storyWork) story.classList.add('open'); });
   untrapStory = trap(storyBox, closeStory);
   // (opened by its address, nothing was pressed: the dialog takes the focus, so no ring is drawn on the close button)
   (from ? $('#jy-s-close') : storyBox).focus({ preventScroll: true });
 }
 function closeStory() {
-  if (story.hidden) return;
-  stageQuiet();
+  if (!storyWork) return;
+  storyWork = null; stageQuiet();
   story.classList.remove('open');
-  setTimeout(() => { story.hidden = true; }, reduce ? 0 : 250);
-  outside().forEach((el) => { el.inert = false; }); holdPage('story', false);
-  if (untrapStory) untrapStory();
+  storyGone = setTimeout(() => { story.hidden = true; }, reduce ? 0 : 250);
+  holdPage('story', false);
+  if (untrapStory) { untrapStory(); untrapStory = null; }
   if (storyReturn && storyReturn.focus) storyReturn.focus({ preventScroll: true });
-  storyWork = null;
   if (storyUrl != null) { setUrl(storyUrl); storyUrl = null; } document.title = TITLE0;
   layerShut('story');
 }

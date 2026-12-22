@@ -14,34 +14,51 @@ function trap(box, closeFn) {
   document.addEventListener('keydown', handler);
   return () => document.removeEventListener('keydown', handler);
 }
-// while a dialog is open the page under it holds still (and its address is the dialog's, not the chapter's)
+// while a dialog is open the page under it is inert and holds still (and its address is the dialog's, not the chapter's)
 const openDialogs = new Set();
 function holdPage(name, on) {
   if (on) openDialogs.add(name); else openDialogs.delete(name);
-  html.classList.toggle('jy-held', openDialogs.size > 0);
+  const held = openDialogs.size > 0;
+  html.classList.toggle('jy-held', held); outside().forEach((el) => { el.inert = held; });
 }
 // the address bar says what is open (a work's page, the profile), so the link a visitor copies opens the same thing
 // (the entry keeps its state: it counts the dialogs open over it, below)
-const setUrl = (path) => { try { history.replaceState(history.state, '', path); } catch (_) {} };
+const layers = [];
+const setUrl = (path) => { if (layers.length) layers[layers.length - 1].url = path; try { history.replaceState(history.state, '', path); } catch (_) {} };
 // Back closes what is open: a dialog opened (a work, the profile, the shelf) adds one entry to the history, so a
 // phone's Back closes it instead of leaving the site; closed another way (its button, Esc, a link in it), the page
-// goes back over that entry itself. Each entry says how many dialogs were open over it (ttLayers).
-const layers = [];
-function layerOpen(name, closeFn) {
+// goes back over that entry itself. Each entry says how many dialogs were open over it (ttLayers). An entry that is a
+// dialog's already (the page loaded again with it open, or Forward to it) is used as it is; where a browser refuses one
+// (Safari allows 100 in 30 seconds) there is none to go back over. Going back takes a moment: a dialog opened within it
+// gets its entry once the page has gone back. `under` is the address of the page beneath.
+const layersHere = () => (history.state && history.state.ttLayers) || 0;
+let wentBack = -1e9;
+const goingBack = () => performance.now() - wentBack < 1000;
+function addEntry(layer) { try { history.pushState({ ttLayers: layers.length }, '', layer.url || location.href); layer.entry = true; } catch (_) {} }
+function layerOpen(name, closeFn, under) {
   if (layers.some((l) => l.name === name)) return;
-  layers.push({ name, closeFn });
-  try { history.pushState({ ttLayers: layers.length }, '', location.href); } catch (_) {}
+  const layer = { name, closeFn, entry: false, url: '' }; layers.push(layer);
+  if (goingBack()) return;
+  if (layersHere() >= layers.length) { layer.entry = true; return; }
+  if (under) setUrl(under);
+  addEntry(layer);
 }
 function layerShut(name) {
   const i = layers.findIndex((l) => l.name === name);
   if (i < 0) return;
-  layers.splice(i, 1);
-  try { history.back(); } catch (_) {}
+  if (layers.splice(i, 1)[0].entry) { wentBack = performance.now(); history.back(); }
 }
-addEventListener('popstate', (e) => {
-  const keep = (e.state && e.state.ttLayers) || 0;
-  while (layers.length > keep) layers.pop().closeFn();
+addEventListener('popstate', () => {
+  const own = goingBack(), top = layers[layers.length - 1]; wentBack = -1e9;
+  if (own) { if (top && !top.entry) addEntry(top); return; }
+  while (layers.length > layersHere()) layers.pop().closeFn();
+  if (!layers.length && layersHere()) openByAddress();
 });
+// what the address says is open: a work (?work=), the profile (?profile)
+function openByAddress() {
+  const q = new URLSearchParams(location.search);
+  if (bySlug[q.get('work')]) openStory(q.get('work')); else if (q.has('profile')) openProfile();
+}
 const TITLE0 = document.title;
 // a button that copies a link and says so for a moment
 function copyButton(btn, urlOf) {

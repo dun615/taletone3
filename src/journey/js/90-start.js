@@ -1,8 +1,6 @@
 /* ---------------- where the visitor came in: the chapter of the address, a work (?work=), the profile (?profile), or
    the place another language's page was at ---------------- */
 const route = body.dataset.route || '/';
-const params = new URLSearchParams(location.search);
-const want = params.get('work');
 const first = { '/about/': 'tale', '/approach/': 'tone', '/discography/': 'record', '/contact/': 'epi' }[route] || 'pro';
 // (coming from another language: how far into this chapter it was)
 let cameAt = 0;
@@ -21,7 +19,6 @@ if (first !== 'pro' || cameAt) {
   if (window.ResizeObserver) new ResizeObserver(() => { if (!moved) goTo(first, false, cameAt); }).observe($('#journey'));
 } else scrollTo(0, 0);
 introTick();
-if (want && bySlug[want]) setTimeout(() => openStory(want), 300);
-if (params.has('profile')) setTimeout(() => openProfile(), 300);
+setTimeout(() => { if (!openDialogs.size) openByAddress(); }, 300);
 // (from here on the address follows the chapter read: 40-chapters)
 requestAnimationFrame(() => { followUrl = true; askFrame(); });
