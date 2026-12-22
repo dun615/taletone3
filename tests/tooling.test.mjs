@@ -36,6 +36,14 @@ test('the script and style parts each say what they are, and the joined script p
 
 
 // The business card's QR page: built from its one list, staged, and kept out of search.
+test('the styles of the scaled frame use no length browsers scale differently (Safari once pushed the first screen off itself)', async () => {
+  for (const f of (await readdir('src/journey/css')).filter((f) => f !== '50-phone.css')) {
+    const css = (await readFile('src/journey/css/' + f, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+    const raw = css.replace(':root{--jy-vw:1vw;--jy-vh:1vh;--jy-svh:1svh;--jy-dvh:1dvh}', '').match(/[\d.]+[sdl]?v(?:h|w|min|max)\b/g);
+    assert.equal(raw, null, `${f}: ${raw} (use --jy-vh, --jy-vw)`);
+    for (const m of css.matchAll(/(.{0,27})@container \([^)]*px\)/g)) assert.ok(m[1].endsWith('@media (max-width:1099px){'), `${f}: ${m[0]} is not kept to the screens drawn at their own size`);
+  }
+});
 test('the link page is built from links.json, staged, and not indexed', async () => {
   const data = JSON.parse(await readFile(path.join(root, 'assets/data/links.json'), 'utf8'));
   const html = await readFile(path.join(root, 'link/index.html'), 'utf8');

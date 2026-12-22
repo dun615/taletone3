@@ -109,14 +109,16 @@ The frame, on any screen 1100px or more across (`00-base`):
   again (`40-chapters`).
 - The whole page is drawn as on a 16:9 screen 1150px high and scaled to the largest 16:9 frame the screen holds (by
   its height on a wider screen, by its width on a squarer one such as 16:10 or 5:4): a zoom, `--jy-z`, set before the
-  first paint by the page's head and kept by `frameScale`. Every desktop shows as much as a 16:9 one.
+  first paint by the page's head (`TT_FRAME`) and kept by `frameScale`. Every desktop shows as much as a 16:9 one.
 - Where the zoom draws the page smaller, the reading steps are never smaller on the screen itself than their own size,
   as on a phone (label 12px, caption 13, a control's words 14, body 16, title 20: the type tokens in `00-base.css`,
   through `--jy-px`), and the browser's own zoom still enlarges them. The form puts two fields side by side only
   where each one's example is whole (a container query in its own letters).
-- Under the zoom CSS uses `--jy-vh` (`--jy-svh`, `--jy-dvh`) for the screen's height, never `vh`, and the scripts
-  measure in the page's units: `rectOf(el)`, `atY()` and `screenH()` instead of a box, `scrollY` and `innerHeight`; a
-  scroll asked for is multiplied by `Z`.
+- Browsers do not agree on lengths under a zoom (in Chrome `vh`, `vw` and a container query's px are zoomed too, in
+  Safari they are not), so there CSS uses `--jy-vh` (`--jy-svh`, `--jy-dvh`) and `--jy-vw` for the screen, never `vh` or
+  `vw`, and a container query in px is kept to screens up to 1099px. The scripts measure in the page's units:
+  `rectOf(el)`, `atY()` and `screenH()` instead of a box, `scrollY` and `innerHeight`; a scroll asked for is multiplied
+  by `Z`.
 
 A chapter's subtitle sits at the foot of its opening in the page's flow, left-aligned with the chapter's name, so in
 any language it never runs into the name. Sizes keep to the design system's steps: buttons are 48px pills, N4ML's

@@ -610,6 +610,43 @@ async function runInteractionSmoke(chrome, origin) {
   return checks;
 }
 
+// what is opened over the page, and the inquiry, on the paths that once left the page stuck: a work closed and another
+// opened at once, one opened by its own link, an address that names no work, a send that is never answered
+async function runDialogs(chrome, origin) {
+  const checks = [];
+  for (const viewport of [viewports[0], viewports.at(-1)]) {
+    const { client, close } = await openTab(chrome, viewport);
+    const state = () => evaluate(client, `(() => { const s = document.getElementById('jy-story'), h = document.documentElement; return { open: !s.hidden && s.classList.contains('open'), held: h.classList.contains('jy-held'), inert: !!document.querySelector('[inert]'), url: location.pathname + location.search }; })()`);
+    const says = (s) => JSON.stringify(s);
+    try {
+      await go(client, `${origin}/discography/`, 2_000);
+      await evaluate(client, `(async () => { const t = document.querySelectorAll('.jy-works .jy-tile'), z = (ms) => new Promise((r) => setTimeout(r, ms)); t[4].click(); await z(500); document.getElementById('jy-s-close').click(); await z(60); t[5].click(); await z(700); })()`);
+      const again = await state();
+      assert(again.open && again.held && /\?work=/.test(again.url), `${viewport.key}: a work opened right after another was closed: ${says(again)}`);
+      await evaluate(client, `history.back()`); await sleep(600);
+      const back = await state();
+      assert(!back.open && !back.held && !back.inert && back.url === '/discography/', `${viewport.key}: Back from that work: ${says(back)}`);
+
+      await go(client, `${origin}/discography/?work=love-novel`, 1_500);
+      const linked = await state();
+      await evaluate(client, `document.getElementById('jy-s-close').click()`); await sleep(600);
+      const shut = await state();
+      assert(linked.open && !shut.open && !shut.held && shut.url === '/discography/', `${viewport.key}: a work opened by its link, then closed: ${says(linked)} ${says(shut)}`);
+
+      await go(client, `${origin}/discography/?work=constructor`, 1_200);
+      const none = await state();
+      assert(!none.open && !none.held, `${viewport.key}: an address that names no work opened one: ${says(none)}`);
+
+      // (the wait for an answer is cut short here, and nothing is sent)
+      await go(client, `${origin}/contact/`, 1_200);
+      const sent = await evaluate(client, `(async () => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms >= 15000 ? 200 : ms, ...a); let asked = 0; window.fetch = (u, o) => { asked++; return new Promise((r, no) => { if (o && o.signal) o.signal.addEventListener('abort', () => no(new Error('stopped'))); }); }; window.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="mailto:"]')) e.preventDefault(); }, true); const f = document.getElementById('jy-form'); f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea').forEach((i) => { i.value = i.type === 'email' ? 'check@example.com' : 'check'; }); const b = f.querySelector('button[type=submit]'); b.click(); await new Promise((r) => st(r, 900)); return { asked, off: b.disabled, typed: f.querySelector('textarea').value }; })()`);
+      assert(sent.asked === 1 && !sent.off && sent.typed === 'check', `${viewport.key}: an inquiry that is never answered: ${says(sent)}`);
+      checks.push(`${viewport.key}/reopened`, `${viewport.key}/linked`, `${viewport.key}/no such work`, `${viewport.key}/no answer`);
+    } finally { await close(); }
+  }
+  return checks;
+}
+
 let serverHandle;
 let chrome;
 try {
@@ -625,6 +662,7 @@ try {
   const interactionChecks = await runInteractionSmoke(chrome, serverHandle.origin);
   interactionChecks.push(...await runLanguageSwitch(chrome, serverHandle.origin));
   interactionChecks.push(...await runKeepPlace(chrome, serverHandle.origin));
+  interactionChecks.push(...await runDialogs(chrome, serverHandle.origin));
   console.table(results.map(({ key, cold, warm, idle }) => ({
     case: key, requests: cold.requestCount, firstParty: cold.firstPartyRequestCount, googleFonts: cold.googleFontRequestCount,
     coldKB: Math.round(cold.transferBytes / 1024), warmFirstPartyKB: Math.round(warm.firstPartyTransferBytes / 1024),

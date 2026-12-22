@@ -11,9 +11,11 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { plain, merge, artistIn, journeyWorks, journeyCopy, journeyExtras } from './journey-data.mjs';
 
-// the frame's scale, set before the first paint (the same rule as frameScale in 00-base): on a screen 1100px or more
-// across the page is drawn as on a 16:9 screen 1150px high, scaled to the largest 16:9 frame the screen holds
-const FRAME_SCALE = "matchMedia('(min-width:1100px)').matches&&document.documentElement.style.setProperty('--jy-z',(Math.min(innerWidth*9/16,innerHeight)/1150).toFixed(4))";
+// the frame's scale, set before the first paint and again whenever the screen changes (00-base): on a screen 1100px or
+// more across the page is drawn as on a 16:9 screen 1150px high, scaled to the largest 16:9 frame the screen holds. The
+// screen's size goes with it in the page's own pixels (one hundredth of its width and height): browsers do not agree on
+// whether a zoomed page's vh and vw are zoomed too (Chrome's are, Safari's are not)
+const FRAME_SCALE = `window.TT_FRAME=function(){var s=document.documentElement.style,on=matchMedia('(min-width:1100px)').matches,z=on?Math.min(innerWidth*9/16,innerHeight)/1150:1,h=innerHeight/z/100+'px',v={'--jy-z':z.toFixed(4),'--jy-vw':innerWidth/z/100+'px','--jy-vh':h,'--jy-svh':h,'--jy-dvh':h};for(var k in v)on?s.setProperty(k,v[k]):s.removeProperty(k);return z};TT_FRAME()`;
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lines = (value) => esc(value).replace(/\n/g, '<br>');
 

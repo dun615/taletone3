@@ -68,18 +68,18 @@ function notePlace() {
     // (over a cover, the cover itself: the words kept on it are out of sight and do not grow with it)
     const at = document.elementFromPoint(viewW() * x, y), hit = at && (at.closest('.jy-tile') || at);
     if (!hit || hit === journey || !journey.contains(hit)) continue;
-    const r = hit.getBoundingClientRect();
+    const r = rectOf(hit);
     if (r.height > 0 && r.height < h) { el = hit; h = r.height; }
   }
-  const k = currentChapter(), r = el && el.getBoundingClientRect();
+  const k = currentChapter(), r = el && rectOf(el);
   // (how far down that piece the line crossed it, so a piece drawn larger or smaller is crossed in the same place)
-  place = el ? { el, across: (y - r.top) / r.height, k, f: placeIn(k) } : { k, f: placeIn(k) };
+  place = el ? { el, across: (y / Z - r.top) / r.height, k, f: placeIn(k) } : { k, f: placeIn(k) };
 }
 function keepPlace() {
   if (!place || openDialogs.size || performance.now() - resizedAt > 1000) return;
   const laid = place.el && place.el.isConnected && place.el.getClientRects().length;
   if (!laid) { goTo(place.k, false, place.f); return; }
-  const r = place.el.getBoundingClientRect(), d = r.top + place.across * r.height - viewH() * 0.35;
+  const r = rectOf(place.el), d = (r.top + place.across * r.height) * Z - viewH() * 0.35;
   if (Math.abs(d) >= 1) scrollTo({ top: scrollY + d, behavior: 'instant' });
 }
 onFrame.push(notePlace);

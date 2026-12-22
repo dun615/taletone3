@@ -31,12 +31,15 @@ function cardEl(it, g) {
   li.append(box, copy);
   return li;
 }
-function renderShelf(focusKey) {
+// (more: the cards already there stay, so one that is playing plays on)
+function renderShelf(focusKey, more) {
   const g = shelfG; if (!g) return;
   const list = g.items.filter((it) => [...shelfRoles].every((r) => it.keys.map(cardKey).includes(r)));
   const shown = list.slice(0, shelfShown);
-  cards.replaceChildren(...shown.map((it) => cardEl(it, g)));
+  if (!more) cards.replaceChildren();
+  const had = cards.children.length; cards.append(...shown.slice(had).map((it) => cardEl(it, g)));
   const rest = list.length - shown.length; moreBtn.hidden = rest <= 0; moreBtn.innerHTML = `${esc(COPY.more)} <span>${rest}</span>`;
+  if (more) { const next = $('a,audio', cards.children[had]); if (next) next.focus({ preventScroll: true }); return; }
   const rr = $('#jy-shelf-roles'); rr.hidden = !g.roles; rr.textContent = '';
   if (g.roles) [['all', COPY.all], ...g.roles].forEach(([k, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'jy-fchip'; b.dataset.k = k; b.textContent = label;
@@ -54,14 +57,14 @@ function openShelf(key, from) {
   shelfG = g; shelfShown = 12; shelfRoles.clear(); if (!was) shelfReturn = from || document.activeElement;
   $('#jy-shelf-h').textContent = COPY.tabs[key]; $('#jy-shelf-n').textContent = g.note;
   renderShelf(); shelf.hidden = false; shelf.scrollTop = 0; requestAnimationFrame(() => shelf.classList.add('open'));
-  if (!was) { outside().forEach((el) => { el.inert = true; }); holdPage('shelf', true); layerOpen('shelf', closeShelf); }
+  if (!was) { holdPage('shelf', true); layerOpen('shelf', closeShelf); }
   $('#jy-shelf-x').focus({ preventScroll: true });
 }
 function closeShelf() {
   if (shelf.hidden) return;
   $$('#jy-shelf .jy-embed').forEach(unEmbed); $$('#jy-shelf audio').forEach((a) => a.pause());
   shelf.classList.remove('open'); shelf.hidden = true; shelfG = null;
-  outside().forEach((el) => { el.inert = false; }); holdPage('shelf', false);
+  holdPage('shelf', false);
   if (shelfReturn && shelfReturn.focus) shelfReturn.focus({ preventScroll: true });
   layerShut('shelf');
 }
@@ -69,10 +72,10 @@ $$('[data-shelf]').forEach((b) => b.addEventListener('click', () => openShelf(b.
 // (the plain lists of the same work are for a page without script; with the shelf they are never shown, so they go)
 $$('.jy-extra').forEach((el) => el.remove());
 $('#jy-shelf-x').addEventListener('click', closeShelf);
-moreBtn.addEventListener('click', () => { shelfShown += 12; renderShelf(); });
+moreBtn.addEventListener('click', () => { shelfShown += 12; renderShelf(null, true); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !shelf.hidden && story.hidden && !profile.classList.contains('open')) closeShelf(); });
 // the history: the profile's full credits, by year
-$$('[data-history]').forEach((b) => b.addEventListener('click', () => { openProfile(b); const d = $('.jy-p-all'); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }), 350); } }));
+$$('[data-history]').forEach((b) => b.addEventListener('click', () => { openProfile(b); const d = $('.jy-p-all'); if (d) { d.open = true; setTimeout(() => { if (openDialogs.has('profile')) d.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }, 350); } }));
 
 // to a chapter: the page goes there and the address is the chapter's
 function go(where, from) {
