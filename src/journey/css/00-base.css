@@ -127,7 +127,8 @@ html.jy-js{zoom:var(--jy-z,1)}
 .jy-top{position:fixed;z-index:50;left:0;right:0;top:0;height:calc(var(--jy-top) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:32px;padding:env(safe-area-inset-top,0px) calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-right,0px))) 0 calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-left,0px)));background:var(--tt-canvas);border-bottom:1px solid transparent;transition:border-color .25s,background .35s}
 .jy-top.jy-scrolled{border-bottom-color:var(--tt-canvas-shade)}
 .jy-mark{display:inline-flex;flex:none;align-items:center;height:44px;text-decoration:none}
-.jy-mark img{display:block;height:17px;width:auto}
+/* (never smaller on the screen than on a phone: 15px high, 130 across) */
+.jy-mark img{display:block;height:max(17px,15 * var(--jy-px));width:auto}
 .jy-wm-on{display:none!important}
 .jy-menu{margin-left:auto}
 .jy-menu ol{list-style:none;margin:0;padding:0;display:flex;gap:28px}
@@ -141,7 +142,9 @@ html.jy-js{zoom:var(--jy-z,1)}
 .jy-langtog a{display:grid;place-items:center;min-width:34px;height:44px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow);text-decoration:none;transition:color .2s}
 .jy-langtog a:hover{color:var(--tt-ink)}
 .jy-langtog a[aria-current]{color:var(--tt-ink)}
-.jy-top.jy-dark{background:linear-gradient(rgba(10,16,32,.66),rgba(10,16,32,0));border-bottom-color:transparent}
+.jy-top.jy-dark{background:linear-gradient(rgba(10,16,32,.66),rgba(10,16,32,0)) no-repeat;border-bottom-color:transparent}
+/* (once the page has moved, the night is closed under the bar, so the words and the line go out of sight behind it) */
+.jy-top.jy-dark.jy-scrolled{background:linear-gradient(#0a1020 74%,rgba(10,16,32,0)) no-repeat}
 .jy-top.jy-dark .jy-wm{display:none}.jy-top.jy-dark .jy-wm-on{display:block!important}
 .jy-top.jy-dark .jy-menu a{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-menu a:hover,.jy-top.jy-dark .jy-menu a[aria-current]{color:var(--tt-on-ink)}
 .jy-top.jy-dark .jy-menu a i{color:rgba(163,168,181,.55)}.jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success-on-ink)}

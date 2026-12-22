@@ -1,5 +1,4 @@
-/* The chapters: the document's grid (a margin on the left where the line runs and each chapter's number and name
-   stay while it is read, the words to its right), each chapter's opening (light at the edge of the frame, the name
+/* The chapters: the document's grid (a margin on the left where the line runs, the words to its right), each chapter's opening (light at the edge of the frame, the name
    written out from its ring, the first sentence said as a subtitle at the foot of the frame), and
    the start: a title sequence in the dark, then the daybreak. With script each piece is written in where the line
    reaches it (40-line-and-film, 58-written); without it everything is simply there. */
@@ -7,9 +6,11 @@
   /* a heading's colour edges, faintly, as a lens leaves them */
   --jy-fringe:-.7px 0 rgba(59,79,184,.34),.7px 0 rgba(176,132,255,.30)}
 html{scroll-padding-top:var(--jy-top)}
-.jy,.jy-foot{position:relative;z-index:2}
+/* (from the back: the page's ground and a chapter's light 0, N4ML's line 1, the words 2, the line round a cover 3; .jy
+   itself takes no layer, or its light would lie over the line) */
+.jy{position:relative}
+.jy-body,.jy-foot{position:relative;z-index:2}
 .jy-sec{display:grid;grid-template-columns:var(--jy-lane) minmax(0,1fr)}
-.jy-mg{padding-right:52px;text-align:right}
 .jy-ct{padding-left:var(--jy-pad);padding-right:var(--jy-gut);min-width:0;max-width:calc(var(--jy-pad) + 880px)}
 
 /* a chapter's opening */
@@ -18,30 +19,26 @@ html{scroll-padding-top:var(--jy-top)}
 /* (a chapter's name, its ring and the subtitle take a little under half the screen, so what the chapter holds is in
    view with its name: the inquiry is as many screens down on a desktop as on a phone) */
 .jy-opener{position:relative;grid-template-rows:minmax(0,1fr) auto;border-top:1px solid var(--tt-canvas-shade);min-height:calc(44 * var(--jy-vh));overflow-x:clip}
-.jy-opener .jy-ct{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;padding-block:calc(8 * var(--jy-vh)) calc(6 * var(--jy-vh))}
+.jy-opener .jy-ct{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding-block:calc(8 * var(--jy-vh)) calc(6 * var(--jy-vh))}
 .jy-ctl{margin:0;font-weight:800;font-size:clamp(52px,7 * var(--jy-fw),120px);line-height:1.04;letter-spacing:-.035em;text-shadow:var(--jy-fringe)}
 :lang(en) .jy-ctl,:lang(ja) .jy-ctl,:lang(zh) .jy-ctl{letter-spacing:-.01em}
 /* a long name breaks only where its copy marks it (<wbr>, railBreak), not inside a word */
 .jy-ctl-kb{word-break:keep-all}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:1;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:2;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}
 @media (min-width:761px){.jy-subt-s br{display:none}}
 /* light coming in at the edge of the frame, in the colours of the CD light */
-.jy-leak{position:absolute;inset:0;pointer-events:none}
+.jy-leak{position:absolute;z-index:0;inset:0;pointer-events:none}
 .jy-leak::before{content:"";position:absolute;width:calc(68 * var(--jy-fw));height:calc(68 * var(--jy-fw));right:calc(var(--jy-side) + -26 * var(--jy-fw));top:calc(-30 * var(--jy-fw));border-radius:50%;
   background:radial-gradient(closest-side,rgba(205,220,255,.95),rgba(242,219,255,.55) 46%,rgba(255,251,238,.22) 72%,transparent);
   opacity:.9}
 .jy-chap[data-n="3"] .jy-leak::before{right:auto;left:calc(var(--jy-side) + -34 * var(--jy-fw));top:auto;bottom:calc(-36 * var(--jy-fw));background:radial-gradient(closest-side,rgba(252,234,255,.95),rgba(217,219,255,.6) 48%,transparent)}
 .jy-chap[data-n="4"] .jy-leak::before{top:calc(-24 * var(--jy-fw));right:calc(var(--jy-side) + -30 * var(--jy-fw));background:radial-gradient(closest-side,rgba(205,231,255,.95),rgba(255,251,238,.5) 50%,transparent)}
 .jy-chap[data-n="5"] .jy-leak::before{top:calc(-12 * var(--jy-fw));background:radial-gradient(closest-side,rgba(237,227,255,.95),rgba(208,199,255,.5) 50%,transparent)}
-/* the chapter's number and name in the margin, kept while it is read */
-.jy-no{position:sticky;top:calc(var(--jy-top) + 44px)}
-.jy-no b{display:block;font-family:var(--tt-display);font-weight:100;font-size:44px;line-height:1;letter-spacing:-.02em}
-.jy-no span{display:block;margin-top:10px;font-size:var(--tt-fs-caption);letter-spacing:.16em;color:var(--tt-ink-muted)}
 .jy-body .jy-ct{padding-block:0 clamp(64px,calc(12 * var(--jy-vh)),128px)}
 
 /* 01 the start: a title sequence in the dark. The line comes down, the words come up as it passes them */
@@ -60,9 +57,7 @@ html:not(.jy-js) .jy-dawn{background:linear-gradient(180deg,var(--jy-night) 0%,#
 .jy-specks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #intro .jy-opener{border-top:0}
 
-/* A tablet (761 to 1099px across): the margin narrows to the line's own lane and the chapter's number in it goes (the
-   ring on the line and the bar carry it), so the words keep a reading width */
+/* A tablet (761 to 1099px across): the margin narrows to the line's own lane, so the words keep a reading width */
 @media (min-width:761px) and (max-width:1099px){
   :root{--jy-lane:72px;--jy-pad:52px}
-  .jy-mg .jy-no{display:none}
 }

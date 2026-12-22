@@ -511,8 +511,9 @@ async function runKeepPlace(chrome, origin) {
       await go(client, `${origin}/discography/`, 1_500);
       await client.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: from.width / 2, y: from.height / 2, deltaX: 0, deltaY: Math.round(from.height * 0.9) });
       await sleep(900);
-      // (the piece crossed by the line a third of the way down, and how far down it: that point should stay on the line)
-      const before = await evaluate(client, `(() => { const y = innerHeight * 0.35, el = document.elementFromPoint(innerWidth / 2, y); if (!el) return null; const r = el.getBoundingClientRect(); el.setAttribute('data-kept', (y - r.top) / r.height); return { scrolled: scrollY }; })()`);
+      // (the piece crossed by the line a third of the way down, and how far down it: that point should stay on the line;
+      // over a cover, the cover itself, not the words kept on it out of sight)
+      const before = await evaluate(client, `(() => { const y = innerHeight * 0.35, at = document.elementFromPoint(innerWidth / 2, y), el = at && (at.closest('.jy-tile') || at); if (!el) return null; const r = el.getBoundingClientRect(); el.setAttribute('data-kept', (y - r.top) / r.height); return { scrolled: scrollY }; })()`);
       await client.send('Emulation.setDeviceMetricsOverride', { width: to.width, height: to.height, deviceScaleFactor: to.dpr, mobile: to.mobile });
       await sleep(900);
       const off = await evaluate(client, `(() => { const el = document.querySelector('[data-kept]'); if (!el) return null; const r = el.getBoundingClientRect(); return r.top + +el.dataset.kept * r.height - innerHeight * 0.35; })()`);

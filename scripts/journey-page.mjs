@@ -101,7 +101,7 @@ export function renderJourney({ lang, route, seoPage, site, worksData, assets, h
     const [k] = CHAPTERS[n - 1];
     return `<section class="jy-chap" ${attrs} data-n="${n}">
   <div class="jy-opener jy-sec"><div class="jy-leak" aria-hidden="true"></div>${extra}<div class="jy-mg"></div><div class="jy-ct">${headHtml}</div>${said(lead)}</div>
-${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"><div class="jy-no" aria-hidden="true"><b>0${n}</b><span>${esc(c.rail[k])}</span></div></div><div class="jy-ct">${bodyHtml}</div></div>\n` : ''}</section>`;
+${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"></div><div class="jy-ct">${bodyHtml}</div></div>\n` : ''}</section>`;
   };
   // (a required field says right under it what to fix, when it needs fixing)
   const field = (id, label, input, required) => `<div class="jy-field"><label for="${id}">${esc(label)}</label>${input}${required ? `<p class="jy-ferr" id="${id}-err" hidden></p>` : ''}</div>`;

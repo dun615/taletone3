@@ -7,6 +7,8 @@ function openProfile(from) {
   if (!profile.classList.contains('open')) profileUrl = new URLSearchParams(location.search).has('profile') ? BASE + '/about/' : location.pathname + location.search;
   layerOpen('profile', closeProfile);
   setUrl(PROFILE_URL);
+  // (from its top, wherever it was left: the history opens it far down)
+  if (!profile.classList.contains('open')) $('.jy-sheet', profile).scrollTop = 0;
   profile.classList.add('open');
   profile.setAttribute('role', 'dialog'); profile.setAttribute('aria-modal', 'true');
   outside().forEach((el) => { el.inert = true; }); holdPage('profile', true);
