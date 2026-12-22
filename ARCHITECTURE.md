@@ -152,8 +152,8 @@ name, the largest heading on its screen); one lockup (one line). Where the page 
 is the approved draft's look: the case's cover casts a soft glow in its own colour, and the covers and the form
 have rounded corners. The form has no shadow (the system uses none): a canvas-hair surface with a canvas-shade
 hairline. The record is a gallery of squares after Teenage Engineering's site: each cover fills its square, the
-featured three large (two by two), the rest small, newest first, 3 to 4px apart, no shadow; four across within the
-page's column (three on a phone), so a wide screen shows the same sizes, not larger squares. Every square is album
+featured three large (two by two), the rest small, newest first, 3 to 4px apart, no shadow; six across on a wide
+screen, out to the right edge the bar keeps (the first fifteen works in one screen), four on a tablet, three on a phone. Every square is album
 art only; a work's name comes over its cover on hover or focus.
 Writing follows its brand book: a work's name in single quotes in Korean, no characters a keyboard does not type
 (「」, curly quotes, the em dash, ✦, ↗), the people who work with TALETONE called partners.

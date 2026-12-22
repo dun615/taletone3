@@ -8,6 +8,7 @@ function closeAlbum() {
   albumOpen.items.forEach((li) => li.remove());
   albumOpen.btn.setAttribute('aria-expanded', 'false');
   albumOpen = null;
+  showWorks();
 }
 function openAlbum(li) {
   const w = bySlug[li.dataset.slug], btn = $('.jy-albtn', li);
@@ -24,7 +25,7 @@ function openAlbum(li) {
     $('.jy-wt', a).textContent = t.title; $('.jy-wa', a).textContent = `${pad2(i + 1)} · ${w.title}`;
     e.appendChild(a); return e;
   });
-  li.after(...items); sharpCovers(items);
+  li.after(...items); showWorks(); sharpCovers(items);
   btn.setAttribute('aria-expanded', 'true');
   albumOpen = { slug: w.slug, li, btn, items, at: performance.now() };
   relayout();
