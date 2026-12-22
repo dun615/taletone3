@@ -61,12 +61,6 @@
 html:not(.jy-js) button.jy-tab{display:none}
 .jy-gal{container-type:inline-size}
 .jy-works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-/* (on a wide screen the record runs to the right edge the bar keeps, six across: the featured three fill one row, and
-   the first fifteen works are in view at once) */
-@media (min-width:1100px){
-  #discography .jy-body .jy-ct{max-width:none;padding-right:calc(var(--jy-side) + var(--jy-gut))}
-  .jy-works{grid-template-columns:repeat(6,minmax(0,1fr))}
-}
 /* (three across on a phone: two across made the record most of the way from the featured three to the inquiry) */
 @container (max-width:519px){.jy-works{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}}
 .jy-wk{min-width:0}

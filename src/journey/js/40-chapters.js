@@ -93,24 +93,25 @@ addEventListener('resize', () => {
 });
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { takeSize(); const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe(journey); }
 
-// the works: the featured three and the twelve newest at first, then a dozen more each time "more" is pressed (a
-// dozen fills whole rows of the gallery, three, four or six across; without script every work is in it). While an album's
-// tracks are run on into the gallery (46-album) a few more come with them, as many as its last row has room for
+// the works: the featured three and the newest at first, eight where the gallery is four across (five rows, the owner's
+// choice) and twelve where it is three across, then a dozen more each time "more" is pressed (a dozen fills whole rows
+// of either; without script every work is in it). While an album's tracks are run on into the gallery (46-album) a few
+// more come with them, as many as its last row has room for
 const workRows = $$('#jy-works .jy-wk'), moreWorks = $('#jy-more-works');
-let worksShown = 15;
+let worksMore = 0;
 function showWorks() {
   const tracks = $$('#jy-works .jy-trk').length, across = getComputedStyle($('#jy-works')).gridTemplateColumns.split(' ').length;
-  const shown = worksShown + (tracks ? (across - tracks % across) % across : 0), rest = workRows.length - shown;
+  const shown = (across === 4 ? 11 : 15) + worksMore + (tracks ? (across - tracks % across) % across : 0), rest = workRows.length - shown;
   workRows.forEach((li, i) => { li.hidden = i >= shown; });
   moreWorks.hidden = rest <= 0; $('span', moreWorks).textContent = rest > 0 ? rest : '';
 }
 moreWorks.addEventListener('click', () => {
   const next = workRows.find((li) => li.hidden);
-  worksShown += 12; showWorks(); relayout();
+  worksMore += 12; showWorks(); relayout();
   // (the first of the newly shown takes the focus, so a keyboard goes on from where the list went on)
   if (next) { const a = $('a', next); if (a) a.focus({ preventScroll: true }); }
 });
-showWorks();
+showWorks(); onLayout.push(showWorks);
 
 // keys 1 to 5 go to the chapters (for one presenting the site on a shared screen)
 document.addEventListener('keydown', (e) => {
