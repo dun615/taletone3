@@ -133,13 +133,6 @@
           "ゲーム・VTuber・アニメ"
         ]
       },
-      "kr": {
-        "tagline": "우리의 이야기가 음악이 되는 곳",
-        "what": [
-          "스토리 기반 IP 음악제작 전문 프로덕션.",
-          "게임·버추얼·애니메이션"
-        ]
-      },
       "zh": {
         "tagline": "我们的故事，成为音乐的地方。",
         "what": [
@@ -151,68 +144,6 @@
   },
   "projects": {
     "translations": {
-      "kr": {
-        "proof": {
-          "rows": [
-            {
-              "label": "01 · TALE",
-              "steps": [
-                {
-                  "text": "이야기를 읽습니다"
-                }
-              ],
-              "result": "IP의 세계와 인물, 아티스트의 목소리에서 출발점을 찾습니다."
-            },
-            {
-              "label": "02 · TONE",
-              "steps": [
-                {
-                  "text": "소리의 방향을 찾습니다"
-                }
-              ],
-              "result": "남기고 싶은 감정을 바탕으로 장르, 악기와 노래의 흐름을 정합니다."
-            },
-            {
-              "label": "03 · MUSIC",
-              "steps": [
-                {
-                  "text": "음악으로 완성합니다"
-                }
-              ],
-              "result": "이야기에서 찾은 생각을 작곡과 편곡, 가사와 보컬에 담습니다."
-            }
-          ],
-          "case": {
-            "slug": "love-dopamine",
-            "eyebrow": "실제 제작 사례",
-            "title": "해봄 'Love Dopamine'",
-            "steps": [
-              {
-                "label": "요청",
-                "text": "\"청량하고 예쁜 J-ROCK을 소화해 보고 싶어요.\"",
-                "kind": "request"
-              },
-              {
-                "label": "강점",
-                "text": "뮤지컬을 전공하며 단련된 파워풀한 복식 발성",
-                "kind": "strength"
-              },
-              {
-                "label": "N4ML의 질문",
-                "text": "강한 발성이 무기가 되는 이야기는 무엇일까?",
-                "kind": "question"
-              },
-              {
-                "label": "답",
-                "text": "치어리딩입니다. 고교 야구부 선배를 짝사랑해 치어리딩부를 만들고 응원하는 이야기입니다.",
-                "kind": "answer"
-              }
-            ],
-            "lesson": "목소리의 강점을 이야기의 출발점으로 삼았습니다. 치어리딩이라는 장면이 강한 발성의 이유가 되었습니다.",
-            "listenLabel": "Love Dopamine 듣기"
-          }
-        }
-      },
       "en": {
         "audienceGameTitle": "Subculture games",
         "audienceCreatorTitle": "VTuber · Influencer · Artist",
@@ -475,28 +406,6 @@
   },
   "contact": {
     "translations": {
-      "kr": {
-        "form": {
-          "nameLabel": "이름 / 소속",
-          "contactLabel": "연락받을 이메일 (필수)",
-          "projectLabel": "프로젝트 한 줄 소개 (필수)",
-          "projectPlaceholder": "예: 버추얼 데뷔곡, 캐릭터송",
-          "songLabel": "필요한 노래",
-          "songOptions": [
-            "오리지널송",
-            "OST·주제가",
-            "캐릭터송",
-            "앨범",
-            "기타"
-          ],
-          "budgetLabel": "곡당 예산 (선택)",
-          "scheduleLabel": "희망 일정·공개 시점 (선택)",
-          "messageLabel": "하고 싶은 이야기 (선택)",
-          "mailNote": "이메일과 프로젝트 소개는 꼭 적어 주세요. 예산과 일정은 정해지지 않았어도 괜찮습니다. 확인 후 남겨 주신 이메일로 답장드리겠습니다.",
-          "budgetPlaceholder": "예: 200~300만 원 / 협의 / 미정",
-          "schedulePlaceholder": "예: 내년 3월 공개 / 미정"
-        }
-      },
       "en": {
         "mailSubject": "[TALETONE MUSIC] Project inquiry",
         "form": {
@@ -1603,7 +1512,6 @@
     "SXToWUCLLUA": "2022-07-30",
     "1wAAhXVKEZg": "2022-07-19",
     "f24BEhWURbU": "2022-05-08",
-    "FNyx7iXVVsg": "2021-12-30",
     "HMxAsGo_ldA": "2021-11-19",
     "aXeQgpFzfgE": "2021-10-01",
     "9LLHOFDmfi4": "2021-05-08",

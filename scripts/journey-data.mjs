@@ -1,7 +1,7 @@
 // The data the journey shows, ready for the page: each work, the copy, and the other work (Sound Engineering, ETC),
 // localized for one language. scripts/journey-page.mjs draws the HTML from it; journeyData() is the window.TT_JOURNEY
 // script that src/journey/js/ reads. Where a work's media are found is decided in scripts/works-model.mjs.
-import { mediaOf, titleIn, ytId } from './works-model.mjs';
+import { mediaOf, titleIn, ytId, ytStart } from './works-model.mjs';
 
 export const plain = (value) => String(value ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 export const merge = (base, lang) => {
@@ -83,15 +83,15 @@ export function journeyWorks(worksData, lang, creditRoles, roleAliases) {
   const local = (item) => (lang === 'kr' ? item : merge(item, lang));
   // (a work's or a track's title by the works model's rule: official titles only, never a translation)
   const unit = (item, origin) => {
-    const u = local(item);
-    return { title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles, roleAliases), ...mediaOf(item), youtube: item.youtube || '', date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [], fit: item.fit || 'cover', pos: `${item.posX || '50%'} ${item.posY || '50%'}` };
+    const u = local(item), m = mediaOf(item);
+    return { title: plain(titleIn(item, origin, lang)), artist: plain(u.artist || item.artist), type: plain(u.type || item.type), credits: u.credits && u.credits !== item.credits ? String(u.credits) : creditsIn(String(item.credits || ''), lang, creditRoles, roleAliases), image: m.image, thumb: m.thumb, thumb2x: m.thumb2x, audio: m.audio, yt: m.yt, ...(m.ytStart ? { ytStart: m.ytStart } : {}), date: String(item.date || '').replace(/\./g, '-'), roles: item.roles || [] };
   };
   return worksData.works.map((w) => {
     const u = unit(w, w.origin);
     // (a language version is its own video, and its own credits where it has them; versions that share one video are
     // shown once, by the first)
-    const seen = new Set(), versions = (w.versions || []).map((v) => ({ language: v.language || '', yt: ytId(v.youtube), credits: v.credits ? creditsIn(String(v.credits), lang, creditRoles, roleAliases) : '' })).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
-    const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, image: tu.image, thumb: tu.thumb, thumb2x: tu.thumb2x, credits: tu.credits, yt: tu.yt }; });
+    const seen = new Set(), versions = (w.versions || []).map((v) => { const st = ytStart(v.youtube); return { language: v.language || '', yt: ytId(v.youtube), ...(st ? { ytStart: st } : {}), credits: v.credits ? creditsIn(String(v.credits), lang, creditRoles, roleAliases) : '' }; }).filter((v) => v.yt && !seen.has(v.yt) && seen.add(v.yt));
+    const tracks = (w.tracks || []).map((t) => { const tu = unit(t, w.origin); return { title: tu.title, roles: tu.roles, image: tu.image, thumb: tu.thumb, thumb2x: tu.thumb2x, credits: tu.credits, yt: tu.yt, ...(tu.ytStart ? { ytStart: tu.ytStart } : {}) }; });
     const covers = (w.officialCovers || []).map((c) => ({ artist: ((lang === 'en' || lang === 'zh') && c.artistEn) || (lang === 'jp' && c.artistJp) || c.artist || '', yt: ytId(c.youtube) })).filter((c) => c.yt);
     const roles = [...new Set([...(w.roles || []), ...(w.tracks || []).flatMap((t) => t.roles || [])])];
     return { slug: w.slug, ...u, byline: w.byline, roles, kind: w.kind || 'single', format: w.format || '', versions, tracks, titleTrack: w.titleTrackIndex || 0, pinned: w.pinned || 0, covers };
@@ -105,8 +105,8 @@ export function journeyCopy(site, lang) {
   const contact = merge(site.contact, lang);
   const form = merge(contact.form || {}, lang);
   const rows = ((projects.proof && projects.proof.rows) || []).map((row, i) => ({ label: plain((site.projects.proof.rows[i] || {}).label || row.label), title: plain(row.steps && row.steps[0] && row.steps[0].text), text: plain(row.result) }));
-  const members = merge(site.membersMeta, lang), footer = merge(site.footerMeta, lang);
-  const intro = { hello: plain(members.subtitle), typesLabel: plain(members.typesLabel), types: [projects.audienceGameTitle, projects.audienceCreatorTitle, projects.audienceAnimationTitle].map(plain), creed: plain(String(footer.tagline || '').split(' · ')[0]).replace(/, /, ',\n') };
+  const members = merge(site.membersMeta, lang);
+  const intro = { hello: plain(members.subtitle), typesLabel: plain(members.typesLabel), types: [projects.audienceGameTitle, projects.audienceCreatorTitle, projects.audienceAnimationTitle].map(plain) };
   const cs = (projects.proof && projects.proof.case) || null;
   return { ...j, intro, caseStudy: cs, rail: j.rail || site.journey.rail, roles: j.roles || site.journey.roles, steps: rows, form, mail: { email: contact.email, formKey: contact.formKey, mailSubject: contact.mailSubject } };
 }
@@ -156,5 +156,6 @@ export function journeyData(site, worksData, lang, copyKeys) {
   const copy = Object.fromEntries(copyKeys.map((k) => [k, c[k]]));
   const missing = copyKeys.filter((k) => c[k] === undefined);
   if (missing.length) throw new Error(`src/journey/js/ reads COPY.${missing.join(', COPY.')}, which ${lang} copy does not have`);
-  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: journeyWorks(worksData, lang, site.creditRoles, site.creditRoleAliases), extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
+  const runtimeWorks = journeyWorks(worksData, lang, site.creditRoles, site.creditRoleAliases).map(({ kind, pinned, ...w }) => w);
+  return `window.TT_JOURNEY=${JSON.stringify({ copy, works: runtimeWorks, extras: journeyExtras(site, worksData, lang) }).replace(/</g, '\\u003c')};\n`;
 }

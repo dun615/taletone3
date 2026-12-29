@@ -17,17 +17,17 @@ function openProfile(from) {
   // (opened by its address, nothing was pressed: the sheet takes the focus, so no ring is drawn on the close button)
   (from ? $('#jy-p-close') : profile).focus({ preventScroll: true });
 }
-function closeProfile() {
-  if (!profile.classList.contains('open')) return;
+function closeProfile(onDone) {
+  if (!profile.classList.contains('open')) { if (onDone) onDone(); return; }
   profile.classList.remove('open');
   profile.removeAttribute('role'); profile.removeAttribute('aria-modal');
   holdPage('profile', false);
   if (untrapProfile) { untrapProfile(); untrapProfile = null; }
   if (profileReturn && profileReturn.focus) profileReturn.focus({ preventScroll: true });
   if (profileUrl != null) { setUrl(profileUrl); profileUrl = null; }
-  layerShut('profile');
+  layerShut('profile', onDone);
 }
 copyButton($('#jy-p-share'), () => PROFILE_URL);
-$('#jy-p-ask').addEventListener('click', (e) => { e.preventDefault(); profileUrl = null; closeProfile(); go('epi'); });
-$('#jy-p-close').addEventListener('click', closeProfile);
+$('#jy-p-ask').addEventListener('click', (e) => { e.preventDefault(); profileUrl = null; closeProfile(() => go('epi')); });
+$('#jy-p-close').addEventListener('click', () => closeProfile());
 profile.addEventListener('click', (e) => { if (e.target === profile) closeProfile(); });

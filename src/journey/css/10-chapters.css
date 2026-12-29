@@ -11,7 +11,7 @@ html{scroll-padding-top:var(--jy-top)}
 .jy{position:relative}
 .jy-body,.jy-foot{position:relative;z-index:2}
 .jy-sec{display:grid;grid-template-columns:var(--jy-lane) minmax(0,1fr)}
-.jy-ct{padding-left:var(--jy-pad);padding-right:var(--jy-gut);min-width:0;max-width:calc(var(--jy-pad) + 880px)}
+.jy-ct{padding-left:var(--jy-pad);padding-right:var(--jy-gut);min-width:0;max-width:calc(var(--jy-pad) + var(--jy-gut) + 880px)}
 
 /* a chapter's opening */
 /* (two rows: the name, centred in what the frame leaves; the subtitle at its foot, in the flow, so however many lines it
@@ -26,7 +26,7 @@ html{scroll-padding-top:var(--jy-top)}
 .jy-ctl-kb{word-break:keep-all}
 /* its first sentence, said as a subtitle at the foot of the frame, under the chapter's name and on its left edge (so
    a long sentence, in any language, never runs across the line) */
-.jy-subt{position:relative;z-index:2;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
+.jy-subt{position:relative;z-index:2;grid-column:-2/-1;min-width:0;max-width:calc(var(--jy-pad) + var(--jy-gut) + 880px);margin-bottom:calc(8 * var(--jy-vh));padding:0 var(--jy-gut) 0 var(--jy-pad);text-align:left;text-wrap:pretty;font-size:max(clamp(16px,1.5 * var(--jy-fw),20px),16 * var(--jy-px));line-height:1.75;letter-spacing:var(--tt-track)}
 /* several sentences in their order: each on a line of its own on a wide screen (the copy's own breaks on a phone) */
 .jy-subt-s span{display:block}
 .jy-subt-s span+span{margin-top:.3em}
@@ -43,7 +43,8 @@ html{scroll-padding-top:var(--jy-top)}
 
 /* 01 the start: a title sequence in the dark. The line comes down, the words come up as it passes them */
 #home .jy-opener{border-top:0;min-height:calc(100 * var(--jy-svh));color:var(--tt-on-ink)}
-#home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + calc(6 * var(--jy-vh))) calc(22 * var(--jy-vh))}
+#home .jy-opener .jy-ct{padding-block:calc(var(--jy-top) + calc(6 * var(--jy-vh))) calc(12 * var(--jy-vh))}
+#home .jy-subt{margin-bottom:calc(10 * var(--jy-vh))}
 .jy-eyebrow{font-family:var(--tt-display);font-size:var(--tt-fs-caption);letter-spacing:.24em;color:var(--tt-on-ink-muted);margin-bottom:32px}
 .jy-tagline{font-size:clamp(40px,5.6 * var(--jy-fw),92px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:11em}
 .jy-cl{display:inline-block}

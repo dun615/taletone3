@@ -11,12 +11,12 @@ relayout();
 if (first !== 'pro' || cameAt) {
   skipIntro(); goTo(first, false, cameAt);
   // fonts and covers may still move things a little: until the visitor moves, keep them at their place
-  let moved = false;
-  const stop = () => { moved = true; };
+  let moved = false, startRo = null;
+  const stop = () => { moved = true; if (startRo) { startRo.disconnect(); startRo = null; } };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
   onLayout.push(() => { if (!moved) goTo(first, false, cameAt); });
   // (and in the same frame, before it is drawn: a font that changes how the words above wrap moves nothing in view)
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!moved) goTo(first, false, cameAt); }).observe($('#journey'));
+  if (window.ResizeObserver) { startRo = new ResizeObserver(() => { if (!moved) goTo(first, false, cameAt); }); startRo.observe($('#journey')); }
 } else scrollTo(0, 0);
 introTick();
 setTimeout(() => { if (!openDialogs.size) openByAddress(); }, 300);

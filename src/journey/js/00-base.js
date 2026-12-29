@@ -23,8 +23,8 @@ const lerp = (a, b, k) => a + (b - a) * k;
 // the five chapters, in the order they are read, and each one's own address
 const CHAPTERS = ['pro', 'tale', 'tone', 'record', 'epi'];
 const ROUTE_OF = { pro: '/', tale: '/about/', tone: '/approach/', record: '/discography/', epi: '/contact/' };
-// a phone's width: the line runs down the left edge and everything reads to its right
-const narrowNow = () => document.documentElement.clientWidth <= 760;
+// a phone's width: the line runs down the left edge and everything reads to its right (matches @media max-width:760px)
+const narrowNow = () => matchMedia('(max-width: 760px)').matches;
 // the frame's scale: on a screen 1100px or more across the whole page is drawn as on a 16:9 screen 1150px high and
 // scaled to the largest 16:9 frame the screen holds (by its height on a wider screen, by its width on a squarer one;
 // zoom on the page, smaller or larger alike; set first by the page's head, kept here as the screen changes). The

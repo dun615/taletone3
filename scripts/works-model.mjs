@@ -27,10 +27,11 @@
 // the date. The words for each are site-content.json's journey.bylines, the only two the site shows.
 
 export const WORK_KEYS = ['slug', 'artist', 'title', 'date', 'type', 'credits', 'image', 'thumb', 'audio',
-  'fit', 'posX', 'posY', 'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
+  'versions', 'tracks', 'kind', 'titleTrackIndex', 'youtube', 'format',
   'translations', 'roles', 'pinned', 'officialCovers', 'origin', 'titles', 'byline'];
-export const TRACK_KEYS = ['title', 'date', 'type', 'credits', 'image', 'thumb', 'fit', 'posX',
-  'posY', 'versions', 'youtube', 'translations', 'roles', 'titles'];
+export const TRACK_KEYS = ['title', 'date', 'credits', 'image', 'thumb',
+  'youtube', 'translations', 'roles', 'titles'];
+export const VERSION_KEYS = ['language', 'youtube', 'credits'];
 export const KINDS = ['single', 'multilingual', 'album'];
 export const LANGS = ['kr', 'en', 'jp', 'zh'];
 export const BYLINES = ['founder', 'company'];
@@ -50,6 +51,11 @@ export const ytId = (url) => {
   const m = String(url || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || String(url || '').match(/^([\w-]{11})$/);
   return m ? m[1] : '';
 };
+// Optional start offset in seconds (?t=252, &start=252) from a YouTube URL.
+export const ytStart = (url) => {
+  const m = String(url || '').match(/[?&](?:t|start)=(\d+)s?\b/);
+  return m ? Number(m[1]) : 0;
+};
 
 // A work's or a track's media: its cover, its small cover (for chips and lists), its sound and its video.
 // The small cover falls back to the cover, then to the video's still, so nothing shows empty. A small cover made at
@@ -64,6 +70,7 @@ export function mediaOf(item) {
     thumb2x: thumb2xOf(item.thumb),
     audio: item.audio || '',
     yt,
+    ytStart: yt ? ytStart(item.youtube) : 0,
   };
 }
 
@@ -125,7 +132,12 @@ export function checkWorks(works, exists) {
     } else {
       if (tracks.length) err(`${name}: only an album has tracks (kind is ${w.kind})`);
       if (w.kind === 'multilingual' && (w.versions || []).length < 2) err(`${name}: a multilingual work needs at least two versions`);
-      (w.versions || []).forEach((v, i) => { if (!ytId(v.youtube)) err(`${name} · versions[${i}] (${v.language || '?'}): needs its YouTube video`); });
+      (w.versions || []).forEach((v, i) => {
+        const vn = `${name} · versions[${i}] (${v.language || '?'})`;
+        for (const k of Object.keys(v)) if (!VERSION_KEYS.includes(k)) err(`${vn}: unknown field "${k}"`);
+        if (!v.language) err(`${vn}: needs its language`);
+        if (!ytId(v.youtube)) err(`${vn}: needs its YouTube video`);
+      });
       if (!ytId(w.youtube) && !w.audio) err(`${name}: needs a YouTube video (or, with no video at all, its audio)`);
       if (ytId(w.youtube) && w.audio) err(`${name}: has a video, so its audio is not used; remove ${w.audio}`);
     }

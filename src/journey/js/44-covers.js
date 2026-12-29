@@ -1,7 +1,7 @@
 /* ---------------- each cover's colour ----------------
    Every cover, once it has come, gives its work's line its colour (onColour: 52-line); the case's cover also casts its
    soft shadow in it. */
-const coverColours = {}, onColour = [];
+const coverColours = Object.create(null), onColour = [];
 // the cover's most telling colour: the most saturated of its 64 points that is neither near black nor near white
 function coverColour(img) {
   try {
@@ -19,6 +19,9 @@ function coverColour(img) {
 function coverCame(img) {
   const slug = img.dataset.work;
   if (!coverColours[slug]) { coverColours[slug] = coverColour(img); onColour.forEach((f) => f(slug)); }
-  if (img.classList.contains('jy-ccover')) img.style.setProperty('--glow', coverColours[slug].replace('rgb(', 'rgba(').replace(')', ',.75)'));
+  if (img.classList.contains('jy-ccover')) {
+    const col = coverColours[slug];
+    img.style.setProperty('--glow', col.startsWith('rgb(') ? col.replace('rgb(', 'rgba(').replace(')', ',.75)') : col);
+  }
 }
 $$('img[data-work]').forEach((img) => { if (img.complete && img.naturalWidth) coverCame(img); else img.addEventListener('load', () => coverCame(img), { once: true }); });

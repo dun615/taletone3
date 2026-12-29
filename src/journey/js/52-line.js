@@ -10,11 +10,14 @@
 const thread = $('#jy-thread'), nearSvg = $('#jy-near'), groovesSvg = $('#jy-grooves');
 let LINE = { main: null, strands: [] };
 function buildLine() {
+  const homeCt = $('#home .jy-ct'), formEl = $('#jy-form');
+  if (!homeCt || !formEl) return;
+  const prevFirstAt = LINE.firstAt;
   // (the old drawing must not hold the page open while the page is measured)
   thread.setAttribute('height', 0); nearSvg.setAttribute('height', 0);
   // (the page's size from its own box: under the frame's scale the root's clientWidth and scrollHeight come in the screen's units)
   const page = rectOf(document.documentElement), W = Math.round(page.width), H = Math.round(page.height), narrow = narrowNow();
-  const laneX = narrow ? 24 : rectOf($('#home .jy-ct')).left;
+  const laneX = narrow ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jy-lane')) || 22) : rectOf(homeCt).left;
   for (const s of [thread, nearSvg]) { s.setAttribute('width', W); s.setAttribute('height', H); s.setAttribute('viewBox', `0 0 ${W} ${H}`); }
   thread.textContent = ''; nearSvg.textContent = ''; penGid = 0;
   penDefs = mk('defs', {}, thread);
@@ -22,7 +25,7 @@ function buildLine() {
   const heroEnd = night.end, dawnH = night.dawn;
   const amp = narrow ? 3 : 12, tw = narrow ? 4 : 5;
   const lane = (y) => laneX + amp * Math.sin(y / 300);
-  const yEnd = topOf($('#jy-form')) + 70;
+  const yEnd = topOf(formEl) + 70;
   // where stories come to it: the approach (its three steps), then each work in view, the case first
   const meet = [];
   const steps = $$('.jy-step');
@@ -62,9 +65,9 @@ function buildLine() {
     // (no point twice or in a straight run; then each corner round over a short reach, not cutting into a cover)
     Q = Q.filter((q, k) => !k || Math.hypot(q[0] - Q[k - 1][0], q[1] - Q[k - 1][1]) > 0.5);
     Q = Q.filter((q, k) => !k || k === Q.length - 1 || Math.abs((q[0] - Q[k - 1][0]) * (Q[k + 1][1] - q[1]) - (q[1] - Q[k - 1][1]) * (Q[k + 1][0] - q[0])) > 0.5);
-    { const R = narrow ? 9 : 14, S = [Q[0]];
+    { const cornerR = narrow ? 9 : 14, S = [Q[0]];
       for (let k = 1; k < Q.length - 1; k++) {
-        const [a, v, b] = [Q[k - 1], Q[k], Q[k + 1]], la = Math.hypot(v[0] - a[0], v[1] - a[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]), r = Math.min(R, la / 2, lb / 2);
+        const [a, v, b] = [Q[k - 1], Q[k], Q[k + 1]], la = Math.hypot(v[0] - a[0], v[1] - a[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]), r = Math.min(cornerR, la / 2, lb / 2);
         const p0 = [v[0] + (a[0] - v[0]) * r / la, v[1] + (a[1] - v[1]) * r / la], p1 = [v[0] + (b[0] - v[0]) * r / lb, v[1] + (b[1] - v[1]) * r / lb];
         for (let j = 0; j <= 6; j++) { const t = j / 6, u = 1 - t; S.push([u * u * p0[0] + 2 * u * t * v[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * v[1] + t * t * p1[1]]); }
       }
@@ -143,33 +146,33 @@ function buildLine() {
   }
   // each chapter's number, a ring on the line beside the chapter's name; the first, in the dark, sits in a record's
   // groove (one line going round and in, drawn in chalk)
-  const R = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;
+  const ringR = narrow ? 15 : 22, rings = {}; let grooves = null, first = null, firstY = 0;
   $$('.jy-chap').forEach((ch) => {
     const t = $('.jy-ctl', ch), cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
     const yy = topOf(t) + lh / 2, x = lane(yy), dark = ch.dataset.n === '1';
     if (dark) {
-      const outer = R + (narrow ? 120 : 200), z = outer + 12;
+      const outer = ringR + (narrow ? 120 : 200), z = outer + 12;
       groovesSvg.textContent = ''; groovesSvg.setAttribute('width', z * 2); groovesSvg.setAttribute('height', z * 2); groovesSvg.setAttribute('viewBox', `${x - z} ${yy - z} ${z * 2} ${z * 2}`);
       Object.assign(groovesSvg.style, { left: `${x - z}px`, top: `${yy - z}px` });
-      sketchRing(x, yy, outer, 21, '#c9d2ff', 0.9, groovesSvg, 7.5, outer - R - 14); grooves = groovesSvg;
+      sketchRing(x, yy, outer, 21, '#c9d2ff', 0.9, groovesSvg, 7.5, outer - ringR - 14); grooves = groovesSvg;
     }
     const g = mk('g', {}, thread);
-    mk('circle', { cx: x, cy: yy, r: R - 1, fill: dark ? '#131b2f' : '#fefefe' }, g);
+    mk('circle', { cx: x, cy: yy, r: ringR - 1, fill: dark ? '#131b2f' : '#fefefe' }, g);
     // (on paper the ring is drawn round, from the top where the line comes in, when the line's end reaches it:
     // 58-written; drawn again after it was reached, it is simply there)
     let pen = g;
     if (!dark) {
       g.setAttribute('class', t.classList.contains('jy-on') ? 'jy-ring jy-on jy-set' : 'jy-ring');
-      const id = `jy-rm${ch.dataset.n}`, m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: x - R * 2, y: yy - R * 2, width: R * 4, height: R * 4 }, g);
-      mk('circle', { class: 'jy-rmask', cx: x, cy: yy, r: R, fill: 'none', stroke: '#fff', 'stroke-width': R, pathLength: 1, 'stroke-dasharray': '1 1', transform: `rotate(-90 ${x} ${yy})` }, m);
+      const id = `jy-rm${ch.dataset.n}`, m = mk('mask', { id, maskUnits: 'userSpaceOnUse', x: x - ringR * 2, y: yy - ringR * 2, width: ringR * 4, height: ringR * 4 }, g);
+      mk('circle', { class: 'jy-rmask', cx: x, cy: yy, r: ringR, fill: 'none', stroke: '#fff', 'stroke-width': ringR, pathLength: 1, 'stroke-dasharray': '1 1', transform: `rotate(-90 ${x} ${yy})` }, m);
       pen = mk('g', { mask: `url(#${id})` }, g); rings[ch.dataset.n] = g;
     }
-    sketchRing(x, yy, R, 30 + +ch.dataset.n * 3, dark ? '#e3e8ff' : '#141c30', narrow ? 1.5 : 1.9, pen);
+    sketchRing(x, yy, ringR, 30 + +ch.dataset.n * 3, dark ? '#e3e8ff' : '#141c30', narrow ? 1.5 : 1.9, pen);
     mk('text', { x, y: yy + 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: dark ? '#dfe4ff' : '#141c30', 'font-size': narrow ? 11 : 13 }, g).textContent = '0' + ch.dataset.n;
-    if (dark) { first = g; firstY = yy - R; }
+    if (dark) { first = g; firstY = yy - ringR; }
   });
   // (where its loose end stops, the lane and the screen's width: the line goes on from there once a story is sent, 56-line-tie)
-  LINE = { main, cr, H, strands, ring, grooves, first, firstY, firstAt: null, rings, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
+  LINE = { main, cr, H, strands, ring, grooves, first, firstY, firstAt: prevFirstAt ?? null, rings, cut: -1, late: -1, firstO: -1, end: P[P.length - 1], lane, narrow, W };
 }
 onLayout.push(buildLine);
 // a cover that comes after the line was drawn gives its work's line its colour then

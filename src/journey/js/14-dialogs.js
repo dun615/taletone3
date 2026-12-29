@@ -14,12 +14,16 @@ function trap(box, closeFn) {
   document.addEventListener('keydown', handler);
   return () => document.removeEventListener('keydown', handler);
 }
-// while a dialog is open the page under it is inert and holds still (and its address is the dialog's, not the chapter's)
+// while a dialog is open the page under it (and any non-active dialog panel) is inert and holds still
 const openDialogs = new Set();
+const dialogEls = () => ({ story: $('#jy-story'), profile: $('#profile'), shelf: $('#jy-shelf') });
 function holdPage(name, on) {
-  if (on) openDialogs.add(name); else openDialogs.delete(name);
+  if (on) { openDialogs.delete(name); openDialogs.add(name); } else openDialogs.delete(name);
   const held = openDialogs.size > 0;
-  html.classList.toggle('jy-held', held); outside().forEach((el) => { el.inert = held; });
+  const topName = held ? [...openDialogs][openDialogs.size - 1] : null;
+  html.classList.toggle('jy-held', held);
+  outside().forEach((el) => { el.inert = held; });
+  for (const [k, el] of Object.entries(dialogEls())) if (el) el.inert = held && k !== topName;
 }
 // the address bar says what is open (a work's page, the profile), so the link a visitor copies opens the same thing
 // (the entry keeps its state: it counts the dialogs open over it, below)
@@ -32,7 +36,7 @@ const setUrl = (path) => { if (layers.length) layers[layers.length - 1].url = pa
 // (Safari allows 100 in 30 seconds) there is none to go back over. Going back takes a moment: a dialog opened within it
 // gets its entry once the page has gone back. `under` is the address of the page beneath.
 const layersHere = () => (history.state && history.state.ttLayers) || 0;
-let wentBack = -1e9;
+let wentBack = -1e9, afterBack = null;
 const goingBack = () => performance.now() - wentBack < 1000;
 function addEntry(layer) { try { history.pushState({ ttLayers: layers.length }, '', layer.url || location.href); layer.entry = true; } catch (_) {} }
 function layerOpen(name, closeFn, under) {
@@ -43,14 +47,15 @@ function layerOpen(name, closeFn, under) {
   if (under) setUrl(under);
   addEntry(layer);
 }
-function layerShut(name) {
+function layerShut(name, onDone) {
   const i = layers.findIndex((l) => l.name === name);
-  if (i < 0) return;
-  if (layers.splice(i, 1)[0].entry) { wentBack = performance.now(); history.back(); }
+  if (i < 0) { if (onDone) onDone(); return; }
+  if (layers.splice(i, 1)[0].entry) { wentBack = performance.now(); afterBack = onDone || null; history.back(); }
+  else if (onDone) onDone();
 }
 addEventListener('popstate', () => {
-  const own = goingBack(), top = layers[layers.length - 1]; wentBack = -1e9;
-  if (own) { if (top && !top.entry) addEntry(top); return; }
+  const own = goingBack(), top = layers[layers.length - 1], done = afterBack; wentBack = -1e9; afterBack = null;
+  if (own) { if (done) done(); if (top && !top.entry) addEntry(top); return; }
   while (layers.length > layersHere()) layers.pop().closeFn();
   if (!layers.length && layersHere()) openByAddress();
 });

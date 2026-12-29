@@ -40,10 +40,10 @@ const fontHead = (key) => ({
 const MARK_SVG = readFileSync(new URL('../assets/logo/logo-ink.svg', import.meta.url), 'utf8');
 // (every shape the designer's file draws: the mark is more than one path)
 const MARK_VIEW = MARK_SVG.match(/viewBox="([^"]+)"/)[1], MARK_DS = [...MARK_SVG.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
-const MARK_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="tt-mark">${MARK_DS.map((d) => `<path d="${d}"/>`).join('')}</g></defs></svg>`;
+const MARK_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="tt-mark">${MARK_DS.map((d) => `<path d="${d}"/>`).join('')}</g><path id="tt-out" d="M3 1.5h5.5V7M8.5 1.5L1.5 8.5"/></defs></svg>`;
 const markInkSvg = () => `<svg viewBox="${MARK_VIEW}" aria-hidden="true" focusable="false"><use href="#tt-mark" fill="currentColor"/></svg>`;
 const avatar = (size = 40) => `<span class="jy-av" style="--av:${size}px">${markInkSvg()}</span>`;
-const outIcon = '<svg class="jy-out" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5h5.5V7M8.5 1.5L1.5 8.5"/></svg>';
+const outIcon = '<svg class="jy-out" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><use href="#tt-out"/></svg>';
 const closeIcon = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
 const playIcon = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.4 6z" fill="currentColor"/></svg>';
 
@@ -158,7 +158,7 @@ ${bodyHtml ? `  <div class="jy-body jy-sec"><div class="jy-mg"></div><div class=
   const workList = [pins.length ? `<li class="jy-pins"><ol class="jy-pinrow" aria-label="${esc(c.featuredLabel)}">${pins.map(workItem).join('')}</ol><span class="jy-dots" aria-hidden="true">${pins.map(() => '<i></i>').join('')}</span></li>` : '', ...works.filter((w) => !w.pinned).map(workItem)].filter(Boolean).join('\n');
   const songCount = works.reduce((n, w) => n + (w.tracks.length > 1 ? w.tracks.length : 1), 0);
   const units = c.tabUnits || {};
-  const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(wm.historyLabel || c.history)}</button></div>
+  const record = chapter(4, 'id="discography" data-ch="record"', title('record', '/discography/'), c.found, `<div class="jy-tabs"><span class="jy-tab on">${esc(c.tabs.songs)} <small>${songCount}${esc(units.songs || '')}</small></span>${[['mix', extras[0]], ['etc', extras[1]]].map(([k, g]) => `<button type="button" class="jy-tab" data-shelf="${k}">${esc(c.tabs[k])} <small>${g.items.length}${esc(units[k] || '')}</small></button>`).join('')}<button type="button" class="jy-tab jy-tab-h" data-history="">${esc(c.history)}</button></div>
     <div class="jy-gal"><ol class="jy-works" id="jy-works" aria-label="${esc(c.discography)}">
 ${workList}
     </ol></div>
@@ -169,6 +169,7 @@ ${workList}
   // place on this record is still open; shall we write what goes there, together
   const f = c.form;
   const inquiry = chapter(5, 'id="contact" data-ch="epi"', title('epi', '/contact/'), [c.letter, c.contactTitle], `<form class="jy-form" id="jy-form" novalidate>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
       <div class="jy-row2">${field('jy-f-name', f.nameLabel, '<input id="jy-f-name" name="name" autocomplete="organization">')}${field('jy-f-reply', f.contactLabel, '<input id="jy-f-reply" name="reply" type="email" required="required" autocomplete="email" inputmode="email" aria-describedby="jy-f-reply-err">', true)}</div>
       ${field('jy-f-project', f.projectLabel, `<input id="jy-f-project" name="project" required="required" maxlength="60" autocomplete="off" placeholder="${esc(f.projectPlaceholder)}" aria-describedby="jy-f-project-err">`, true)}
       <fieldset class="jy-field"><legend>${esc(f.songLabel)}</legend><div class="jy-chips">${(f.songOptions || []).map((o) => `<label class="jy-chip"><input type="checkbox" name="song" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>

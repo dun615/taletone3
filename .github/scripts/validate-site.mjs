@@ -1,4 +1,4 @@
-// Static checks of the built site: the journey at the five chapter routes in three languages, the redirects, the
+// Static checks of the built site: the journey at the five chapter routes in four languages, the redirects, the
 // sitemap and robots, and the data every page and the record depend on. Run after `node scripts/build.mjs`.
 import { access, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -92,6 +92,8 @@ for (const key of Object.keys(site.journey)) if (key !== 'translations') {
   for (const lang of ['en', 'jp', 'zh']) assert(site.journey.translations[lang][key] !== undefined, `journey.${key} has no ${lang} translation`);
 }
 for (const lang of ['en', 'jp', 'zh']) for (const key of Object.keys(site.journey.translations[lang])) assert(key in site.journey, `journey.translations.${lang}.${key} has no Korean original`);
+// Korean lives at the top level of each site-content.json block; duplicate translations.kr would silently shadow edits
+for (const [section, value] of Object.entries(site)) if (value && typeof value === 'object' && value.translations && 'kr' in value.translations) assert(false, `site-content.json: ${section}.translations.kr duplicates the Korean top-level copy`);
 for (const f of [...['taletone-latin-100', 'taletone-latin-400', 'taletone-latin-700', 'taletone-latin-ko-100', 'taletone-latin-ko-400', 'taletone-latin-ko-700', 'manjari-100', 'manjari-400', 'manjari-700', 'nanum-square-round-300', 'nanum-square-round-400', 'nanum-square-round-700', 'nanum-square-round-800', 'mplus-rounded-300', 'mplus-rounded-400', 'mplus-rounded-500', 'chiron-goround-300', 'chiron-goround-400', 'chiron-goround-700'].map((f) => `assets/fonts/${f}.woff2`), 'assets/social/og-image.jpg', 'assets/social/og-image-en.jpg', 'assets/social/og-image-ja.jpg', 'assets/social/og-image-zh.jpg', 'CNAME', '404.html']) assert(await exists(f), `${f} missing`);
 
 if (errors.length) {
