@@ -10,15 +10,16 @@ const tieEase = (t) => 1 - Math.pow(1 - t, 5);
 const tieAt = () => (reduce ? 1 : tieEase(clamp((performance.now() - TIE.t0) / 900)));
 function buildTie() {
   TIE.s = null; TIE.lights = null; TIE.g = [];
-  const note = $('#jy-note');
-  if (!TIE.sent || !LINE.end || !note.textContent) return;
-  const range = document.createRange(); range.selectNodeContents(note);
+  const noteEl = $('#jy-note');
+  if (!TIE.sent || !LINE.end || !noteEl || !noteEl.textContent) return;
+  const range = document.createRange(); range.selectNodeContents(noteEl);
   const b = rectOf(range); if (!b.width) return;
   const { lane, narrow, W } = LINE, [ex, ey] = LINE.end;
   // the loop: round the sentence, passing its corners with room to spare (gap), clockwise from its left, ending a
   // little inside itself; tilted by no more than a couple of pixels at its ends, so it never cuts into the words
   const cx = b.left + b.width / 2, cy = b.top + atY() + b.height / 2, hw = b.width / 2, hh = b.height / 2, gap = narrow ? 7 : 9;
-  const rx = Math.min(hw * 1.2 + 10, W - 8 - cx), ry = (hh + gap) / Math.sqrt(Math.max(0.2, 1 - (hw / rx) ** 2)), tilt = -Math.min(0.05, 2 / rx), loop = [];
+  const rx = Math.max(hw + 4, Math.min(hw * 1.2 + 10, Math.max(hw + 4, W - 8 - cx)));
+  const ry = (hh + gap) / Math.sqrt(Math.max(0.2, 1 - (hw / rx) ** 2)), tilt = -Math.min(0.05, 2 / rx), loop = [];
   for (let k = 0; k <= 160; k++) {
     const t = k / 160, th = Math.PI + t * Math.PI * 2 * 1.08, f = 1.04 - 0.08 * t, dx = rx * f * Math.cos(th), dy = ry * f * Math.sin(th);
     loop.push([cx + dx * Math.cos(tilt) - dy * Math.sin(tilt), cy + dx * Math.sin(tilt) + dy * Math.cos(tilt)]);

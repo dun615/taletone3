@@ -38,7 +38,7 @@
      after going in, and the dark worlds. The function colours only where something is typed in (the inquiry). */
   --tt-canvas:#fefefe; --tt-canvas-hair:#fafafa; --tt-canvas-shade:#e5e6e8; --tt-hair-shadow:#9fa1a6;
   --tt-ink:#141c30; --tt-ink-muted:#5b606c; --tt-on-ink:#fefefe; --tt-on-ink-muted:#a3a8b5;
-  --tt-status-error:#a12d5b; --tt-status-error-on-ink:#ffa9c8; --tt-status-success:#3b4fb8; --tt-status-success-on-ink:#b3c0ff;
+  --tt-status-error:#a12d5b; --tt-status-success:#3b4fb8; --tt-status-success-on-ink:#b3c0ff;
   --tt-focus:#141c30; --tt-focus-on-ink:#fefefe;
   /* the CD light: TALETONE's one accent, borrowed from the light on a CD's back. Always this whole gradient, this way
      round, and only inside a clear shape (a circle, the mark, a small icon); what sits on it is ink. Never a word's
@@ -56,7 +56,7 @@
   --jy-px:calc(1px / var(--jy-z,1));
   --tt-fs-label:max(12px,12 * var(--jy-px)); --tt-fs-caption:max(13px,13 * var(--jy-px)); --tt-fs-ui:max(14px,14 * var(--jy-px));
   --tt-fs-body:max(16px,16 * var(--jy-px)); --tt-fs-title:max(20px,20 * var(--jy-px)); --tt-fs-whisper:28px;
-  --tt-fs-heading:32px; --tt-fs-display:48px;
+  --tt-fs-heading:32px;
   --tt-track-head:-.02em; --tt-track-title:-.02em; --tt-track:-.01em; --tt-track-small:0; --tt-track-label:.11em; /* (.16em with the +.05em
      the Korean pages' Latin carries in its capitals) */
   /* motion: the brand's spring (the story's own pieces arriving: messages, cards, the record), and two crisp curves
@@ -83,7 +83,7 @@ html{background:var(--tt-canvas);overflow-x:clip;scrollbar-gutter:stable}
 /* (while a dialog is open the page under it holds still) */
 html.jy-held{overflow:hidden}
 body{margin:0;background:var(--tt-canvas);color:var(--tt-ink);font-family:var(--tt-sans);font-size:var(--tt-fs-body);line-height:1.8;letter-spacing:var(--tt-track);font-synthesis-weight:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
-p,h1,h2,h3,dl,dd,figure{margin:0}
+p,h1,h2,h3,dl,dd{margin:0}
 b,strong,h1,h2,h3{font-weight:700}
 button{font:inherit;color:inherit}
 a{color:inherit}
@@ -97,20 +97,19 @@ img{max-width:100%}
 .jy-av{flex:none;width:var(--av,40px);height:var(--av,40px);border-radius:50%;background:var(--tt-holo);color:var(--tt-ink);display:grid;place-items:center}
 .jy-av svg{width:50%;height:auto;display:block}
 /* a button is a pill, 48px high (the more button and the send button too): outlined, ink (what to do first) or quiet (a hairline) */
-.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);text-decoration:none;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
+.jy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:max(48px,44 * var(--jy-px));padding:0 24px;border:1px solid var(--tt-ink);border-radius:999px;background:var(--tt-canvas);color:var(--tt-ink);font-weight:700;font-size:var(--tt-fs-ui);text-decoration:none;cursor:pointer;transition:transform .16s var(--tt-ease-out),background .2s,color .2s}
 .jy-btn svg{flex:none}
 .jy-btn-ink{background:var(--tt-ink);color:var(--tt-on-ink);border-color:var(--tt-ink)}
 .jy-btn-quiet{border-color:var(--tt-canvas-shade)}
-.jy-btn small{font-size:var(--tt-fs-caption);font-weight:400;color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
-.jy-x{position:absolute;right:18px;top:18px;z-index:2;width:44px;height:44px;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--tt-ink)}
+.jy-x{position:absolute;right:18px;top:18px;z-index:2;width:max(44px,40 * var(--jy-px));height:max(44px,40 * var(--jy-px));border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--tt-ink)}
 .jy-x:hover{background:var(--tt-canvas-shade)}
 /* an outgoing link's arrow, drawn (no arrow characters in the words) */
-.jy-out{display:inline-block;vertical-align:.05em;margin-left:2px}
+.jy-out{display:inline-block;vertical-align:.05em;margin-left:2px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- the bar: the lockup, the five chapters (numbered), the languages ----------
    Paper with a hairline once the page has moved; over the night it is clear, the lockup in its paper version and
    the words in Ink's colours (.jy-dark, while the night is on screen). */
-:root{--jy-top:72px;--jy-gut:max(20px,3.2 * var(--jy-fw))}
+:root{--jy-top:max(72px,60 * var(--jy-px));--jy-gut:max(20px,3.2 * var(--jy-fw))}
 /* the frame: the page is laid out for a 16:9 screen. On a wider one (21:9, 32:9) the composition keeps the 16:9 frame
    the screen's height gives, centred, and only the background (the night, the paper, the light, the line's wandering)
    reaches out to the sides: --jy-fw is one hundredth of the frame's width, --jy-side the room left on each side */
@@ -126,35 +125,35 @@ img{max-width:100%}
 html.jy-js{zoom:var(--jy-z,1)}
 .jy-top{position:fixed;z-index:50;left:0;right:0;top:0;height:calc(var(--jy-top) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:32px;padding:env(safe-area-inset-top,0px) calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-right,0px))) 0 calc(var(--jy-side) + max(var(--jy-gut),env(safe-area-inset-left,0px)));background:var(--tt-canvas);border-bottom:1px solid transparent;transition:border-color .25s,background .35s}
 .jy-top.jy-scrolled{border-bottom-color:var(--tt-canvas-shade)}
-.jy-mark{display:inline-flex;flex:none;align-items:center;height:44px;text-decoration:none}
+.jy-mark{display:inline-flex;flex:none;align-items:center;height:max(44px,40 * var(--jy-px));text-decoration:none}
 /* (never smaller on the screen than on a phone: 15px high, 130 across) */
 .jy-mark img{display:block;height:max(17px,15 * var(--jy-px));width:auto}
 .jy-wm-on{display:none!important}
 .jy-menu{margin-left:auto}
 .jy-menu ol{list-style:none;margin:0;padding:0;display:flex;gap:28px}
-.jy-menu a{display:flex;align-items:center;height:44px;font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-decoration:none;transition:color .2s}
+.jy-menu a{display:flex;align-items:center;height:max(44px,40 * var(--jy-px));font-size:var(--tt-fs-ui);color:var(--tt-ink-muted);text-decoration:none;transition:color .2s}
 .jy-menu a:hover{color:var(--tt-ink)}
-.jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:max(11px,10 * var(--jy-px));letter-spacing:.06em;margin-right:7px;color:var(--tt-hair-shadow)}
+.jy-menu a i{font-style:normal;font-family:var(--tt-display);font-size:max(11px,10 * var(--jy-px));letter-spacing:.06em;margin-right:7px;color:var(--tt-ink-muted)}
 .jy-menu a[aria-current]{color:var(--tt-ink)}
 .jy-menu a[aria-current] i{color:var(--tt-status-success)}
 .jy-mchap,.jy-menulang,.jy-mmail{display:none}
 .jy-langtog{display:flex;align-items:center;gap:2px;padding-left:20px;border-left:1px solid var(--tt-canvas-shade);height:16px}
-.jy-langtog a{display:grid;place-items:center;min-width:34px;height:44px;font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-hair-shadow);text-decoration:none;transition:color .2s}
+.jy-langtog a{display:grid;place-items:center;min-width:34px;height:max(44px,40 * var(--jy-px));font-family:var(--tt-display);font-size:var(--tt-fs-label);letter-spacing:.14em;color:var(--tt-ink-muted);text-decoration:none;transition:color .2s}
 .jy-langtog a:hover{color:var(--tt-ink)}
-.jy-langtog a[aria-current]{color:var(--tt-ink)}
+.jy-langtog a[aria-current]{color:var(--tt-ink);font-weight:700}
 .jy-top.jy-dark{background:linear-gradient(rgba(10,16,32,.66),rgba(10,16,32,0)) no-repeat;border-bottom-color:transparent}
 /* (once the page has moved, the night is closed under the bar, so the words and the line go out of sight behind it) */
 .jy-top.jy-dark.jy-scrolled{background:linear-gradient(#0a1020 74%,rgba(10,16,32,0)) no-repeat}
 .jy-top.jy-dark .jy-wm{display:none}.jy-top.jy-dark .jy-wm-on{display:block!important}
 .jy-top.jy-dark .jy-menu a{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-menu a:hover,.jy-top.jy-dark .jy-menu a[aria-current]{color:var(--tt-on-ink)}
-.jy-top.jy-dark .jy-menu a i{color:rgba(163,168,181,.55)}.jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success-on-ink)}
+.jy-top.jy-dark .jy-menu a i{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success-on-ink)}
 .jy-top.jy-dark .jy-langtog{border-left-color:rgba(254,254,254,.16)}
 .jy-top.jy-dark .jy-langtog a{color:var(--tt-on-ink-muted)}.jy-top.jy-dark .jy-langtog a[aria-current],.jy-top.jy-dark .jy-langtog a:hover{color:var(--tt-on-ink)}
 .jy-top.jy-dark :focus-visible{outline-color:var(--tt-focus-on-ink)}
 /* (without script the bar is not fixed: the page is read as it is) */
 html:not(.jy-js) .jy-top{position:relative}
 /* Where the five do not fit on one line beside the lockup and the languages (a tablet, a phone; 1023px across or
-   less, in any of the three languages), they fold into one button showing the chapter being read, which opens them
+   less, in any of the four languages), they fold into one button showing the chapter being read, which opens them
    as a list under the bar */
 @media (max-width:1023px){
   .jy-top{gap:12px}
@@ -178,7 +177,7 @@ html:not(.jy-js) .jy-top{position:relative}
   .jy-js .jy-menu a:hover,.jy-js .jy-menu a[aria-current]{color:var(--tt-ink)}
   .jy-js .jy-top.jy-dark .jy-menu a{color:var(--tt-ink-muted)}
   .jy-js .jy-top.jy-dark .jy-menu a[aria-current]{color:var(--tt-ink)}
-  .jy-js .jy-top.jy-dark .jy-menu a i{color:var(--tt-hair-shadow)}
+  .jy-js .jy-top.jy-dark .jy-menu a i{color:var(--tt-ink-muted)}
   .jy-js .jy-top.jy-dark .jy-menu a[aria-current] i{color:var(--tt-status-success)}
   .jy-langtog{border-left:0;padding-left:0}
   /* (without script the five stay in the bar, on a line of their own) */

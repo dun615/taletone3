@@ -22,9 +22,6 @@ import { renderLinkPage } from './link-page.mjs';
 import { FOUNDED } from './works-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// for search (sameAs): the company's YouTube channel (the business card's link, links.json) and its own accounts
-// (companyAccounts, seo-content.json) name the company; N4ML's Instagram and X (the card's) name the producer
-const cardLink = (icon) => JSON.parse(readFileSync(path.join(root, 'assets/data/links.json'), 'utf8')).links.find((l) => l.icon === icon)?.url;
 const check = process.argv.includes('--check');
 const listOnly = process.argv.includes('--list');
 const read = (file) => readFile(path.join(root, file), 'utf8');
@@ -38,11 +35,15 @@ const languages = [
   { key: 'zh', html: 'zh-Hans', prefix: '/zh', locale: 'zh_CN', label: '简体中文' },
 ];
 
-const [siteJsonText, seoJsonText, works] = await Promise.all([
+const [siteJsonText, seoJsonText, works, linksData] = await Promise.all([
   read('assets/data/site-content.json'),
   read('assets/data/seo-content.json'),
   readJson('assets/data/works-data.json'),
+  readJson('assets/data/links.json'),
 ]);
+// for search (sameAs): the company's YouTube channel (the business card's link, links.json) and its own accounts
+// (companyAccounts, seo-content.json) name the company; N4ML's Instagram and X (the card's) name the producer
+const cardLink = (icon) => linksData.links.find((l) => l.icon === icon)?.url;
 const site = JSON.parse(siteJsonText);
 const seo = JSON.parse(seoJsonText);
 const baseUrl = seo.baseUrl.replace(/\/+$/, '');
@@ -55,6 +56,12 @@ const version = (text) => createHash('sha256').update(text).digest('hex').slice(
 function pageCopy(page, lang) {
   return { title: page.title, description: page.description, ...((page.translations && page.translations[lang.key]) || {}) };
 }
+
+const worksByLang = Object.fromEntries(languages.map((l) => [l.key, journeyWorks(works, l.key, site.creditRoles, site.creditRoleAliases)]));
+const ogByLang = Object.fromEntries(languages.map((l) => {
+  const ogFile = `assets/social/og-image${{ kr: '', en: '-en', jp: '-ja', zh: '-zh' }[l.key]}.jpg`;
+  return [l.key, `${baseUrl}/${ogFile}?v=${version(readFileSync(path.join(root, ogFile)))}`];
+}));
 
 function jsonLd(page, lang) {
   const copy = pageCopy(page, lang);
@@ -101,7 +108,7 @@ function jsonLd(page, lang) {
   const own = [];
   if (page.path === '/discography/') {
     const abs = (p) => (/^https?:/.test(p) ? p : `${rootUrl}${String(p).replace(/^\//, '')}`);
-    own.push({ '@type': 'ItemList', '@id': `${urlFor(lang, page.path)}#works`, name: copy.title, itemListElement: journeyWorks(works, lang.key).map((w, i) => ({
+    own.push({ '@type': 'ItemList', '@id': `${urlFor(lang, page.path)}#works`, name: copy.title, itemListElement: worksByLang[lang.key].map((w, i) => ({
       '@type': 'ListItem', position: i + 1,
       item: Object.fromEntries(Object.entries({
         '@type': w.kind === 'album' ? 'MusicAlbum' : 'MusicRecording', name: w.title, url: `${urlFor(lang, page.path)}?work=${w.slug}`,
@@ -157,7 +164,7 @@ const scriptCopyKeys = [...new Set([...journeyJs.matchAll(/\bCOPY\.(\w+)/g)].map
 const journeyDataFor = (lang) => journeyData(site, works, lang.key, scriptCopyKeys);
 // what search engines and link previews read: canonical, alternates, social cards, structured data
 const liveHead = (page, lang) => {
-  const copy = pageCopy(page, lang), url = urlFor(lang, page.path), ogFile = `assets/social/og-image${{ kr: '', en: '-en', jp: '-ja', zh: '-zh' }[lang.key]}.jpg`, og = `${baseUrl}/${ogFile}?v=${version(readFileSync(path.join(root, ogFile)))}`;
+  const copy = pageCopy(page, lang), url = urlFor(lang, page.path), og = ogByLang[lang.key];
   return [
     '<meta name="robots" content="index, follow">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
@@ -209,7 +216,7 @@ const outputs = [
   ...journeyOutputs,
   ['sitemap.xml', sitemap()],
   // the business card's QR page (not in the sitemap, not indexed)
-  ['link/index.html', renderLinkPage(JSON.parse(await readFile(path.join(root, 'assets/data/links.json'), 'utf8')))],
+  ['link/index.html', renderLinkPage(linksData)],
 ];
 
 if (listOnly) { console.log(outputs.map(([relative]) => relative).join('\n')); process.exit(0); }

@@ -3,7 +3,7 @@
    Each card is a video (its thumbnail turns into the player) or, without a video, the song's own audio. Sound
    Engineering can be narrowed by role (every chosen role must be credited); both show 12 more at a time. */
 const shelf = $('#jy-shelf'), cards = $('#jy-cards'), moreBtn = $('#jy-more'), shelfRoles = new Set();
-let shelfG = null, shelfShown = 12, shelfReturn = null;
+let shelfG = null, shelfShown = 12, shelfReturn = null, untrapShelf = null;
 const cardKey = (k) => (k === 'Inst Mix' ? 'Mix' : k);
 function cardEl(it, g) {
   const li = document.createElement('li'); li.className = 'jy-wc';
@@ -56,15 +56,20 @@ function openShelf(key, from) {
   if (was) $$('#jy-shelf .jy-embed').forEach(unEmbed);
   shelfG = g; shelfShown = 12; shelfRoles.clear(); if (!was) shelfReturn = from || document.activeElement;
   $('#jy-shelf-h').textContent = COPY.tabs[key]; $('#jy-shelf-n').textContent = g.note;
-  renderShelf(); shelf.hidden = false; shelf.scrollTop = 0; requestAnimationFrame(() => shelf.classList.add('open'));
+  renderShelf(); shelf.hidden = false; shelf.scrollTop = 0;
+  shelf.setAttribute('role', 'dialog'); shelf.setAttribute('aria-modal', 'true');
+  requestAnimationFrame(() => { if (shelfG) shelf.classList.add('open'); });
   if (!was) { holdPage('shelf', true); layerOpen('shelf', closeShelf); }
+  if (untrapShelf) untrapShelf(); untrapShelf = trap(shelf, closeShelf);
   $('#jy-shelf-x').focus({ preventScroll: true });
 }
 function closeShelf() {
   if (shelf.hidden) return;
   $$('#jy-shelf .jy-embed').forEach(unEmbed); $$('#jy-shelf audio').forEach((a) => a.pause());
   shelf.classList.remove('open'); shelf.hidden = true; shelfG = null;
+  shelf.removeAttribute('role'); shelf.removeAttribute('aria-modal');
   holdPage('shelf', false);
+  if (untrapShelf) { untrapShelf(); untrapShelf = null; }
   if (shelfReturn && shelfReturn.focus) shelfReturn.focus({ preventScroll: true });
   layerShut('shelf');
 }
@@ -73,13 +78,11 @@ $$('[data-shelf]').forEach((b) => b.addEventListener('click', () => openShelf(b.
 $$('.jy-extra').forEach((el) => el.remove());
 $('#jy-shelf-x').addEventListener('click', closeShelf);
 moreBtn.addEventListener('click', () => { shelfShown += 12; renderShelf(null, true); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !shelf.hidden && story.hidden && !profile.classList.contains('open')) closeShelf(); });
 // the history: the profile's full credits, by year
 $$('[data-history]').forEach((b) => b.addEventListener('click', () => { openProfile(b); const d = $('.jy-p-all'); if (d) { d.open = true; setTimeout(() => { if (openDialogs.has('profile')) d.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }, 350); } }));
 
 // to a chapter: the page goes there and the address is the chapter's
-function go(where, from) {
-  if (where === 'profile') { openProfile(from); return; }
+function go(where) {
   closeShelf();
   if (!ROUTE_OF[where]) return;
   setUrl(BASE + ROUTE_OF[where]);

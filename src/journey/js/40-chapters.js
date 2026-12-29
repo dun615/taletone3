@@ -35,7 +35,9 @@ const mailBtn = $('#jy-mmail'), mailBar = $('#jy-top');
 function fitMail() {
   if (!mailBtn) return;
   mailBtn.hidden = readingNow === 'epi';
-  if (!mailBtn.hidden && mailBar.scrollWidth > mailBar.clientWidth + 1) mailBtn.hidden = true;
+  if (mailBtn.hidden) return;
+  const padR = parseFloat(getComputedStyle(mailBar).paddingRight) || 0;
+  if (mailBar.scrollWidth > mailBar.clientWidth + 1 || mailBtn.getBoundingClientRect().right > mailBar.getBoundingClientRect().right - padR + 1) mailBtn.hidden = true;
 }
 onLayout.push(fitMail);
 
@@ -48,7 +50,7 @@ addEventListener('scroll', askFrame, { passive: true });
 // screen wider than 16:9 the frame is set by the height, so there a new height lays the page out again too). The size
 // is the one the page is laid out in: innerWidth still says the old width for a moment when a phone is turned upright
 const viewW = () => document.documentElement.clientWidth, viewH = () => document.documentElement.clientHeight;
-let layoutT = 0, lastW = viewW(), lastH = viewH();
+let layoutT = 0, lastW = viewW(), lastH = viewH(), lastZ = Z;
 function relayout() { measureChapters(); onLayout.forEach((f) => f()); askFrame(); }
 const relayoutSoon = () => { clearTimeout(layoutT); layoutT = setTimeout(relayout, 120); };
 
@@ -96,7 +98,7 @@ function takeSize() {
 }
 addEventListener('resize', () => {
   takeSize();
-  if (viewW() !== lastW || (frameWide.matches && viewH() !== lastH)) { lastW = viewW(); lastH = viewH(); relayoutSoon(); }
+  if (viewW() !== lastW || Z !== lastZ || (frameWide.matches && viewH() !== lastH)) { lastW = viewW(); lastH = viewH(); lastZ = Z; relayoutSoon(); }
 });
 if (window.visualViewport) visualViewport.addEventListener('resize', keepPlace);
 if (window.ResizeObserver) { let h0 = 0; new ResizeObserver((es) => { takeSize(); const h = Math.round(es[0].contentRect.height); if (h !== h0) { h0 = h; relayoutSoon(); } }).observe(journey); }

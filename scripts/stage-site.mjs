@@ -20,12 +20,16 @@ const PUBLIC = new Set([
 ]);
 const skip = (name) => !PUBLIC.has(name) || name === path.basename(out);
 
+// Source-only paths under assets/ that are never requested by the live site (compiled into assets/journey/ or inlined at build time).
+const SKIP_ASSETS = new Set(['assets/data', 'assets/logo/logo-ink.svg']);
+const keepAsset = (src) => !SKIP_ASSETS.has(path.relative(root, src).replace(/\\/g, '/'));
+
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 let count = 0;
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (skip(entry.name)) continue;
-  await cp(path.join(root, entry.name), path.join(out, entry.name), { recursive: true });
+  await cp(path.join(root, entry.name), path.join(out, entry.name), { recursive: true, filter: entry.name === 'assets' ? keepAsset : undefined });
   count++;
 }
 // which commit is live, readable at /version.txt

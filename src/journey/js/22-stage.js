@@ -5,7 +5,7 @@
    all: its cover, the same button playing and pausing its own sound, and a thin line along the foot for how far it
    has played. */
 const stage = $('#jy-s-stage'), stageBtn = $('#jy-s-filmb'), stageImg = $('#jy-s-filmi'), stageAu = $('#jy-s-au'), stagePg = $('#jy-s-pg');
-let stageYt = '', stageTitle = '';
+let stageYt = '', stageTitle = '', stageStart = 0;
 // (the largest still YouTube keeps, else the standard one: a missing large still comes back as a small grey one)
 function stillOf(id) {
   const std = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -13,20 +13,20 @@ function stillOf(id) {
   stageImg.onerror = () => { stageImg.onerror = null; if (stageImg.src !== std) stageImg.src = std; };
   stageImg.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 }
-function stageVideo(id, title, play) {
+function stageVideo(id, title, play, start = 0) {
   const f = $('.jy-embed', stage), was = !!f;
-  if (id === stageYt && was) return;
+  if (id === stageYt && start === stageStart && was) return;
   if (f) unEmbed(f);
   stageAu.pause(); stageAu.removeAttribute('src'); stage.classList.remove('sound', 'on');
-  stageYt = id; stageTitle = title;
+  stageYt = id; stageTitle = title; stageStart = start;
   stillOf(id); stageImg.alt = '';
   stageBtn.removeAttribute('aria-pressed'); stageBtn.setAttribute('aria-label', `${COPY.video} · ${title}`);
   $('#jy-pi').setAttribute('d', 'M6 4l10 6-10 6z');
-  if (play || was) embed(stage, id, title);
+  if (play || was) embed(stage, id, title, start);
 }
 function stageSound(w) {
   const f = $('.jy-embed', stage); if (f) unEmbed(f);
-  stageYt = ''; stageTitle = w.title; stage.classList.add('sound');
+  stageYt = ''; stageTitle = w.title; stageStart = 0; stage.classList.add('sound');
   stageImg.onload = stageImg.onerror = null; stageImg.src = ASSET + (w.image || w.thumb); stageImg.alt = w.title;
   stageAu.dataset.src = ASSET + w.audio; stagePg.style.transform = 'scaleX(0)';
   soundState();
@@ -39,7 +39,7 @@ function soundState() {
 }
 function stageQuiet() { const f = $('.jy-embed', stage); if (f) unEmbed(f); stageAu.pause(); }
 stageBtn.addEventListener('click', () => {
-  if (!stage.classList.contains('sound')) { embed(stage, stageYt, stageTitle); return; }
+  if (!stage.classList.contains('sound')) { embed(stage, stageYt, stageTitle, stageStart); return; }
   // (the sound is asked for only when it is first played)
   if (!stageAu.getAttribute('src')) stageAu.src = stageAu.dataset.src;
   if (stageAu.paused) stageAu.play().catch(() => {}); else stageAu.pause();

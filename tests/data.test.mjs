@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkTitledItems, checkWorks, mediaOf, orphans, titleIn } from '../scripts/works-model.mjs';
+import { checkTitledItems, checkWorks, mediaOf, orphans, titleIn, ytStart } from '../scripts/works-model.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { works } = JSON.parse(readFileSync(path.join(root, 'assets/data/works-data.json'), 'utf8'));
@@ -24,7 +24,7 @@ test('the live works keep every rule, and every file they name exists', () => {
 test('every work says who made it, and the page has only the two bylines (the founder N4ML before the company, N4ML (TALETONE MUSIC) after)', () => {
   const site = JSON.parse(readFileSync(path.join(root, 'assets/data/site-content.json'), 'utf8'));
   for (const w of works) assert.ok(['founder', 'company'].includes(w.byline), `${w.slug}: byline`);
-  const byLang = { kr: site.journey.bylines, en: site.journey.translations.en.bylines, jp: site.journey.translations.jp.bylines };
+  const byLang = { kr: site.journey.bylines, en: site.journey.translations.en.bylines, jp: site.journey.translations.jp.bylines, zh: site.journey.translations.zh.bylines };
   for (const [l, b] of Object.entries(byLang)) {
     assert.deepEqual(Object.keys(b).sort(), ['company', 'founder'], `${l}: bylines`);
     assert.equal(b.company, 'N4ML (TALETONE MUSIC)', `${l}: the company's byline`);
@@ -58,6 +58,9 @@ test('the site plays videos: a work with a video keeps no audio, a work with no 
   assert.ok(problems({ ...single, audio: undefined }).some((e) => e.includes('needs a YouTube video')));
   const multi = { ...single, audio: undefined, kind: 'multilingual', youtube: 'https://youtu.be/yiprl7-dU04', versions: [{ language: 'KR', youtube: 'https://youtu.be/yiprl7-dU04' }, { language: 'JP', youtube: '' }] };
   assert.ok(problems(multi).some((e) => e.includes('versions[1] (JP): needs its YouTube video')));
+  assert.ok(problems({ ...multi, versions: [{ language: 'KR', youtube: 'https://youtu.be/yiprl7-dU04', image: 'old.webp' }, { language: 'JP', youtube: 'https://youtu.be/31bBvgfuzT8' }] }).some((e) => e.includes('unknown field "image"')));
+  assert.equal(ytStart('https://youtu.be/aXeQgpFzfgE?t=252'), 252);
+  assert.equal(mediaOf({ youtube: 'https://youtu.be/aXeQgpFzfgE?t=252' }).ytStart, 252);
 });
 
 test('an unknown field is refused, so a typo or a second way to say the same thing cannot hide (isTitle)', () => {
@@ -110,6 +113,7 @@ test('credits say each role in the page\'s language, whichever way a description
     '작편곡 : N4ML', '(IP) 총괄 프로듀서 : 강지 (STELLIVE)', 'Produced by', '© N4ML.']);
   assert.deepEqual(say('en').slice(1, 5), ['Composition: 홍길동', 'Vocals: Seine', 'Drum programming: N4ML', 'Mixing / Mastering: N4ML']);
   assert.deepEqual(say('jp').slice(1, 3), ['作曲：홍길동', '歌：Seine']);
+  assert.deepEqual(say('zh').slice(1, 3), ['作曲：홍길동', '演唱：Seine']);
   // ("Music Written by" is composition and arrangement, and the lyrics too when no line credits them)
   const music = (c) => journeyWorks({ works: [{ ...work, credits: c }] }, 'kr', site.creditRoles, site.creditRoleAliases)[0].credits.split('\n')[0];
   assert.equal(music('Music Written by N4ML\nLyrics Written by RuafKa'), '작곡, 편곡 : N4ML');

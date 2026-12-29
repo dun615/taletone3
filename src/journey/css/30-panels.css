@@ -20,7 +20,8 @@
 .jy-people b{display:block}
 .jy-people span span{font-size:var(--tt-fs-caption);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
 .jy-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
-.jy-logos img{height:24px;width:auto;filter:grayscale(1) brightness(.2)}
+.jy-logos img{height:max(24px,22 * var(--jy-px));width:auto;filter:grayscale(1) brightness(.2)}
+.jy-logos img[alt="Parable"]{height:max(30px,28 * var(--jy-px))}
 .jy-p-edu{margin:0;font-size:var(--tt-fs-ui)}
 .jy-p-sns{margin:14px 0 0}
 .jy-p-sns a{display:inline-flex;align-items:center;gap:4px;min-height:44px}
@@ -45,7 +46,7 @@
 /* story panel (a work opened): the video first, as wide as the dialog, then the work's words in two columns; the
    dialog is as wide as the screen's height allows, so the title shows under the video without scrolling */
 .jy-story{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(254,254,254,.74);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
-.jy-box{position:relative;display:flex;flex-direction:column;width:min(1040px,100%,max(560px,calc((100 * var(--jy-vh) - 290px) * 16 / 9 + 22px)));width:min(1040px,100%,max(560px,calc((100 * var(--jy-dvh) - 290px) * 16 / 9 + 22px)));max-height:100%;border:1px solid var(--tt-ink);padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out)}
+.jy-box{position:relative;display:flex;flex-direction:column;width:min(max(1040px,920 * var(--jy-px)),100%,max(max(560px,640 * var(--jy-px)),calc((100 * var(--jy-dvh) - 290px) * 16 / 9 + 22px)));max-height:100%;border:1px solid var(--tt-ink);padding:10px;background:var(--tt-canvas);transform:scale(.96);opacity:0;transition:transform .45s var(--tt-spring),opacity .25s var(--tt-ease-out)}
 .jy-story.open .jy-box{transform:none;opacity:1}
 .jy-in{min-height:0;overflow:auto;overscroll-behavior:contain}
 /* the stage: 16:9; a video's still with its play button, the player in its place once pressed; a work with no video,
@@ -70,7 +71,7 @@
 .jy-s-pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--tt-ink);transform:scaleX(0);transform-origin:0 50%;display:none}
 .jy-stage.sound .jy-s-pg{display:block}
 /* the words: the work, what a visitor does with it and its facts on the left; its credits and covers on the right */
-.jy-info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 48px;padding:28px 30px 30px}
+.jy-info{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px clamp(24px,3 * var(--jy-fw),48px);padding:28px 30px 30px}
 .jy-s-main,.jy-s-side{min-width:0}
 .jy-s-side>.jy-s-cr:first-child .jy-s-crh{margin-top:4px} /* (the credits start level with the work's format line) */
 .jy-info h3{margin:0;font-size:clamp(26px,2.6 * var(--jy-fw),32px);line-height:1.2;letter-spacing:var(--tt-track-title);text-wrap:balance}
@@ -110,7 +111,7 @@
 .jy-story{padding-inline:72px}
 .jy-story .jy-x{z-index:5;top:-1px;right:-59px;background:var(--tt-canvas);border:1px solid var(--tt-ink)}
 /* a phone, or a tablet held upright: the dialog fills the screen, the words in one column under the video */
-@media (max-width:760px),(max-width:1100px) and (orientation:portrait){
+@media (max-width:760px),(max-width:1099px) and (orientation:portrait){
   .jy-story{padding-inline:16px}
   .jy-story .jy-x{position:static;flex:none;align-self:flex-end;margin:0 0 6px}
   .jy-box{width:100%}
@@ -139,8 +140,6 @@
 .jy-fchip{height:36px;padding:0 14px;border:1px solid var(--tt-canvas-shade);border-radius:999px;background:var(--tt-canvas);font-size:var(--tt-fs-ui);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .jy-fchip:hover{border-color:var(--tt-ink)}
 .jy-fchip[aria-pressed="true"]{background:var(--tt-ink);border-color:var(--tt-ink);color:var(--tt-on-ink);font-weight:700}
-.jy-fchip small{margin-left:5px;font-size:var(--tt-fs-label);color:var(--tt-ink-muted);letter-spacing:var(--tt-track-small)}
-.jy-fchip[aria-pressed="true"] small{color:var(--tt-on-ink-muted)}
 .jy-cards{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
 .jy-wc-m{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--tt-ink)}
 .jy-wc-v{position:absolute;inset:0;display:block}
@@ -160,7 +159,7 @@
 .jy-wc-c span,.jy-wc-c small,.jy-wc-c time{font-size:var(--tt-fs-label);color:var(--tt-ink-muted);line-height:1.5;letter-spacing:var(--tt-track-small)}
 .jy-wc-c small i{font-style:italic}
 .jy-more-btn{display:flex;margin:28px auto 0;gap:6px}.jy-more-btn span{opacity:.6}
-@media (max-width:1100px){.jy-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1099px){.jy-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .jy-shelf:not([hidden]){padding:calc(72px + env(safe-area-inset-top,0px)) 16px 40px}
   .jy-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
